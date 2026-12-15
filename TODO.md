@@ -10,6 +10,14 @@
   - 连续长卷与微观动效规范：[docs/motion-spec-v1.md](docs/motion-spec-v1.md)（已整合手绘 `移动轨迹1，线性向下的变速曲线.png`）
   - 纸雕素材生产 SOP 与自动抠图脚本：[docs/asset-production-guide.md](docs/asset-production-guide.md) + [scripts/cutout_pipeline.py](scripts/cutout_pipeline.py)（已完成杭州 5/5、北京 3/5、重庆 4/6 共 12 张透明 PNG 样板并接入原型，其余 Agent 可按台账直接接力生产）
   - 可交互原型验证页：[prototype/index.html](prototype/index.html)（含 2,304 组合纸偶工坊 + 北京/重庆/杭州 3 城真实纸雕动效 + Ardot 三态分镜一键定格）
+- [x] ④.5 **全 15 城接入 & Git 存档与多 Agent 协同铁律建立（2026-12-16）**：
+  - 已建立代码专用 Git 存档机制（`.gitignore` 排除素材，基线 commit `bf3b0b0`）
+  - 已落地 [AGENTS.md](AGENTS.md)（写入「素材绝对禁止覆盖、仅以新增版本添加」最高红线）与 [docs/decisions/2026-12-16-v2-upgrade-spec.md](docs/decisions/2026-12-16-v2-upgrade-spec.md)
+  - 原型 [prototype/index.html](prototype/index.html) 已装载全 15 城（73 张透明纸雕 PNG）与 4 套叙事模式（A 15城 / B 6城纬度 / C 8城动机 / D 2城深耕）
+- [ ] ④.6 **v2 体验与三城精修（2026-12-16）**：
+  - [x] 原型升级：幕一 **3D 手办质感旅伴工坊（v1）**（本地离线 Three.js，360° 拖拽旋转 + 软陶/亮面树脂双质感 + 2,304 组合实时同步至长卷 `L5.5` 与尾页分享卡）
+  - [x] 全 15 城专属 **小玩意儿趣味微动画**（`prototype/city-toys.js`，纯 GPU 60fps 驱动，全部 15 城实装）
+  - [ ] 三城素材重构（严禁覆盖旧文件，一律新增 `_v2.png`，详单见 [docs/decisions/2026-12-16-v2-upgrade-spec.md](docs/decisions/2026-12-16-v2-upgrade-spec.md)）：上海（去远景重影+一体咬合）、深圳（打破三棍杵立、格式塔叠放）、广州（银白修长真比例小蛮腰+四层纵深）
 - [ ] ⑤ **Phase 3 · Owner 原型拍板 & Ardot 标杆建稿（3 城样板 + 纸偶组件库 + 三态分镜板）**：在 Ardot 桌面客户端通过本地 MCP 落盘 Page 1–5 标杆框架，并补完 `R1` 原稿纯文字回读映射
 - [ ] ⑥ **夜间/空闲算力批量内卷（Manager 统筹 ZCode / MCode）**：按定型原则批量复制全国主要城市地标与连续长卷内容，并完成 Ardot 完整图层化落地
 - [ ] ⑦ **加分项冲刺**：产出 BONUS ①（`design.md` / 设计 Skill）与 BONUS ②（动效演示录屏 + 前后对比发小红书/视频号/抖音）

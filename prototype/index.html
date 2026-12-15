@@ -253,7 +253,7 @@
   }
   .ws-title {
     font-family: var(--font-serif);
-    font-size: 26px;
+    font-size: 22px;
     font-weight: 700;
     line-height: 1.2;
     margin-top: 2px;
@@ -265,24 +265,58 @@
   }
   .ws-preview-stage {
     position: relative;
-    height: 238px;
+    height: 244px;
     border-radius: 16px;
     background:
-      linear-gradient(180deg, rgba(255,255,255,0.55) 0%, rgba(234,226,208,0.65) 100%);
-    border: 1px solid rgba(31, 28, 24, 0.09);
+      radial-gradient(circle at 50% 40%, rgba(255,253,247,0.92) 0%, rgba(235,226,209,0.84) 76%, rgba(220,209,189,0.92) 100%);
+    border: 1px solid rgba(31, 28, 24, 0.10);
+    box-shadow: inset 0 2px 10px rgba(28, 25, 22, 0.05);
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
     margin: 8px 0 12px;
   }
+  .ws-angle-bar {
+    position: absolute;
+    left: 10px;
+    bottom: 9px;
+    display: flex;
+    gap: 4px;
+    z-index: 4;
+  }
+  .ws-angle-btn {
+    border: 1px solid rgba(31,28,24,0.14);
+    background: rgba(247,241,227,0.88);
+    color: var(--ink-2);
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 99px;
+    cursor: pointer;
+    font-family: var(--font-sans);
+  }
+  .ws-angle-btn:hover { border-color: var(--stamp); color: var(--stamp); }
+  .ws-3d-hint {
+    position: absolute;
+    right: 10px;
+    bottom: 9px;
+    font-size: 10px;
+    color: var(--ink-3);
+    background: rgba(247,241,227,0.84);
+    padding: 2px 8px;
+    border-radius: 99px;
+    border: 1px solid var(--line);
+    pointer-events: none;
+    z-index: 4;
+  }
   .ws-combo-tag {
     position: absolute;
     left: 12px; top: 10px;
+    z-index: 4;
     font-family: var(--font-mono);
     font-size: 10px;
     color: var(--ink-2);
-    background: rgba(247,241,227,0.85);
+    background: rgba(247,241,227,0.88);
     padding: 3px 7px;
     border-radius: 4px;
     border: 1px solid var(--line);
@@ -290,6 +324,7 @@
   .ws-rand-btn {
     position: absolute;
     right: 12px; top: 10px;
+    z-index: 4;
     border: 1px solid rgba(31,28,24,0.16);
     background: var(--paper);
     color: var(--ink);
@@ -484,6 +519,54 @@
   .layer-l5-left { left: 0; top: 410px; width: 390px; height: 154px; z-index: 40; }
   .layer-l5-right { left: 0; top: 410px; width: 390px; height: 154px; z-index: 41; }
   .layer-l6 { left: 0; top: 120px; width: 390px; height: 220px; z-index: 45; }
+  .layer-l65-toy { left: 0; top: 96px; width: 390px; height: 420px; z-index: 46; pointer-events: none; }
+
+  /* 15 城专属小玩意儿纯 GPU 趣味微动画 */
+  @keyframes toyKite { 0%,100% { transform: translate(68px,44px) rotate(-4deg); } 50% { transform: translate(76px,36px) rotate(5deg); } }
+  @keyframes toyTwinkle { 0%,100% { opacity: 0.28; transform: scale(0.76); } 50% { opacity: 1; transform: scale(1.18); } }
+  @keyframes toyClockH { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes toyClockM { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes toySteam { 0% { opacity: 0; transform: translateY(6px); } 40% { opacity: 0.85; } 100% { opacity: 0; transform: translateY(-16px); } }
+  @keyframes toyBoatGlide { 0% { transform: translateX(44px); opacity: 0; } 14% { opacity: 0.95; } 86% { opacity: 0.95; } 100% { transform: translateX(276px); opacity: 0; } }
+  @keyframes toyLanternGlow { 0%,100% { opacity: 0.25; transform: scale(0.8); } 50% { opacity: 0.92; transform: scale(1.25); } }
+  @keyframes toyLeafFall { 0% { opacity: 0; transform: translate(0, 0) rotate(0deg); } 18% { opacity: 0.92; } 82% { opacity: 0.85; } 100% { opacity: 0; transform: translate(34px, 190px) rotate(220deg); } }
+  @keyframes toySwing { 0%,100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+  @keyframes toyFirework { 0%,15% { opacity: 0; transform: scale(0.25); } 42% { opacity: 1; transform: scale(1.08); } 75%,100% { opacity: 0; transform: scale(1.32); } }
+  @keyframes toyDroneSweep { 0% { transform: translate(-42px, 14px); opacity: 0; } 18% { opacity: 0.95; } 82% { opacity: 0.95; } 100% { transform: translate(396px, -24px); opacity: 0; } }
+  @keyframes toyPetal { 0% { opacity: 0; transform: translate(0, 0) rotate(0deg); } 15% { opacity: 0.92; } 85% { opacity: 0.8; } 100% { opacity: 0; transform: translate(-42px, 210px) rotate(190deg); } }
+  @keyframes toyNote { 0% { opacity: 0; transform: translate(0, 12px) scale(0.78); } 25% { opacity: 0.92; } 80% { opacity: 0.72; } 100% { opacity: 0; transform: translate(16px, -68px) scale(1.06); } }
+  @keyframes toySnow { 0% { opacity: 0; transform: translate(0, -10px) rotate(0deg); } 20% { opacity: 0.9; } 85% { opacity: 0.8; } 100% { opacity: 0; transform: translate(-18px, 240px) rotate(160deg); } }
+
+  .toy-kite { animation: toyKite 3.8s ease-in-out infinite; }
+  .toy-twinkle { animation: toyTwinkle 2.6s ease-in-out infinite; }
+  .toy-twinkle.t2 { animation-delay: 1.2s; }
+  .toy-clock-h { animation: toyClockH 36s linear infinite; }
+  .toy-clock-m { animation: toyClockM 6s linear infinite; }
+  .toy-steam { animation: toySteam 2.8s ease-out infinite; }
+  .toy-steam.s2 { animation-delay: 1.3s; }
+  .toy-boat-glide { animation: toyBoatGlide 10.5s ease-in-out infinite; }
+  .toy-lantern-glow { animation: toyLanternGlow 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .toy-lantern-glow.g2 { animation-delay: 0.8s; }
+  .toy-lantern-glow.g3 { animation-delay: 1.6s; }
+  .toy-leaf-fall { animation: toyLeafFall 6.2s ease-in-out infinite; }
+  .toy-leaf-fall.lf2 { animation-delay: 2.1s; animation-duration: 7.1s; }
+  .toy-leaf-fall.lf3 { animation-delay: 4.0s; animation-duration: 5.6s; }
+  .toy-swing { animation: toySwing 3.2s ease-in-out infinite; }
+  .toy-swing.sw2 { animation-delay: 0.9s; }
+  .toy-firework { animation: toyFirework 3.4s ease-out infinite; }
+  .toy-firework.fw2 { animation-delay: 1.7s; }
+  .toy-drone-sweep { animation: toyDroneSweep 7.2s ease-in-out infinite; }
+  .toy-petal { animation: toyPetal 5.8s ease-in-out infinite; }
+  .toy-petal.p2 { animation-delay: 1.4s; animation-duration: 6.8s; }
+  .toy-petal.p3 { animation-delay: 2.7s; animation-duration: 5.2s; }
+  .toy-petal.p4 { animation-delay: 3.9s; animation-duration: 6.4s; }
+  .toy-note { animation: toyNote 4.2s ease-out infinite; }
+  .toy-note.n2 { animation-delay: 1.5s; }
+  .toy-note.n3 { animation-delay: 2.9s; }
+  .toy-snow { animation: toySnow 6.4s linear infinite; }
+  .toy-snow.sn2 { animation-delay: 1.5s; animation-duration: 7.4s; }
+  .toy-snow.sn3 { animation-delay: 3.1s; animation-duration: 5.9s; }
+  .toy-snow.sn4 { animation-delay: 4.4s; animation-duration: 6.9s; }
 
   /* 调试边界框模式（可选开关，替代旧矢量骨架） */
   .debug-bounds .city-layer {
@@ -1274,26 +1357,32 @@
         <div class="scroll-spacer" id="scrollSpacer"></div>
       </div>
 
-      <!-- 幕一：15 秒纸偶旅伴自定义工坊 -->
+      <!-- 幕一：3D 潮玩手办旅伴自定义工坊 v1 -->
       <div class="workshop-modal" id="workshopModal">
         <div class="ws-header">
           <div>
-            <div class="ws-kicker">ACT 01 · 15秒旅伴工坊（2,304种零违和组合）</div>
-            <div class="ws-title">裁一个陪你走 15 城的纸偶</div>
-            <div class="ws-sub">2.5头身统一剪纸骨架 · 选完即刻沿轨迹陪走全篇</div>
+            <div class="ws-kicker">ACT 01 · 3D 手办旅伴工坊 v1（2,304 组合）</div>
+            <div class="ws-title">拼一个陪你走全卷的 3D 手办</div>
+            <div class="ws-sub">软陶磨砂 + 亮面树脂双质感 · 支持 360° 旋转并实时陪走全卷</div>
           </div>
         </div>
 
         <div class="ws-preview-stage">
-          <div class="ws-combo-tag" id="wsComboTag">KRAFT · #010101</div>
-          <button class="ws-rand-btn" id="wsRandBtn">🎲 随机穿搭</button>
-          <div id="wsAvatarPreview" style="width:162px;height:216px;"></div>
+          <div class="ws-combo-tag" id="wsComboTag">3D VINYL · KRAFT #010101</div>
+          <button class="ws-rand-btn" id="wsRandBtn">🎲 随机手办</button>
+          <div id="wsAvatarPreview" style="width:100%;height:100%;"></div>
+          <div class="ws-angle-bar">
+            <button class="ws-angle-btn" data-angle="-0.22">正面</button>
+            <button class="ws-angle-btn" data-angle="1.15">侧面</button>
+            <button class="ws-angle-btn" data-angle="3.14">背面</button>
+          </div>
+          <div class="ws-3d-hint">↻ 拖拽 360° 旋转</div>
         </div>
 
         <div class="ws-controls" id="wsControls"></div>
 
         <div class="ws-footer">
-          <button class="cta-primary" id="btnEnterScroll">启程 · 展开 2026 折行长卷 →</button>
+          <button class="cta-primary" id="btnEnterScroll">启程 · 带我的 3D 手办展开长卷 →</button>
         </div>
       </div>
 
@@ -1327,7 +1416,7 @@
           <button class="speed-pill active" data-speed="4.2">1.0× 标准</button>
           <button class="speed-pill" data-speed="6.5">1.5× 快览</button>
         </div>
-        <button class="ins-btn" data-jump="workshop">幕一 · 纸偶工坊</button>
+        <button class="ins-btn" data-jump="workshop">幕一 · 3D 手办工坊</button>
         <button class="ins-btn" data-jump="intro">序章 · 封面总账</button>
         <div id="dynamicCityJumpBtns" class="city-jump-grid"></div>
         <button class="ins-btn" data-jump="outro" style="grid-column:span 2;text-align:center;">尾页 · 自适应分享卡</button>
@@ -1357,19 +1446,23 @@
       <div class="ins-block-label">04 · 构图与轨迹辅助开关</div>
       <label class="toggle-row"><span>显示 38.2% 黄金分割与安全线</span><input type="checkbox" id="chkGuides" checked /></label>
       <label class="toggle-row"><span>显示 S 形印泥朱轨迹线（移动轨迹1）</span><input type="checkbox" id="chkRibbon" checked /></label>
-      <label class="toggle-row"><span>显示前景跟随剪纸旅人 (L5.5)</span><input type="checkbox" id="chkTraveler" checked /></label>
+      <label class="toggle-row"><span>显示前景跟随 3D 手办旅人 (L5.5)</span><input type="checkbox" id="chkTraveler" checked /></label>
+      <label class="toggle-row"><span>显示各城专属小玩意儿微动画</span><input type="checkbox" id="chkToys" checked /></label>
       <label class="toggle-row"><span>显示图层景深边界框 (Debug)</span><input type="checkbox" id="chkDebugBounds" /></label>
     </div>
 
     <div class="ins-note">
-      <strong>全 15 城四版本联调看点：</strong><br>
-      ① <strong>模式 A</strong> 已装载全部 15 座城（10 城深度 5-6 层 + 5 城轻量 3-4 层 = 70 张真纸雕 PNG）；<br>
-      ② <strong>模式 B</strong> 从 45.8°N 哈尔滨（-19℃）一路纵贯 6 城到 18.3°N 三亚（24℃），右侧动态纬度尺实时联动；<br>
-      ③ <strong>模式 C</strong> 聚拢 8 城情绪出逃切片；<strong>模式 D</strong> 为仅去 2 城的轻出行人群提供零空格双邮票珍藏卡。
+      <strong>v2 升级验证看点（已接入 Git 代码存档）：</strong><br>
+      ① <strong>幕一 3D 手办工坊 v1</strong>：软陶磨砂+亮面树脂质感，支持 360° 拖拽旋转与 2,304 组合实时同步至长卷；<br>
+      ② <strong>15 城专属小玩意儿微动画</strong>：北京风筝、上海钟表咖啡、成都盖碗茶雾、长沙迷你烟花、厦门钢琴音符、哈尔滨飘雪等全部就绪；<br>
+      ③ 上海/深圳/广州 v2 构图返工规范已同步写入 <code>docs/decisions/2026-12-16-v2-upgrade-spec.md</code>。
     </div>
   </aside>
 </div>
 
+<script src="vendor/three.min.js"></script>
+<script src="figurine-3d.js"></script>
+<script src="city-toys.js"></script>
 <script src="cities-data.js"></script>
 <script>
 /* ============================================================================
@@ -1596,14 +1689,38 @@ function buildWorkshopControls() {
   });
 }
 
+// 初始化 3D 手办引擎 v1（WebGL 不可用时自动无缝回退至 2D SVG）
+const figurine3D = window.Figurine3D
+  ? new window.Figurine3D(document.getElementById('wsAvatarPreview'), AVATAR_PALETTES)
+  : null;
+
+document.querySelectorAll('.ws-angle-btn').forEach(btn => {
+  btn.onclick = () => {
+    if (figurine3D && figurine3D.ready) {
+      figurine3D.setViewAngle(parseFloat(btn.dataset.angle));
+    }
+  };
+});
+
+function getTravelerMarkup(walkPhase = 0) {
+  if (figurine3D && figurine3D.ready) {
+    const sprite = figurine3D.getSpriteHTML(walkPhase);
+    if (sprite) return sprite;
+  }
+  return renderAvatarSVG(avatarState, walkPhase);
+}
+
 function syncAllAvatars(walkPhase = 0) {
-  const svg = renderAvatarSVG(avatarState, walkPhase);
-  document.getElementById('wsAvatarPreview').innerHTML = svg;
-  document.getElementById('stageTraveler').innerHTML = svg;
-  document.getElementById('outroAvatar').innerHTML = renderAvatarSVG(avatarState, 0);
+  if (figurine3D && figurine3D.ready) {
+    figurine3D.build(avatarState);
+  } else {
+    document.getElementById('wsAvatarPreview').innerHTML = renderAvatarSVG(avatarState, walkPhase);
+  }
+  document.getElementById('stageTraveler').innerHTML = getTravelerMarkup(walkPhase);
+  document.getElementById('outroAvatar').innerHTML = getTravelerMarkup(0);
   const pal = AVATAR_PALETTES[avatarState.palette].id.toUpperCase();
   const code = `${avatarState.hair+1}${avatarState.face+1}${avatarState.top+1}${avatarState.bottom+1}${avatarState.gear+1}`;
-  document.getElementById('wsComboTag').textContent = `${pal} · #${code}`;
+  document.getElementById('wsComboTag').textContent = `${(figurine3D && figurine3D.ready) ? '3D VINYL · ' : ''}${pal} #${code}`;
 }
 
 let currentModeId = 'a';
@@ -1743,6 +1860,9 @@ function applyNarrativeMode(modeId, resetScroll = true) {
       l6HTML = `<div class="city-layer layer-l6"><img class="pc-fly-img" src="${ra.l6}" alt="${c.nameZh}飞行剪纸"/></div>`;
     }
 
+    const toyMaker = window.CITY_TOYS && window.CITY_TOYS[c.id];
+    const l65ToyHTML = toyMaker ? `<div class="city-layer layer-l65-toy">${toyMaker()}</div>` : '';
+
     sec.innerHTML = `
       <div class="city-meta-bar">
         <span><strong style="color:${c.color}">${c.index}</strong> / ${c.total}</span>
@@ -1754,6 +1874,7 @@ function applyNarrativeMode(modeId, resetScroll = true) {
       ${l4HTML}
       ${fgHTML}
       ${l6HTML}
+      ${l65ToyHTML}
       <div class="layer-l7">
         <div class="l7-line"><span class="city-chapter-tag">${c.chapter}</span></div>
         <div class="l7-line city-title-row">
@@ -1783,6 +1904,7 @@ function applyNarrativeMode(modeId, resetScroll = true) {
       l5Left: sec.querySelector('.layer-l5-left'),
       l5Right: sec.querySelector('.layer-l5-right'),
       l6: sec.querySelector('.layer-l6'),
+      l65Toy: sec.querySelector('.layer-l65-toy'),
       cableLine: sec.querySelector('.cable-line'),
       cableCar: sec.querySelector('.pc-fly-car'),
       l7Lines: Array.from(sec.querySelectorAll('.l7-line'))
@@ -1999,6 +2121,14 @@ function updateStage(y) {
       }
     }
 
+    // --- L6.5 城市专属小玩意儿微动画（仅在停留区柔和浮现） ---
+    if (cn.l65Toy) {
+      const showToys = document.getElementById('chkToys')?.checked ?? true;
+      const toyOp = showToys ? clamp(seg(p, 0.16, 0.14)) * (1 - seg(p, 0.66, 0.14)) : 0;
+      cn.l65Toy.style.opacity = toyOp.toFixed(3);
+      cn.l65Toy.style.transform = `translate3d(0, ${(-holdP * 18).toFixed(1)}px, 0)`;
+    }
+
     // --- 顶部坐标条 + L7 文案逐行错峰上浮 ---
     const metaOp = clamp(seg(p, 0.12, 0.12)) * (1 - seg(p, 0.66, 0.12));
     cn.meta.style.opacity = metaOp.toFixed(3);
@@ -2060,7 +2190,7 @@ function updateStage(y) {
     if (walkKey !== lastWalkKey) {
       lastWalkKey = walkKey;
       const phase = isWalking ? Math.floor(y / 24) * 0.95 : 0;
-      travelerEl.innerHTML = renderAvatarSVG(avatarState, phase);
+      travelerEl.innerHTML = getTravelerMarkup(phase);
     }
   } else {
     travelerEl.style.opacity = '0';

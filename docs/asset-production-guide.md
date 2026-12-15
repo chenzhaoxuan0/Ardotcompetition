@@ -1,6 +1,7 @@
 # 《城市多层纸雕素材生产指南 & 批量执行 SOP》
 
-> **状态**：✅ 实机样板验证通过（北京 / 重庆 / 杭州共 12 张透明 PNG 零毛边实测过关，杭州 5/5 满配已成最终视觉标杆）
+> **状态**：✅ 15 城首版 73 张透明 PNG 已全量接入原型；**2026-12-16 最新返工决策见 [docs/decisions/2026-12-16-v2-upgrade-spec.md](decisions/2026-12-16-v2-upgrade-spec.md)**（上海/深圳/广州 v2 构图重构清单）
+> **⚠️ 最高红线（见 [AGENTS.md](../AGENTS.md)）**：**本项目下任何素材只能以新增版本文件方式添加（如 `l4_hero_v2.png`、`l1_far_v2.png`），绝对禁止覆盖或删除已有 PNG！** 切换版本只改 `prototype/cities-data.js` 中的路径指向。
 > **用途**：供后续所有执行 Agent（Antigravity / ZCode / MCode / Manager Bot）按统一标准批量生产剩余城市的分层纸雕素材，确保全 15 城 70+ 张素材**风格 100% 像同一位纸艺大师用同一把刻刀裁出**、零绿边/品红边残留，并能直接热接入 [prototype/index.html](../prototype/index.html) 与 Ardot 画布。
 > **配套工具**：[scripts/cutout_pipeline.py](../scripts/cutout_pipeline.py)（本机已验：`PIL` / `numpy` / `cv2` 全部就绪）
 > **数据唯一源**：[docs/research/city-landmarks.json](research/city-landmarks.json) 与 [docs/city-design-principles.md](city-design-principles.md)
