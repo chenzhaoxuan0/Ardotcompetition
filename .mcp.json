@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "ardot-local": {
+      "type": "http",
+      "url": "http://127.0.0.1:50501/api/v1/mcp",
+      "_note": "主用：Ardot Windows 客户端本机 MCP，免授权无频控；前置=装客户端并打开一个 .ardot 设计文件。改造赛大量编辑走这条"
+    },
+    "ardot-remote": {
+      "type": "http",
+      "url": "https://ardot.tencent.com/mcp",
+      "_note": "备份/协作：云端 MCP，首次调用走 OAuth 浏览器授权；限 600 次/天、20 次/分钟"
+    }
+  },
+  "_guide": "接入步骤与 12 个工具清单见 docs/ardot-mcp-guide.md（实机验证版：v2.35.8 实测 12 工具，旧 18 工具已并入 batch_read/batch_edit 脚本化 operation）；首次使用先跑指南第 7 节验证清单；注意编辑器右侧栏「本地 MCP」需点「立即连接」"
+}

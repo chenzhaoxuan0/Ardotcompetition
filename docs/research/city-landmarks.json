@@ -1,0 +1,2096 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-15",
+  "revision": "R4.5（2026-12-15）：cities[].storyHooks 升级为每城 3 条生活颗粒度钩子候选，并新增 storyHookMeta（dimension / technique / field）；详见 docs/research/verification-log.md §3。R4.5b（2026-12-15 第二轮）：新增 cities[].stats2025（本文件 Top15 共 15 城的 2025 官方口径游客量/花费 + 核验状态）；补核厦门/哈尔滨/三亚/武汉（武汉为 partial，全年总量官方未发布）；天津 / 苏州为 Top20 城市、不在本 JSON 内，其数字修正（天津旅游花费增速 +9.2% → +9.9%）见 cities-landmarks.md §1.5 与 verification-log.md §1.6。R4.5c（2026-12-15 第三轮）：定性表述收尾——重庆「全国唯一破 5 亿」、北京「旅游收入全国第一」经核均无官方措辞（见各城 stats2025.note）；武汉维持 partial（note 更新：网传全年数疑为 2024 年数据误标）；新增可选顶层字段 extraCityStats2025（Top20 中不在 Top15 的 5 城：天津、苏州、郑州、青岛、乌鲁木齐，其中青岛为 partial）；明细见 verification-log.md §1.7。R4.5d（2026-12-15 第四轮）：cities-landmarks.md 正文裸排名表述已改写落地（重庆 / 北京两条定性表述为主，另为上海 / 昆明 / 天津 / 广州 / 深圳 / 南京 / 苏州的名次补注来源或限定语），本文件无数值变化；见 verification-log.md §1.7.8",
+  "title": "年度旅行报告 · 城市地标档案（Top15：10 深度主线 + 5 轻量收束）",
+  "sourceDocs": [
+    "docs/research/cities-landmarks.md",
+    "docs/research/visual-motion-references.md",
+    "docs/direction-decision.md"
+  ],
+  "fieldNotes": {
+    "coordinates": "城市中心/市政府近似坐标（十进制度），非精确测绘",
+    "iata": "城市主机场三字码；多机场城市另见 iataAlt",
+    "tier": "city.tier: deep=长卷深度主线(每城1屏) | light=轻量收束(半屏/2城1屏)；landmark.tier: hero=主视觉高点C位 | midground=中景核心 | foreground=前景/基底/自然地貌",
+    "motionRef": "motionTrait / motionProfile 的延迟、时长单位为单城 local progress（1 单位 = 1.4 倍视口高的滚动行程，见 visual-motion-references.md §2.5）",
+    "storyHooks": "R4.5（2026-12-15）：storyHook / storyHooks 为示例性可量化故事钩子模板（数字为示例值，运行时替换为真实用户数据）；cities[].storyHooks 已升级为每城 3 条生活颗粒度钩子候选（依据 genre-benchmarks §4.1/§4.2 数据维度 + §5.1 叙事十法），逐条对应 storyHookMeta[]（dimension / technique / field）",
+    "stats2025": "R4.5b（2026-12-15）：cities[].stats2025 为 2025 全年官方口径数据，覆盖本 JSON 的 Top15 共 15 城（天津、苏州为 Top20，不在本文件）。verification: verified=官方原文一致 / corrected=较原文有修正（成都、重庆、广州、深圳）/ partial=官方仅发布部分数据（武汉 visitorsWan / spendingYi / 增速为 null，note 记官方区间数据）；visitorsWan 单位万人次、spendingYi 单位亿元，按官方公布值换算（官方只给 3.9 亿等 1 位小数的按 39000 记，原文见 officialVisitorsText）；visitorsLabel / spendingLabel 为官方口径名；source 为官方来源；note 为口径细节与修正说明。权威明细见 verification-log.md §1.4–§1.6 与 cities-landmarks.md §1.4–§1.5。R4.5c（2026-12-15）：新增可选顶层字段 extraCityStats2025——对象，键为城市 id（tianjin / suzhou / zhengzhou / qingdao / wulumuqi），值为与 cities[].stats2025 同结构的 11 字段；天津 / 苏州照录 R4.5 / R4.5b 已核结果，郑州 / 乌鲁木齐为本轮新核（verified），青岛为 partial（仅官方旅游收入 2031.14 亿元，游客量未公布）；不读取该字段的旧脚本不受影响，schemaVersion 不变。明细见 verification-log.md §1.7"
+  },
+  "verification": {
+    "unverified": [],
+    "notes": [
+      "coords 为城市中心近似坐标（reference）",
+      "iata/iataAlt 为通用参考三字码，未逐城向民航数据库核验（reference）",
+      "storyHooks 为示例模板，非真实用户数据",
+      "R4.5（2026-12-15）：cities[].storyHooks 由通用钩子池升级为 3 条生活颗粒度钩子候选并新增 storyHookMeta；原通用钩子池保留在 city-landmarks-atlas.md 各城 ④ 原表",
+      "R4.5b（2026-12-15）：新增 cities[].stats2025（15 城）；除武汉为 partial 外均为 verified 或 corrected；原 §1.3 二次汇编数字与官方不一致的 5 城（重庆、成都、广州、深圳、天津）以 stats2025 为准",
+      "R4.5b（2026-12-15）：新增 cities[].stats2025（15 城）；其中 verified 10 城、corrected 4 城（成都、重庆、广州、深圳）、partial 1 城（武汉，官方全年总量未发布）；stats2025 为官方来源整理，不再使用二次汇编数字",
+      "R4.5c（2026-12-15 第三轮）：重庆「全国唯一破 5 亿」、北京「旅游收入全国第一」经核均无官方表述（数字有官方来源；排名说法出自光明网报道与行业汇编），结论写入对应 stats2025.note 与 verification-log.md §1.7.1–§1.7.2；武汉全年总量官方仍未发布、维持 partial；新增 extraCityStats2025（天津、苏州、郑州、青岛、乌鲁木齐），其中青岛 partial",
+      "R4.5d（2026-12-15 第四轮）：cities-landmarks.md §1.3 / §2.2–§2.4 的裸排名表述已原位改写为带出处 / 限定语的版本（只改文字，不动数字）；本文件北京 / 重庆 stats2025.note 同步标注「已改写」；docs/（不含 assets/）全文扫描裸排名残留 0 处，见 verification-log.md §1.7.8"
+    ]
+  },
+  "cities": [
+    {
+      "id": "beijing",
+      "order": 1,
+      "tier": "deep",
+      "nameZh": "北京",
+      "nameEn": "Beijing",
+      "pinyin": "Beijing",
+      "iata": "PEK",
+      "iataAlt": [
+        "PKX"
+      ],
+      "coords": {
+        "lat": 39.9042,
+        "lng": 116.4074
+      },
+      "latlng": "39.9042,116.4074",
+      "region": "华北",
+      "persona": "皇城根下的红墙金瓦，胡同口的鸽子哨",
+      "palette": {
+        "primary": "#A8382B",
+        "primaryName": "宫墙红",
+        "accent": "#D9A441",
+        "accentName": "琉璃黄",
+        "paperBase": "#F7F1E3",
+        "paperTexture": "洒金红宣纸：细罗纹 + 极淡金箔屑，正片叠底 4%–6%",
+        "materialInspiration": "故宫红墙 / 天坛蓝瓦 / 汉白玉栏杆"
+      },
+      "stats2025": {
+        "verification": "verified",
+        "visitorsWan": 39000,
+        "visitorsGrowthPct": 4.8,
+        "visitorsLabel": "接待游客",
+        "officialVisitorsText": "3.9 亿人次（+4.8%）",
+        "spendingYi": 7159.3,
+        "spendingGrowthPct": 6.5,
+        "spendingLabel": "旅游总花费",
+        "officialSpendingText": "7,159.3 亿元（+6.5%）",
+        "source": "《北京市2025年国民经济和社会发展统计公报》（2026-03-25）",
+        "note": "国内游客 3.8 亿人次（+4.4%）、国内旅游花费 6,653.7 亿元（+4.4%）；入境游客 548.0 万人次（+39.0%）、入境游客总花费 70.8 亿美元（+44.3%）；visitorsWan 由官方 3.9 亿人次换算；R4.5c：改写前原文备注「旅游收入全国第一」无官方城市排名——按各市官方数字北京 7,159.3 > 上海 6,723.65 > 重庆 5,579（仅国内游客花费）亿元，在已核城市中最高，各市口径不一（verification-log.md §1.7.2）；R4.5d 已改写为「旅游总花费 7,159.3 亿元，在已公布 2025 年数据的主要城市中最高（各市口径不一，非官方排名）」（verification-log.md §1.7.8）"
+      },
+      "landmarks": [
+        {
+          "name": "天坛祈年殿",
+          "nameEn": "Temple of Heaven – Hall of Prayer for Good Harvests",
+          "tier": "hero",
+          "silhouette": {
+            "shapeFeatures": "圆形三重檐攒尖顶，檐层自下而上收小，顶立鎏金宝顶；下承三层圆形汉白玉台基与栏杆",
+            "classicView": "祈年殿南侧丹陛桥中轴线正面仰视，三重蓝瓦檐层层叠起",
+            "vectorSimplificationNotes": "3 层同心蓝瓦檐 + 1 个鎏金宝顶 + 3 层白色圆台；檐口用 1 条弧线概括，不画斗拱；蓝瓦 / 红柱 / 白台基分 3 层纸"
+          },
+          "storyHook": "在祈年殿前数清 3 层蓝瓦檐，等过 1 次午后 15:00 的斜光",
+          "motionTrait": "L4 主锚点：正底垂直上升，起始中心 y=997px，延迟 0.08 / 时长 0.26，expo-out，−1.5°→0°，落定过冲 1.012；本城整体节奏 ×1.05（稳重）"
+        },
+        {
+          "name": "故宫角楼",
+          "nameEn": "Forbidden City Corner Tower",
+          "tier": "midground",
+          "silhouette": {
+            "shapeFeatures": "三重檐十字交叉歇山顶，多角多脊交错（九梁十八柱七十二脊），朱红柱身，坐于城墙转角与护城河上",
+            "classicView": "故宫东北角楼外护城河畔，隔水拍角楼与倒影（日出后 1 小时 / 日落前 1 小时侧光）",
+            "vectorSimplificationNotes": "把多重飞檐简化为 3 层锯齿檐线 + 1 条屋脊十字交线；只保留轮廓，不画瓦当与斗拱"
+          },
+          "storyHook": "在角楼护城河边等过 1 次日落，拍下 3 张倒影",
+          "motionTrait": "L2 中景左：从左下外弧上升（外偏 12%W），延迟 0.045（与右中景同时），−4°→0°，过冲 1.008"
+        },
+        {
+          "name": "天安门城楼",
+          "nameEn": "Tiananmen Gate Tower",
+          "tier": "midground",
+          "silhouette": {
+            "shapeFeatures": "重檐歇山黄琉璃瓦大屋顶，横向 9 开间红墙城楼，坐于红色城台上，城台开 5 个拱形门洞，左右有华表",
+            "classicView": "天安门广场北侧正面平视（长焦压缩红墙与黄瓦的横长比例）",
+            "vectorSimplificationNotes": "红墙黄瓦横长矩形 + 5 个拱门负形 + 两侧华表剪影；严格不画领袖画像与标语"
+          },
+          "storyHook": "骑共享单车经过长安街 4 次，等过 1 次降旗",
+          "motionTrait": "L3 中景右：与角楼对称同延迟 0.045，+4°→0°，0° 终态水平（对称城特例）"
+        },
+        {
+          "name": "八达岭长城",
+          "nameEn": "Badaling Great Wall",
+          "tier": "foreground",
+          "silhouette": {
+            "shapeFeatures": "沿山脊蜿蜒的城墙折线 + 方形敌楼（烽火台），城墙顶有锯齿状垛口",
+            "classicView": "八达岭北四楼—北八楼之间的敌楼高点回望，城墙沿山脊呈 S 形",
+            "vectorSimplificationNotes": "1 条 S 形山脊折线 + 3–4 个锯齿垛口 + 2 个方墩敌楼；作为远层横带，不做砖缝"
+          },
+          "storyHook": "爬到北八楼一共歇了 3 次，在好汉碑前拍了 1 张照",
+          "motionTrait": "L5 前景/基底（远景山脊带）：直上，延迟 0.10，压住锚点底部约 14% 做咬合"
+        },
+        {
+          "name": "鸟巢（国家体育场）",
+          "nameEn": "Beijing National Stadium (Bird's Nest)",
+          "tier": "foreground",
+          "silhouette": {
+            "shapeFeatures": "椭圆马鞍形碗状体育场，外立面为交错编织的灰色钢桁架网格，顶部椭圆开口",
+            "classicView": "奥林匹克公园中轴景观大道远眺，夜景亮灯时见编织网格轮廓",
+            "vectorSimplificationNotes": "椭圆碗 + 8–10 条交叉直线模拟编织；内部中国红只作 1 小条点缀；现代彩蛋放最远层小尺寸"
+          },
+          "storyHook": "在奥林匹克公园夜跑 5 公里，看鸟巢灯光从 20:00 亮起",
+          "motionTrait": "L6 现代彩蛋层：远层小尺寸，随 L1 同速入场，不旋转；无飞行元素（可选 1 只白鸽剪影）"
+        }
+      ],
+      "storyHooks": [
+        "去北京的机票是提前 14 天开售那天买的，也是你今年最早订的一张票。",
+        "10 月 2 日 23:52，你在鼓楼东大街等夜 2 路，刷了 18 分钟手机才上车。",
+        "心愿单里的香山红叶，今年搜了 3 次实时人流，还是没去成。"
+      ],
+      "storyHookMeta": [
+        {
+          "dimension": "B 决策习惯 · 预订提前天数（§4.2-1）",
+          "technique": "§5.1-10 有理有据地夸",
+          "field": "lead_days / lead_days_rank"
+        },
+        {
+          "dimension": "B 时段 · 最晚回酒店（§4.2-3 在路上的关怀）",
+          "technique": "§5.1-1 第二人称，具体到那一天",
+          "field": "latest_night_return_time / night_transit_wait_min"
+        },
+        {
+          "dimension": "C 旅行心愿（§4.2-2 被遗忘）",
+          "technique": "§5.1-6 把「被遗忘」写进去",
+          "field": "wishlist_item / wishlist_search_count / visited"
+        }
+      ],
+      "motionProfile": {
+        "personality": "中轴对称、仪式感",
+        "rhythmScale": 1.05,
+        "delayOrder": "L2 与 L3 同一延迟 0.045；L4 0.08；L5 0.10",
+        "rotation": "中景 ±4°，锚点 −1.5°→0°，终态严格对称",
+        "path": "全部直线，左右镜像对称",
+        "foregroundFlying": "城墙/红墙横带直上；无飞行元素（可 1 只白鸽剪影从右上掠过）"
+      },
+      "collisionCheck": "与西安同为古都：北京以「圆蓝瓦祈年殿 + 黄瓦红墙天安门」立识别，西安以「方形七层大雁塔 + 灰瓦钟楼」立识别；长城与西安城墙同属城墙类，北京用「山脊蜿蜒折线」、西安用「方正闭环」，一斜一正不撞。",
+      "collisionGroups": [
+        "古都中轴组（西安）：圆顶 vs 方塔；山脊折线 vs 方城闭环"
+      ],
+      "sparks": [
+        "中轴线 = 长卷的中缝：把北京屏做成整卷唯一严格左右对称的「对折页」，折痕即中轴线",
+        "祈年殿圆形三重檐 → 年度报告的总览圆环图（三层同心圆 = 去过的省 / 城 / 天数）",
+        "鸽子哨做声音记忆点：北京屏落位时可配 1 声 2 秒鸽哨（可关）"
+      ]
+    },
+    {
+      "id": "shanghai",
+      "order": 2,
+      "tier": "deep",
+      "nameZh": "上海",
+      "nameEn": "Shanghai",
+      "pinyin": "Shanghai",
+      "iata": "SHA",
+      "iataAlt": [
+        "PVG"
+      ],
+      "coords": {
+        "lat": 31.2304,
+        "lng": 121.4737
+      },
+      "latlng": "31.2304,121.4737",
+      "region": "华东",
+      "persona": "外滩钟声配梧桐咖啡，摩登与市井各占一半",
+      "palette": {
+        "primary": "#234A6E",
+        "primaryName": "夜浦江蓝",
+        "accent": "#D0486B",
+        "accentName": "明珠玫红",
+        "paperBase": "#F3EDE2",
+        "paperTexture": "冷灰珠光压纹纸：竖向细条纹压凸，光下有微微金属反射",
+        "materialInspiration": "黄埔江夜蓝 / 东方明珠球体玫红 / 外滩铜绿屋顶"
+      },
+      "stats2025": {
+        "verification": "verified",
+        "visitorsWan": 42580.29,
+        "visitorsGrowthPct": null,
+        "visitorsLabel": "国内游客 + 入境游客（合计）",
+        "officialVisitorsText": "国内游客 41,644.27 万人次（+6.7%）+ 入境游客 936.02 万人次（+39.6%）",
+        "spendingYi": 6723.65,
+        "spendingGrowthPct": null,
+        "spendingLabel": "国内旅游收入 + 国际旅游收入折算",
+        "officialSpendingText": "国内旅游收入 5,666.81 亿元（+14.0%）+ 国际旅游收入 148.35 亿美元（+33.8%，折合约 1,056.8 亿元）",
+        "source": "《2025年上海市国民经济和社会发展统计公报》（2026-03-30）",
+        "note": "合计值为原文口径并已复算一致，非官方直接发布的合计值；官方未给合计增速。入境外国人 723.00 万人次（+45.3%）"
+      },
+      "landmarks": [
+        {
+          "name": "东方明珠",
+          "nameEn": "Oriental Pearl Tower",
+          "tier": "hero",
+          "silhouette": {
+            "shapeFeatures": "三根圆柱 + 下球体、上球体、太空舱大中小三球串联，底部三根斜撑落地，顶端细长天线，总高约 468 米",
+            "classicView": "外滩陈毅广场隔江平视，或陆家嘴天桥仰拍「三足 + 球体串」",
+            "vectorSimplificationNotes": "3 个圆（下球 / 上球 / 太空舱）+ 3 条直线柱 + 3 条斜撑 + 1 根天线；球体分独立纸层，玫红只给球体，柱体用银灰"
+          },
+          "storyHook": "在 259 米全透明观光廊走了 1 圈，脚下是黄浦江的 1 道弯",
+          "motionTrait": "L4 主锚点：正底直上（竖向攀升），延迟 0.07 / 时长 0.24（本城快 10%），0° 终态，过冲 1.010"
+        },
+        {
+          "name": "陆家嘴「三件套」",
+          "nameEn": "Lujiazui Three-Piece Suite",
+          "tier": "midground",
+          "silhouette": {
+            "shapeFeatures": "上海中心 632 米螺旋扭转上升的圆角三角塔 + 环球金融中心顶部梯形风洞「开瓶器」+ 金茂大厦层层收分的宝塔式塔楼",
+            "classicView": "外滩滨江或陆家嘴天桥仰拍，三塔同框高低错落",
+            "vectorSimplificationNotes": "3 根不等高塔：螺旋（两片旋转弧线）/ 开瓶器（梯形负形）/ 塔尖（阶梯收分）；只剪影，不画幕墙"
+          },
+          "storyHook": "在陆家嘴天桥用 18mm 广角仰拍三件套，数出 3 种塔顶",
+          "motionTrait": "L2 中景左：与锚点几乎同步直上（延迟 0.07），像电梯；−3°→0°"
+        },
+        {
+          "name": "外滩万国建筑博览群",
+          "nameEn": "The Bund",
+          "tier": "midground",
+          "silhouette": {
+            "shapeFeatures": "沿江连续的古典主义石砌立面，中间突起钟楼（海关大楼）与绿色金字塔顶（和平饭店），整排檐口线平直",
+            "classicView": "外滩滨江步道从南向北侧看，或浦东滨江回望「万国建筑天际线」",
+            "vectorSimplificationNotes": "连续矩形立面 + 1 个钟楼（方塔 + 圆钟）+ 1 个绿色金字塔顶；窗洞用 12–16 个重复小拱负形"
+          },
+          "storyHook": "在外滩听海关整点钟声 2 次，滨江步道走了 1.5 公里",
+          "motionTrait": "L3 中景右：外滩立面从左侧横向滑入（dx −0.4W，dy 0），延迟 0.055，终态 0°"
+        },
+        {
+          "name": "豫园·九曲桥湖心亭",
+          "nameEn": "Yu Garden – Nine-Turn Bridge & Huxinting Teahouse",
+          "tier": "foreground",
+          "silhouette": {
+            "shapeFeatures": "两层重檐攒尖顶湖心亭（翘角飞檐）+ Z 字折线形九曲石桥，桥下荷池与假山",
+            "classicView": "豫园九曲桥入口处向湖心亭平视，桥身折线引导视线到亭",
+            "vectorSimplificationNotes": "九曲桥 = 一条 5 折折线 + 桥栏；湖心亭 = 2 层飞檐翘角亭；倒影用镜像简化"
+          },
+          "storyHook": "在九曲桥来回走了 9 个弯，排队买了 1 笼南翔小笼",
+          "motionTrait": "L5 前景/基底：九曲桥折线做引导线，延迟 0.10 直上，压住锚点底部"
+        },
+        {
+          "name": "武康大楼",
+          "nameEn": "Wukang Building",
+          "tier": "foreground",
+          "silhouette": {
+            "shapeFeatures": "楔形「巨轮」转角公寓，转角圆弧立面，连续横向阳台线条，底层拱廊骑楼，楼前梧桐",
+            "classicView": "淮海中路与武康路交叉口对面，用长焦拍船头形转角与梧桐",
+            "vectorSimplificationNotes": "楔形（三角形圆角）+ 7 条横向阳台线 + 底层 5 个拱洞；梧桐用 2 团云朵状树冠剪影"
+          },
+          "storyHook": "在武康大楼转角等 1 辆公交经过，喝了 1 杯梧桐区咖啡",
+          "motionTrait": "L5 生活小景：与豫园错位（右侧中前景），延迟 0.115，线段直上，不旋转"
+        }
+      ],
+      "storyHooks": [
+        "去上海的高铁票改签了 2 次，最后一张是出发前 4 小时改的。",
+        "11 月 16 日 22:40，你在外滩滨江坐了 20 分钟，末班地铁没赶上，打车回去花了 68 元。",
+        "收藏了 2 年的武康大楼机位，今年去了 1 次，排队 25 分钟拍了 12 张，只有 1 张没有路人。"
+      ],
+      "storyHookMeta": [
+        {
+          "dimension": "B 决策习惯 · 改签次数（§4.2-1 预订提前变体）",
+          "technique": "§5.1-4 反差自嘲",
+          "field": "ticket_reschedule_count / last_reschedule_hours"
+        },
+        {
+          "dimension": "B 时段 · 最晚回酒店（§4.2-3）",
+          "technique": "§5.1-1 第二人称，具体到那一天",
+          "field": "latest_return_time / return_place / extra_cost"
+        },
+        {
+          "dimension": "C 打卡 · 心愿实现（§4.2-2 旅行心愿）",
+          "technique": "§5.1-4 反差自嘲",
+          "field": "wishlist_age_days / photo_count / clean_photo_count"
+        }
+      ],
+      "motionProfile": {
+        "personality": "竖向攀升、摩登利落",
+        "rhythmScale": 0.9,
+        "delayOrder": "L1 天际线先行；锚点 0.07 与三件套几乎同步；外滩 0.055",
+        "rotation": "锚点 0°；三件套 ±3°→0°",
+        "path": "三件套与锚点平行直上（电梯感）；外滩立面水平左入",
+        "foregroundFlying": "豫园九曲桥折线做引导线；武康大楼侧景；无飞行元素"
+      },
+      "collisionCheck": "与深圳同属摩天楼群：上海靠「串珠球体东方明珠 + 外滩钟楼」识别，深圳靠「方尖平安 + 圆梭春笋」识别；两者均无传统古塔，不冲突。",
+      "collisionGroups": [
+        "摩天楼组（深圳）：串珠球塔 + 古典外滩 vs 方尖/圆梭现代天际线"
+      ],
+      "sparks": [
+        "东方明珠的球体 → 可复用的「数据气泡」组件：球内放该城最亮眼的一个数字",
+        "外滩钟楼整点 → 长卷中唯一可「报时」的城市：落位时标 1 个具体时刻（如 18:30）",
+        "黄浦江两岸同框 → 全稿唯一「对折镜像」构图：左外滩右陆家嘴"
+      ]
+    },
+    {
+      "id": "chengdu",
+      "order": 3,
+      "tier": "deep",
+      "nameZh": "成都",
+      "nameEn": "Chengdu",
+      "pinyin": "Chengdu",
+      "iata": "CTU",
+      "iataAlt": [
+        "TFU"
+      ],
+      "coords": {
+        "lat": 30.5728,
+        "lng": 104.0668
+      },
+      "latlng": "30.5728,104.0668",
+      "region": "西南",
+      "persona": "盖碗茶一摆，火锅红一滚，熊猫一躺",
+      "palette": {
+        "primary": "#C63A2F",
+        "primaryName": "火锅红",
+        "accent": "#4F7A4A",
+        "accentName": "竹叶绿",
+        "paperBase": "#F6F0E4",
+        "paperTexture": "竹纤维棉纸：粗纤维可见、微黄、边缘有小毛边",
+        "materialInspiration": "牛油火锅红 / 竹叶青 / 熊猫黑白"
+      },
+      "stats2025": {
+        "verification": "corrected",
+        "visitorsWan": 32300,
+        "visitorsGrowthPct": 5.56,
+        "visitorsLabel": "接待游客",
+        "officialVisitorsText": "3.23 亿人次（+5.56%）",
+        "spendingYi": 4526.01,
+        "spendingGrowthPct": 11.15,
+        "spendingLabel": "旅游总花费",
+        "officialSpendingText": "4,526.01 亿元（+11.15%）",
+        "source": "2026-09-20 四川省文化和旅游发展大会新闻发布会（成都市副市长陈志勇）；成都市文旅局 / 人民网四川 2026-09-21",
+        "note": "入境游客 238 万人次（+44.3%）。口径演进：2025-12-22 预计 3.22 亿/4,300 亿 → 2026-04-07 预计 3.234 亿（+5.44%）/4,337.73 亿（+6.53%）→ 2026-09-20 发布 3.23 亿/4,526.01 亿；原文 3.22 亿/4,337.7 亿已修正"
+      },
+      "landmarks": [
+        {
+          "name": "大熊猫（大熊猫繁育研究基地）",
+          "nameEn": "Chengdu Panda Base",
+          "tier": "hero",
+          "silhouette": {
+            "shapeFeatures": "圆滚滚坐姿：圆头 + 两只半圆黑耳 + 八字黑眼圈 + 黑色肩带与四肢，怀里抱着带锯齿叶缘的竹竿",
+            "classicView": "成都大熊猫繁育研究基地幼年别墅外场，平视坐姿抱竹",
+            "vectorSimplificationNotes": "黑白两片纸：白 = 头 + 身体圆，黑 = 耳 + 眼圈 + 肩带 + 腿；竹竿 1 根 + 4 片锯齿竹叶。用写实剪影，不做拟人吉祥物、不画表情包"
+          },
+          "storyHook": "早上 7:30 进基地，蹲到 1 只抱着竹子啃了 20 分钟的熊猫",
+          "motionTrait": "L4 主锚点：直上，延迟 0.08 / 时长 0.29（本城慢 15%），过冲 1.015（最软落定）"
+        },
+        {
+          "name": "宽窄巷子",
+          "nameEn": "Kuanzhai Alley",
+          "tier": "midground",
+          "silhouette": {
+            "shapeFeatures": "川西民居坡屋顶青瓦 + 白粉墙，砖雕门头（随墙门/如意门）挑檐，墙头拴马石，檐下红灯笼",
+            "classicView": "窄巷子中段低机位仰拍门头与灰瓦坡顶，或宽巷子檐廊下平视",
+            "vectorSimplificationNotes": "1 道坡屋顶折线 + 白墙块 + 砖雕门头 1 个 + 2 盏灯笼圆点；不画窗棂细节"
+          },
+          "storyHook": "在宽巷子喝了 2 碗盖碗茶，掏耳朵 1 次",
+          "motionTrait": "L2 中景左：外弧最大（外偏 14%W），延迟 0.03，−3°→0°"
+        },
+        {
+          "name": "安顺廊桥",
+          "nameEn": "Anshun Bridge",
+          "tier": "midground",
+          "silhouette": {
+            "shapeFeatures": "横跨锦江的三层重檐阁楼式廊桥，飞檐翘角重重叠叠，桥身带廊，夜间金灯倒映江面",
+            "classicView": "合江亭旁锦江岸边平视，夜景拍廊桥与倒影对称",
+            "vectorSimplificationNotes": "桥身横带 + 3 层飞檐楼阁（梯形收分）+ 1 个倒影；灯光用暖黄纸层，不用 blur"
+          },
+          "storyHook": "夜里在合江亭看廊桥灯影倒映锦江，沿江走了 3.2 公里",
+          "motionTrait": "L3 中景右：外弧镜像，延迟 0.055，+4°→0°，落位后金灯层亮起 1 次"
+        },
+        {
+          "name": "武侯祠·红墙竹影",
+          "nameEn": "Wuhou Shrine – Red Wall & Bamboo Shadows",
+          "tier": "foreground",
+          "silhouette": {
+            "shapeFeatures": "弧形延伸的朱红宫墙 + 深灰瓦顶，墙外一排翠竹，竹叶投在红墙上",
+            "classicView": "武侯祠诸葛亮殿旁红墙夹道，沿墙弧线纵深拍摄",
+            "vectorSimplificationNotes": "1 条弧形红墙带 + 2 条灰瓦线 + 6–8 簇竹叶剪影（不画单叶）"
+          },
+          "storyHook": "在红墙竹影夹道等 6 分钟拍到了 1 张没有人的空镜",
+          "motionTrait": "L5 前景/基底：从左侧横向滑入（dx −0.4W），延迟 0.03，压住锚点底部"
+        },
+        {
+          "name": "IFS「爬墙熊猫」",
+          "nameEn": "IFS Climbing Panda",
+          "tier": "foreground",
+          "silhouette": {
+            "shapeFeatures": "一只巨型黑白熊猫雕塑趴在商场楼顶边缘，只露上半身、前爪与垂下的后腿",
+            "classicView": "春熙路 IFS 西北角广场仰拍楼顶熊猫",
+            "vectorSimplificationNotes": "几何体块（长方体）+ 熊猫上半身剪影；必须去掉商场 logo 与招牌"
+          },
+          "storyHook": "在春熙路和爬墙熊猫合影排队 12 分钟，顺手吃了 1 碗冰粉",
+          "motionTrait": "L6 彩蛋层：远层小尺寸，随 L1 同速入场；可选 1–2 片竹叶慢飞（控制点上偏 10%H）"
+        }
+      ],
+      "storyHooks": [
+        "去成都的机票是出发前 6 小时订的，从下单到登机隔了 5 小时 20 分——今年最说走就走的一次。",
+        "12 月 6 日 01:15，你在玉林路吃完第 2 碗甜水面才回酒店；那晚在路边等车等了 22 分钟。",
+        "在成都待了 2 天，计划了 7 个景点，最后只去了 2 个，剩下的时间全在茶馆坐着。"
+      ],
+      "storyHookMeta": [
+        {
+          "dimension": "B 决策习惯 · 预订提前天数（§4.2-1）",
+          "technique": "§5.1-10 有理有据地夸 + §5.1-2 数字换算",
+          "field": "booking_to_departure_minutes / same_day_booking"
+        },
+        {
+          "dimension": "B 时段 · 最晚夜宵（§4.2-3 在路上的关怀）",
+          "technique": "§5.1-1 第二人称，具体到那一天",
+          "field": "latest_night_snack_time / place / taxi_wait_min"
+        },
+        {
+          "dimension": "A 时长 × C 打卡 · 计划与实际",
+          "technique": "§5.1-4 反差自嘲",
+          "field": "stay_days / planned_poi_count / visited_poi_count"
+        }
+      ],
+      "motionProfile": {
+        "personality": "慢、软、巴适",
+        "rhythmScale": 1.15,
+        "delayOrder": "L2 与 L5 红墙同延迟 0.03；L3 0.055；L4 0.08；整体慢 15%",
+        "rotation": "中景 ±3°→0°；锚点 −1.5°→0°，过冲 1.015（最软）",
+        "path": "中景外弧最大 14%W；锚点直上",
+        "foregroundFlying": "红墙竹影从左侧横滑；可选 1–2 片竹叶慢飞"
+      },
+      "collisionCheck": "与重庆同处西南且都以红色系为城市印象：成都主色用深火锅红 #C63A2F + 竹叶绿辅色、锚点是黑白熊猫；重庆主色改为山城琥珀 #D9832E 做区分，锚点是金橙吊脚楼群，红只作点缀。",
+      "collisionGroups": [
+        "西南组（重庆）：深红 + 黑白熊猫 vs 琥珀金 + 金橙吊脚楼；邻城主色色相/明度已错开"
+      ],
+      "sparks": [
+        "熊猫黑眼圈 → 可复用「盖章墨圈」组件：每个城市的邮戳印章都带一圈不规则墨迹",
+        "盖碗茶盖 → 落位时可以「掀盖」：主锚点上方先盖一片纸盖，3 口茶的时间后掀开露出城市名",
+        "红墙 + 竹叶 → 极简色块底纹，直接做成都屏的背景纸层"
+      ]
+    },
+    {
+      "id": "chongqing",
+      "order": 4,
+      "tier": "deep",
+      "nameZh": "重庆",
+      "nameEn": "Chongqing",
+      "pinyin": "Chongqing",
+      "iata": "CKG",
+      "iataAlt": [],
+      "coords": {
+        "lat": 29.563,
+        "lng": 106.5516
+      },
+      "latlng": "29.5630,106.5516",
+      "region": "西南",
+      "persona": "8D 魔幻山城，轻轨穿楼过，洪崖洞里灯火不眠",
+      "palette": {
+        "primary": "#D9832E",
+        "primaryName": "山城琥珀",
+        "accent": "#C8322B",
+        "accentName": "辣椒红",
+        "paperBase": "#F7F1E3",
+        "paperTexture": "夜光琥珀薄牛皮纸：半透暖光、细纤维、层叠处透出下层暖光",
+        "materialInspiration": "洪崖洞金橙灯影 / 辣椒红 / 两江水色"
+      },
+      "stats2025": {
+        "verification": "corrected",
+        "visitorsWan": 50600,
+        "visitorsGrowthPct": 7,
+        "visitorsLabel": "接待国内游客",
+        "officialVisitorsText": "5.06 亿人次（+7.0%）",
+        "spendingYi": 5579,
+        "spendingGrowthPct": 10.9,
+        "spendingLabel": "国内游客花费",
+        "officialSpendingText": "5,579 亿元（+10.9%）",
+        "source": "重庆市文化和旅游发展委员会提案答复函（渝文旅函字〔2026〕456号、316号，2026-09-01）",
+        "note": "入境游客 214.78 万人次（+68.2%）；原文 5,585 亿元（+11.0%）已修正；R4.5c：改写前原文备注「全国唯一破 5 亿」无重庆官方表述——《2026年重庆市人民政府工作报告》只写「全年接待游客突破 5 亿人次」，「全国唯一」出自光明网 2026-08-01《山水为基文韵为魂 重庆解锁文旅高质量发展新路径》一文（verification-log.md §1.7.1）；R4.5d 已改写为「接待国内游客 5.06 亿人次，为已公布 2025 年数据的主要城市中最高」（verification-log.md §1.7.8）"
+      },
+      "landmarks": [
+        {
+          "name": "洪崖洞",
+          "nameEn": "Hongyadong",
+          "tier": "hero",
+          "silhouette": {
+            "shapeFeatures": "依山垂直堆叠的 11 层吊脚楼群：层层翘脚飞檐 + 木质栈道 + 栏杆，底部临嘉陵江，顶部接城市道路",
+            "classicView": "嘉陵江对岸千厮门大桥引桥侧拍全景夜景（19:30–21:00 灯全亮）",
+            "vectorSimplificationNotes": "11 层简化为 5–6 层错落飞檐纸片，每层 1 条上翘檐线 + 1 个矩形楼身；暖黄灯光用暖黄纸层，不画窗格"
+          },
+          "storyHook": "晚上 8 点到洪崖洞，从 1 楼爬到 11 楼发现都是马路，拍了 14 张金灯",
+          "motionTrait": "L4 主锚点：直上带 +3%W 斜切，延迟 0.06（提前）/ 时长 0.26，−2°→0°，落定过冲 1.012"
+        },
+        {
+          "name": "朝天门来福士",
+          "nameEn": "Chaotianmen Raffles City",
+          "tier": "midground",
+          "silhouette": {
+            "shapeFeatures": "8 座弧形塔楼（两座 350 米主塔）顶部托起一条横卧天空的「水晶连廊」，整体像扬帆的帆船群，位于两江交汇尖角",
+            "classicView": "朝天门码头江北嘴对岸平视，或江面游船仰视横向连廊",
+            "vectorSimplificationNotes": "4–5 片弧形帆（外凸弧线）+ 1 条横向矩形连廊；两江分色（浑黄长江 / 碧绿嘉陵江）做底部双色纸带"
+          },
+          "storyHook": "在朝天门码头看两江交汇，浑黄与碧绿的分界线站了 15 分钟",
+          "motionTrait": "L2 中景左：外弧 14%W，延迟 0.03，−5°→0°（本城上限）"
+        },
+        {
+          "name": "解放碑",
+          "nameEn": "Jiefangbei Monument",
+          "tier": "midground",
+          "silhouette": {
+            "shapeFeatures": "细长八角形碑体（八面柱），顶部设四面钟与钟楼小顶，立于商业高楼包围的广场中心",
+            "classicView": "解放碑步行街中心广场低机位仰拍，把周围高楼压成背景",
+            "vectorSimplificationNotes": "八角柱 = 窄高矩形 + 顶部 1 个圆钟 + 小顶；不绘碑上题字；周围高楼只留 2 条竖线剪影"
+          },
+          "storyHook": "在解放碑下等了一次整点钟响，在八一路吃了 1 碗酸辣粉",
+          "motionTrait": "L3 中景右：外弧镜像，延迟 0.055，+5°→0°（本城上限），终态 0°"
+        },
+        {
+          "name": "长江索道",
+          "nameEn": "Yangtze River Cableway",
+          "tier": "foreground",
+          "silhouette": {
+            "shapeFeatures": "红色小方轿厢吊在斜拉钢索上横跨江面，背景是渝中半岛楼群",
+            "classicView": "新华路索道站或对岸上新街站仰拍轿厢过江，或江面回望",
+            "vectorSimplificationNotes": "1 个红色圆角方厢 + 1 条斜拉索 + 2 条平行索线；轿厢是唯一飞行元素，线宽 ≥1.5px"
+          },
+          "storyHook": "长江索道排队 25 分钟，单程 4 分钟，横跨 1,166 米江面",
+          "motionTrait": "L6 飞行元素：从左下沿上抛弧线（控制点上偏 18%H）飞到右上，延迟 0.18 / 时长 0.16，−8°→0°，scale 0.7→1"
+        },
+        {
+          "name": "李子坝轻轨穿楼",
+          "nameEn": "Liziba Monorail Station",
+          "tier": "foreground",
+          "silhouette": {
+            "shapeFeatures": "一栋高层居民楼立面上开一个矩形洞口，一节单轨列车正从洞口钻出/钻入，楼后是山坡绿树",
+            "classicView": "李子坝观景台仰拍楼体洞口与列车穿出瞬间",
+            "vectorSimplificationNotes": "矩形楼身 + 1 个矩形洞口负形 + 1 节小列车（圆角矩形 + 2 窗点）；不画真实窗户"
+          },
+          "storyHook": "在李子坝观景台等 2 趟轻轨穿楼，每趟约 20 秒",
+          "motionTrait": "L5 前景/基底（分两小节拍）：0.09 / 0.115 两段进入，从底直上，压住锚点底部"
+        }
+      ],
+      "storyHooks": [
+        "去重庆的机票提前 21 天订的，排在今年所有机票第 1 早；结果出发前一天还是改签了。",
+        "在渝中半岛走了 26,000 步，爬的台阶加起来相当于 12 层楼高。",
+        "收藏了 3 年的洪崖洞夜景机位，去的那天起雾，拍了 20 张全糊了，又去等了一晚。"
+      ],
+      "storyHookMeta": [
+        {
+          "dimension": "B 预订提前天数 + 改签（§4.2-1）",
+          "technique": "§5.1-4 反差自嘲",
+          "field": "lead_days / lead_days_rank / reschedule_count"
+        },
+        {
+          "dimension": "B 步数 · 地形身体感",
+          "technique": "§5.1-2 数字换算成身体感",
+          "field": "steps / floors_climbed"
+        },
+        {
+          "dimension": "C 旅行心愿 → 二刷（§4.2-2）",
+          "technique": "§5.1-6 把「被遗忘」写进去 + §5.1-4 自嘲",
+          "field": "wishlist_age_days / photo_attempts / retry_count"
+        }
+      ],
+      "motionProfile": {
+        "personality": "立体错层、魔幻",
+        "rhythmScale": 1,
+        "delayOrder": "锚点提前到 0.06；前景分两小节拍 0.09 / 0.115；索道飞行 0.18",
+        "rotation": "锚点 −2°→0°；中景 ±5°（全稿上限）",
+        "path": "锚点直上带 +3%W 斜切；中景外弧 14%W",
+        "foregroundFlying": "两江水色从左右向中间合拢；长江索道轿厢从左下弧线飞到右上（标志性飞行元素）"
+      },
+      "collisionCheck": "与成都同为西南红色系：重庆改用琥珀金主色 + 金黄纸层，锚点为层叠吊脚楼；与上海差异：上海是「江对岸的竖直线」，重庆是「依山堆叠的金橙色横层 + 轻轨/索道横穿」。",
+      "collisionGroups": [
+        "西南组（成都）：琥珀金吊脚楼 vs 深红熊猫",
+        "立体城市组（无同型）：吊脚楼垂直堆叠 + 索道飞行元素为重庆独有"
+      ],
+      "sparks": [
+        "轻轨穿楼 → 可复用「从主体中穿过的进度条」：长卷顶部细线可让小车/纸片穿过城市名开头的字",
+        "索道轿厢 → 天然的转场载体：退场时由轿厢把上一城的纸片「运走」，下一城由同一轿厢送来",
+        "11 层垂直堆叠 → 长卷的「层高」本身就是数据：可按该城停留天数决定地标叠 3 层还是 6 层"
+      ]
+    },
+    {
+      "id": "xian",
+      "order": 5,
+      "tier": "deep",
+      "nameZh": "西安",
+      "nameEn": "Xi'an",
+      "pinyin": "Xian",
+      "iata": "XIY",
+      "iataAlt": [],
+      "coords": {
+        "lat": 34.3416,
+        "lng": 108.9398
+      },
+      "latlng": "34.3416,108.9398",
+      "region": "西北",
+      "persona": "城墙根下听秦腔，不夜城里梦长安",
+      "palette": {
+        "primary": "#465B6B",
+        "primaryName": "青砖黛",
+        "accent": "#D4A23C",
+        "accentName": "琉璃金",
+        "paperBase": "#F3E9D6",
+        "paperTexture": "青砖纹压凸纸：陶土颗粒压纹、哑光、边缘有轻微陶土色差",
+        "materialInspiration": "明城墙青砖 / 大雁塔土黄砖 / 鎏金宝顶"
+      },
+      "stats2025": {
+        "verification": "verified",
+        "visitorsWan": 32704.35,
+        "visitorsGrowthPct": 6.7,
+        "visitorsLabel": "接待游客",
+        "officialVisitorsText": "32,704.35 万人次（+6.70%）",
+        "spendingYi": 4026.2,
+        "spendingGrowthPct": 7.06,
+        "spendingLabel": "游客总花费",
+        "officialSpendingText": "4,026.20 亿元（+7.06%）",
+        "source": "西安市文化和旅游局《2025年1-12月份西安市旅游接待情况》（2026-07-16）",
+        "note": "入境游客人次 +91.56%、入境花费 +92.84%"
+      },
+      "landmarks": [
+        {
+          "name": "大雁塔",
+          "nameEn": "Giant Wild Goose Pagoda",
+          "tier": "hero",
+          "silhouette": {
+            "shapeFeatures": "七层方形楼阁式砖塔，逐层向上收分，每层有券门与砖砌壁柱，顶部攒尖宝顶",
+            "classicView": "大雁塔北广场音乐喷泉中轴线正面仰拍，或南广场玄奘像同框",
+            "vectorSimplificationNotes": "方形七层：7 段自下而上收窄的矩形 + 顶部三角攒尖；每层 1 条檐线 + 1 个小券门负形；土黄砖 1 色，不做砖缝"
+          },
+          "storyHook": "在大雁塔北广场看 1 场音乐喷泉，数了 7 层塔檐",
+          "motionTrait": "L4 主锚点：正底直上（严格 0° 对称），延迟 0.10（等城墙先落）/ 时长 0.25，过冲 1.008"
+        },
+        {
+          "name": "西安钟楼",
+          "nameEn": "Xi'an Bell Tower",
+          "tier": "midground",
+          "silhouette": {
+            "shapeFeatures": "三重檐（重檐三滴水）歇山顶楼阁，坐于方形砖砌基座（四面券洞）之上，深灰瓦、朱红柱、鎏金宝顶",
+            "classicView": "钟楼环岛东南角天桥仰拍，或夜间环岛车流长曝光做前景",
+            "vectorSimplificationNotes": "方形基座 + 4 个券洞负形 + 3 层飞檐（逐层收分）+ 宝顶；不画彩画"
+          },
+          "storyHook": "在钟楼地下通道绕晕 1 次，在环岛天桥拍了 1 张车流长曝光",
+          "motionTrait": "L2 中景左：直线直上（对称城不用外弧），延迟 0.045，0° 入 0° 出"
+        },
+        {
+          "name": "大唐不夜城",
+          "nameEn": "Datang Everbright City",
+          "tier": "midground",
+          "silhouette": {
+            "shapeFeatures": "仿唐建筑群屋顶 + 满街红灯笼与诗词灯串，远处大雁塔剪影，地面灯带如河",
+            "classicView": "大雁塔南广场向南沿中轴步行街平视，夜间灯光全亮",
+            "vectorSimplificationNotes": "2–3 个仿唐屋顶剪影 + 1 条暖红灯带 + 8–10 个圆点灯笼；不画游人、不画不倒翁人物"
+          },
+          "storyHook": "在大唐不夜城走了 2.1 公里，和 3 个穿汉服的游客合影",
+          "motionTrait": "L3 中景右：与钟楼对称同延迟 0.045，分支直上，0°；灯带可做 1 次 0→1 点亮"
+        },
+        {
+          "name": "西安明城墙（永宁门）",
+          "nameEn": "Xi'an City Wall (Yongning Gate)",
+          "tier": "foreground",
+          "silhouette": {
+            "shapeFeatures": "完整方城轮廓：厚重青砖城垣 + 锯齿垛口 + 重檐歇山灰瓦红柱城楼，城门外有瓮城与箭楼，护城河环绕",
+            "classicView": "永宁门广场南侧护城河桥正对城楼，或城墙顶向南俯瞰",
+            "vectorSimplificationNotes": "一条横贯底部的城墙带 + 锯齿垛口 + 1 座三重檐城楼；方城轮廓可做屏外框"
+          },
+          "storyHook": "在永宁门租自行车骑完 13.7 公里环城墙，用了 1 小时 40 分",
+          "motionTrait": "L5 前景/基底：先落（延迟 0.04，早于锚点），城墙横带直上，锚点从墙后升起"
+        },
+        {
+          "name": "兵马俑（一号坑军阵）",
+          "nameEn": "Terracotta Army",
+          "tier": "foreground",
+          "silhouette": {
+            "shapeFeatures": "真人大小陶俑，束发髻/戴冠、身披甲片铠甲，立姿或跪射，成排成列组成军阵",
+            "classicView": "一号坑正前方观景台俯视军阵，或跪射俑展厅平视",
+            "vectorSimplificationNotes": "不刻画五官：发髻圆点 + 铠甲梯形 + 重复方阵（用 3 行错位小剪影做底纹），陶土赭黄 1 色"
+          },
+          "storyHook": "在兵马俑 1 号坑前排队 10 分钟，看军阵发了 5 分钟呆",
+          "motionTrait": "L5 底纹层：陶俑方阵作为远层底纹随 L1 同速入场，不单独动画"
+        }
+      ],
+      "storyHooks": [
+        "去西安的返程票是出发前 2 天订的，比去程晚了 9 天——你更急着回来。",
+        "在明城墙骑完 13.7 公里一圈，用了 1 小时 40 分，骑到第 3 座城门停下来买了瓶水。",
+        "10 月 4 日 22:58，大唐不夜城的灯笼还亮着，那天是你今年最晚回酒店的一晚。"
+      ],
+      "storyHookMeta": [
+        {
+          "dimension": "B 预订提前天数 · 去程 vs 返程",
+          "technique": "§5.1-4 反差自嘲",
+          "field": "outbound_lead_days / return_lead_days"
+        },
+        {
+          "dimension": "C 打卡 · 线路与时长",
+          "technique": "§5.1-2 数字换算",
+          "field": "route_distance_km / duration_min / rest_stops"
+        },
+        {
+          "dimension": "B 时段 · 最晚回酒店（§4.2-3）",
+          "technique": "§5.1-1 第二人称，具体到那一天",
+          "field": "latest_return_time / latest_return_place"
+        }
+      ],
+      "motionProfile": {
+        "personality": "城墙底座先落、古都稳重",
+        "rhythmScale": 1,
+        "delayOrder": "L5 城墙提前到 0.04；L4 0.10；中景对称 0.045",
+        "rotation": "全部 0°（对称到底）",
+        "path": "全部直线",
+        "foregroundFlying": "城墙横带直上；陶俑方阵做远层底纹；无飞行"
+      },
+      "collisionCheck": "与北京同属古都：北京是圆顶蓝瓦 + 山脊长城，西安是方形七层大雁塔 + 方正城墙；与南京同有明城墙：西安是「方正闭环 + 三重檐城楼（红柱灰瓦）」，南京中华门是「三重方形瓮城套叠 + 冷灰青砖」。",
+      "collisionGroups": [
+        "古都中轴组（北京）：方砖塔 + 方城 vs 圆蓝瓦 + 山脊折线",
+        "明城墙组（南京）：方正闭环城楼 vs 瓮城套叠方形门"
+      ],
+      "sparks": [
+        "城墙砖缝 → 可做长卷的「时间刻度」：每块砖 = 一天，用青砖格表示 365 天里在外的日子",
+        "钟楼三重檐 → 数据层级模板：标题 / 主数字 / 说明正好三层「檐」",
+        "大雁塔方形收分 → 递减柱/漏斗图可直接借形做「年度花费排行」"
+      ]
+    },
+    {
+      "id": "hangzhou",
+      "order": 6,
+      "tier": "deep",
+      "nameZh": "杭州",
+      "nameEn": "Hangzhou",
+      "pinyin": "Hangzhou",
+      "iata": "HGH",
+      "iataAlt": [],
+      "coords": {
+        "lat": 30.2741,
+        "lng": 120.1551
+      },
+      "latlng": "30.2741,120.1551",
+      "region": "华东",
+      "persona": "一半西湖烟雨，一半数字新城",
+      "palette": {
+        "primary": "#3F8B7F",
+        "primaryName": "西湖青",
+        "accent": "#C98B5A",
+        "accentName": "雷峰塔褐",
+        "paperBase": "#F4F1E8",
+        "paperTexture": "薄宣纸 / 水彩棉纸：柔云纹、边缘微透、遇水深 1 阶",
+        "materialInspiration": "西湖水色 / 雷峰塔铜褐 / 断桥石白"
+      },
+      "stats2025": {
+        "verification": "verified",
+        "visitorsWan": 23580.3,
+        "visitorsGrowthPct": 8.8,
+        "visitorsLabel": "全域旅游人数",
+        "officialVisitorsText": "23,580.3 万人次（+8.8%）",
+        "spendingYi": 3387.2,
+        "spendingGrowthPct": 9.5,
+        "spendingLabel": "旅游综合收入",
+        "officialSpendingText": "3,387.2 亿元（+9.5%）",
+        "source": "杭州市文化广电旅游局《2025年杭州市旅游经济运行情况》",
+        "note": "过夜游客 13,298.2 万人次（+13.4%）；入境过夜游客 144.2 万人次（+26.45%）"
+      },
+      "landmarks": [
+        {
+          "name": "西湖·断桥",
+          "nameEn": "West Lake – Broken Bridge",
+          "tier": "hero",
+          "silhouette": {
+            "shapeFeatures": "单孔石拱桥横卧湖面，桥面拱起成半圆，桥洞与倒影合成一个圆，桥头垂柳枝条下垂",
+            "classicView": "断桥北侧白堤沿岸平视，桥洞与水中倒影合成满月形",
+            "vectorSimplificationNotes": "半圆拱 + 1 条水平水线 + 倒影（同形镜像、低透明度）；垂柳 = 3–4 条下垂弧线 + 点状柳叶"
+          },
+          "storyHook": "早上 6:50 走断桥，拍到了没有人的桥拱倒影",
+          "motionTrait": "L4 主锚点：直上，延迟 0.08 / 时长 0.26，−1°→0°，落定过冲 1.012"
+        },
+        {
+          "name": "雷峰塔",
+          "nameEn": "Leifeng Pagoda",
+          "tier": "midground",
+          "silhouette": {
+            "shapeFeatures": "八角五层楼阁式塔，每层有平座栏杆与宽大飞檐，塔身铜褐色，顶立金色塔刹",
+            "classicView": "西湖南线夕照山脚长桥公园隔水拍「雷峰夕照」",
+            "vectorSimplificationNotes": "八角五层：5 组逐层收小的宽飞檐 + 铜褐塔身 + 金色塔刹；与西安大雁塔区分在「宽檐」"
+          },
+          "storyHook": "在雷峰塔顶等 1 次雷峰夕照，看了 5 分钟西湖的橙光",
+          "motionTrait": "L2 中景左：外弧（外偏 12%W），延迟 0.03，−2.5°→0°"
+        },
+        {
+          "name": "灵隐寺·飞来峰",
+          "nameEn": "Lingyin Temple – Feilai Peak",
+          "tier": "midground",
+          "silhouette": {
+            "shapeFeatures": "重檐歇山黄墙黛瓦寺院殿宇，寺前冷泉亭与飞来峰石窟（弥勒造像），四周古木参天",
+            "classicView": "灵隐寺天王殿前平视黄墙黛瓦，或飞来峰冷泉溪侧看石刻",
+            "vectorSimplificationNotes": "1 面明黄寺墙 + 1 个重檐歇山屋顶 + 2 团古树剪影；不画佛像五官"
+          },
+          "storyHook": "在灵隐寺飞来峰数了 1 尊南宋弥勒，吃了 1 碗素面",
+          "motionTrait": "L3 中景右：外弧镜像，延迟 0.055，+2.5°→0°"
+        },
+        {
+          "name": "三潭印月",
+          "nameEn": "Three Pools Mirroring the Moon",
+          "tier": "foreground",
+          "silhouette": {
+            "shapeFeatures": "三座石塔呈三角分布：球形塔身 + 宝盖 + 葫芦顶，塔身中空有五孔，湖面映三座倒影",
+            "classicView": "西湖小瀛洲岛上平视湖面三塔，中秋夜拍灯影",
+            "vectorSimplificationNotes": "3 个相同小石塔（圆 + 宝盖 + 顶）成组 + 3 个倒影；必须 3 个，不重复多画"
+          },
+          "storyHook": "坐船去三潭印月，数了 3 座石塔，对上了 1 元纸币背面的同款画面",
+          "motionTrait": "L5 前景/水波层：从左右两侧水平对推入场（dx ±0.4W），延迟 0.10"
+        },
+        {
+          "name": "钱江新城「日月同辉」",
+          "nameEn": "Qianjiang New Town Sun and Moon",
+          "tier": "foreground",
+          "silhouette": {
+            "shapeFeatures": "杭州大剧院（银灰半月/椭球）+ 国际会议中心（金色球体）隔江相望；远景「杭州之门」双塔拱门（约 310 米）",
+            "classicView": "钱江新城城市阳台隔江看日月同辉与灯光秀",
+            "vectorSimplificationNotes": "1 个金圆 + 1 个银灰月牙 + 1 座双塔拱门弧线；不放建筑细节"
+          },
+          "storyHook": "在钱江新城看 1 场灯光秀，沿江步道走了 3 公里",
+          "motionTrait": "L6 现代远层：随 L1 同速入场；可选 2–3 片柳叶慢飞（控制点上偏 10%H）"
+        }
+      ],
+      "storyHooks": [
+        "心愿单里的西湖雪景，写了 1 年；今年杭州下了 2 场雪，你 1 场也没赶上。",
+        "去杭州的高铁票提前 9 天订的，特意选了靠窗；今年 4 次火车里，你选了 3 次靠窗。",
+        "早上 6:50 走断桥，前面只有 2 个人；9 点从孤山下来，桥上已经数不清人头。"
+      ],
+      "storyHookMeta": [
+        {
+          "dimension": "C 旅行心愿（§4.2-2 被遗忘）",
+          "technique": "§5.1-6 把「被遗忘」写进去",
+          "field": "wishlist_item / wishlist_age_days / missed_events"
+        },
+        {
+          "dimension": "B 座位偏好 + 预订提前天数（§4.2-1）",
+          "technique": "§5.1-10 有理有据地夸",
+          "field": "lead_days / window_seat_count / train_trip_count"
+        },
+        {
+          "dimension": "B 时段 · 早出发",
+          "technique": "§5.1-1 第二人称，具体到那一天",
+          "field": "first_spot_time / crowd_level_morning_vs_peak"
+        }
+      ],
+      "motionProfile": {
+        "personality": "湖面横向延展、柔",
+        "rhythmScale": 1,
+        "delayOrder": "中景晚 0.02（0.03/0.055 基础上微调）；锚点 0.08；水波 0.10",
+        "rotation": "中景 ±2.5°→0°；锚点 −1°→0°",
+        "path": "水波从左右水平对推；锚点直上；江南柔弧",
+        "foregroundFlying": "水波/柳枝从左右两侧滑入；可选 2–3 片柳叶飞行"
+      },
+      "collisionCheck": "与苏州同属江南（苏州未进 Top15）：杭州以「单孔大拱断桥 + 八角飞檐雷峰塔 + 湖面水平线」识别；与西安大雁塔同属古塔组：雷峰塔八角宽飞檐铜褐、大雁塔方形无檐土黄。",
+      "collisionGroups": [
+        "古塔组（西安）：八角五层宽飞檐铜褐 vs 方形七层无檐土黄",
+        "江南组（苏州·彩蛋池）：湖山大拱 vs 园林漏窗（备选城市时需注意）"
+      ],
+      "sparks": [
+        "断桥倒影成圆 → 全稿唯一「对称圆」构图，可做进度环：圆 = 年度完成度",
+        "雷峰夕照的橙 → 唯一允许的「时间性颜色」：按用户在该城的日落时刻给纸色微调",
+        "三潭印月 3 座塔 → 天然的「三项数据」排列位：停留 / 花费 / 到访次数"
+      ]
+    },
+    {
+      "id": "guangzhou",
+      "order": 7,
+      "tier": "deep",
+      "nameZh": "广州",
+      "nameEn": "Guangzhou",
+      "pinyin": "Guangzhou",
+      "iata": "CAN",
+      "iataAlt": [],
+      "coords": {
+        "lat": 23.1291,
+        "lng": 113.2644
+      },
+      "latlng": "23.1291,113.2644",
+      "region": "华南",
+      "persona": "骑楼早茶一盅两件，珠江夜色小蛮腰",
+      "palette": {
+        "primary": "#C63C2F",
+        "primaryName": "木棉红",
+        "accent": "#E5C98F",
+        "accentName": "骑楼米黄",
+        "paperBase": "#F6F0E4",
+        "paperTexture": "木棉绒面卡纸：细荔枝纹、微暖，摸得到的绒面",
+        "materialInspiration": "木棉花红 / 骑楼米黄 / 榕荫绿"
+      },
+      "stats2025": {
+        "verification": "corrected",
+        "visitorsWan": 26400,
+        "visitorsGrowthPct": 6,
+        "visitorsLabel": "接待游客",
+        "officialVisitorsText": "2.64 亿人次（+6.0%）",
+        "spendingYi": 3768.16,
+        "spendingGrowthPct": 6.8,
+        "spendingLabel": "文旅消费总额",
+        "officialSpendingText": "3,768.16 亿元（+6.8%）",
+        "source": "《2025年广州市国民经济和社会发展统计公报》；广州市人民政府 2026-05-20",
+        "note": "文旅消费总额 ≠ 旅游总收入；入境文旅消费 42.31 亿美元（+18.5%）；原文 2.60 亿人次 / 未披露已修正"
+      },
+      "landmarks": [
+        {
+          "name": "广州塔「小蛮腰」",
+          "nameEn": "Canton Tower",
+          "tier": "hero",
+          "silhouette": {
+            "shapeFeatures": "约 600 米双曲面格构细腰塔：底部宽、腰部最细、顶部再张开，顶立倾斜天线桅杆，腰部有摩天轮舱",
+            "classicView": "海心沙亚运公园或珠江对岸仰拍全塔，夜景灯光最出片",
+            "vectorSimplificationNotes": "两条相交双曲线切出「腰」的负空间 + 1 根斜天线；不画网格，只靠外轮廓；灯光用同色相明度渐变（≤12% L 差）"
+          },
+          "storyHook": "在 488 米观景台看了 1 次日落，塔顶摩天轮坐了 1 圈（约 20 分钟）",
+          "motionTrait": "L4 主锚点：直上（建议 mask 由下往上「长」出），延迟 0.06 / 时长 0.25，0°，落定过冲 1.015"
+        },
+        {
+          "name": "五羊石像",
+          "nameEn": "Five Rams Statue",
+          "tier": "midground",
+          "silhouette": {
+            "shapeFeatures": "一大四小五只石羊：居中公羊口衔谷穗昂首，周围小羊环绕嬉戏，底座为岩石台座",
+            "classicView": "越秀公园五羊石像广场正面平视，仰角拍公羊头",
+            "vectorSimplificationNotes": "5 只羊的剪影（1 大 4 小）+ 回旋羊角曲线；灰白单色，不画石纹；羊角可提炼为装饰纹样"
+          },
+          "storyHook": "在越秀公园五羊石像前找齐了 5 只羊的羊角，拍了 1 张全家福",
+          "motionTrait": "L5 前景/基底：从左侧进（外偏 11%W），延迟 0.10，压住锚点底部"
+        },
+        {
+          "name": "镇海楼",
+          "nameEn": "Zhenhai Tower",
+          "tier": "midground",
+          "silhouette": {
+            "shapeFeatures": "五层红墙绿瓦楼阁，逐层收分，坐于越秀山上，楼前石狮与炮台",
+            "classicView": "越秀公园镇海楼前广场仰拍五层红墙绿瓦，或广州博物馆台阶中轴",
+            "vectorSimplificationNotes": "5 层逐层收窄的矩形 + 绿琉璃瓦檐线 + 朱红墙；与广州塔「一古一今双塔对照」"
+          },
+          "storyHook": "在镇海楼五层看了 1 次广州城里的绿树中轴线",
+          "motionTrait": "L2 中景左：外弧 11%W，延迟 0.03，−3°→0°"
+        },
+        {
+          "name": "陈家祠",
+          "nameEn": "Chen Clan Ancestral Hall",
+          "tier": "foreground",
+          "silhouette": {
+            "shapeFeatures": "硬山式屋顶 + 屋脊上高饱和的陶塑/灰塑脊饰（人物、瑞兽、花鸟密集排列），青砖墙、木雕屏门、门前石狮",
+            "classicView": "陈家祠广场正面平视，聚焦屋脊一条彩脊",
+            "vectorSimplificationNotes": "青砖墙横块 + 1 条彩色陶塑脊饰带（唯一高饱和细节带）+ 2 只石狮剪影；不画人物"
+          },
+          "storyHook": "在陈家祠堂屋脊上数出 5 种颜色，逛了 1 小时 15 分",
+          "motionTrait": "L3 中景右：外弧镜像，延迟 0.055，+3°→0°"
+        },
+        {
+          "name": "沙面岛",
+          "nameEn": "Shamian Island",
+          "tier": "foreground",
+          "silhouette": {
+            "shapeFeatures": "欧陆风情建筑群：新巴洛克/新古典立面、连续拱券柱廊、米黄与奶白外墙，街道两侧古榕成荫",
+            "classicView": "沙面大街骑楼廊下纵深平视，或沙面南街临江侧看拱券",
+            "vectorSimplificationNotes": "连续 3 拱券 + 2 层矩形立面 + 1 棵榕树剪影；拱券只做负形，不画窗棂"
+          },
+          "storyHook": "在沙面岛喝了 1 杯手冲咖啡，数到 12 栋洋楼",
+          "motionTrait": "L5 生活小景：右侧中前景，延迟 0.115，直线，不旋转；珠江水带从底直上"
+        }
+      ],
+      "storyHooks": [
+        "去广州的机票是出发前 1 天 22:10 订的，从下单到起飞隔了 8 小时。",
+        "在广州喝了 2 次早茶，点了 8 笼点心；服务员问了 2 次：就你一位吗？",
+        "收藏了 3 年的从化荔枝，去的时候已经下市 2 周，只买到 1 罐荔枝干。"
+      ],
+      "storyHookMeta": [
+        {
+          "dimension": "B 决策习惯 · 预订提前天数（§4.2-1）",
+          "technique": "§5.1-2 数字换算成身体感",
+          "field": "booking_to_takeoff_hours / lead_days"
+        },
+        {
+          "dimension": "C 同路人 · 独自出行",
+          "technique": "§5.1-7 写人不写功能",
+          "field": "meal_count / dim_sum_count / party_size"
+        },
+        {
+          "dimension": "C 旅行心愿 · 时令错过（§4.2-2）",
+          "technique": "§5.1-6 把「被遗忘」写进去",
+          "field": "wishlist_item / season_missed_days"
+        }
+      ],
+      "motionProfile": {
+        "personality": "塔身向上生长、明快",
+        "rhythmScale": 0.95,
+        "delayOrder": "锚点提前到 0.06；中景 0.03 / 0.055；前景 0.10",
+        "rotation": "全部 0°；锚点过冲 1.015",
+        "path": "锚点直上（mask 自下而上生长）；中景外弧 11%W",
+        "foregroundFlying": "珠江水带从底直上；无飞行；五羊石像作前景"
+      },
+      "collisionCheck": "与深圳同处大湾区、且都是现代高塔城市：广州以「双曲面细腰 + 圆润曲线」立识别，深圳以「方尖平安 + 圆梭春笋」立识别；二者的前景/底景也不同（珠江水带 vs 深圳湾海面）。",
+      "collisionGroups": [
+        "大湾区组（深圳）：细腰曲线塔 vs 方尖+圆梭双塔",
+        "现代都市组（上海）：单塔细腰 vs 串珠球塔+三件套天际线"
+      ],
+      "sparks": [
+        "小蛮腰腰部最细处 → 全稿「收腰」手势：任何横向数据条到腰部都收窄，形成跨城视觉语言",
+        "早茶「一盅两件」→ 数据陈列位：一盅 = 1 个主数字，两件 = 2 条辅数据",
+        "骑楼拱券 → 连续拱门做「时间回廊」：每个拱里放 1 个该城旅行瞬间"
+      ]
+    },
+    {
+      "id": "nanjing",
+      "order": 8,
+      "tier": "deep",
+      "nameZh": "南京",
+      "nameEn": "Nanjing",
+      "pinyin": "Nanjing",
+      "iata": "NKG",
+      "iataAlt": [],
+      "coords": {
+        "lat": 32.0603,
+        "lng": 118.7969
+      },
+      "latlng": "32.0603,118.7969",
+      "region": "华东",
+      "persona": "六朝金粉，梧桐树下的一城旧梦",
+      "palette": {
+        "primary": "#4F7F52",
+        "primaryName": "梧桐绿",
+        "accent": "#2F5D8A",
+        "accentName": "琉璃蓝",
+        "paperBase": "#F5EFE1",
+        "paperTexture": "法国刚古纸质感：梧桐叶脉压纹、微粗面、哑光",
+        "materialInspiration": "梧桐绿 / 中山陵蓝瓦 / 城砖灰"
+      },
+      "stats2025": {
+        "verification": "verified",
+        "visitorsWan": 20052.8,
+        "visitorsGrowthPct": 10.6,
+        "visitorsLabel": "接待境内外游客（去重后）",
+        "officialVisitorsText": "20,052.8 万人次（+10.6%，去重后首次突破 2 亿）",
+        "spendingYi": 2390.2,
+        "spendingGrowthPct": 9.3,
+        "spendingLabel": "游客总花费",
+        "officialSpendingText": "2,390.2 亿元（+9.3%）",
+        "source": "南京市文化和旅游局 2026-01-27 发布；南京市人民政府 2026-04-21 稿",
+        "note": "入境过夜游客 68.21 万人次（+17.6%）、旅游外汇收入 10 亿美元（+27%）；+9.3% 增速已核实（R4.5b）"
+      },
+      "landmarks": [
+        {
+          "name": "中山陵",
+          "nameEn": "Sun Yat-sen Mausoleum",
+          "tier": "hero",
+          "silhouette": {
+            "shapeFeatures": "对称中轴：博爱坊（三间四柱牌坊）→ 392 级石阶（10 个平台）→ 碑亭 → 祭堂（重檐歇山蓝琉璃瓦大屋顶 + 白色花岗岩墙体），两翼松柏",
+            "classicView": "中山陵博爱坊前仰视中轴，或台阶中段回望博爱坊与城市",
+            "vectorSimplificationNotes": "对称台阶（用 2 条收分斜线 + 5 条横线概括 10 平台）+ 蓝瓦重檐祭堂（白色墙体）；松柏用 2 列三角剪影，不画石阶每级"
+          },
+          "storyHook": "从博爱坊到祭堂数了 392 级台阶，在蓝瓦下躲了 1 场阵雨",
+          "motionTrait": "L4 主锚点：直线上升 + 3 段小停顿（台阶感），延迟 0.08 / 时长 0.26，0°，过冲 1.008"
+        },
+        {
+          "name": "鸡鸣寺·药师佛塔",
+          "nameEn": "Jiming Temple – Medicine Buddha Pagoda",
+          "tier": "midground",
+          "silhouette": {
+            "shapeFeatures": "七层八面楼阁式塔（黄墙灰瓦寺院），塔前一条樱花夹道的路，春粉与塔影相映",
+            "classicView": "鸡鸣寺路樱花大道尽头仰拍塔与樱花（3 月下旬），或解放门城墙俯拍",
+            "vectorSimplificationNotes": "七层八面简化为 5–7 层收分塔 + 1 条粉色花冠带（3–4 团云朵状）；灰瓦 + 黄墙"
+          },
+          "storyHook": "在鸡鸣寺路拍了 1 段 3 分钟的樱花大道，吃了 1 碗素鹅面",
+          "motionTrait": "L2 中景左：分支直线，延迟 0.05（对称），0°，花冠层可做飘入"
+        },
+        {
+          "name": "南京长江大桥",
+          "nameEn": "Nanjing Yangtze River Bridge",
+          "tier": "midground",
+          "silhouette": {
+            "shapeFeatures": "双层公铁两用桥：米黄/钢灰钢桁梁（9 个桥墩），南北两端桥头堡为「三面红旗」造型塔堡",
+            "classicView": "大桥公园南堡公园仰拍桥头堡与钢桁梁，或江面轮渡侧拍",
+            "vectorSimplificationNotes": "长钢桁梁 = 长矩形 + 菱形桁架线 + 9 个桥墩；桥头堡 = 3 个尖三角红旗；不画桥面细节"
+          },
+          "storyHook": "在南京长江大桥步行道走了 1.5 公里，等 1 列火车从桥下穿过",
+          "motionTrait": "L3 中景右：与左景对称，延迟 0.05，分支直线，0°；横向长桥作底景"
+        },
+        {
+          "name": "夫子庙·秦淮河",
+          "nameEn": "Confucius Temple – Qinhuai River",
+          "tier": "foreground",
+          "silhouette": {
+            "shapeFeatures": "大成殿黄瓦红墙、江南贡院明远楼、文德桥；河岸白墙黛瓦马头墙，河面画舫挂着暖黄灯笼",
+            "classicView": "文德桥上俯拍秦淮河画舫与两岸灯火（夜游时段）",
+            "vectorSimplificationNotes": "1 条河道横带 + 1 艘画舫（船身弧线 + 2 灯笼点）+ 2 段马头墙；画舫灯影用倒影纸层"
+          },
+          "storyHook": "夜游秦淮河坐了 1 趟约 40 分钟的画舫，吃了 1 个蟹黄汤包",
+          "motionTrait": "L5 前景/基底：画舫从左侧滑入（dx −0.5W，dy 0），延迟 0.10；河面灯影横向纸带"
+        },
+        {
+          "name": "南京明城墙·中华门",
+          "nameEn": "Ming City Wall – Zhonghua Gate",
+          "tier": "foreground",
+          "silhouette": {
+            "shapeFeatures": "巨型青砖城墙 + 垛口，中华门为三重方形瓮城，城门为方形门洞，墙体厚重粗粝",
+            "classicView": "中华门城堡北门内侧仰拍三重瓮城与藏兵洞，或城墙顶远眺大报恩寺",
+            "vectorSimplificationNotes": "方形门洞套 2 层（瓮城套叠）+ 冷灰青砖墙带；与西安城墙区分在「方形套方形」"
+          },
+          "storyHook": "在中华门数了 3 道瓮城，进了 1 个藏兵洞",
+          "motionTrait": "L5 框景层：城墙做前景框（左右两段），随前景同延迟 0.10，压住底部"
+        }
+      ],
+      "storyHooks": [
+        "去南京的高铁票提前 12 天订好，出发前一晚加班到 23:40，第二天还是按点上了车。",
+        "在中山陵数了 392 级台阶，中途歇了 4 次；下山时才发现多数了 1 层。",
+        "心愿单里的鸡鸣寺樱花写了 2 年，今年去的时候是 7 月，只看到一树绿叶。"
+      ],
+      "storyHookMeta": [
+        {
+          "dimension": "B 预订提前天数 + 出发前夜时段（§4.2-1）",
+          "technique": "§5.1-10 有理有据地夸",
+          "field": "lead_days / pre_trip_sleep_time"
+        },
+        {
+          "dimension": "C 打卡 · 身体感换算",
+          "technique": "§5.1-2 数字换算成身体感 + §5.1-4 自嘲",
+          "field": "steps_counted / rest_count"
+        },
+        {
+          "dimension": "C 旅行心愿（§4.2-2）",
+          "technique": "§5.1-6 把「被遗忘」写进去",
+          "field": "wishlist_item / wishlist_age_days / actual_visit_month"
+        }
+      ],
+      "motionProfile": {
+        "personality": "台阶层层递进、庄重",
+        "rhythmScale": 1,
+        "delayOrder": "中景对称 0.05；锚点 0.08（3 段小停顿）；前景 0.10",
+        "rotation": "全部 0°；过冲 1.008",
+        "path": "全部直线、对称；锚点台阶式分段",
+        "foregroundFlying": "画舫从左滑入；樱花花瓣从两侧上方缓慢飘入（低密度 4–6 片）"
+      },
+      "collisionCheck": "与西安同有明城墙：南京是「三重方形瓮城套叠 + 冷灰青砖」，西安是「方正闭环 + 三重檐城楼（红柱灰瓦）」；与杭州同属江南：南京主色梧桐绿、锚点蓝瓦台阶中轴，杭州西湖青 + 单拱桥，色相与轮廓均错开。",
+      "collisionGroups": [
+        "明城墙组（西安）：方形套叠瓮城 vs 方正闭环城楼",
+        "古都组（北京）：蓝瓦白墙陵园中轴 vs 红墙黄瓦宫殿中轴"
+      ],
+      "sparks": [
+        "392 级台阶 → 可做「进度台阶」：年中每过 1 个月亮 1 级，1 个屏走完全部 12 级",
+        "蓝瓦白墙 → 全稿唯一的冷色王冠，可作为「年度之最」章节的封面色",
+        "梧桐叶脉 → 底纹可复用：叶脉分叉 = 旅行路线分叉"
+      ]
+    },
+    {
+      "id": "changsha",
+      "order": 9,
+      "tier": "deep",
+      "nameZh": "长沙",
+      "nameEn": "Changsha",
+      "pinyin": "Changsha",
+      "iata": "CSX",
+      "iataAlt": [],
+      "coords": {
+        "lat": 28.2282,
+        "lng": 112.9388
+      },
+      "latlng": "28.2282,112.9388",
+      "region": "华中",
+      "persona": "不夜星城：湘江灯火映橘洲，一杯茶颜敬自由",
+      "palette": {
+        "primary": "#B8392E",
+        "primaryName": "岳麓枫红",
+        "accent": "#E07B39",
+        "accentName": "湘江橙",
+        "paperBase": "#F6F0E4",
+        "paperTexture": "暖橙硫酸纸：半透明、光下透出下层橙、有轻微油墨光泽",
+        "materialInspiration": "岳麓红枫 / 湘江落日橙 / 夜市灯火"
+      },
+      "stats2025": {
+        "verification": "verified",
+        "visitorsWan": 23334.63,
+        "visitorsGrowthPct": 8.8,
+        "visitorsLabel": "接待国内外旅游者",
+        "officialVisitorsText": "23,334.63 万人次（+8.8%）",
+        "spendingYi": 2580.47,
+        "spendingGrowthPct": 6.8,
+        "spendingLabel": "旅游总花费",
+        "officialSpendingText": "2,580.47 亿元（+6.8%）",
+        "source": "《长沙市2025年国民经济和社会发展统计公报》（2026-04 / 2026-05）",
+        "note": "入境游客 42.59 万人次、入境游客总花费 3.35 亿美元；增速已核实（R4.5b）"
+      },
+      "landmarks": [
+        {
+          "name": "橘子洲·青年毛泽东艺术雕塑",
+          "nameEn": "Orange Isle – Young Mao Zedong Sculpture",
+          "tier": "hero",
+          "silhouette": {
+            "shapeFeatures": "巨型青年毛泽东头像石雕（高约 32 米、长 83 米）：飘逸长发、浓眉、远眺神态，坐落在湘江江心洲上，背后是岳麓山与城市天际线",
+            "classicView": "橘子洲头洲头广场正面偏右仰视雕塑，或湘江游船从江面远眺",
+            "vectorSimplificationNotes": "灰白花岗岩剪影：发丝 = 3–4 条飘动弧线，衣领 1 条斜线；保持正面庄重，不做卡通夸张化"
+          },
+          "storyHook": "在橘子洲头看青年毛主席雕塑，从洲头走到地铁站走了 2.4 公里",
+          "motionTrait": "L4 主锚点：直上，延迟 0.055（本城快 10%）/ 时长 0.25，0°，落定过冲 1.020（最活泼）"
+        },
+        {
+          "name": "爱晚亭",
+          "nameEn": "Aiwan Pavilion",
+          "tier": "midground",
+          "silhouette": {
+            "shapeFeatures": "重檐翘角方亭，绿色琉璃瓦、朱红漆柱，四周红枫环抱，坐于岳麓山下",
+            "classicView": "岳麓山清风峡爱晚亭前池塘对岸平视，红枫作前景",
+            "vectorSimplificationNotes": "2 层翘角绿瓦亭顶 + 4 根朱红柱 + 红枫冠（3–4 团红色云朵剪影）+ 1 个倒影"
+          },
+          "storyHook": "在爱晚亭等 1 次红枫变红，拍了 5 张亭角",
+          "motionTrait": "L2 中景左：外弧 13%W，延迟 0.03，−4.5°→0°"
+        },
+        {
+          "name": "天心阁",
+          "nameEn": "Tianxin Pavilion",
+          "tier": "midground",
+          "silhouette": {
+            "shapeFeatures": "古城墙之上的三层重檐歇山楼阁，红柱灰瓦飞檐，旁存青砖古城墙与古炮台",
+            "classicView": "天心阁崇烈门牌坊前仰拍三层阁楼与古城墙",
+            "vectorSimplificationNotes": "3 层飞檐楼阁 + 青砖城墙横带 + 1 个炮台方墩；不画斗拱"
+          },
+          "storyHook": "在天心阁古城墙摸了 1 块青砖，逛了 1 小时",
+          "motionTrait": "L3 中景右：外弧镜像，延迟 0.055，+4.5°→0°"
+        },
+        {
+          "name": "杜甫江阁",
+          "nameEn": "Du Fu River Pavilion",
+          "tier": "foreground",
+          "silhouette": {
+            "shapeFeatures": "湘江边的四层仿唐阁楼：红柱灰瓦飞檐 + 临江长回廊，夜灯倒映江面",
+            "classicView": "湘江中路风光带或橘子洲回望杜甫江阁夜景",
+            "vectorSimplificationNotes": "4 层收分阁楼 + 1 条长回廊横线 + 1 个江面倒影；灯火用暖橙纸"
+          },
+          "storyHook": "在杜甫江阁看 1 次湘江日落，赶上/错过 1 场周六烟花",
+          "motionTrait": "L5 前景/基底：从底直上，延迟 0.10；湘江水面横带"
+        },
+        {
+          "name": "梅溪湖国际文化艺术中心",
+          "nameEn": "Meixi Lake International Culture & Arts Centre",
+          "tier": "foreground",
+          "silhouette": {
+            "shapeFeatures": "扎哈·哈迪德设计的白色流线型建筑群：大剧院与小剧场如数片舒展的白色芙蓉花瓣，曲线无棱角",
+            "classicView": "梅溪湖东岸或节庆岛隔湖拍白色花瓣与倒影",
+            "vectorSimplificationNotes": "2–3 片白色流线花瓣弧（贝塞尔 2 节点）+ 湖面倒影；纯白 + 浅灰明暗面，不放玻璃幕墙格"
+          },
+          "storyHook": "在梅溪湖大剧院外拍了 1 张白色花瓣倒影，沿湖走了 2 公里",
+          "motionTrait": "L6 现代彩蛋层：白色曲线做底部「云/水」纸层，延迟 0.13"
+        }
+      ],
+      "storyHooks": [
+        "10 月 3 日 00:40，解放西还在堵车，你在夜宵摊吃了 1 份小龙虾才回去睡。",
+        "在长沙一天走了 24,800 步，排茶颜悦色花了 15 分钟，喝只用了 5 分钟。",
+        "去长沙的票是出发前 2 天订的，比今年平均早了 6 天——因为那场演唱会。"
+      ],
+      "storyHookMeta": [
+        {
+          "dimension": "B 时段 · 最晚夜宵（§4.2-3 在路上的关怀）",
+          "technique": "§5.1-1 第二人称，具体到那一天",
+          "field": "latest_night_out_time / place"
+        },
+        {
+          "dimension": "B 步数 × C 打卡 · 排队时长",
+          "technique": "§5.1-2 数字换算 + §5.1-4 自嘲",
+          "field": "steps / queue_minutes / consume_minutes"
+        },
+        {
+          "dimension": "B 预订提前天数 · 出行动机",
+          "technique": "§5.1-10 有理有据地夸",
+          "field": "lead_days / avg_lead_days / trip_reason_tag"
+        }
+      ],
+      "motionProfile": {
+        "personality": "夜感、活泼",
+        "rhythmScale": 0.9,
+        "delayOrder": "锚点 0.055；中景 0.03/0.055；前景 0.10；文字行距 0.026",
+        "rotation": "中景 ±4.5°→0°；锚点过冲 1.020",
+        "path": "中景外弧 13%W；锚点直上",
+        "foregroundFlying": "湘江水面从底；江面灯火粒子（可选 3–5 点）"
+      },
+      "collisionCheck": "与武汉同属华中、都临长江/湘江：长沙主色岳麓枫红 + 湘江橙、锚点为江心洲巨石雕塑；武汉主色樱花粉 + 黄鹤楼金、锚点为五层八角金瓦楼阁，差异明显；与南京中山陵同为「纪念性雕塑/陵寝」：长沙是江心洲，南京是山麓中轴台阶。",
+      "collisionGroups": [
+        "华中组（武汉）：江心洲人物石雕 + 江阁 vs 金瓦高楼 + 樱花 + 长江大桥"
+      ],
+      "sparks": [
+        "橘子洲烟花 → 天然的「年度之最」揭晓时刻：烟花在尾页/尾段炸开成年份数字",
+        "茶颜悦色「一杯敬自由」→ 分享卡可做「年度一杯」：1 杯 + 1 句自嘲文字",
+        "不夜城 → 长卷里唯一「夜色提亮」的城市：纸底仍共用，但主色明度最亮"
+      ]
+    },
+    {
+      "id": "shenzhen",
+      "order": 10,
+      "tier": "deep",
+      "nameZh": "深圳",
+      "nameEn": "Shenzhen",
+      "pinyin": "Shenzhen",
+      "iata": "SZX",
+      "iataAlt": [],
+      "coords": {
+        "lat": 22.5431,
+        "lng": 114.0579
+      },
+      "latlng": "22.5431,114.0579",
+      "region": "华南",
+      "persona": "四十年的天际线：从小渔村到湾区不夜城",
+      "palette": {
+        "primary": "#2378A0",
+        "primaryName": "海天蓝",
+        "accent": "#C8423A",
+        "accentName": "木棉红",
+        "paperBase": "#F4F1E8",
+        "paperTexture": "细砂银卡 / 玻璃珠光膜：冷灰底、细砂点、局部竖向金属反光条",
+        "materialInspiration": "深圳湾海蓝 / 平安塔银蓝 / 中心公园木棉红"
+      },
+      "stats2025": {
+        "verification": "corrected",
+        "visitorsWan": 20700,
+        "visitorsGrowthPct": 10.9,
+        "visitorsLabel": "接待游客（市文旅局全口径）",
+        "officialVisitorsText": "2.07 亿人次（+10.9%）",
+        "spendingYi": 3147.3,
+        "spendingGrowthPct": 14.4,
+        "spendingLabel": "旅游总收入",
+        "officialSpendingText": "3,147.3 亿元（+14.4%）",
+        "source": "深圳市文化广电旅游体育局《2025深圳文化广电旅游体育工作十件大事》（2026-02）；《深圳市2025年国民经济和社会发展统计公报》（2026-05-25）",
+        "note": "市统计公报只披露过夜分项：入境过夜 1,308.20 万人次（+34.0%）+ 国内过夜 7,634.60 万人次（+4.3%）= 8,942.80 万人次；国内旅游收入 2,356.70 亿元（+5.7%）、旅游外汇收入 110.67 亿美元（+51.2%）；原文 2 亿以上 / 未披露已修正"
+      },
+      "landmarks": [
+        {
+          "name": "平安金融中心",
+          "nameEn": "Ping An Finance Centre",
+          "tier": "hero",
+          "silhouette": {
+            "shapeFeatures": "599 米超高层：方正塔身向上收分，顶部为独特的金字塔形锥顶塔冠，玻璃幕墙竖向线条",
+            "classicView": "深圳中心公园草坪或深南大道远眺全塔，夜景天际线",
+            "vectorSimplificationNotes": "矩形塔身逐段收分 + 顶部三角锥冠；只剪影 + 1 条竖脊线，不画幕墙格"
+          },
+          "storyHook": "在 116 层云际观光层看了 1 次湾区夜景，数到 3 座邻近塔楼",
+          "motionTrait": "L4 主锚点：直上（本城快 15%），延迟 0.04 / 时长 0.22，0°，过冲 1.006"
+        },
+        {
+          "name": "中国华润大厦「春笋」",
+          "nameEn": "China Resources Tower – Spring Bamboo",
+          "tier": "midground",
+          "silhouette": {
+            "shapeFeatures": "约 392.5 米：圆润的子弹/竹笋形塔楼，外覆细密菱形斜交网格幕墙，顶部渐收成尖",
+            "classicView": "深圳湾人才公园仰拍春笋与水中倒影",
+            "vectorSimplificationNotes": "圆润梭形（2 条对称弧线收尖）+ 4–5 条斜向菱形网格线；与平安「一圆一方」"
+          },
+          "storyHook": "在深圳湾人才公园仰拍春笋，公园跑了 5 公里",
+          "motionTrait": "L2 中景左：几乎与锚点同步直上（延迟 0.04），−3°→0°"
+        },
+        {
+          "name": "地王大厦（信兴广场）",
+          "nameEn": "Diwang Building (Shun Hing Square)",
+          "tier": "midground",
+          "silhouette": {
+            "shapeFeatures": "90 年代超高层双塔：细长矩形绿色玻璃幕墙 + 顶部两根尖天线（「两只小耳朵」）",
+            "classicView": "深南大道或荔枝公园仰拍绿色双塔与天线",
+            "vectorSimplificationNotes": "细长矩形 + 顶部 2 根天线 + 1 条竖线，绿色玻璃用 #3F7A5E 单色；后景小尺寸"
+          },
+          "storyHook": "在深南大道拍了 1 张地王双塔的绿色玻璃，发现它比旁边楼都老",
+          "motionTrait": "L3 中景右：直上，延迟 0.06，+3°→0°；可由下往上依次点亮"
+        },
+        {
+          "name": "深圳湾体育中心「春茧」",
+          "nameEn": "Shenzhen Bay Sports Center – Spring Cocoon",
+          "tier": "foreground",
+          "silhouette": {
+            "shapeFeatures": "白色网壳钢结构包裹的体育场：像一枚镂空白色蚕茧/贝壳，临深圳湾",
+            "classicView": "深圳湾公园滨海栈道远景拍白色春茧与海面",
+            "vectorSimplificationNotes": "白色椭圆弧 + 3–4 条网格弧线；镂空处透出纸底海蓝"
+          },
+          "storyHook": "在深圳湾体育中心看 1 场演唱会，散场走了 4,000 步到地铁",
+          "motionTrait": "L5 前景/基底：从底直上，延迟 0.10；海面纸层 + 白色弧线"
+        },
+        {
+          "name": "世界之窗·埃菲尔铁塔（微缩）",
+          "nameEn": "Window of the World – Eiffel Tower Replica",
+          "tier": "foreground",
+          "silhouette": {
+            "shapeFeatures": "108 米埃菲尔铁塔复制品：钢铁格构尖塔，园区内还有金字塔、凯旋门等微缩景观",
+            "classicView": "世界之窗埃菲尔铁塔广场仰拍铁塔",
+            "vectorSimplificationNotes": "铁塔轮廓易与巴黎埃菲尔混淆：只能作最边缘小彩蛋，且必须与平安/春笋同框建立语境"
+          },
+          "storyHook": "在世界之窗和 108 米铁塔合影，假装去了一趟巴黎",
+          "motionTrait": "L6 彩蛋层：最远层小尺寸，随 L1 同速入场；无飞行"
+        }
+      ],
+      "storyHooks": [
+        "今年去深圳 2 次，其中 1 次是周三出发、周四回——日历上写着「出差」。",
+        "去深圳的机票是出发前 12 小时订的，酒店和机票在同一天付的款。",
+        "23:30 还在深圳湾公园骑车，那天骑了 15 公里，手机只剩 12% 电。"
+      ],
+      "storyHookMeta": [
+        {
+          "dimension": "A 出行次数 · 工作日 vs 周末",
+          "technique": "§5.1-4 反差自嘲",
+          "field": "trip_count / weekday_trip_count / trip_tag"
+        },
+        {
+          "dimension": "B 决策习惯 · 预订提前天数（§4.2-1）",
+          "technique": "§5.1-10 有理有据地夸",
+          "field": "lead_hours / booking_same_day_flag"
+        },
+        {
+          "dimension": "B 时段 · 夜间运动（§4.2-3）",
+          "technique": "§5.1-1 第二人称，具体到那一天",
+          "field": "latest_activity_time / ride_distance_km / battery_left_pct"
+        }
+      ],
+      "motionProfile": {
+        "personality": "天际线快节奏、利落",
+        "rhythmScale": 0.85,
+        "delayOrder": "L1 与锚点几乎同步 0.04；中景 0.02 / 0.04；前景 0.10",
+        "rotation": "全部 0°；过冲 1.006",
+        "path": "直线，全垂直",
+        "foregroundFlying": "海面/春茧白弧从底；无飞行；地王/春笋由下往上依次点亮（stagger 0.02）"
+      },
+      "collisionCheck": "与广州同处大湾区：深圳是「方尖平安 + 圆梭春笋 + 绿色地王」的纯现代天际线，广州是「细腰曲线塔 + 红绿镇海楼古今对照」；与上海陆家嘴：上海有球体东方明珠与古典外滩，深圳无古典塔楼元素（世界之窗铁塔只能作彩蛋）。",
+      "collisionGroups": [
+        "大湾区组（广州）：方尖/圆梭现代双塔 vs 细腰曲线塔 + 古建对照",
+        "摩天楼组（上海）：纯现代 + 海面 vs 球塔 + 外滩古典"
+      ],
+      "sparks": [
+        "平安塔冠的「尖」→ 可用作「数据峰值」标记：长卷里其他城市的最高点都低于它",
+        "春笋的菱形网格 → 可做「月度打卡热力图」的菱形外框",
+        "「深圳速度」→ 唯一节奏更快的城市（×0.85），屏幕文案可写「这一城，你只停了 18 小时」"
+      ]
+    },
+    {
+      "id": "wuhan",
+      "order": 11,
+      "tier": "light",
+      "nameZh": "武汉",
+      "nameEn": "Wuhan",
+      "pinyin": "Wuhan",
+      "iata": "WUH",
+      "iataAlt": [],
+      "coords": {
+        "lat": 30.5928,
+        "lng": 114.3055
+      },
+      "latlng": "30.5928,114.3055",
+      "region": "华中",
+      "persona": "江城初夏：樱花落满珞珈山，过早一碗热干面",
+      "palette": {
+        "primary": "#E39AA9",
+        "primaryName": "樱花粉",
+        "accent": "#D4A23C",
+        "accentName": "黄鹤楼金",
+        "paperBase": "#F6F0E4",
+        "paperTexture": "花瓣纤维纸：樱粉与米白斑驳、纤维细碎、柔面",
+        "materialInspiration": "武大樱花粉 / 黄鹤楼金瓦 / 长江灰蓝"
+      },
+      "stats2025": {
+        "verification": "partial",
+        "visitorsWan": null,
+        "visitorsGrowthPct": null,
+        "visitorsLabel": "接待游客",
+        "officialVisitorsText": "官方未公布全年总量",
+        "spendingYi": null,
+        "spendingGrowthPct": null,
+        "spendingLabel": "旅游总收入",
+        "officialSpendingText": "官方未公布全年总量",
+        "source": "武汉市统计局《2025年武汉市国民经济和社会发展统计公报》（2026-04-08）；武汉市文化和旅游局 2025-11-06 稿；武汉文化旅游发展大会 2026-03-28；R4.5c 补：武汉市文化和旅游局 2026-02-26 稿；《武汉市情概览（2025）》（武汉地方志数字方志馆，2024 年参照）",
+        "note": "2025 上半年接待游客 2.05 亿人次、旅游收入 2,402.97 亿元（+12.17% / +16.55%，统计部门数据；市文旅局稿取整为 +12% / +16%）；前三季度游客接待量、旅游总收入同比 +12.3% / +16.4%；全年较 2020 年 +56.8% / +67.9%、入境游客接待量 +40%；R4.5c 复核（verification-log.md §1.7.3）：市文旅局 2026-02-26 年度工作会稿与 2026-03-28 文旅大会稿均无全年绝对值；网传「全年 3.6 亿人次 / 4,200 亿元」与 2024 年官方数（3.62 亿人次 / 4,192.15 亿元）重合，疑为 2024 年数据误标，不采用"
+      },
+      "landmarks": [
+        {
+          "name": "黄鹤楼",
+          "nameEn": "Yellow Crane Tower",
+          "tier": "hero",
+          "silhouette": {
+            "shapeFeatures": "五层八角攒尖顶楼阁：金色琉璃瓦层层飞檐、每层回廊翘角、朱红柱、粉白墙、灰台基，顶立金色宝顶，立于蛇山之巅",
+            "classicView": "黄鹤楼公园西大门或长江大桥武昌桥头仰拍五层金瓦，或夜景灯光",
+            "vectorSimplificationNotes": "5 层逐层收小的金色飞檐 + 朱红柱身 + 1 个金色宝顶；每层 2 个翘角弧线，不画斗拱与彩画"
+          },
+          "storyHook": "在黄鹤楼 5 层数了 5 层金瓦，默背了 1 遍《黄鹤楼》",
+          "motionTrait": "L4 主锚点：直上，延迟 0.08 / 时长 0.26，−1°→0°，落定过冲 1.012"
+        },
+        {
+          "name": "武汉大学樱花（老斋舍·老图书馆）",
+          "nameEn": "Wuhan University Cherry Blossoms (Old Dormitory & Library)",
+          "tier": "midground",
+          "silhouette": {
+            "shapeFeatures": "民国宫殿式建筑：绿色琉璃瓦歇山/攒尖顶 + 红砖墙 + 白柱的「中西合璧」，老斋舍依山而建（樱花城堡），樱花夹道",
+            "classicView": "武大樱花大道（樱顶）仰拍老斋舍绿瓦与樱花，或行政楼前草坪",
+            "vectorSimplificationNotes": "绿瓦歇山屋顶 + 红砖墙块 + 3–4 团粉色樱花冠；不画窗户列"
+          },
+          "storyHook": "在武大樱花大道走完 1,000 米，拍了 23 张樱花和绿瓦",
+          "motionTrait": "L2 中景左：外弧 12%W，延迟 0.03，−3°→0°"
+        },
+        {
+          "name": "武汉长江大桥",
+          "nameEn": "Wuhan Yangtze River Bridge",
+          "tier": "foreground",
+          "silhouette": {
+            "shapeFeatures": "双层公铁两用钢桁梁长桥 + 两座苏联风格方形桥头堡（米黄塔楼带尖顶与红色五角星）",
+            "classicView": "武昌江滩或汉口江滩侧拍大桥与桥头堡，轮渡上仰视钢桁梁",
+            "vectorSimplificationNotes": "长钢桁梁（矩形 + 菱形桁架线）+ 8 个桥墩 + 两端方形桥头堡；与南京长江大桥区分在「桥头堡为方形塔楼、非三面红旗」"
+          },
+          "storyHook": "在武汉长江大桥走了 1,670 米，数了 8 个桥墩",
+          "motionTrait": "L5 前景/基底：从左侧水平横移进（dx −0.6W，dy 0），延迟 0.10"
+        }
+      ],
+      "storyHooks": [
+        "在武汉长江大桥走了 1,670 米，数了 8 个桥墩，风大得帽子差点飞走 1 次。",
+        "早上 7:12 站在过早摊前，热干面 1 碗、蛋酒 1 杯，站着吃了 12 分钟。",
+        "收藏了 2 年的武大樱花，今年 3 月查了 5 次预约，还是没约上。"
+      ],
+      "storyHookMeta": [
+        {
+          "dimension": "C 打卡 · 线路与距离",
+          "technique": "§5.1-2 数字换算",
+          "field": "bridge_walk_meters / pier_count"
+        },
+        {
+          "dimension": "B 时段 · 早餐",
+          "technique": "§5.1-1 第二人称，具体到那一天",
+          "field": "breakfast_time / order_items / meal_minutes"
+        },
+        {
+          "dimension": "C 旅行心愿（§4.2-2 被遗忘）",
+          "technique": "§5.1-6 把「被遗忘」写进去",
+          "field": "wishlist_item / wishlist_age_days / reservation_attempts"
+        }
+      ],
+      "motionProfile": {
+        "personality": "江桥横贯、书卷气",
+        "rhythmScale": 1,
+        "delayOrder": "锚点 0.08；中景 0.03；大桥 0.10（横向）",
+        "rotation": "中景 ±3°→0°；锚点 −1°→0°",
+        "path": "大桥水平横移（dx −0.6W，dy 0）；其余直上/外弧 12%W",
+        "foregroundFlying": "樱花花瓣从左右两侧飞入（6–8 片，比南京更飘）"
+      },
+      "collisionCheck": "与长沙同属华中：武汉主色樱花粉 + 黄鹤楼金瓦五层八角楼，长沙主色岳麓枫红 + 江心洲石雕；与南京长江大桥同为长江大桥：武汉桥头堡是方形塔楼，南京是三面红旗造型。",
+      "collisionGroups": [
+        "长江大桥组（南京）：方形桥头堡 vs 三面红旗桥头堡",
+        "华中组（长沙）：樱花粉金瓦楼 vs 枫红江心洲石雕"
+      ],
+      "sparks": [
+        "黄鹤楼五层飞檐 → 天然的「五层数据塔」：停留/步数/美食/照片/花费各占一层檐",
+        "1.5 元轮渡 → 具象的「过江 1 次」计数器，可做分享卡上的小徽章",
+        "热干面 → 早餐符号可做「过早打卡」图标，做武汉屏的顶栏小彩蛋"
+      ]
+    },
+    {
+      "id": "kunming",
+      "order": 12,
+      "tier": "light",
+      "nameZh": "昆明",
+      "nameEn": "Kunming",
+      "pinyin": "Kunming",
+      "iata": "KMG",
+      "iataAlt": [],
+      "coords": {
+        "lat": 25.0389,
+        "lng": 102.7183
+      },
+      "latlng": "25.0389,102.7183",
+      "region": "西南",
+      "persona": "四季如春：滇池边喂红嘴鸥，石林深处看石头长成森林",
+      "palette": {
+        "primary": "#6F7B76",
+        "primaryName": "石林青灰",
+        "accent": "#D9556B",
+        "accentName": "春城花红",
+        "paperBase": "#F5EFE1",
+        "paperTexture": "粗麻布纹棉纸：灰绿底、麻点粗粝、草木染不均感",
+        "materialInspiration": "石林灰黑 / 红嘴鸥白 / 斗南花市红"
+      },
+      "stats2025": {
+        "verification": "verified",
+        "visitorsWan": 35834.46,
+        "visitorsGrowthPct": 10.13,
+        "visitorsLabel": "接待游客",
+        "officialVisitorsText": "35,834.46 万人次（+10.13%）",
+        "spendingYi": 4015.1,
+        "spendingGrowthPct": 11.77,
+        "spendingLabel": "旅游花费",
+        "officialSpendingText": "4,015.10 亿元（+11.77%）",
+        "source": "昆明市文化和旅游局《2025年昆明市旅游市场接待情况》（2026-03-24）",
+        "note": ""
+      },
+      "landmarks": [
+        {
+          "name": "石林",
+          "nameEn": "Stone Forest (Shilin)",
+          "tier": "hero",
+          "silhouette": {
+            "shapeFeatures": "剑状/柱状喀斯特石峰森林：一根根灰黑石柱如剑直插天空，高矮参差、尖顶、带竖向层理裂隙",
+            "classicView": "石林风景区大石林望峰亭俯瞰，或小石林「阿诗玛」石峰仰拍",
+            "vectorSimplificationNotes": "多根尖锥石柱（3–5 根主峰 + 若干矮柱）层叠，外轮廓做锯齿线；石柱内只画 2–3 条竖向裂纹；不做写实纹理"
+          },
+          "storyHook": "在石林迷路 1 次，找了 15 分钟「阿诗玛」石峰",
+          "motionTrait": "L4 主锚点：直上，延迟 0.08 / 时长 0.26，0°，落定过冲 1.010"
+        },
+        {
+          "name": "滇池·红嘴鸥",
+          "nameEn": "Dianchi Lake – Black-headed Gulls",
+          "tier": "midground",
+          "silhouette": {
+            "shapeFeatures": "开阔湖面 + 西山「睡美人」山脊线剪影 + 成群红嘴鸥（白羽、红嘴红脚）低飞",
+            "classicView": "海埂大坝平视湖面与西山睡美人，冬季（11 月—次年 3 月）拍红嘴鸥",
+            "vectorSimplificationNotes": "远层西山山脊 1 条曲线 + 湖面横线 + 6–8 只白鸥「V」形小剪影（红嘴 1 个点缀点）"
+          },
+          "storyHook": "在滇池边喂了 1 袋面包屑的红嘴鸥，海埂大坝走了 1.8 公里",
+          "motionTrait": "L2 中景：鸥群从左右两侧各 3–4 只沿弧线交叉飞入（最灵动），远层西山随 L1 入场"
+        },
+        {
+          "name": "金马碧鸡坊",
+          "nameEn": "Golden Horse and Jade Rooster Archways",
+          "tier": "foreground",
+          "silhouette": {
+            "shapeFeatures": "两座古牌坊（金马坊、碧鸡坊）东西对峙：重檐斗拱彩绘、金黄琉璃瓦、朱红柱，夜间灯光",
+            "classicView": "金马碧鸡广场中轴线上，从两坊之间穿过的位置对称拍摄",
+            "vectorSimplificationNotes": "2 座相同重檐牌坊对称排列 + 中间广场留白；金黄瓦 + 朱红柱 + 青绿彩画 1 条窄带"
+          },
+          "storyHook": "在金马碧鸡坊等 1 次「金碧交辉」的传说时刻，拍了 2 座牌坊的夜景",
+          "motionTrait": "L5 前景/基底：两座牌坊一左一右对称框景，延迟 0.10，终态 0°"
+        }
+      ],
+      "storyHooks": [
+        "去昆明的机票提前 18 天订的，是今年最便宜的一张，比临时买省了 420 元。",
+        "落地长水机场海拔 2,103 米，你在到达层坐了 10 分钟才走，先喝了 1 瓶水。",
+        "收藏了 1 年的红嘴鸥，今年 11 月去了，3 袋鸥粮被抢光，1 张合影没拍成。"
+      ],
+      "storyHookMeta": [
+        {
+          "dimension": "B 预订提前天数 + 花费（§4.2-1）",
+          "technique": "§5.1-10 有理有据地夸",
+          "field": "lead_days / price_saved_cny"
+        },
+        {
+          "dimension": "D 地理事实 + 身体感受",
+          "technique": "§5.1-1 第二人称，具体到那一天",
+          "field": "arrival_altitude_m / rest_minutes"
+        },
+        {
+          "dimension": "C 旅行心愿 → 实现（§4.2-2）",
+          "technique": "§5.1-4 反差自嘲",
+          "field": "wishlist_done / feed_bags / photo_count"
+        }
+      ],
+      "motionProfile": {
+        "personality": "鸥群绕飞、轻盈",
+        "rhythmScale": 1.05,
+        "delayOrder": "锚点 0.08；中景鸥群 0.10；牌坊 0.10",
+        "rotation": "中景 ±3°→0°；锚点 0°",
+        "path": "石林直上；鸥群走弧线交叉飞行",
+        "foregroundFlying": "红嘴鸥群从左右两侧飞入（标志性飞行元素）"
+      },
+      "collisionCheck": "与三亚、青岛同属「看海/看水」类但无重复：昆明是高原湖泊 + 鸥群 + 石林尖峰，三亚是热带椰林海浪，青岛是栈桥红瓦；石林的尖锥石柱在 Top15 中独一份（其他城市没有同形）。",
+      "collisionGroups": [
+        "自然大景组（乌鲁木齐/三亚）：石林剑峰 vs 雪山天池 vs 热带海湾"
+      ],
+      "sparks": [
+        "石林的尖锥 → 天然的「柱状图」：每根石柱高度 = 一项数据，石林天生就是图表",
+        "红嘴鸥「V」形 → 全稿通用的飞行粒子符号，可做转场引导",
+        "「春城」→ 唯一用花做点缀色的城市，可以给每城配一朵城市花小图标"
+      ]
+    },
+    {
+      "id": "xiamen",
+      "order": 13,
+      "tier": "light",
+      "nameZh": "厦门",
+      "nameEn": "Xiamen",
+      "pinyin": "Xiamen",
+      "iata": "XMN",
+      "iataAlt": [],
+      "coords": {
+        "lat": 24.4798,
+        "lng": 118.0894
+      },
+      "latlng": "24.4798,118.0894",
+      "region": "华东",
+      "persona": "海风与琴声：红砖燕尾脊下，一杯工夫茶泡到日落",
+      "palette": {
+        "primary": "#B5533C",
+        "primaryName": "闽南砖红",
+        "accent": "#2F86A6",
+        "accentName": "海蓝",
+        "paperBase": "#F6F0E4",
+        "paperTexture": "海盐砂点牛皮纸：暖棕红底、细盐粒白点、海水微皱",
+        "materialInspiration": "闽南红砖 / 老别墅红瓦 / 环岛路海蓝"
+      },
+      "stats2025": {
+        "verification": "verified",
+        "visitorsWan": 14447.17,
+        "visitorsGrowthPct": 12.7,
+        "visitorsLabel": "接待国内外游客",
+        "officialVisitorsText": "14,447.17 万人次（+12.7%）",
+        "spendingYi": 2135.77,
+        "spendingGrowthPct": 11.8,
+        "spendingLabel": "游客旅游总花费",
+        "officialSpendingText": "2,135.77 亿元（+11.8%）",
+        "source": "《2025年厦门市国民经济和社会发展统计公报》（2026-03-25）；央广网厦门 2026-02-14",
+        "note": "入境过夜游客 356.38 万人次（+54.5%）、旅游创汇 25.09 亿美元（+42.4%）；国内游客 14,046.44 万人次（+11.8%）、国内游客旅游总花费 1,956.98 亿元（+9.6%）"
+      },
+      "landmarks": [
+        {
+          "name": "鼓浪屿·日光岩",
+          "nameEn": "Gulangyu – Sunlight Rock",
+          "tier": "hero",
+          "silhouette": {
+            "shapeFeatures": "鼓浪屿最高点巨石（日光岩，高约 48 米）顶端有圆形观景台/围栏，远处红瓦绿树、碧海蓝天，岛上多欧陆风格老别墅与教堂尖顶",
+            "classicView": "鼓浪屿日光岩寺后山仰拍巨石顶，或对岸厦门岛渡轮上远眺鼓浪屿红瓦",
+            "vectorSimplificationNotes": "海面横带 + 岛屿轮廓 + 1 块灰白巨岩（顶部小圆台）+ 3–4 团红瓦屋顶；不画别墅细节"
+          },
+          "storyHook": "登日光岩爬了 1 段石阶，在岛上晃了 3 小时",
+          "motionTrait": "L4 主锚点：直上，延迟 0.085 / 时长 0.26，0°，过冲 1.010"
+        },
+        {
+          "name": "厦门世茂双子塔",
+          "nameEn": "Xiamen Shimao Twin Towers",
+          "tier": "midground",
+          "silhouette": {
+            "shapeFeatures": "两座约 300 米级「风帆」造型玻璃塔楼并立海边，塔身渐收、顶部带弧形飘带",
+            "classicView": "演武大桥观景台或沙坡尾避风坞仰拍双塔",
+            "vectorSimplificationNotes": "2 片对称风帆弧线 + 顶部飘带；玻璃用浅蓝银灰单色；与三亚亚特兰蒂斯（单帆塔）区分"
+          },
+          "storyHook": "在演武大桥看 2 座 300 米帆船塔，开了 1 张慢门",
+          "motionTrait": "L2 中景左：直上，延迟 0.085（晚 0.02），−3.5°→0°"
+        },
+        {
+          "name": "环岛路·椰风寨",
+          "nameEn": "Island Ring Road – Coconut Grove",
+          "tier": "foreground",
+          "silhouette": {
+            "shapeFeatures": "沿海木栈道 + 弧形沙滩 + 一排羽状椰树，海边骑行道",
+            "classicView": "环岛路椰风寨段滨海步道平视椰林与海面，日落时分",
+            "vectorSimplificationNotes": "3 层海浪弧线从左右横推 + 沙滩曲线 + 5–6 棵椰树剪影（2 条弧形树干 + 5 片羽状叶）"
+          },
+          "storyHook": "在环岛路骑行 12 公里，穿过 4 片椰林",
+          "motionTrait": "L5 前景/基底：海浪从左右两侧水平对推（dx ±0.4W），延迟 0.10；椰树随前景直上"
+        }
+      ],
+      "storyHooks": [
+        "8 月 17 日 6:40 坐第一班轮渡上鼓浪屿，船上连同你只有 9 个人。",
+        "在环岛路骑了 12 公里，穿过 4 片椰林，中途停下来拍了 3 次海。",
+        "心愿单里的清水宫飞机机位，等了 20 分钟飞机才来，先被太阳晒了 20 分钟。"
+      ],
+      "storyHookMeta": [
+        {
+          "dimension": "B 时段 · 早班轮渡",
+          "technique": "§5.1-1 第二人称，具体到那一天",
+          "field": "first_ferry_time / passenger_estimate"
+        },
+        {
+          "dimension": "C 打卡 · 骑行",
+          "technique": "§5.1-2 数字换算",
+          "field": "ride_distance_km / palm_groves_passed / photo_stops"
+        },
+        {
+          "dimension": "C 旅行心愿 / 打卡",
+          "technique": "§5.1-4 反差自嘲",
+          "field": "wishlist_item / wait_minutes"
+        }
+      ],
+      "motionProfile": {
+        "personality": "海浪横推、清新",
+        "rhythmScale": 1,
+        "delayOrder": "锚点 0.085；双子塔 0.085；海浪 0.10",
+        "rotation": "中景 ±3.5°→0°",
+        "path": "海浪从左右水平对推；鼓浪屿直上",
+        "foregroundFlying": "海浪层从两侧；无飞行（或 1 只白鹭）"
+      },
+      "collisionCheck": "与青岛同为海滨「红瓦」城市：厦门以「鼓浪屿巨岩 + 闽南燕尾脊 + 三层海浪」识别，青岛以「栈桥回澜阁八角亭 + 五月的风红旋风 + 双钟楼教堂」识别；两城的帆形/风帆元素不与三亚亚特兰蒂斯在主线同框。",
+      "collisionGroups": [
+        "海滨红瓦组（青岛）：巨岩岛屿红砖燕尾脊 vs 栈桥八角亭 + 红旋风雕塑"
+      ],
+      "sparks": [
+        "燕尾脊上翘曲线 → 全稿「上扬」符号：可用于分享卡的收尾弧线",
+        "鼓浪屿钢琴 → 声音层可加 4 秒钢琴单音（可关），是唯一有「琴声」的城市",
+        "沙坡尾彩色渔船 → 可复用为「城市标签」小船：每城一个标签坐在船里"
+      ]
+    },
+    {
+      "id": "harbin",
+      "order": 14,
+      "tier": "light",
+      "nameZh": "哈尔滨",
+      "nameEn": "Harbin",
+      "pinyin": "Harbin",
+      "iata": "HRB",
+      "iataAlt": [],
+      "coords": {
+        "lat": 45.8038,
+        "lng": 126.5349
+      },
+      "latlng": "45.8038,126.5349",
+      "region": "东北",
+      "persona": "东方莫斯科：红砖洋葱顶下，冰雪大世界亮成童话",
+      "palette": {
+        "primary": "#6BAED3",
+        "primaryName": "冰蓝",
+        "accent": "#3E7A5E",
+        "accentName": "洋葱顶绿",
+        "paperBase": "#F4F1EC",
+        "paperTexture": "冰花雪花点白卡：冷白底、细雪花点压纹、局部半透硫酸纸模拟冰晶",
+        "materialInspiration": "冰雪大世界冰蓝 / 圣索菲亚红砖 / 墨绿洋葱顶"
+      },
+      "stats2025": {
+        "verification": "verified",
+        "visitorsWan": 20200,
+        "visitorsGrowthPct": 12.7,
+        "visitorsLabel": "接待游客",
+        "officialVisitorsText": "2.02 亿人次（+12.7%）",
+        "spendingYi": 2818.4,
+        "spendingGrowthPct": 21.8,
+        "spendingLabel": "游客总花费",
+        "officialSpendingText": "2,818.4 亿元（+21.8%）",
+        "source": "哈尔滨市文化广电和旅游工作会议（2026-02-11）；哈尔滨市人民政府 2026-08-01",
+        "note": "入境游客 135.4 万人次（+57.7%）；visitorsWan 由官方 2.02 亿人次换算"
+      },
+      "landmarks": [
+        {
+          "name": "圣·索菲亚大教堂",
+          "nameEn": "Saint Sophia Cathedral",
+          "tier": "hero",
+          "silhouette": {
+            "shapeFeatures": "拜占庭式：中央巨大的墨绿色「洋葱头」穹顶（顶立十字架），四周有帐篷顶钟楼与半圆拱券窗，清水红砖墙体",
+            "classicView": "索菲亚广场西南角正面仰拍洋葱顶与红砖墙，雪后或夜景灯光",
+            "vectorSimplificationNotes": "1 个洋葱头穹顶（水滴弧线）+ 1 个十字架 + 1 座帐篷顶钟楼 + 红砖墙块 + 1 个半圆拱门负形；不画砖纹"
+          },
+          "storyHook": "在圣索菲亚教堂前拍了 1 张雪中洋葱顶，数到 1 个十字架",
+          "motionTrait": "L4 主锚点：直上，延迟 0.09 / 时长 0.29（本城慢 12%），0°，落定无过冲（damping 28）"
+        },
+        {
+          "name": "中央大街",
+          "nameEn": "Central Street",
+          "tier": "midground",
+          "silhouette": {
+            "shapeFeatures": "方石（面包石）铺路 + 两侧巴洛克/新艺术运动风格建筑：米黄与浅褐立面、铁艺阳台、欧式路灯",
+            "classicView": "中央大街马迭尔宾馆段纵深远眺，面包石路面做引导线",
+            "vectorSimplificationNotes": "2 排透视立面矩形（由近及远收窄）+ 1 条面包石地面透视带（网格线 4 条）+ 2 盏路灯"
+          },
+          "storyHook": "在中央大街踩了 1,000 块面包石，吃了 2 根马迭尔冰棍",
+          "motionTrait": "L2 中景：两侧立面从左右外弧收拢（外偏 10%W），延迟 0.03 / 0.055，±3.5°→0°"
+        },
+        {
+          "name": "哈尔滨冰雪大世界",
+          "nameEn": "Harbin Ice and Snow World",
+          "tier": "foreground",
+          "silhouette": {
+            "shapeFeatures": "巨型冰雕城堡/冰塔群（透明冰块内嵌蓝、粉、紫 LED 灯），超长冰滑梯，雪花摩天轮，夜间晶莹剔透",
+            "classicView": "园区主塔前广场夜景平视，或摩天轮下仰拍冰城堡",
+            "vectorSimplificationNotes": "3–4 座尖顶冰塔（锯齿尖顶）+ 1 个摩天轮圆环 + 半透明冰蓝纸层（叠 2 层同色系明度差）；灯光只做纸点亮，不用 blur"
+          },
+          "storyHook": "在冰雪大世界坐了 1 次超长冰滑梯，看了 1 场烟花",
+          "motionTrait": "L5 前景/基底：雪丘与冰城堡从底直上，延迟 0.10；雪粒/冰晶从左右上角与底部各 1 组飘入（8–12 粒）"
+        }
+      ],
+      "storyHooks": [
+        "2024 年就写进心愿单的「去哈尔滨看雪」，今年成行了；机票提前 6 天订的。",
+        "-22℃ 的那天，手机在室外 8 分钟就关机了，你把它揣进怀里捂了 5 分钟才开机。",
+        "在冰雪大世界待了 2 小时 40 分，超长冰滑梯排了 25 分钟，滑下来用了 40 秒。"
+      ],
+      "storyHookMeta": [
+        {
+          "dimension": "C 旅行心愿 → 实现 + B 预订提前天数",
+          "technique": "§5.1-6 把「被遗忘」写进去 + §5.1-8 首尾呼应",
+          "field": "wishlist_age_days / lead_days"
+        },
+        {
+          "dimension": "B 在路上的关怀数据 · 极寒",
+          "technique": "§5.1-1 第二人称，具体到那一天",
+          "field": "min_temp_c / phone_shutdown_minutes / warmup_minutes"
+        },
+        {
+          "dimension": "C 打卡 · 时长极值",
+          "technique": "§5.1-2 数字换算 + §5.1-4 自嘲",
+          "field": "stay_minutes / queue_minutes / ride_seconds"
+        }
+      ],
+      "motionProfile": {
+        "personality": "厚重、冷、慢",
+        "rhythmScale": 1.12,
+        "delayOrder": "锚点 0.09；中央大街 0.03 / 0.055；冰城堡 0.10",
+        "rotation": "中景 ±3.5°→0°；锚点 0°",
+        "path": "中景外弧 10%W（收一点）；锚点直上",
+        "foregroundFlying": "雪丘从底；雪粒/冰晶从左右上角与底部飘入（8–12 粒）"
+      },
+      "collisionCheck": "与青岛同有欧式教堂（青岛属 Top20 备选，主线不同框）：哈尔滨是红砖 + 单墨绿洋葱顶，青岛是麦黄墙 + 双尖钟楼；与三亚同属「季节极端」城市但无任何形态重复。",
+      "collisionGroups": [
+        "教堂组（青岛·Top20）：红砖洋葱顶 vs 黄墙双尖塔",
+        "冰雪组（无同型）：唯一冷白半透明纸层"
+      ],
+      "sparks": [
+        "洋葱顶 → 天然的「斗篷/伞盖」形：可做章节间的分隔小符号（冬天盖上、春天掀开）",
+        "冰滑梯 → 「滑」的转场：退场不做上移，改成冰滑梯式斜向滑出（仅哈尔滨）",
+        "-22℃ 手机关机 → 最强的真实细节钩子，可做「冷到关机」小徽章"
+      ]
+    },
+    {
+      "id": "sanya",
+      "order": 15,
+      "tier": "light",
+      "nameZh": "三亚",
+      "nameEn": "Sanya",
+      "pinyin": "Sanya",
+      "iata": "SYX",
+      "iataAlt": [],
+      "coords": {
+        "lat": 18.2528,
+        "lng": 109.5119
+      },
+      "latlng": "18.2528,109.5119",
+      "region": "华南",
+      "persona": "天涯海角的暖冬：椰风、蓝海、沙滩拖鞋",
+      "palette": {
+        "primary": "#2A8C72",
+        "primaryName": "椰青绿",
+        "accent": "#F29B4B",
+        "accentName": "落日橙",
+        "paperBase": "#F7F1E3",
+        "paperTexture": "椰棕纤维纸 / 细沙纹：暖绿底、细沙粒、边缘微粗糙",
+        "materialInspiration": "亚龙湾椰林 / 南海深蓝 / 天涯海角礁石白"
+      },
+      "stats2025": {
+        "verification": "verified",
+        "visitorsWan": 3615.82,
+        "visitorsGrowthPct": 6.8,
+        "visitorsLabel": "接待游客",
+        "officialVisitorsText": "3,615.82 万人次（+6.8%）",
+        "spendingYi": 1032.6,
+        "spendingGrowthPct": 9.5,
+        "spendingLabel": "游客总花费",
+        "officialSpendingText": "1,032.60 亿元（+9.5%）",
+        "source": "三亚市旅游和文化广电体育局《2025年工作总结和2026年工作计划》（2026-04）",
+        "note": "入境游客 106.14 万人次（+41.4%）、入境游客总花费 9.33 亿美元（+66.7%）；2026-01 新华每日电讯「预计超 3,600 万人次 / 1,025 亿元」为预估值，以市旅文局终值为准"
+      },
+      "landmarks": [
+        {
+          "name": "南山海上观音",
+          "nameEn": "Nanshan Sea Guanyin",
+          "tier": "hero",
+          "silhouette": {
+            "shapeFeatures": "108 米白色合金观音立像，「一体化三尊」三面造型，立于海上圆形金刚洲平台的莲花座上，长桥与陆地相连",
+            "classicView": "南山文化旅游区观音广场正前方仰拍立像与莲花座，或海上远拍",
+            "vectorSimplificationNotes": "白色三面立像剪影（不画五官）+ 莲花座（放射线瓣）+ 海面圆台；保持庄严，不卡通化"
+          },
+          "storyHook": "在南山海上观音下绕了 1 圈莲花座，数了 3 面观音",
+          "motionTrait": "L4 主锚点：直上，延迟 0.08 / 时长 0.30（加长），0°，落定无过冲（damping 30，庄严）"
+        },
+        {
+          "name": "亚龙湾·椰林海岸",
+          "nameEn": "Yalong Bay – Coconut Coast",
+          "tier": "midground",
+          "silhouette": {
+            "shapeFeatures": "月牙形海湾 + 细白沙滩 + 由浅绿到深蓝的多层海水 + 成排羽状椰子树 + 帆船/落日",
+            "classicView": "亚龙湾海滩平视椰林与渐层海面，清晨或日落侧光",
+            "vectorSimplificationNotes": "3 层海浪弧线（由浅到深的青绿/海蓝）+ 月牙沙滩 + 5–7 棵椰树剪影（2 条弧形树干 + 5 片羽状叶）"
+          },
+          "storyHook": "在亚龙湾海里泡了 2 小时，沙滩上走了 3,000 步",
+          "motionTrait": "L5 前景/基底：三层海浪从左右两侧错峰横推（0.09 / 0.11 / 0.13），椰树随前景直上"
+        },
+        {
+          "name": "天涯海角",
+          "nameEn": "Tianya Haijiao",
+          "tier": "foreground",
+          "silhouette": {
+            "shapeFeatures": "海边花岗岩石群：两块巨大的圆润礁石（「天涯」「海角」题刻石）立于沙滩与海浪之间，旁有椰树",
+            "classicView": "天涯海角沙滩侧光平视两块礁石与海浪，涨潮时浪花拍石",
+            "vectorSimplificationNotes": "2 块圆润巨石剪影（省略题刻文字）+ 2 层浪花弧线 + 1 棵椰树；与亚龙湾椰林共用同一套椰树符号"
+          },
+          "storyHook": "在天涯海角两块石刻前排队 15 分钟，寄了 1 张明信片",
+          "motionTrait": "L6 前景小景：礁石从右下方延迟 0.12 直上，压住海浪层"
+        }
+      ],
+      "storyHooks": [
+        "去三亚的机票提前 30 天订的，是今年订得最早的一张；你还在日历上标了 2 个提醒。",
+        "在亚龙湾海里泡了 2 小时，晒伤了；晚上在酒店涂了 3 层芦荟胶。",
+        "在椰梦长廊看了 1 次 18:40 的日落，是今年第 1 次看海上日落，拍照用了 6 分钟。"
+      ],
+      "storyHookMeta": [
+        {
+          "dimension": "B 预订提前天数（§4.2-1）",
+          "technique": "§5.1-10 有理有据地夸",
+          "field": "lead_days / lead_days_rank / reminder_count"
+        },
+        {
+          "dimension": "B 在路上的关怀数据 · 身体感受（§4.2-3）",
+          "technique": "§5.1-4 反差自嘲",
+          "field": "swim_minutes / sunburn_flag"
+        },
+        {
+          "dimension": "C 第一次 · 打卡",
+          "technique": "§5.1-5 数字配一句情绪注脚",
+          "field": "sunset_time / first_time_flag / photo_minutes"
+        }
+      ],
+      "motionProfile": {
+        "personality": "慢、稳、庄重（观音）",
+        "rhythmScale": 1.15,
+        "delayOrder": "观音 0.08（时长 0.30）；三层海浪 0.09 / 0.11 / 0.13；礁石 0.12",
+        "rotation": "全部 0°",
+        "path": "直线直上 + 三层海浪左右错峰横推",
+        "foregroundFlying": "三层海浪从左右横推（错峰）；可选椰叶 1–2 片从右入"
+      },
+      "collisionCheck": "与青岛、厦门同属海滨：三亚是热带「椰林 + 渐层海浪 + 海上白衣立像 + 礁石」，厦门是「巨岩岛屿 + 红砖燕尾脊 + 风帆双塔」，青岛是「栈桥八角亭 + 红旋风 + 双钟楼」；三亚的观音立像在 Top15 中独一无二。",
+      "collisionGroups": [
+        "海滨组（厦门/青岛）：椰林渐层海浪 + 海上立像 vs 巨岩红砖 vs 栈桥红瓦",
+        "宗教地标组（哈尔滨/杭州/无锡不在池）：只做剪影，不画五官"
+      ],
+      "sparks": [
+        "莲花座 → 天然的「多瓣放射图」：可做年度城市分布/月份分布的放射花瓣图",
+        "「19°N」→ 全卷最南端标注：长卷底部收束为「一路向南」的落点",
+        "三亚是唯一「暖色海浪」结尾：适合做尾页分享卡的底色（与纸底同色系）"
+      ]
+    }
+  ],
+  "extraCityStats2025": {
+    "tianjin": {
+      "verification": "corrected",
+      "visitorsWan": 27200,
+      "visitorsGrowthPct": 4.2,
+      "visitorsLabel": "国内游客",
+      "officialVisitorsText": "2.72 亿人次（+4.2%）",
+      "spendingYi": 3200,
+      "spendingGrowthPct": 9.9,
+      "spendingLabel": "国内游客旅游花费",
+      "officialSpendingText": "3,200 亿元（+9.9%）",
+      "source": "天津政务网「开局起步'十五五'」天津专场新闻发布会（2026-04-28）；天津市文旅局发布会（2025-12-03）与天津市 2026 年计划报告为「预计」口径",
+      "note": "R4.5 / R4.5b 已核（verification-log.md §1.2、§1.6.1）：绝对值 2.72 亿人次 / 3,200 亿元为 2025-12-03 发布会「预计」口径，2026-04-28 发布会确认并补齐增速 +4.2% / +9.9%；原文（cities-landmarks.md §1.3）+9.2% 已修正为 +9.9%"
+    },
+    "suzhou": {
+      "verification": "verified",
+      "visitorsWan": 20000,
+      "visitorsGrowthPct": 10.4,
+      "visitorsLabel": "接待国内外游客",
+      "officialVisitorsText": "2 亿人次（+10.4%）",
+      "spendingYi": 2227.4,
+      "spendingGrowthPct": 9.1,
+      "spendingLabel": "旅游总收入",
+      "officialSpendingText": "2,227.4 亿元（+9.1%）",
+      "source": "《2025年苏州市国民经济和社会发展统计公报》（苏州市统计局）",
+      "note": "R4.5 已核（verification-log.md §1.2）：公报原文为「共接待国内外游客 2 亿人次（+10.4%）」，无「以上」；原文（cities-landmarks.md §1.3）「2 亿人次以上」为口径补注对象"
+    },
+    "zhengzhou": {
+      "verification": "verified",
+      "visitorsWan": 18000,
+      "visitorsGrowthPct": null,
+      "visitorsLabel": "国内游客",
+      "officialVisitorsText": "1.8 亿人次",
+      "spendingYi": 2206.7,
+      "spendingGrowthPct": 8.2,
+      "spendingLabel": "旅游总收入",
+      "officialSpendingText": "2206.7 亿元（同比 +8.2%，媒体转述）",
+      "source": "《2026年郑州市政府工作报告》（2026-02-11，已抓取全文）；增速 +8.2% 仅见中原网 2026-02-06、每经网 2026-03-20 报道",
+      "note": "R4.5c 已核（verification-log.md §1.7.4）：入境过夜游客 32.97 万人次单列；+8.2% 来自媒体对报告的转述——已抓取报告原文全文，该句只有绝对值、无增速；游客量增速未见官方稿，记 null；市统计公报全文无旅游行"
+    },
+    "qingdao": {
+      "verification": "partial",
+      "visitorsWan": null,
+      "visitorsGrowthPct": null,
+      "visitorsLabel": "游客人数",
+      "officialVisitorsText": "官方未公布全年总量（政府工作报告：游客人数增长 11% 以上）",
+      "spendingYi": 2031.14,
+      "spendingGrowthPct": null,
+      "spendingLabel": "旅游收入",
+      "officialSpendingText": "2031.14 亿元（政府工作报告：旅游收入增长 11% 以上）",
+      "source": "青岛市政府新闻办《青岛市旅游业发展“十五五”规划》新闻发布会（2026-11-19）；《2026年青岛市政府工作报告》（2026-01-20）",
+      "note": "R4.5c（verification-log.md §1.7.5）：全市旅游收入由 2020 年末 1019.3 亿元增至 2025 年末 2031.14 亿元；游客量绝对值未公布，不推算；2025 年旅游及相关产业增加值 952.71 亿元（占 GDP 5.4%）、口岸直接入境游客 63.5 万人次（+48.5%）；市统计公报无游客量与收入行"
+    },
+    "wulumuqi": {
+      "verification": "verified",
+      "visitorsWan": 12900,
+      "visitorsGrowthPct": 6.1,
+      "visitorsLabel": "接待国内外游客（含一日游）",
+      "officialVisitorsText": "1.29 亿人次（+6.1%）",
+      "spendingYi": 1345.76,
+      "spendingGrowthPct": 9.5,
+      "spendingLabel": "旅游总收入",
+      "officialSpendingText": "1345.76 亿元（+9.5%）",
+      "source": "《乌鲁木齐市2025年国民经济和社会发展统计公报》（2026-04-21）",
+      "note": "R4.5c 新增（verification-log.md §1.7.5）：国内过夜游客 0.28 亿人次（+7.9%）、国内过夜旅游收入 918.46 亿元（+7.3%）；入境游客 68.25 万人次（+41.7%）、创汇 43.76 亿元（+2.7 倍）；2026 年市政府工作报告（2026-01-20）初步数 1.28 亿人次 / 1,345 亿元，以统计公报为准"
+    }
+  }
+}

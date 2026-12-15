@@ -1,0 +1,45 @@
+# ==============================================================================
+# Ardotcompetition · 代码专用 Git 存档规则（仅追踪代码 / 脚本 / 文档 / 数据）
+# 所有图片、视频、3D 资产、临时工作区与日志均不入库（素材遵循 AGENTS.md 永不覆盖原则）
+# ==============================================================================
+
+# 1. 素材目录（严禁入 Git，防止仓库膨胀）
+prototype/assets/
+docs/assets/
+assets/
+
+# 2. 二进制视觉 / 音视频 / 3D 资产文件
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.bmp
+*.tiff
+*.psd
+*.ai
+*.pdf
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.mp3
+*.wav
+*.glb
+*.gltf
+*.obj
+*.fbx
+*.zip
+*.rar
+*.7z
+
+# 3. 临时工作目录、缓存与日志
+.work/
+debug.log
+*.log
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+.DS_Store
+Thumbs.db
