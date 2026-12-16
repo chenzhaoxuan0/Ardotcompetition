@@ -1,7 +1,7 @@
 # 《城市剪纸地标设计原则 v1》（批量复制执行铁律）
 
-> **状态**：✅ Phase 2 定稿规范（所有执行 Worker 在 Phase 3 样板与 Phase 4 批量复制 15–20 城时必须逐条遵守）
-> **核心目标**：确保 15–20 座城市在多 Agent 并行生产下，**每一座城都像同一位顶尖纸艺设计师用同一把刻刀裁出来的**——既有一眼辨识的城市个性，又有工业级的一致性与高级纸雕质感，彻底杜绝“廉价矢量剪贴画”和“AI 模板脸”。
+> **状态**：✅ Phase 2 定稿规范（所有执行 Worker 在 Phase 3 样板与 Phase 4 批量复制 **15 城主线**——Top20 城市资产矩阵仅保留为规范页附注（2026-12-16 owner 拍板口径，详见 [decisions/2026-12-16-owner-three-decisions-doc-alignment.md](decisions/2026-12-16-owner-three-decisions-doc-alignment.md)）时必须逐条遵守）
+> **核心目标**：确保 15 座城市在多 Agent 并行生产下，**每一座城都像同一位顶尖纸艺设计师用同一把刻刀裁出来的**——既有一眼辨识的城市个性，又有工业级的一致性与高级纸雕质感，彻底杜绝“廉价矢量剪贴画”和“AI 模板脸”。
 > **合规对齐**：严格遵守 [rules-library.md](rules-library.md)（C1–C8、S1–S6、T1–T9、K1–K8、L1–L5、Y1–Y11）及 [design-spec-v1.md](design-spec-v1.md) 增补的 `I3-MKT` 纸偶豁免条款。
 
 ---

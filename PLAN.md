@@ -10,6 +10,7 @@
 > - 纸雕素材批量生产指南与工具：[docs/asset-production-guide.md](docs/asset-production-guide.md) + [scripts/cutout_pipeline.py](scripts/cutout_pipeline.py)（风格锁死 Prompt DNA + 全 15 城色度键台账 + 自动透明抠图/去溢色/QA 脚本）
 > - 可交互原型验证页：[prototype/index.html](prototype/index.html)（含 2,304 组合纸偶工坊 + 4 套自适应叙事秒切 + 北京/重庆/杭州 18/18 真实纸雕 + 跨城独白与三态定格调试台）
 > **战略决策依据**：[docs/direction-decision.md](docs/direction-decision.md)（营销设计赛道 · MKT-2 年度旅行报告，截止 **2026-12-20 23:59**）
+> **★ 2026-12-16 owner 三项拍板（对齐注，不改下文阶段定义）**：① 视觉方向以 [design-spec-v1.md](docs/design-spec-v1.md) 定稿正文为准；② 城市池以 **15 城主线**为准（Top20 保留为规范页附注；§2 内 R2「16–20 座候选池」等为 Phase 1 研究口径存档）；③ R1 原稿**纯文字**要点已授权读取使用（回读后生效，视觉仍隔离）。详见 [docs/decisions/2026-12-16-owner-three-decisions-doc-alignment.md](docs/decisions/2026-12-16-owner-three-decisions-doc-alignment.md)
 > **协作对象**：Manager Bot / Antigravity（Gemini 4 Neon）/ ZCode（GLM5.3 Flash）/ MCode（DeepSeek Flash）/ Owner
 
 ---
@@ -21,8 +22,8 @@
    - 现阶段的首要任务是把**「做哪些城市、每个城市的文化/视觉基因、每个城市的重量级地标景点与轮廓特征」**研究透。最终的产品形象、地标表现形式与动效机制，**完全可能在研究复盘后发生优化甚至方向性变动**。
 2. **禁止研究阶段提前画终稿**：
    - Phase 1 只做**信息、城市、地标、视觉与动效参考的结构化研究**，**严禁 Worker 跳过 Phase 2 复盘直接去 Ardot 画布批量画正式页面**。
-3. **原稿视觉隔离原则**：
-   - 仅允许任务 `R1` 只读提取 MKT-2 原稿的**纯文字信息要点与模块清单**；其余所有研究与设计任务**严禁看原稿视觉、严禁沿用原稿版式与配色**。
+3. **原稿视觉隔离原则**（2026-12-16 owner 拍板更新）：
+   - MKT-2 原稿的**纯文字信息要点与模块清单已授权只读提取，并作为 Phase 2 参考要点使用**（回读完成后生效，产出 `docs/research/sample-mkt2-content-brief.md`）；原稿**视觉仍严格隔离**——所有任务**严禁看原稿视觉、严禁沿用原稿版式与配色**。详见 [docs/decisions/2026-12-16-owner-three-decisions-doc-alignment.md](docs/decisions/2026-12-16-owner-three-decisions-doc-alignment.md)。
 
 ---
 
@@ -30,7 +31,7 @@
 
 | 阶段 | 时间窗口 | 核心目标 | 主责角色 | 阶段交付物与出口门禁（Gate） |
 | --- | --- | --- | --- | --- |
-| **Phase 1：深度研究** | **12-15 凌晨 – 12-15 晚** | 摸清原稿信息边界；敲定全国主要城市候选池；建立逐城重量级地标与视觉基因档案；调研剪纸/分层地标、纸偶与滚动微观动效参考 | Manager 派发<br>ZCode + MCode + Antigravity | ✅ 绝大部分已完成（仅 `R1` 骨架待客户端回读校验） |
+| **Phase 1：深度研究** | **12-15 凌晨 – 12-15 晚** | 摸清原稿信息边界；敲定全国主要城市候选池；建立逐城重量级地标与视觉基因档案；调研剪纸/分层地标、纸偶与滚动微观动效参考 | Manager 派发<br>ZCode + MCode + Antigravity | ✅ 绝大部分已完成（仅 `R1` 骨架待客户端回读校验；**R1 纯文字回读已授权**，待客户端打开样本后回读生效） |
 | **Phase 2：设计涌现与定稿**<br>*(当前验收点)* | **12-15 晚** | 基于全部研究输出第一阶段完整定稿套件与可交互原型（北京/重庆/杭州 3 城 + 纸偶工坊 + S 形变速轨迹 + 三态分镜调试台） | Antigravity 产出<br>Owner 最终验收拍板 | ✅ `docs/design-spec-v1.md`<br>✅ `docs/city-design-principles.md`<br>✅ `docs/motion-spec-v1.md`<br>✅ `prototype/index.html`<br>**Gate：Owner 体验原型并拍板** |
 | **Phase 3：标杆样板 + 动效验证** | **12-16 下午 – 12-17 上午** | 选 **2 座风格跨度最大的样板城市**跑通全链路：Ardot 分层画布落地 + 移动端可滚动 60fps 微观动效原型（验证单城聚拢与双城衔接转场） | Antigravity 定标杆<br>ZCode / MCode 落地与调优 | Ardot 样板页 + 交互动效 Demo<br>**Gate：Owner 验收“跳出来”的手感** |
 | **Phase 4：批量复制全国城市（内卷放量）** | **12-17 下午 – 12-19 上午**<br>*(吃满两晚夜间空闲算力)* | 按锁定的《城市设计原则》，将样板样式批量复制到全国主要城市（质与量双碾压）；串联完整连续长卷；完成 Token/组件化/图层命名清零与布局自检 | ZCode + MCode 批量生产<br>Antigravity 抽检纠偏 | 完整连续长卷 Ardot 稿（多城矩阵 + 动效分镜板 + 原稿要点映射）+ 完整动效录屏素材 |

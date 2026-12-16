@@ -1,6 +1,7 @@
 # 报名表文本预填（设计说明模板）
 
 > 版本：v1.0 ｜ 建立时间：2026-12-14 ｜ 状态：赛道未定，UI 版与营销版并列，定稿时删掉不用的一版
+> **★ 口径注（2026-12-16）**：本项目已锁定**营销设计赛道 · MKT-2 年度旅行报告**（品牌「折行 2026」，15 城连续长卷方案，视觉方向以 [design-spec-v1.md](design-spec-v1.md) 定稿正文为准）。本文为赛道未定时代的**通用模板存稿**：其中「保留原信息架构 / 功能不增不减 / Token+组件+双模式」等表述属 UI 赛道判据，与已定稿的营销赛道重构方案冲突时**以定稿方向为准**；正式「设计说明」须按「折行 2026」定稿方案重写（可保留本文的四段结构与 600 字铁律）。详见 [decisions/2026-12-16-owner-three-decisions-doc-alignment.md](decisions/2026-12-16-owner-three-decisions-doc-alignment.md)。
 > 用途：报名表「设计说明」字段直接复制，替换 【】 占位即可提交
 > 报名表：https://doc.weixin.qq.com/forms/AJEAIQdfAAoAJsAbgY0AAgCNkcvrjSLSf （字段以实际表单为准，见 `docs/submit-checklist.md` 第 6 节待回填）
 > 硬约束：提交的是**Ardot 设计稿链接** + **简短清晰的设计说明**；整图不受理

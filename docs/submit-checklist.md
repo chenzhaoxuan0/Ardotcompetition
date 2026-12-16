@@ -3,6 +3,7 @@
 > 依据：活动页 https://activity.ardot.tencent.com/ai-flavor/ 明示的 4 步流程 + 本仓库 `README.md`/`docs/bonus.md`
 > 报名表：https://doc.weixin.qq.com/forms/AJEAIQdfAAoAJsAbgY0AAgCNkcvrjSLSf
 > ⚠️ 报名表为腾讯文档收集表（JS 渲染），**具体问题字段无法从公开页面读出**，需 owner 打开链接逐项确认后回填本文第 6 节。
+> **★ 口径注（2026-12-16）**：本文部分判据沿用官方通用（UI 向）说明，如「改造版与原稿并排可对照（评审要判断『保留了 IA』）」；本项目已锁定营销赛道并**彻底重构**——对照关系以 Ardot `Page 1`「原稿提取要点映射对照表」（R1 纯文字要点，已授权读取）承载，原稿**视觉仍严格隔离**；冲突处一律以 [design-spec-v1.md](design-spec-v1.md) 定稿正文为准。详见 [decisions/2026-12-16-owner-three-decisions-doc-alignment.md](decisions/2026-12-16-owner-three-decisions-doc-alignment.md)。
 
 ---
 

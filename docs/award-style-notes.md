@@ -2,6 +2,7 @@
 
 > 调研时间：2026-12-14 ｜ 用途：给改造方案定视觉方向、给交付前自查提供硬标准
 > 说明：本文件区分 **【事实】**（有公开来源）与 **【推断】**（我们基于事实的判断），请按标签采信。
+> **口径注（2026-12-16 owner 拍板）**：本文件仅提供评审导向与自查硬标准；**视觉方向最终以 [design-spec-v1.md](design-spec-v1.md) 定稿正文为准**（详见 [decisions/2026-12-16-owner-three-decisions-doc-alignment.md](decisions/2026-12-16-owner-three-decisions-doc-alignment.md)），与定稿冲突处一律以定稿为准。
 
 ---
 

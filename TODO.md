@@ -3,7 +3,7 @@
 - [x] ① **owner** 确定赛道与参赛样本 → **已锁定：营销设计赛道 · MKT-2 年度旅行报告**（ID `748329585824890`），完整决策与核心设计方案见 [docs/direction-decision.md](docs/direction-decision.md)
 - [x] ② **MCP 连通性** → 本地 Ardot 桌面客户端（v2.35.8）与本地 MCP（`http://127.0.0.1:50501/api/v1/mcp`）已安装并全链路验证通过（见 [docs/local-mcp-test.md](docs/local-mcp-test.md)）；后续画布批量编辑主力走本地 MCP，Orca 浏览器用于查看规则/报名表与复制样本到自己文件
 - [x] ②.5 **总体计划落盘** → 五阶段路线图与 Phase 1 深度研究任务包（R1–R4）已写入 [PLAN.md](PLAN.md)
-- [x] ③ **Phase 1 · 深度研究** → 城市地标档案（`city-landmarks.json` / `cities-landmarks.md`）、品类标杆（`genre-benchmarks.md`）、视觉动效参数（`visual-motion-references.md`）、陪伴纸偶系统（`mascot-avatar-research.md`）均已完成；仅 `R1` 原稿纯文字回读待客户端打开样本后补核
+- [x] ③ **Phase 1 · 深度研究** → 城市地标档案（`city-landmarks.json` / `cities-landmarks.md`）、品类标杆（`genre-benchmarks.md`）、视觉动效参数（`visual-motion-references.md`）、陪伴纸偶系统（`mascot-avatar-research.md`）均已完成；仅 `R1` 原稿纯文字回读待客户端打开样本后补核（**已授权**——2026-12-16 owner 拍板：纯文字要点可读取使用作 Phase 2 参考要点，回读后生效，视觉仍隔离，详见 [docs/decisions/2026-12-16-owner-three-decisions-doc-alignment.md](docs/decisions/2026-12-16-owner-three-decisions-doc-alignment.md)）
 - [x] ④ **Phase 2 · 第一阶段设计定稿与可交互原型（Antigravity 已交付，待 owner 验收拍板）**：
   - 总体设计定稿：[docs/design-spec-v1.md](docs/design-spec-v1.md)（新品牌「折行 2026」+ 15 城自洽账本 + 五幕连续长卷 + Ardot 5 页架构）
   - 城市剪纸设计原则：[docs/city-design-principles.md](docs/city-design-principles.md)
@@ -18,9 +18,13 @@
   - [x] 原型升级：幕一 **3D 手办质感旅伴工坊（v1）**（本地离线 Three.js，360° 拖拽旋转 + 软陶/亮面树脂双质感 + 2,304 组合实时同步至长卷 `L5.5` 与尾页分享卡）
   - [x] [连帽小旅伴 A · 重建首版](docs/decisions/2026-12-16-hooded-companion-a.md)：替换旧角色，工坊换装与长卷同步已接通，默认款已导出 GLB / Blender，视觉待评审。
   - [x] 连帽小旅伴 A 发型组件：软糯刘海、侧分鬓发、卷翘刘海、双丸子；独立换装与四款兜帽兼容，组合扩至 9,216 种。
+  - [x] 连帽小旅伴 A 双形态升级：工坊增加「戴帽 / 脱帽」切换，脱帽时兜帽折叠垂在颈后肩背并展示完整发型；新增戴帽 GLB v3 与脱帽 GLB v1。进度与预览见 [发型组件决策记录](docs/decisions/2026-12-16-hooded-companion-hair.md)。
   - [x] 全 15 城专属 **小玩意儿趣味微动画**（`prototype/city-toys.js`，纯 GPU 60fps 驱动，全部 15 城实装）
-  - [ ] 三城素材重构（严禁覆盖旧文件，一律新增 `_v2.png`，详单见 [docs/decisions/2026-12-16-v2-upgrade-spec.md](docs/decisions/2026-12-16-v2-upgrade-spec.md)）：上海（去远景重影+一体咬合）、深圳（打破三棍杵立、格式塔叠放）、广州（银白修长真比例小蛮腰+四层纵深）
+  - [x] 三城素材重构（2026-12-16 MCode 已交付）：新增 10 张 `_v2.png`（上海 l1/l2/l3、深圳 l4/l2/l3/l5、广州 l4/l2/l3）+ 宣纸底 QA 全过 + `cities-data.js` / `longscroll.html` / `index.html` 路径与层位 CSS 热切换，旧 PNG 保留；交付详情与回滚方法见 [docs/decisions/2026-12-16-v2-upgrade-spec.md](docs/decisions/2026-12-16-v2-upgrade-spec.md)
 - [ ] ⑤ **Phase 3 · Owner 原型拍板 & Ardot 标杆建稿（3 城样板 + 纸偶组件库 + 三态分镜板）**：在 Ardot 桌面客户端通过本地 MCP 落盘 Page 1–5 标杆框架，并补完 `R1` 原稿纯文字回读映射
 - [ ] ⑥ **夜间/空闲算力批量内卷（Manager 统筹 ZCode / MCode）**：按定型原则批量复制全国主要城市地标与连续长卷内容，并完成 Ardot 完整图层化落地
 - [ ] ⑦ **加分项冲刺**：产出 BONUS ①（`design.md` / 设计 Skill）与 BONUS ②（动效演示录屏 + 前后对比发小红书/视频号/抖音）
+  - [x] ⑦.1 社媒竞争情报第二轮刷新（2026-12-16）：公开可索引渠道（搜索引擎 / B站全量匿名检索 / Ardot 社区）仍**零参赛作品**，与 12-15 首轮持平；BONUS 02 早期发布窗口仍敞开，建议尽早发布，待 owner 补一次 App 内话题扫描后锁定主攻平台 → 见 [docs/research/social-scan-1216.md](docs/research/social-scan-1216.md)
 - [ ] ⑧ **报名表单提交**：https://doc.weixin.qq.com/forms/AJEAIQdfAAoAJsAbgY0AAgCNkcvrjSLSf （截止 **2026-12-20 23:59**，建议 20:00 前完成）
+- [x] ⑨ **15 城连续长卷独立原型 prototype/longscroll.html（2026-12-16）**：GSAP ScrollTrigger + Lenis 本地化 vendor，Mode A 15 城全量 + 「那一天」/「敦煌留白」两间奏 + 15 城邮票分享卡，Mode B/C/D 可切换；未改 index.html、未覆盖素材；详见 [docs/decisions/2026-12-16-longscroll-prototype.md](docs/decisions/2026-12-16-longscroll-prototype.md)
+- [x] ⑩ **owner 三项拍板的全项目文档对齐 pass（2026-12-16）**：① 视觉方向以 `design-spec-v1.md` 定稿正文为准；② 城市池统一 15 城口径（Top20 保留为规范页附注）；③ R1 原稿纯文字要点授权状态更新——已落盘 19 处修改（PLAN/README/TODO/design-spec/design/playbook/principles/direction/4 份研究文档/3 份提交社媒模板/AGENTS 地图），不动 prototype 代码与 JSON，不改 PLAN 阶段定义；清单见 [docs/decisions/2026-12-16-owner-three-decisions-doc-alignment.md](docs/decisions/2026-12-16-owner-three-decisions-doc-alignment.md)

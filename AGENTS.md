@@ -37,7 +37,8 @@
 
 | 优先级 | 文档路径 | 作用说明 |
 | --- | --- | --- |
-| **★ 最新决策** | [docs/decisions/2026-12-16-v2-upgrade-spec.md](docs/decisions/2026-12-16-v2-upgrade-spec.md) | **2026-12-16 Owner 最新拍板**：上海/深圳/广州三城重构指令、3D 手办工坊 v1、15 城专属小玩意儿动画、Git 存档与素材不覆盖铁律 |
+| **★ 最新决策** | [docs/decisions/2026-12-16-owner-three-decisions-doc-alignment.md](docs/decisions/2026-12-16-owner-three-decisions-doc-alignment.md) | **2026-12-16 14:3x Owner 三项拍板**：① 视觉方向以 `design-spec-v1.md` 定稿正文为准；② 城市池统一 **15 城主线**口径（Top20 仅保留为规范页附注）；③ R1 原稿**纯文字要点已授权**读取使用（回读后生效，原稿视觉仍隔离）——含全项目文档对齐修改点清单 |
+| **v2 重构决策** | [docs/decisions/2026-12-16-v2-upgrade-spec.md](docs/decisions/2026-12-16-v2-upgrade-spec.md) | **2026-12-16 Owner 拍板**：上海/深圳/广州三城重构指令、3D 手办工坊 v1、15 城专属小玩意儿动画、Git 存档与素材不覆盖铁律 |
 | 战略总纲 | [docs/direction-decision.md](docs/direction-decision.md) | 赛道锁定、核心打法与多 Agent 分工 |
 | 总体设计 | [docs/design-spec-v1.md](docs/design-spec-v1.md) | 品牌「折行 2026」、15 城自洽账本、五幕结构与 Ardot 5 页架构 |
 | 城市视觉原则 | [docs/city-design-principles.md](docs/city-design-principles.md) | 390×844 黄金线 `y=322px`、9 层渲染栈、纸色规范、格式塔叠放原则 |

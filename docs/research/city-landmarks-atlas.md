@@ -1,6 +1,7 @@
 # 城市地标档案 Atlas（R3 形式化 · Top15）
 
 > 版本：v1.0 ｜ 生成日期：2026-12-15 ｜ 执行：MCode + DeepSeek ｜ 配套机器可读文件：city-landmarks.json（schemaVersion 1）
+> **★ 口径标注（2026-12-16 owner 拍板）**：产品主线城市池以 **15 城为准**（即本 Atlas 的 Top15 档，见 [design-spec-v1.md](../design-spec-v1.md) §2.1）；Top16–Top20 与候补池仅用于规范页附注矩阵/彩蛋，不进产品主线。详见 [decisions/2026-12-16-owner-three-decisions-doc-alignment.md](../decisions/2026-12-16-owner-three-decisions-doc-alignment.md)。
 > 上游：PLAN.md §2 任务 R3（七维度 schema）；docs/research/cities-landmarks.md（R2/R3 素材：20 城视觉卡、数据源、城市池）；docs/research/visual-motion-references.md（R4：纸色/动效参数/三态分镜）
 > 范围：Top15 档 = 10 座深度主线（每城 5 个地标）+ 5 座轻量收束（每城 3 个地标），共 15 城 65 个地标。Top20 其余 5 城（天津、苏州、青岛、郑州、乌鲁木齐）与候补彩蛋池见 cities-landmarks.md，本 Atlas 不重复。
 > 边界声明：未查看 docs/assets/samples/ 下任何原稿视觉；只做研究文档，未操作 Ardot 画布、未做设计稿。文中数据钩子为示例性指标模板，非真实用户数据；文案已自查不含「赋能 / 奔赴山海 / 每一程都是热爱 / 不负韶华」等 AI 营销腔。 **R4.5 增补（2026-12-15）：每城新增 ④-B 故事钩子升级候选 3 条（依据 genre-benchmarks §4.1/§4.2 数据维度 + §5.1 叙事十法），JSON 的 storyHooks 同步更新并新增 storyHookMeta；变更记录见 §3.6。R4.5b（2026-12-15 第二轮）：JSON 新增 cities[].stats2025（15 城 2025 官方口径游客量/花费，含核验状态），见 §3.2 / §3.6.1。R4.5c（2026-12-15 第三轮）：JSON 新增可选顶层字段 extraCityStats2025（Top20 中不在 Top15 的 5 城官方口径数据），见 §3.2 / §3.6.2。R4.5d（2026-12-15 第四轮）：cities-landmarks.md 正文裸排名表述已改写落地，见 §3.6.3。**
