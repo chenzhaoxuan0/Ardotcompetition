@@ -1,0 +1,2995 @@
+{
+ "schemaVersion": "1.0.0",
+ "generatedAt": "2026-12-16",
+ "title": "折行 2026 · 年度旅行纸卷 设计 Token 变量集",
+ "purpose": "Ardot 画布合稿前置：apply_variables 直接落地 + Web 原型/矢量重绘共用同一套数值",
+ "sourcesOfTruth": {
+  "palette": "docs/research/city-landmarks.json（唯一数据源，15 城 palette/paperTexture/landmarks）",
+  "geometryAndShadows": "prototype/longscroll.html（owner 评审版：全局 CSS 变量、层位框、投影、逐城覆盖）",
+  "motion": "docs/motion-spec-v1.md（S=1.40H / STEP=0.82S / 0.12S 重叠，本 JSON 数值与其 100% 同源）",
+  "adjacency": "docs/research/city-landmarks-atlas.md §0.3（Δhue≥25° 校准结论沿用并按长卷实序复验）"
+ },
+ "namingConvention": {
+  "pattern": "zx/<scope>/<group>/<name>",
+  "scope": "global | <cityId>（city-landmarks.json id，15 个）| avatar",
+  "groups": [
+   "paper",
+   "ui",
+   "ladder",
+   "texture",
+   "flags",
+   "fs",
+   "lh",
+   "radius",
+   "space",
+   "dur",
+   "stagger",
+   "layer",
+   "ribbon",
+   "grain",
+   "motion",
+   "font"
+  ],
+  "types": "COLOR（hex 或 rgba 字符串）/ FLOAT（px、ratio、local-p、百分点）/ BOOLEAN / STRING",
+  "cityIdList": [
+   "hangzhou",
+   "beijing",
+   "chongqing",
+   "shanghai",
+   "chengdu",
+   "xian",
+   "guangzhou",
+   "nanjing",
+   "changsha",
+   "shenzhen",
+   "wuhan",
+   "kunming",
+   "xiamen",
+   "harbin",
+   "sanya"
+  ]
+ },
+ "variableSet": {
+  "name": "ZHEXING2026",
+  "modes": [
+   "Light"
+  ],
+  "darkModeVerdict": {
+   "needDark": false,
+   "conclusion": "不建 Dark 模式。作品为固定暖宣纸底的纸艺媒介，底色即品牌；评审与分享卡均固定纸底输出，Dark 无消费场景，且 15 城×4 档×2 模式双倍维护必然引入漂移。flags/dark-mode=false 仅作扩展位；若未来要深色社媒封面，另建独立变量集（如 ZHEXING2026-NIGHT），不得复用本集切 mode。"
+  }
+ },
+ "global": {
+  "colors": [
+   {
+    "token": "global/paper/base",
+    "value": "#F7F1E3",
+    "source": "city-landmarks.json palette.paperBase + 原型 --paper",
+    "role": "全卷暖宣纸底（L0）"
+   },
+   {
+    "token": "global/paper/card",
+    "value": "#FDFBF5",
+    "source": "原型 --paper-card",
+    "role": "纸片卡 / 高光纸面"
+   },
+   {
+    "token": "global/paper/backdrop",
+    "value": "#E7DFD0",
+    "source": "原型 html/body 背景",
+    "role": "舞台外底（非画布内，仅展示壳）"
+   },
+   {
+    "token": "global/ink/primary",
+    "value": "#1F1C18",
+    "source": "原型 --ink",
+    "role": "主文字"
+   },
+   {
+    "token": "global/ink/secondary",
+    "value": "#595248",
+    "source": "原型 --ink-2",
+    "role": "次文字 / 注脚"
+   },
+   {
+    "token": "global/ink/tertiary",
+    "value": "#8C8375",
+    "source": "原型 --ink-3",
+    "role": "三级弱文字（等宽小字）"
+   },
+   {
+    "token": "global/ink/line",
+    "value": "rgba(31,28,24,0.10)",
+    "source": "原型 --line",
+    "role": "分隔线 / 描框"
+   },
+   {
+    "token": "global/accent/stamp",
+    "value": "#C83E2B",
+    "source": "design-spec-v1 印泥朱 + 原型 --stamp",
+    "role": "全卷唯一跨城强调色：S 形轨迹线 / 邮戳 / 序号 / 关键标点"
+   },
+   {
+    "token": "global/accent/stamp-24",
+    "value": "rgba(200,62,43,0.24)",
+    "source": "原型 whisper 边框",
+    "role": "印泥朱 24% 透明描边"
+   },
+   {
+    "token": "global/shadow/ink",
+    "value": "#1C1916",
+    "source": "rgba(28,25,22,*) 折算",
+    "role": "统一影色（带 2–3% 暖偏炭墨，禁纯黑）"
+   }
+  ],
+  "ladderDefaults": {
+   "centers": {
+    "deep": 0.38,
+    "hero": 0.47,
+    "mid": 0.61,
+    "far": 0.8
+   },
+   "stepDeltaLNorm": "8–15 个百分点",
+   "rule": "far 层色相向冷灰漂移 8°、降饱和 20%；mid 降饱和 8%；deep 同色相。逐城实测见 cities[].ladder"
+  },
+  "typography": [
+   {
+    "token": "fs/caption-mono",
+    "px": 10,
+    "family": "mono",
+    "weight": 500,
+    "lineHeight": null,
+    "letterSpacing": "0.08em",
+    "scope": "global",
+    "role": "品牌条 / 页脚小字"
+   },
+   {
+    "token": "fs/chapter-tag",
+    "px": 10.5,
+    "family": "mono",
+    "weight": 400,
+    "lineHeight": null,
+    "letterSpacing": "0.08em",
+    "scope": "city",
+    "role": "城市章节眉标"
+   },
+   {
+    "token": "fs/meta-mono",
+    "px": 11,
+    "family": "mono",
+    "weight": 400,
+    "lineHeight": null,
+    "letterSpacing": null,
+    "scope": "city",
+    "role": "档案坐标条 / 停留天数小签"
+   },
+   {
+    "token": "fs/body",
+    "px": 12.5,
+    "family": "sans",
+    "weight": 400,
+    "lineHeight": 1.53,
+    "letterSpacing": null,
+    "scope": "city",
+    "role": "「那一天」两条具体记录"
+   },
+   {
+    "token": "fs/note",
+    "px": 12,
+    "family": "sans",
+    "weight": 400,
+    "lineHeight": 1.42,
+    "letterSpacing": null,
+    "scope": "city",
+    "role": "主数字换算注脚"
+   },
+   {
+    "token": "fs/lead",
+    "px": 13.5,
+    "family": "sans",
+    "weight": 400,
+    "lineHeight": 1.7,
+    "letterSpacing": null,
+    "scope": "intro",
+    "role": "序章导语"
+   },
+   {
+    "token": "fs/whisper",
+    "px": 13,
+    "family": "serif",
+    "weight": 600,
+    "lineHeight": 1.45,
+    "letterSpacing": null,
+    "scope": "city",
+    "role": "跨城轨迹独白胶囊"
+   },
+   {
+    "token": "fs/persona",
+    "px": 14,
+    "family": "sans",
+    "weight": 500,
+    "lineHeight": 1.45,
+    "letterSpacing": null,
+    "scope": "city",
+    "role": "一句话城市切面"
+   },
+   {
+    "token": "fs/unit",
+    "px": 17,
+    "family": "mono",
+    "weight": 700,
+    "lineHeight": null,
+    "letterSpacing": "0.08em",
+    "scope": "global",
+    "role": "单位 / 年份角标"
+   },
+   {
+    "token": "fs/metric",
+    "px": 25,
+    "family": "mono",
+    "weight": 700,
+    "lineHeight": 1.1,
+    "letterSpacing": "-0.01em",
+    "scope": "city",
+    "role": "1 个主数字"
+   },
+   {
+    "token": "fs/hook",
+    "px": 29,
+    "family": "serif",
+    "weight": 700,
+    "lineHeight": 1.42,
+    "letterSpacing": "-0.01em",
+    "scope": "intro",
+    "role": "开篇主张句"
+   },
+   {
+    "token": "fs/city-name",
+    "px": 34,
+    "family": "serif",
+    "weight": 700,
+    "lineHeight": 1.1,
+    "letterSpacing": "-0.02em",
+    "scope": "city",
+    "role": "城市中文大名"
+   },
+   {
+    "token": "fs/hero-number",
+    "px": 58,
+    "family": "mono",
+    "weight": 700,
+    "lineHeight": 1,
+    "letterSpacing": "-0.03em",
+    "scope": "intro",
+    "role": "序章总里程大数字"
+   },
+   {
+    "token": "fs/brand-cn",
+    "px": 60,
+    "family": "serif",
+    "weight": 700,
+    "lineHeight": 1,
+    "letterSpacing": "0.03em",
+    "scope": "intro",
+    "role": "「折行」品牌字"
+   },
+   {
+    "token": "fs/im-stat",
+    "px": 62,
+    "family": "mono",
+    "weight": 700,
+    "lineHeight": 1,
+    "letterSpacing": "-0.04em",
+    "scope": "intermezzo",
+    "role": "间奏之最大数字"
+   },
+   {
+    "token": "fs/im-glyph",
+    "px": 96,
+    "family": "serif",
+    "weight": 700,
+    "lineHeight": 1.12,
+    "letterSpacing": "0.06em",
+    "scope": "intermezzo",
+    "role": "间奏巨字「憾」"
+   }
+  ],
+  "lineHeights": [
+   {
+    "token": "lh/tight",
+    "value": 1.1
+   },
+   {
+    "token": "lh/heading",
+    "value": 1.2
+   },
+   {
+    "token": "lh/whisper",
+    "value": 1.45
+   },
+   {
+    "token": "lh/body",
+    "value": 1.53
+   },
+   {
+    "token": "lh/relaxed",
+    "value": 1.65
+   },
+   {
+    "token": "lh/loose",
+    "value": 1.7
+   }
+  ],
+  "spacing": [
+   {
+    "token": "space/page-margin",
+    "value": 24,
+    "unit": "px",
+    "note": "左右页边距（版心 342px）"
+   },
+   {
+    "token": "space/l7-top",
+    "value": 566,
+    "unit": "px",
+    "note": "L7 信息区顶边（严禁上越）"
+   },
+   {
+    "token": "space/l7-width",
+    "value": 342,
+    "unit": "px",
+    "note": "L7 版心宽"
+   },
+   {
+    "token": "space/gold-y",
+    "value": 322,
+    "unit": "px",
+    "note": "38.2% 黄金分割线（L4 视觉重心）"
+   },
+   {
+    "token": "space/meta-top",
+    "value": 66,
+    "unit": "px",
+    "note": "城市档案坐标条顶边"
+   },
+   {
+    "token": "space/whisper-top",
+    "value": 498,
+    "unit": "px",
+    "note": "跨城独白胶囊顶边"
+   },
+   {
+    "token": "space/l5-top",
+    "value": 422,
+    "unit": "px",
+    "note": "前景基底标准顶边"
+   },
+   {
+    "token": "space/overlap-l23-l4",
+    "value": 0.15,
+    "unit": "ratio",
+    "note": "中景与主锚点水平咬合重叠比（允许 0.10–0.20W）"
+   },
+   {
+    "token": "space/embed-l5-l4",
+    "value": 0.14,
+    "unit": "ratio",
+    "note": "前景压住主锚点下缘比（允许 0.10–0.18）"
+   }
+  ],
+  "radii": [
+   {
+    "token": "radius/xs",
+    "value": 4,
+    "note": "停留小签"
+   },
+   {
+    "token": "radius/sm",
+    "value": 6,
+    "note": "纸片卡 / 印章 / 矢量组件圆角"
+   },
+   {
+    "token": "radius/md",
+    "value": 10,
+    "note": "虚线相框"
+   },
+   {
+    "token": "radius/frame",
+    "value": 30,
+    "note": "桌面端手机外框（仅展示壳）"
+   },
+   {
+    "token": "radius/pill",
+    "value": 99,
+    "note": "独白胶囊"
+   }
+  ],
+  "durations": [
+   {
+    "token": "dur/enter",
+    "localP": 0.34,
+    "pRange": [
+     0.0,
+     0.34
+    ],
+    "secondsAt600": 0.67,
+    "easing": "cubic-bezier(0.16, 1, 0.30, 1)"
+   },
+   {
+    "token": "dur/stay",
+    "localP": 0.3,
+    "pRange": [
+     0.34,
+     0.64
+    ],
+    "secondsAt600": 0.59,
+    "easing": "linear-drift k×28px"
+   },
+   {
+    "token": "dur/exit",
+    "localP": 0.28,
+    "pRange": [
+     0.66,
+     0.94
+    ],
+    "secondsAt600": 0.55,
+    "easing": "cubic-bezier(0.55, 0, 1, 1)"
+   },
+   {
+    "token": "dur/overlap",
+    "localP": 0.12,
+    "pRange": [
+     0.82,
+     0.94
+    ],
+    "secondsAt600": 0.24,
+    "easing": "双城无缝重叠窗口"
+   }
+  ],
+  "staggerDefaults": {
+   "l1": 0.0,
+   "l2": 0.03,
+   "l3": 0.055,
+   "l4": 0.08,
+   "l5": 0.1,
+   "l6": 0.18,
+   "l7": 0.2,
+   "l7LineStep": 0.03,
+   "l7LineDur": 0.11
+  },
+  "scrollMath": {
+   "viewport": [
+    390,
+    844
+   ],
+   "S": 1182,
+   "STEP": 969,
+   "overlap": 142,
+   "refScrollSpeed": "600 px/s（60fps × 10px/帧），换算秒数见 durations[].secondsAt600"
+  },
+  "flags": [
+   {
+    "token": "flags/grain-enabled",
+    "value": true,
+    "note": "L0 细纤维噪点 multiply 5%"
+   },
+   {
+    "token": "flags/reduced-motion",
+    "value": false,
+    "note": "prefers-reduced-motion 时切换全展开静态落位态"
+   },
+   {
+    "token": "flags/dark-mode",
+    "value": false,
+    "note": "固定宣纸底，无 dark 变体（结论见 darkModeVerdict）"
+   }
+  ],
+  "strings": [
+   {
+    "token": "font/serif",
+    "value": "Source Han Serif SC",
+    "note": "标题 / 城市大名（备选 Noto Serif SC / Songti SC）"
+   },
+   {
+    "token": "font/sans",
+    "value": "MiSans",
+    "note": "正文（备选 HarmonyOS Sans SC / Source Han Sans SC / PingFang SC）"
+   },
+   {
+    "token": "font/mono",
+    "value": "DIN Alternate",
+    "note": "数据 / 坐标等宽（备选 Geist Mono / Fira Code / Consolas）"
+   },
+   {
+    "token": "texture/global",
+    "value": "warm-xuan-fiber",
+    "note": "全卷共享细纤维纸纹标识（L0 顶层一张，单城素材严禁内嵌噪点）"
+   }
+  ],
+  "floatsMisc": [
+   {
+    "token": "grain/strength",
+    "value": 0.05,
+    "note": "纸纹不透明度（multiply），允许 0.03–0.06"
+   },
+   {
+    "token": "layer/l1-opacity",
+    "value": 0.94,
+    "note": "远层整体透明度（空气透视）"
+   },
+   {
+    "token": "ribbon/base-opacity",
+    "value": 0.16,
+    "note": "S 线已走过残段"
+   },
+   {
+    "token": "ribbon/live-opacity",
+    "value": 0.62,
+    "note": "S 线当前活跃段"
+   },
+   {
+    "token": "layer/l5-fade-72",
+    "value": 72,
+    "note": "前景底边渐隐 mask 起点（% 高度）"
+   }
+  ],
+  "paperEdgeSpec": {
+   "highlight": "左上受光 1px 内高光 = 主色提亮 28%、不透明度 70%",
+   "darkEdge": "右下 1px 极细暗边 = 主色压暗 18%（禁 2px 纯黑描边）",
+   "implementation": "矢量层用几何偏移 1px 布尔裁切条表达，不用图层内发光滤镜"
+  }
+ },
+ "shadowPresets": [
+  {
+   "id": "PaperShadow/Far",
+   "dx": 0,
+   "dy": 2,
+   "blur": 5,
+   "color": "#1C1916",
+   "alpha": 0.08,
+   "layer": "l1"
+  },
+  {
+   "id": "PaperShadow/Mid",
+   "dx": 0,
+   "dy": 5,
+   "blur": 10,
+   "color": "#1C1916",
+   "alpha": 0.16,
+   "layer": "l2/l3"
+  },
+  {
+   "id": "PaperShadow/Hero",
+   "dx": 0,
+   "dy": 10,
+   "blur": 18,
+   "color": "#1C1916",
+   "alpha": 0.22,
+   "layer": "l4"
+  },
+  {
+   "id": "PaperShadow/HeroContact",
+   "dx": 0,
+   "dy": 2,
+   "blur": 3,
+   "color": "#1C1916",
+   "alpha": 0.18,
+   "layer": "l4 可选第二层（Ardot 叠加；Web 单层等效）"
+  },
+  {
+   "id": "PaperShadow/Foreground",
+   "dx": 0,
+   "dy": 7,
+   "blur": 14,
+   "color": "#1C1916",
+   "alpha": 0.18,
+   "layer": "l5"
+  },
+  {
+   "id": "PaperShadow/Flying",
+   "dx": 0,
+   "dy": 4,
+   "blur": 7,
+   "color": "#1C1916",
+   "alpha": 0.16,
+   "layer": "l6"
+  },
+  {
+   "id": "PaperShadow/CableCar",
+   "dx": 0,
+   "dy": 5,
+   "blur": 8,
+   "color": "#1C1916",
+   "alpha": 0.26,
+   "layer": "l6 长江索道轿厢专用"
+  },
+  {
+   "id": "PaperShadow/UI-Float-Soft",
+   "dx": 0,
+   "dy": 6,
+   "blur": 18,
+   "color": "#1C1916",
+   "alpha": 0.08,
+   "layer": "whisper 跨城独白胶囊"
+  },
+  {
+   "id": "PaperShadow/UI-Float-Card",
+   "dx": 0,
+   "dy": 8,
+   "blur": 18,
+   "color": "#1C1916",
+   "alpha": 0.14,
+   "layer": "序章纸片卡"
+  }
+ ],
+ "layerProfile": {
+  "viewport": [
+   390,
+   844
+  ],
+  "goldLineY": 322,
+  "defaults": {
+   "l0": {
+    "ardotName": "global/paper-base-and-grain",
+    "z": 0,
+    "box": [
+     0,
+     0,
+     390,
+     844
+    ]
+   },
+   "l05": {
+    "ardotName": "global/journey-curve-ribbon",
+    "z": 5,
+    "box": [
+     0,
+     0,
+     390,
+     844
+    ]
+   },
+   "l1": {
+    "ardotName": "city/{id}/l1-far-backdrop",
+    "z": 10,
+    "box": [
+     0,
+     118,
+     390,
+     220
+    ]
+   },
+   "l2": {
+    "ardotName": "city/{id}/l2-mid-left",
+    "z": 20,
+    "box": [
+     6,
+     214,
+     158,
+     228
+    ]
+   },
+   "l3": {
+    "ardotName": "city/{id}/l3-mid-right",
+    "z": 21,
+    "box": [
+     226,
+     210,
+     158,
+     232
+    ]
+   },
+   "l4": {
+    "ardotName": "city/{id}/l4-hero-anchor",
+    "z": 30,
+    "box": [
+     54,
+     150,
+     282,
+     326
+    ],
+    "variants": {
+     "hero-tall": [
+      45,
+      118,
+      300,
+      356
+     ],
+     "hero-solo": [
+      48,
+      136,
+      294,
+      336
+     ]
+    }
+   },
+   "l5": {
+    "ardotName": "city/{id}/l5-foreground-base",
+    "z": 40,
+    "box": [
+     0,
+     422,
+     390,
+     140
+    ],
+    "variants": {
+     "base": [
+      0,
+      410,
+      390,
+      154
+     ],
+     "splitL": [
+      0,
+      410,
+      390,
+      154
+     ],
+     "splitR": [
+      0,
+      410,
+      390,
+      154
+     ]
+    },
+    "variantZ": {
+     "base": 39,
+     "splitL": 40,
+     "splitR": 41
+    }
+   },
+   "l55": {
+    "ardotName": "avatar/paper-traveler",
+    "z": 42,
+    "box": null,
+    "note": "宽 78–86px，高 104–114px，立于 L5 上沿安全位"
+   },
+   "l6": {
+    "ardotName": "city/{id}/l6-flying-motif",
+    "z": 45,
+    "box": [
+     0,
+     120,
+     390,
+     220
+    ]
+   },
+   "l7": {
+    "ardotName": "city/{id}/l7-story-copy",
+    "z": 55,
+    "box": [
+     24,
+     566,
+     342,
+     206
+    ]
+   }
+  },
+  "cityOverrides": {
+   "beijing": {
+    "l2": [
+     2,
+     230,
+     156,
+     214
+    ],
+    "l3": [
+     204,
+     274,
+     184,
+     170
+    ],
+    "l4": [
+     50,
+     152,
+     290,
+     320
+    ],
+    "l6": [
+     205,
+     112,
+     156,
+     96
+    ]
+   },
+   "chongqing": {
+    "l2": [
+     -6,
+     224,
+     172,
+     230
+    ],
+    "l3": [
+     224,
+     198,
+     164,
+     254
+    ],
+    "l4": [
+     68,
+     148,
+     256,
+     330
+    ],
+    "l6": [
+     0,
+     108,
+     390,
+     180
+    ]
+   },
+   "hangzhou": {
+    "l2": [
+     4,
+     210,
+     162,
+     232
+    ],
+    "l3": [
+     224,
+     196,
+     162,
+     248
+    ],
+    "l4": [
+     44,
+     178,
+     302,
+     288
+    ],
+    "l6": [
+     28,
+     126,
+     320,
+     110
+    ]
+   },
+   "wuhan": {
+    "l6": [
+     20,
+     112,
+     350,
+     150
+    ]
+   },
+   "kunming": {
+    "l6": [
+     16,
+     108,
+     358,
+     152
+    ]
+   },
+   "shanghai": {
+    "l2": [
+     -10,
+     300,
+     256,
+     150
+    ],
+    "l3": [
+     222,
+     178,
+     175,
+     282
+    ]
+   },
+   "shenzhen": {
+    "l2": [
+     -24,
+     296,
+     262,
+     166
+    ],
+    "l2Z": 33,
+    "l3": [
+     238,
+     250,
+     176,
+     224
+    ]
+   },
+   "guangzhou": {
+    "l2": [
+     -16,
+     300,
+     240,
+     160
+    ],
+    "l3": [
+     184,
+     240,
+     206,
+     182
+    ],
+    "l3Z": 34,
+    "l4": [
+     45,
+     104,
+     300,
+     372
+    ]
+   },
+   "nanjing": {
+    "l3": [
+     242,
+     228,
+     152,
+     232
+    ]
+   },
+   "xiamen": {
+    "l5VariantsTop": 376,
+    "l5VariantsHeight": 192
+   }
+  },
+  "lightCityRule": "tier=light 的 5 城（wuhan/kunming/xiamen/harbin/sanya）无 l2/l3，l4 用 hero-solo 档位",
+  "v2AssetRule": "shanghai(l1/l2/l3)、guangzhou(l2/l3/l4)、shenzhen(l2/l3/l4/l5) 已切 _v2 素材，层位覆盖随 v2 重标定（见 cityOverrides）"
+ },
+ "applyVariablesPayload": {
+  "zx/global/paper/base": "#F7F1E3",
+  "zx/global/paper/card": "#FDFBF5",
+  "zx/global/paper/backdrop": "#E7DFD0",
+  "zx/global/ink/primary": "#1F1C18",
+  "zx/global/ink/secondary": "#595248",
+  "zx/global/ink/tertiary": "#8C8375",
+  "zx/global/ink/line": "rgba(31,28,24,0.10)",
+  "zx/global/accent/stamp": "#C83E2B",
+  "zx/global/accent/stamp-24": "rgba(200,62,43,0.24)",
+  "zx/global/shadow/ink": "#1C1916",
+  "zx/global/grain/strength": 0.05,
+  "zx/global/layer/l1-opacity": 0.94,
+  "zx/global/ribbon/base-opacity": 0.16,
+  "zx/global/ribbon/live-opacity": 0.62,
+  "zx/global/layer/l5-fade-72": 72,
+  "zx/global/space/page-margin": 24,
+  "zx/global/space/l7-top": 566,
+  "zx/global/space/l7-width": 342,
+  "zx/global/space/gold-y": 322,
+  "zx/global/space/meta-top": 66,
+  "zx/global/space/whisper-top": 498,
+  "zx/global/space/l5-top": 422,
+  "zx/global/space/overlap-l23-l4": 0.15,
+  "zx/global/space/embed-l5-l4": 0.14,
+  "zx/global/radius/xs": 4,
+  "zx/global/radius/sm": 6,
+  "zx/global/radius/md": 10,
+  "zx/global/radius/frame": 30,
+  "zx/global/radius/pill": 99,
+  "zx/global/flags/grain-enabled": true,
+  "zx/global/flags/reduced-motion": false,
+  "zx/global/flags/dark-mode": false,
+  "zx/global/font/serif": "Source Han Serif SC",
+  "zx/global/font/sans": "MiSans",
+  "zx/global/font/mono": "DIN Alternate",
+  "zx/global/texture/global": "warm-xuan-fiber",
+  "zx/global/fs/caption-mono": 10,
+  "zx/global/fs/chapter-tag": 10.5,
+  "zx/global/fs/meta-mono": 11,
+  "zx/global/fs/body": 12.5,
+  "zx/global/fs/note": 12,
+  "zx/global/fs/lead": 13.5,
+  "zx/global/fs/whisper": 13,
+  "zx/global/fs/persona": 14,
+  "zx/global/fs/unit": 17,
+  "zx/global/fs/metric": 25,
+  "zx/global/fs/hook": 29,
+  "zx/global/fs/city-name": 34,
+  "zx/global/fs/hero-number": 58,
+  "zx/global/fs/brand-cn": 60,
+  "zx/global/fs/im-stat": 62,
+  "zx/global/fs/im-glyph": 96,
+  "zx/global/dur/enter": 0.34,
+  "zx/global/dur/stay": 0.3,
+  "zx/global/dur/exit": 0.28,
+  "zx/global/dur/overlap": 0.12,
+  "zx/global/stagger/l1": 0.0,
+  "zx/global/stagger/l2": 0.03,
+  "zx/global/stagger/l3": 0.055,
+  "zx/global/stagger/l4": 0.08,
+  "zx/global/stagger/l5": 0.1,
+  "zx/global/stagger/l6": 0.18,
+  "zx/global/stagger/l7": 0.2,
+  "zx/global/stagger/l7LineStep": 0.03,
+  "zx/global/stagger/l7LineDur": 0.11,
+  "zx/global/ladder/deep-l": 0.38,
+  "zx/global/ladder/hero-l": 0.47,
+  "zx/global/ladder/mid-l": 0.61,
+  "zx/global/ladder/far-l": 0.8,
+  "zx/global/motion/S": 1182,
+  "zx/global/motion/STEP": 969,
+  "zx/hangzhou/paper/deep": "#2e645c",
+  "zx/hangzhou/paper/hero": "#3F8B7F",
+  "zx/hangzhou/paper/mid": "#61b2a5",
+  "zx/hangzhou/paper/far": "#afd4d3",
+  "zx/hangzhou/paper/accent": "#C98B5A",
+  "zx/hangzhou/ui/accent": "#3F8B7F",
+  "zx/hangzhou/ui/ink": "#2E7469",
+  "zx/hangzhou/ladder/shiftL": -7,
+  "zx/hangzhou/flags/fg-split": true,
+  "zx/hangzhou/flags/l6-enabled": true,
+  "zx/hangzhou/texture/id": "bao-xuan",
+  "zx/beijing/paper/deep": "#7b2920",
+  "zx/beijing/paper/hero": "#A8382B",
+  "zx/beijing/paper/mid": "#ca584b",
+  "zx/beijing/paper/far": "#dfa5a6",
+  "zx/beijing/paper/accent": "#D9A441",
+  "zx/beijing/ui/accent": "#A8382B",
+  "zx/beijing/ui/ink": "#A8382B",
+  "zx/beijing/ladder/shiftL": -6,
+  "zx/beijing/flags/fg-split": false,
+  "zx/beijing/flags/l6-enabled": true,
+  "zx/beijing/texture/id": "sajin-hong-xuan",
+  "zx/chongqing/paper/deep": "#af6720",
+  "zx/chongqing/paper/hero": "#D9832E",
+  "zx/chongqing/paper/mid": "#dea46b",
+  "zx/chongqing/paper/far": "#eccfbe",
+  "zx/chongqing/paper/accent": "#C8322B",
+  "zx/chongqing/ui/accent": "#D9832E",
+  "zx/chongqing/ui/ink": "#B9661B",
+  "zx/chongqing/ladder/shiftL": 5,
+  "zx/chongqing/flags/fg-split": false,
+  "zx/chongqing/flags/l6-enabled": true,
+  "zx/chongqing/texture/id": "yeguang-hupi",
+  "zx/shanghai/paper/deep": "#19344d",
+  "zx/shanghai/paper/hero": "#234A6E",
+  "zx/shanghai/paper/mid": "#528cc2",
+  "zx/shanghai/paper/far": "#a8bcdb",
+  "zx/shanghai/paper/accent": "#D0486B",
+  "zx/shanghai/ui/accent": "#234A6E",
+  "zx/shanghai/ui/ink": "#234A6E",
+  "zx/shanghai/ladder/shiftL": -19,
+  "zx/shanghai/flags/fg-split": false,
+  "zx/shanghai/flags/l6-enabled": false,
+  "zx/shanghai/texture/id": "lengzhu-guang-zhi",
+  "zx/chengdu/paper/deep": "#992d24",
+  "zx/chengdu/paper/hero": "#C63A2F",
+  "zx/chengdu/paper/mid": "#d46c63",
+  "zx/chengdu/paper/far": "#e5b3b6",
+  "zx/chengdu/paper/accent": "#4F7A4A",
+  "zx/chengdu/ui/accent": "#C63A2F",
+  "zx/chengdu/ui/ink": "#C63A2F",
+  "zx/chengdu/ladder/shiftL": 1,
+  "zx/chengdu/flags/fg-split": false,
+  "zx/chengdu/flags/l6-enabled": false,
+  "zx/chengdu/texture/id": "zhu-xianwei-mian",
+  "zx/xian/paper/deep": "#303e49",
+  "zx/xian/paper/hero": "#465B6B",
+  "zx/xian/paper/mid": "#738da0",
+  "zx/xian/paper/far": "#b8c0cc",
+  "zx/xian/paper/accent": "#D4A23C",
+  "zx/xian/ui/accent": "#465B6B",
+  "zx/xian/ui/ink": "#465B6B",
+  "zx/xian/ladder/shiftL": -12,
+  "zx/xian/flags/fg-split": false,
+  "zx/xian/flags/l6-enabled": false,
+  "zx/xian/texture/id": "qingzhuan-yatu",
+  "zx/guangzhou/paper/deep": "#992e24",
+  "zx/guangzhou/paper/hero": "#C63C2F",
+  "zx/guangzhou/paper/mid": "#d46d63",
+  "zx/guangzhou/paper/far": "#e5b3b5",
+  "zx/guangzhou/paper/accent": "#E5C98F",
+  "zx/guangzhou/ui/accent": "#C63C2F",
+  "zx/guangzhou/ui/ink": "#B53A2E",
+  "zx/guangzhou/ladder/shiftL": 1,
+  "zx/guangzhou/flags/fg-split": false,
+  "zx/guangzhou/flags/l6-enabled": false,
+  "zx/guangzhou/texture/id": "mumian-rong",
+  "zx/nanjing/paper/deep": "#395c3c",
+  "zx/nanjing/paper/hero": "#4F7F52",
+  "zx/nanjing/paper/mid": "#71a374",
+  "zx/nanjing/paper/far": "#b6cdbb",
+  "zx/nanjing/paper/accent": "#2F5D8A",
+  "zx/nanjing/ui/accent": "#4F7F52",
+  "zx/nanjing/ui/ink": "#4F7F52",
+  "zx/nanjing/ladder/shiftL": -7,
+  "zx/nanjing/flags/fg-split": false,
+  "zx/nanjing/flags/l6-enabled": false,
+  "zx/nanjing/texture/id": "wutong-yamai",
+  "zx/changsha/paper/deep": "#8b2b23",
+  "zx/changsha/paper/hero": "#B8392E",
+  "zx/changsha/paper/mid": "#cf6359",
+  "zx/changsha/paper/far": "#e1a9ac",
+  "zx/changsha/paper/accent": "#E07B39",
+  "zx/changsha/ui/accent": "#B8392E",
+  "zx/changsha/ui/ink": "#B8392E",
+  "zx/changsha/ladder/shiftL": -2,
+  "zx/changsha/flags/fg-split": false,
+  "zx/changsha/flags/l6-enabled": false,
+  "zx/changsha/texture/id": "nuancheng-liusuan",
+  "zx/shenzhen/paper/deep": "#195572",
+  "zx/shenzhen/paper/hero": "#2378A0",
+  "zx/shenzhen/paper/mid": "#45a3cf",
+  "zx/shenzhen/paper/far": "#a2c5e1",
+  "zx/shenzhen/paper/accent": "#C8423A",
+  "zx/shenzhen/ui/accent": "#2378A0",
+  "zx/shenzhen/ui/ink": "#2378A0",
+  "zx/shenzhen/ladder/shiftL": -9,
+  "zx/shenzhen/flags/fg-split": false,
+  "zx/shenzhen/flags/l6-enabled": false,
+  "zx/shenzhen/texture/id": "xisha-yin-zhumo",
+  "zx/wuhan/paper/deep": "#b0314b",
+  "zx/wuhan/paper/hero": "#E39AA9",
+  "zx/wuhan/paper/mid": "#e7b1bc",
+  "zx/wuhan/paper/far": "#eed3dc",
+  "zx/wuhan/paper/accent": "#D4A23C",
+  "zx/wuhan/ui/accent": "#D47B8E",
+  "zx/wuhan/ui/ink": "#B0566C",
+  "zx/wuhan/ladder/shiftL": 28,
+  "zx/wuhan/flags/fg-split": false,
+  "zx/wuhan/flags/l6-enabled": true,
+  "zx/wuhan/texture/id": "yinghua-xianwei",
+  "zx/kunming/paper/deep": "#545e5a",
+  "zx/kunming/paper/hero": "#6F7B76",
+  "zx/kunming/paper/mid": "#919b97",
+  "zx/kunming/paper/far": "#c4c9c8",
+  "zx/kunming/paper/accent": "#D9556B",
+  "zx/kunming/ui/accent": "#6F7B76",
+  "zx/kunming/ui/ink": "#4B5F59",
+  "zx/kunming/ladder/shiftL": -1,
+  "zx/kunming/flags/fg-split": false,
+  "zx/kunming/flags/l6-enabled": true,
+  "zx/kunming/texture/id": "cumabu-mian",
+  "zx/xiamen/paper/deep": "#8b402e",
+  "zx/xiamen/paper/hero": "#B5533C",
+  "zx/xiamen/paper/mid": "#c87d6b",
+  "zx/xiamen/paper/far": "#dfb7b5",
+  "zx/xiamen/paper/accent": "#2F86A6",
+  "zx/xiamen/ui/accent": "#B5533C",
+  "zx/xiamen/ui/ink": "#A04631",
+  "zx/xiamen/ladder/shiftL": 0,
+  "zx/xiamen/flags/fg-split": true,
+  "zx/xiamen/flags/l6-enabled": false,
+  "zx/xiamen/texture/id": "haiyan-shadian",
+  "zx/harbin/paper/deep": "#3382ad",
+  "zx/harbin/paper/hero": "#6BAED3",
+  "zx/harbin/paper/mid": "#a1c9df",
+  "zx/harbin/paper/far": "#d3e1ee",
+  "zx/harbin/paper/accent": "#3E7A5E",
+  "zx/harbin/ui/accent": "#6BAED3",
+  "zx/harbin/ui/ink": "#2E6F99",
+  "zx/harbin/ladder/shiftL": 15,
+  "zx/harbin/flags/fg-split": false,
+  "zx/harbin/flags/l6-enabled": false,
+  "zx/harbin/texture/id": "binghua-xuehua",
+  "zx/sanya/paper/deep": "#1d614f",
+  "zx/sanya/paper/hero": "#2A8C72",
+  "zx/sanya/paper/mid": "#50c4a5",
+  "zx/sanya/paper/far": "#a7dcd5",
+  "zx/sanya/paper/accent": "#F29B4B",
+  "zx/sanya/ui/accent": "#2A8C72",
+  "zx/sanya/ui/ink": "#1E7A62",
+  "zx/sanya/ladder/shiftL": -11,
+  "zx/sanya/flags/fg-split": true,
+  "zx/sanya/flags/l6-enabled": false,
+  "zx/sanya/texture/id": "yebang-sha",
+  "zx/hangzhou/texture/label": "薄宣纸 / 水彩棉纸：柔云纹、边缘微透、遇水深 1 阶",
+  "zx/beijing/texture/label": "洒金红宣纸：细罗纹 + 极淡金箔屑，正片叠底 4%–6%",
+  "zx/chongqing/texture/label": "夜光琥珀薄牛皮纸：半透暖光、细纤维、层叠处透出下层暖光",
+  "zx/shanghai/texture/label": "冷灰珠光压纹纸：竖向细条纹压凸，光下有微微金属反射",
+  "zx/chengdu/texture/label": "竹纤维棉纸：粗纤维可见、微黄、边缘有小毛边",
+  "zx/xian/texture/label": "青砖纹压凸纸：陶土颗粒压纹、哑光、边缘有轻微陶土色差",
+  "zx/guangzhou/texture/label": "木棉绒面卡纸：细荔枝纹、微暖，摸得到的绒面",
+  "zx/nanjing/texture/label": "法国刚古纸质感：梧桐叶脉压纹、微粗面、哑光",
+  "zx/changsha/texture/label": "暖橙硫酸纸：半透明、光下透出下层橙、有轻微油墨光泽",
+  "zx/shenzhen/texture/label": "细砂银卡 / 玻璃珠光膜：冷灰底、细砂点、局部竖向金属反光条",
+  "zx/wuhan/texture/label": "花瓣纤维纸：樱粉与米白斑驳、纤维细碎、柔面",
+  "zx/kunming/texture/label": "粗麻布纹棉纸：灰绿底、麻点粗粝、草木染不均感",
+  "zx/xiamen/texture/label": "海盐砂点牛皮纸：暖棕红底、细盐粒白点、海水微皱",
+  "zx/harbin/texture/label": "冰花雪花点白卡：冷白底、细雪花点压纹、局部半透硫酸纸模拟冰晶",
+  "zx/sanya/texture/label": "椰棕纤维纸 / 细沙纹：暖绿底、细沙粒、边缘微粗糙"
+ },
+ "variableCounts": {
+  "COLOR": 115,
+  "FLOAT": 69,
+  "BOOLEAN": 33,
+  "STRING": 34,
+  "total": 251
+ },
+ "cities": [
+  {
+   "scrollSlot": 1,
+   "id": "hangzhou",
+   "dataSourceOrder": 6,
+   "tier": "deep",
+   "nameZh": "杭州",
+   "iata": "HGH",
+   "heroClass": "default",
+   "paletteSource": {
+    "primary": "#3F8B7F",
+    "primaryName": "西湖青",
+    "accent": "#C98B5A",
+    "accentName": "雷峰塔褐"
+   },
+   "ladder": {
+    "hsl": {
+     "h": 170.5,
+     "s": 38,
+     "l": 40
+    },
+    "shiftL": -7,
+    "deep": "#2e645c",
+    "hero": "#3F8B7F",
+    "mid": "#61b2a5",
+    "far": "#afd4d3",
+    "stepDeltaL": {
+     "deepToHero": 11,
+     "heroToMid": 14,
+     "midToFar": 22
+    }
+   },
+   "texture": {
+    "id": "bao-xuan",
+    "label": "薄宣纸 / 水彩棉纸：柔云纹、边缘微透、遇水深 1 阶"
+   },
+   "ui": {
+    "accent": "#3F8B7F",
+    "ink": "#2E7469",
+    "note": "原型已评审实值；ui.accent 供章节眉标圆点与数字强调"
+   },
+   "flags": {
+    "fgSplit": true,
+    "l6Enabled": true
+   },
+   "motion": {
+    "l2Delay": 0.04,
+    "l3Delay": 0.06,
+    "l2Rot": -2.5,
+    "l3Rot": 2.5,
+    "l4Rot": -1,
+    "arcX": 0.1,
+    "overshoot": 1.008,
+    "fgSplit": true,
+    "flyDir": "ltr"
+   },
+   "assets": {
+    "l1": {
+     "file": "assets/cities/hangzhou/l1_far.png",
+     "exists": true
+    },
+    "l2": {
+     "file": "assets/cities/hangzhou/l2_mid_left.png",
+     "exists": true
+    },
+    "l3": {
+     "file": "assets/cities/hangzhou/l3_mid_right.png",
+     "exists": true
+    },
+    "l4": {
+     "file": "assets/cities/hangzhou/l4_hero.png",
+     "exists": true
+    },
+    "l5": {
+     "file": "assets/cities/hangzhou/l5_fg.png",
+     "exists": true
+    },
+    "l5Left": {
+     "file": "assets/cities/hangzhou/l5_fg_left.png",
+     "exists": true
+    },
+    "l5Right": {
+     "file": "assets/cities/hangzhou/l5_fg_right.png",
+     "exists": true
+    },
+    "l6": {
+     "file": "assets/cities/hangzhou/l6_fly.png",
+     "exists": true
+    }
+   },
+   "layerOverrides": {
+    "l2": [
+     4,
+     210,
+     162,
+     232
+    ],
+    "l3": [
+     224,
+     196,
+     162,
+     248
+    ],
+    "l4": [
+     44,
+     178,
+     302,
+     288
+    ],
+    "l6": [
+     28,
+     126,
+     320,
+     110
+    ]
+   },
+   "landmarkTiers": {
+    "西湖·断桥": "hero",
+    "雷峰塔": "midground",
+    "灵隐寺·飞来峰": "midground",
+    "三潭印月": "foreground",
+    "钱江新城「日月同辉」": "foreground"
+   },
+   "motionProfile": {
+    "personality": "湖面横向延展、柔",
+    "rhythmScale": 1,
+    "delayOrder": "中景晚 0.02（0.03/0.055 基础上微调）；锚点 0.08；水波 0.10",
+    "rotation": "中景 ±2.5°→0°；锚点 −1°→0°",
+    "path": "水波从左右水平对推；锚点直上；江南柔弧",
+    "foregroundFlying": "水波/柳枝从左右两侧滑入；可选 2–3 片柳叶飞行"
+   }
+  },
+  {
+   "scrollSlot": 2,
+   "id": "beijing",
+   "dataSourceOrder": 1,
+   "tier": "deep",
+   "nameZh": "北京",
+   "iata": "PEK",
+   "heroClass": "default",
+   "paletteSource": {
+    "primary": "#A8382B",
+    "primaryName": "宫墙红",
+    "accent": "#D9A441",
+    "accentName": "琉璃黄"
+   },
+   "ladder": {
+    "hsl": {
+     "h": 6.2,
+     "s": 59,
+     "l": 41
+    },
+    "shiftL": -6,
+    "deep": "#7b2920",
+    "hero": "#A8382B",
+    "mid": "#ca584b",
+    "far": "#dfa5a6",
+    "stepDeltaL": {
+     "deepToHero": 11,
+     "heroToMid": 13,
+     "midToFar": 22
+    }
+   },
+   "texture": {
+    "id": "sajin-hong-xuan",
+    "label": "洒金红宣纸：细罗纹 + 极淡金箔屑，正片叠底 4%–6%"
+   },
+   "ui": {
+    "accent": "#A8382B",
+    "ink": "#A8382B",
+    "note": "原型已评审实值；ui.accent 供章节眉标圆点与数字强调"
+   },
+   "flags": {
+    "fgSplit": false,
+    "l6Enabled": true
+   },
+   "motion": {
+    "l2Delay": 0.045,
+    "l3Delay": 0.045,
+    "l2Rot": 0,
+    "l3Rot": 0,
+    "l4Rot": 0,
+    "arcX": 0.04,
+    "overshoot": 1.008,
+    "fgSplit": false,
+    "flyDir": "rtl"
+   },
+   "assets": {
+    "l1": {
+     "file": "assets/cities/beijing/l1_far.png",
+     "exists": true
+    },
+    "l2": {
+     "file": "assets/cities/beijing/l2_mid_left.png",
+     "exists": true
+    },
+    "l3": {
+     "file": "assets/cities/beijing/l3_mid_right.png",
+     "exists": true
+    },
+    "l4": {
+     "file": "assets/cities/beijing/l4_hero.png",
+     "exists": true
+    },
+    "l5": {
+     "file": "assets/cities/beijing/l5_fg.png",
+     "exists": true
+    },
+    "l6": {
+     "file": "assets/cities/beijing/l6_fly.png",
+     "exists": true
+    }
+   },
+   "layerOverrides": {
+    "l2": [
+     2,
+     230,
+     156,
+     214
+    ],
+    "l3": [
+     204,
+     274,
+     184,
+     170
+    ],
+    "l4": [
+     50,
+     152,
+     290,
+     320
+    ],
+    "l6": [
+     205,
+     112,
+     156,
+     96
+    ]
+   },
+   "landmarkTiers": {
+    "天坛祈年殿": "hero",
+    "故宫角楼": "midground",
+    "天安门城楼": "midground",
+    "八达岭长城": "foreground",
+    "鸟巢（国家体育场）": "foreground"
+   },
+   "motionProfile": {
+    "personality": "中轴对称、仪式感",
+    "rhythmScale": 1.05,
+    "delayOrder": "L2 与 L3 同一延迟 0.045；L4 0.08；L5 0.10",
+    "rotation": "中景 ±4°，锚点 −1.5°→0°，终态严格对称",
+    "path": "全部直线，左右镜像对称",
+    "foregroundFlying": "城墙/红墙横带直上；无飞行元素（可 1 只白鸽剪影从右上掠过）"
+   }
+  },
+  {
+   "scrollSlot": 3,
+   "id": "chongqing",
+   "dataSourceOrder": 4,
+   "tier": "deep",
+   "nameZh": "重庆",
+   "iata": "CKG",
+   "heroClass": "default",
+   "paletteSource": {
+    "primary": "#D9832E",
+    "primaryName": "山城琥珀",
+    "accent": "#C8322B",
+    "accentName": "辣椒红"
+   },
+   "ladder": {
+    "hsl": {
+     "h": 29.8,
+     "s": 69,
+     "l": 52
+    },
+    "shiftL": 5,
+    "deep": "#af6720",
+    "hero": "#D9832E",
+    "mid": "#dea46b",
+    "far": "#eccfbe",
+    "stepDeltaL": {
+     "deepToHero": 11,
+     "heroToMid": 13,
+     "midToFar": 19
+    }
+   },
+   "texture": {
+    "id": "yeguang-hupi",
+    "label": "夜光琥珀薄牛皮纸：半透暖光、细纤维、层叠处透出下层暖光"
+   },
+   "ui": {
+    "accent": "#D9832E",
+    "ink": "#B9661B",
+    "note": "原型已评审实值；ui.accent 供章节眉标圆点与数字强调"
+   },
+   "flags": {
+    "fgSplit": false,
+    "l6Enabled": true
+   },
+   "motion": {
+    "l2Delay": 0.025,
+    "l3Delay": 0.055,
+    "l2Rot": -5,
+    "l3Rot": 5,
+    "l4Rot": -2,
+    "arcX": 0.14,
+    "overshoot": 1.015,
+    "fgSplit": false,
+    "flyDir": "ltr"
+   },
+   "assets": {
+    "l1": {
+     "file": "assets/cities/chongqing/l1_far.png",
+     "exists": true
+    },
+    "l2": {
+     "file": "assets/cities/chongqing/l2_mid_left.png",
+     "exists": true
+    },
+    "l3": {
+     "file": "assets/cities/chongqing/l3_mid_right.png",
+     "exists": true
+    },
+    "l4": {
+     "file": "assets/cities/chongqing/l4_hero.png",
+     "exists": true
+    },
+    "l5": {
+     "file": "assets/cities/chongqing/l5_fg.png",
+     "exists": true
+    },
+    "l6": {
+     "file": "assets/cities/chongqing/l6_fly.png",
+     "exists": true
+    }
+   },
+   "layerOverrides": {
+    "l2": [
+     -6,
+     224,
+     172,
+     230
+    ],
+    "l3": [
+     224,
+     198,
+     164,
+     254
+    ],
+    "l4": [
+     68,
+     148,
+     256,
+     330
+    ],
+    "l6": [
+     0,
+     108,
+     390,
+     180
+    ]
+   },
+   "landmarkTiers": {
+    "洪崖洞": "hero",
+    "朝天门来福士": "midground",
+    "解放碑": "midground",
+    "长江索道": "foreground",
+    "李子坝轻轨穿楼": "foreground"
+   },
+   "motionProfile": {
+    "personality": "立体错层、魔幻",
+    "rhythmScale": 1,
+    "delayOrder": "锚点提前到 0.06；前景分两小节拍 0.09 / 0.115；索道飞行 0.18",
+    "rotation": "锚点 −2°→0°；中景 ±5°（全稿上限）",
+    "path": "锚点直上带 +3%W 斜切；中景外弧 14%W",
+    "foregroundFlying": "两江水色从左右向中间合拢；长江索道轿厢从左下弧线飞到右上（标志性飞行元素）"
+   }
+  },
+  {
+   "scrollSlot": 4,
+   "id": "shanghai",
+   "dataSourceOrder": 2,
+   "tier": "deep",
+   "nameZh": "上海",
+   "iata": "SHA",
+   "heroClass": "hero-tall",
+   "paletteSource": {
+    "primary": "#234A6E",
+    "primaryName": "夜浦江蓝",
+    "accent": "#D0486B",
+    "accentName": "明珠玫红"
+   },
+   "ladder": {
+    "hsl": {
+     "h": 208.8,
+     "s": 52,
+     "l": 28
+    },
+    "shiftL": -19,
+    "deep": "#19344d",
+    "hero": "#234A6E",
+    "mid": "#528cc2",
+    "far": "#a8bcdb",
+    "stepDeltaL": {
+     "deepToHero": 8,
+     "heroToMid": 26,
+     "midToFar": 22
+    }
+   },
+   "texture": {
+    "id": "lengzhu-guang-zhi",
+    "label": "冷灰珠光压纹纸：竖向细条纹压凸，光下有微微金属反射"
+   },
+   "ui": {
+    "accent": "#234A6E",
+    "ink": "#234A6E",
+    "note": "原型已评审实值；ui.accent 供章节眉标圆点与数字强调"
+   },
+   "flags": {
+    "fgSplit": false,
+    "l6Enabled": false
+   },
+   "motion": {
+    "l2Delay": 0.035,
+    "l3Delay": 0.055,
+    "l2Rot": -3,
+    "l3Rot": 3,
+    "l4Rot": 0,
+    "arcX": 0.08,
+    "overshoot": 1.01,
+    "fgSplit": false,
+    "flyDir": "ltr"
+   },
+   "assets": {
+    "l1": {
+     "file": "assets/cities/shanghai/l1_far_v2.png",
+     "exists": true
+    },
+    "l2": {
+     "file": "assets/cities/shanghai/l2_mid_left_v2.png",
+     "exists": true
+    },
+    "l3": {
+     "file": "assets/cities/shanghai/l3_mid_right_v2.png",
+     "exists": true
+    },
+    "l4": {
+     "file": "assets/cities/shanghai/l4_hero.png",
+     "exists": true
+    },
+    "l5": {
+     "file": "assets/cities/shanghai/l5_fg.png",
+     "exists": true
+    }
+   },
+   "layerOverrides": {
+    "l2": [
+     -10,
+     300,
+     256,
+     150
+    ],
+    "l3": [
+     222,
+     178,
+     175,
+     282
+    ]
+   },
+   "landmarkTiers": {
+    "东方明珠": "hero",
+    "陆家嘴「三件套」": "midground",
+    "外滩万国建筑博览群": "midground",
+    "豫园·九曲桥湖心亭": "foreground",
+    "武康大楼": "foreground"
+   },
+   "motionProfile": {
+    "personality": "竖向攀升、摩登利落",
+    "rhythmScale": 0.9,
+    "delayOrder": "L1 天际线先行；锚点 0.07 与三件套几乎同步；外滩 0.055",
+    "rotation": "锚点 0°；三件套 ±3°→0°",
+    "path": "三件套与锚点平行直上（电梯感）；外滩立面水平左入",
+    "foregroundFlying": "豫园九曲桥折线做引导线；武康大楼侧景；无飞行元素"
+   }
+  },
+  {
+   "scrollSlot": 5,
+   "id": "chengdu",
+   "dataSourceOrder": 3,
+   "tier": "deep",
+   "nameZh": "成都",
+   "iata": "CTU",
+   "heroClass": "default",
+   "paletteSource": {
+    "primary": "#C63A2F",
+    "primaryName": "火锅红",
+    "accent": "#4F7A4A",
+    "accentName": "竹叶绿"
+   },
+   "ladder": {
+    "hsl": {
+     "h": 4.4,
+     "s": 62,
+     "l": 48
+    },
+    "shiftL": 1,
+    "deep": "#992d24",
+    "hero": "#C63A2F",
+    "mid": "#d46c63",
+    "far": "#e5b3b6",
+    "stepDeltaL": {
+     "deepToHero": 11,
+     "heroToMid": 13,
+     "midToFar": 19
+    }
+   },
+   "texture": {
+    "id": "zhu-xianwei-mian",
+    "label": "竹纤维棉纸：粗纤维可见、微黄、边缘有小毛边"
+   },
+   "ui": {
+    "accent": "#C63A2F",
+    "ink": "#C63A2F",
+    "note": "原型已评审实值；ui.accent 供章节眉标圆点与数字强调"
+   },
+   "flags": {
+    "fgSplit": false,
+    "l6Enabled": false
+   },
+   "motion": {
+    "l2Delay": 0.03,
+    "l3Delay": 0.06,
+    "l2Rot": -3,
+    "l3Rot": 3,
+    "l4Rot": -1,
+    "arcX": 0.14,
+    "overshoot": 1.014,
+    "fgSplit": false,
+    "flyDir": "ltr"
+   },
+   "assets": {
+    "l1": {
+     "file": "assets/cities/chengdu/l1_far.png",
+     "exists": true
+    },
+    "l2": {
+     "file": "assets/cities/chengdu/l2_mid_left.png",
+     "exists": true
+    },
+    "l3": {
+     "file": "assets/cities/chengdu/l3_mid_right.png",
+     "exists": true
+    },
+    "l4": {
+     "file": "assets/cities/chengdu/l4_hero.png",
+     "exists": true
+    },
+    "l5": {
+     "file": "assets/cities/chengdu/l5_fg.png",
+     "exists": true
+    }
+   },
+   "layerOverrides": {},
+   "landmarkTiers": {
+    "大熊猫（大熊猫繁育研究基地）": "hero",
+    "宽窄巷子": "midground",
+    "安顺廊桥": "midground",
+    "武侯祠·红墙竹影": "foreground",
+    "IFS「爬墙熊猫」": "foreground"
+   },
+   "motionProfile": {
+    "personality": "慢、软、巴适",
+    "rhythmScale": 1.15,
+    "delayOrder": "L2 与 L5 红墙同延迟 0.03；L3 0.055；L4 0.08；整体慢 15%",
+    "rotation": "中景 ±3°→0°；锚点 −1.5°→0°，过冲 1.015（最软）",
+    "path": "中景外弧最大 14%W；锚点直上",
+    "foregroundFlying": "红墙竹影从左侧横滑；可选 1–2 片竹叶慢飞"
+   }
+  },
+  {
+   "scrollSlot": 6,
+   "id": "xian",
+   "dataSourceOrder": 5,
+   "tier": "deep",
+   "nameZh": "西安",
+   "iata": "XIY",
+   "heroClass": "default",
+   "paletteSource": {
+    "primary": "#465B6B",
+    "primaryName": "青砖黛",
+    "accent": "#D4A23C",
+    "accentName": "琉璃金"
+   },
+   "ladder": {
+    "hsl": {
+     "h": 205.9,
+     "s": 21,
+     "l": 35
+    },
+    "shiftL": -12,
+    "deep": "#303e49",
+    "hero": "#465B6B",
+    "mid": "#738da0",
+    "far": "#b8c0cc",
+    "stepDeltaL": {
+     "deepToHero": 11,
+     "heroToMid": 19,
+     "midToFar": 22
+    }
+   },
+   "texture": {
+    "id": "qingzhuan-yatu",
+    "label": "青砖纹压凸纸：陶土颗粒压纹、哑光、边缘有轻微陶土色差"
+   },
+   "ui": {
+    "accent": "#465B6B",
+    "ink": "#465B6B",
+    "note": "原型已评审实值；ui.accent 供章节眉标圆点与数字强调"
+   },
+   "flags": {
+    "fgSplit": false,
+    "l6Enabled": false
+   },
+   "motion": {
+    "l2Delay": 0.05,
+    "l3Delay": 0.05,
+    "l2Rot": 0,
+    "l3Rot": 0,
+    "l4Rot": 0,
+    "arcX": 0.04,
+    "overshoot": 1.008,
+    "fgSplit": false,
+    "flyDir": "ltr"
+   },
+   "assets": {
+    "l1": {
+     "file": "assets/cities/xian/l1_far.png",
+     "exists": true
+    },
+    "l2": {
+     "file": "assets/cities/xian/l2_mid_left.png",
+     "exists": true
+    },
+    "l3": {
+     "file": "assets/cities/xian/l3_mid_right.png",
+     "exists": true
+    },
+    "l4": {
+     "file": "assets/cities/xian/l4_hero.png",
+     "exists": true
+    },
+    "l5": {
+     "file": "assets/cities/xian/l5_fg.png",
+     "exists": true
+    }
+   },
+   "layerOverrides": {},
+   "landmarkTiers": {
+    "大雁塔": "hero",
+    "西安钟楼": "midground",
+    "大唐不夜城": "midground",
+    "西安明城墙（永宁门）": "foreground",
+    "兵马俑（一号坑军阵）": "foreground"
+   },
+   "motionProfile": {
+    "personality": "城墙底座先落、古都稳重",
+    "rhythmScale": 1,
+    "delayOrder": "L5 城墙提前到 0.04；L4 0.10；中景对称 0.045",
+    "rotation": "全部 0°（对称到底）",
+    "path": "全部直线",
+    "foregroundFlying": "城墙横带直上；陶俑方阵做远层底纹；无飞行"
+   }
+  },
+  {
+   "scrollSlot": 7,
+   "id": "guangzhou",
+   "dataSourceOrder": 7,
+   "tier": "deep",
+   "nameZh": "广州",
+   "iata": "CAN",
+   "heroClass": "hero-tall",
+   "paletteSource": {
+    "primary": "#C63C2F",
+    "primaryName": "木棉红",
+    "accent": "#E5C98F",
+    "accentName": "骑楼米黄"
+   },
+   "ladder": {
+    "hsl": {
+     "h": 5.2,
+     "s": 62,
+     "l": 48
+    },
+    "shiftL": 1,
+    "deep": "#992e24",
+    "hero": "#C63C2F",
+    "mid": "#d46d63",
+    "far": "#e5b3b5",
+    "stepDeltaL": {
+     "deepToHero": 11,
+     "heroToMid": 13,
+     "midToFar": 19
+    }
+   },
+   "texture": {
+    "id": "mumian-rong",
+    "label": "木棉绒面卡纸：细荔枝纹、微暖，摸得到的绒面"
+   },
+   "ui": {
+    "accent": "#C63C2F",
+    "ink": "#B53A2E",
+    "note": "原型已评审实值；ui.accent 供章节眉标圆点与数字强调"
+   },
+   "flags": {
+    "fgSplit": false,
+    "l6Enabled": false
+   },
+   "motion": {
+    "l2Delay": 0.03,
+    "l3Delay": 0.05,
+    "l2Rot": -2.5,
+    "l3Rot": 2.5,
+    "l4Rot": 0,
+    "arcX": 0.11,
+    "overshoot": 1.015,
+    "fgSplit": false,
+    "flyDir": "ltr"
+   },
+   "assets": {
+    "l1": {
+     "file": "assets/cities/guangzhou/l1_far.png",
+     "exists": true
+    },
+    "l2": {
+     "file": "assets/cities/guangzhou/l2_mid_left_v2.png",
+     "exists": true
+    },
+    "l3": {
+     "file": "assets/cities/guangzhou/l3_mid_right_v2.png",
+     "exists": true
+    },
+    "l4": {
+     "file": "assets/cities/guangzhou/l4_hero_v2.png",
+     "exists": true
+    },
+    "l5": {
+     "file": "assets/cities/guangzhou/l5_fg.png",
+     "exists": true
+    }
+   },
+   "layerOverrides": {
+    "l2": [
+     -16,
+     300,
+     240,
+     160
+    ],
+    "l3": [
+     184,
+     240,
+     206,
+     182
+    ],
+    "l3Z": 34,
+    "l4": [
+     45,
+     104,
+     300,
+     372
+    ]
+   },
+   "landmarkTiers": {
+    "广州塔「小蛮腰」": "hero",
+    "五羊石像": "midground",
+    "镇海楼": "midground",
+    "陈家祠": "foreground",
+    "沙面岛": "foreground"
+   },
+   "motionProfile": {
+    "personality": "塔身向上生长、明快",
+    "rhythmScale": 0.95,
+    "delayOrder": "锚点提前到 0.06；中景 0.03 / 0.055；前景 0.10",
+    "rotation": "全部 0°；锚点过冲 1.015",
+    "path": "锚点直上（mask 自下而上生长）；中景外弧 11%W",
+    "foregroundFlying": "珠江水带从底直上；无飞行；五羊石像作前景"
+   }
+  },
+  {
+   "scrollSlot": 8,
+   "id": "nanjing",
+   "dataSourceOrder": 8,
+   "tier": "deep",
+   "nameZh": "南京",
+   "iata": "NKG",
+   "heroClass": "default",
+   "paletteSource": {
+    "primary": "#4F7F52",
+    "primaryName": "梧桐绿",
+    "accent": "#2F5D8A",
+    "accentName": "琉璃蓝"
+   },
+   "ladder": {
+    "hsl": {
+     "h": 123.8,
+     "s": 23,
+     "l": 40
+    },
+    "shiftL": -7,
+    "deep": "#395c3c",
+    "hero": "#4F7F52",
+    "mid": "#71a374",
+    "far": "#b6cdbb",
+    "stepDeltaL": {
+     "deepToHero": 11,
+     "heroToMid": 14,
+     "midToFar": 22
+    }
+   },
+   "texture": {
+    "id": "wutong-yamai",
+    "label": "法国刚古纸质感：梧桐叶脉压纹、微粗面、哑光"
+   },
+   "ui": {
+    "accent": "#4F7F52",
+    "ink": "#4F7F52",
+    "note": "原型已评审实值；ui.accent 供章节眉标圆点与数字强调"
+   },
+   "flags": {
+    "fgSplit": false,
+    "l6Enabled": false
+   },
+   "motion": {
+    "l2Delay": 0.045,
+    "l3Delay": 0.045,
+    "l2Rot": -2,
+    "l3Rot": 2,
+    "l4Rot": 0,
+    "arcX": 0.06,
+    "overshoot": 1.008,
+    "fgSplit": false,
+    "flyDir": "rtl"
+   },
+   "assets": {
+    "l1": {
+     "file": "assets/cities/nanjing/l1_far.png",
+     "exists": true
+    },
+    "l2": {
+     "file": "assets/cities/nanjing/l2_mid_left.png",
+     "exists": true
+    },
+    "l3": {
+     "file": "assets/cities/nanjing/l3_mid_right.png",
+     "exists": true
+    },
+    "l4": {
+     "file": "assets/cities/nanjing/l4_hero.png",
+     "exists": true
+    },
+    "l5": {
+     "file": "assets/cities/nanjing/l5_fg.png",
+     "exists": true
+    }
+   },
+   "layerOverrides": {
+    "l3": [
+     242,
+     228,
+     152,
+     232
+    ]
+   },
+   "landmarkTiers": {
+    "中山陵": "hero",
+    "鸡鸣寺·药师佛塔": "midground",
+    "南京长江大桥": "midground",
+    "夫子庙·秦淮河": "foreground",
+    "南京明城墙·中华门": "foreground"
+   },
+   "motionProfile": {
+    "personality": "台阶层层递进、庄重",
+    "rhythmScale": 1,
+    "delayOrder": "中景对称 0.05；锚点 0.08（3 段小停顿）；前景 0.10",
+    "rotation": "全部 0°；过冲 1.008",
+    "path": "全部直线、对称；锚点台阶式分段",
+    "foregroundFlying": "画舫从左滑入；樱花花瓣从两侧上方缓慢飘入（低密度 4–6 片）"
+   }
+  },
+  {
+   "scrollSlot": 9,
+   "id": "changsha",
+   "dataSourceOrder": 9,
+   "tier": "deep",
+   "nameZh": "长沙",
+   "iata": "CSX",
+   "heroClass": "default",
+   "paletteSource": {
+    "primary": "#B8392E",
+    "primaryName": "岳麓枫红",
+    "accent": "#E07B39",
+    "accentName": "湘江橙"
+   },
+   "ladder": {
+    "hsl": {
+     "h": 4.8,
+     "s": 60,
+     "l": 45
+    },
+    "shiftL": -2,
+    "deep": "#8b2b23",
+    "hero": "#B8392E",
+    "mid": "#cf6359",
+    "far": "#e1a9ac",
+    "stepDeltaL": {
+     "deepToHero": 11,
+     "heroToMid": 13,
+     "midToFar": 19
+    }
+   },
+   "texture": {
+    "id": "nuancheng-liusuan",
+    "label": "暖橙硫酸纸：半透明、光下透出下层橙、有轻微油墨光泽"
+   },
+   "ui": {
+    "accent": "#B8392E",
+    "ink": "#B8392E",
+    "note": "原型已评审实值；ui.accent 供章节眉标圆点与数字强调"
+   },
+   "flags": {
+    "fgSplit": false,
+    "l6Enabled": false
+   },
+   "motion": {
+    "l2Delay": 0.025,
+    "l3Delay": 0.05,
+    "l2Rot": -4,
+    "l3Rot": 4,
+    "l4Rot": -1.5,
+    "arcX": 0.13,
+    "overshoot": 1.016,
+    "fgSplit": false,
+    "flyDir": "ltr"
+   },
+   "assets": {
+    "l1": {
+     "file": "assets/cities/changsha/l1_far.png",
+     "exists": true
+    },
+    "l2": {
+     "file": "assets/cities/changsha/l2_mid_left.png",
+     "exists": true
+    },
+    "l3": {
+     "file": "assets/cities/changsha/l3_mid_right.png",
+     "exists": true
+    },
+    "l4": {
+     "file": "assets/cities/changsha/l4_hero.png",
+     "exists": true
+    },
+    "l5": {
+     "file": "assets/cities/changsha/l5_fg.png",
+     "exists": true
+    }
+   },
+   "layerOverrides": {},
+   "landmarkTiers": {
+    "橘子洲·青年毛泽东艺术雕塑": "hero",
+    "爱晚亭": "midground",
+    "天心阁": "midground",
+    "杜甫江阁": "foreground",
+    "梅溪湖国际文化艺术中心": "foreground"
+   },
+   "motionProfile": {
+    "personality": "夜感、活泼",
+    "rhythmScale": 0.9,
+    "delayOrder": "锚点 0.055；中景 0.03/0.055；前景 0.10；文字行距 0.026",
+    "rotation": "中景 ±4.5°→0°；锚点过冲 1.020",
+    "path": "中景外弧 13%W；锚点直上",
+    "foregroundFlying": "湘江水面从底；江面灯火粒子（可选 3–5 点）"
+   }
+  },
+  {
+   "scrollSlot": 10,
+   "id": "shenzhen",
+   "dataSourceOrder": 10,
+   "tier": "deep",
+   "nameZh": "深圳",
+   "iata": "SZX",
+   "heroClass": "hero-tall",
+   "paletteSource": {
+    "primary": "#2378A0",
+    "primaryName": "海天蓝",
+    "accent": "#C8423A",
+    "accentName": "木棉红"
+   },
+   "ladder": {
+    "hsl": {
+     "h": 199.2,
+     "s": 64,
+     "l": 38
+    },
+    "shiftL": -9,
+    "deep": "#195572",
+    "hero": "#2378A0",
+    "mid": "#45a3cf",
+    "far": "#a2c5e1",
+    "stepDeltaL": {
+     "deepToHero": 11,
+     "heroToMid": 16,
+     "midToFar": 22
+    }
+   },
+   "texture": {
+    "id": "xisha-yin-zhumo",
+    "label": "细砂银卡 / 玻璃珠光膜：冷灰底、细砂点、局部竖向金属反光条"
+   },
+   "ui": {
+    "accent": "#2378A0",
+    "ink": "#2378A0",
+    "note": "原型已评审实值；ui.accent 供章节眉标圆点与数字强调"
+   },
+   "flags": {
+    "fgSplit": false,
+    "l6Enabled": false
+   },
+   "motion": {
+    "l2Delay": 0.02,
+    "l3Delay": 0.04,
+    "l2Rot": 0,
+    "l3Rot": 0,
+    "l4Rot": 0,
+    "arcX": 0.05,
+    "overshoot": 1.006,
+    "fgSplit": false,
+    "flyDir": "ltr"
+   },
+   "assets": {
+    "l1": {
+     "file": "assets/cities/shenzhen/l1_far.png",
+     "exists": true
+    },
+    "l2": {
+     "file": "assets/cities/shenzhen/l2_mid_left_v2.png",
+     "exists": true
+    },
+    "l3": {
+     "file": "assets/cities/shenzhen/l3_mid_right_v2.png",
+     "exists": true
+    },
+    "l4": {
+     "file": "assets/cities/shenzhen/l4_hero_v2.png",
+     "exists": true
+    },
+    "l5": {
+     "file": "assets/cities/shenzhen/l5_fg_v2.png",
+     "exists": true
+    }
+   },
+   "layerOverrides": {
+    "l2": [
+     -24,
+     296,
+     262,
+     166
+    ],
+    "l2Z": 33,
+    "l3": [
+     238,
+     250,
+     176,
+     224
+    ]
+   },
+   "landmarkTiers": {
+    "平安金融中心": "hero",
+    "中国华润大厦「春笋」": "midground",
+    "地王大厦（信兴广场）": "midground",
+    "深圳湾体育中心「春茧」": "foreground",
+    "世界之窗·埃菲尔铁塔（微缩）": "foreground"
+   },
+   "motionProfile": {
+    "personality": "天际线快节奏、利落",
+    "rhythmScale": 0.85,
+    "delayOrder": "L1 与锚点几乎同步 0.04；中景 0.02 / 0.04；前景 0.10",
+    "rotation": "全部 0°；过冲 1.006",
+    "path": "直线，全垂直",
+    "foregroundFlying": "海面/春茧白弧从底；无飞行；地王/春笋由下往上依次点亮（stagger 0.02）"
+   }
+  },
+  {
+   "scrollSlot": 11,
+   "id": "wuhan",
+   "dataSourceOrder": 11,
+   "tier": "light",
+   "nameZh": "武汉",
+   "iata": "WUH",
+   "heroClass": "hero-solo",
+   "paletteSource": {
+    "primary": "#E39AA9",
+    "primaryName": "樱花粉",
+    "accent": "#D4A23C",
+    "accentName": "黄鹤楼金"
+   },
+   "ladder": {
+    "hsl": {
+     "h": 347.7,
+     "s": 57,
+     "l": 75
+    },
+    "shiftL": 28,
+    "deep": "#b0314b",
+    "hero": "#E39AA9",
+    "mid": "#e7b1bc",
+    "far": "#eed3dc",
+    "stepDeltaL": {
+     "deepToHero": 31,
+     "heroToMid": 5,
+     "midToFar": 8
+    }
+   },
+   "texture": {
+    "id": "yinghua-xianwei",
+    "label": "花瓣纤维纸：樱粉与米白斑驳、纤维细碎、柔面"
+   },
+   "ui": {
+    "accent": "#D47B8E",
+    "ink": "#B0566C",
+    "note": "原型已评审实值；ui.accent 供章节眉标圆点与数字强调"
+   },
+   "flags": {
+    "fgSplit": false,
+    "l6Enabled": true
+   },
+   "motion": {
+    "l2Delay": 0.04,
+    "l3Delay": 0.06,
+    "l2Rot": 0,
+    "l3Rot": 0,
+    "l4Rot": -1,
+    "arcX": 0.1,
+    "overshoot": 1.01,
+    "fgSplit": false,
+    "flyDir": "rtl"
+   },
+   "assets": {
+    "l1": {
+     "file": "assets/cities/wuhan/l1_far.png",
+     "exists": true
+    },
+    "l4": {
+     "file": "assets/cities/wuhan/l4_hero.png",
+     "exists": true
+    },
+    "l5": {
+     "file": "assets/cities/wuhan/l5_fg.png",
+     "exists": true
+    },
+    "l6": {
+     "file": "assets/cities/wuhan/l6_fly.png",
+     "exists": true
+    }
+   },
+   "layerOverrides": {
+    "l6": [
+     20,
+     112,
+     350,
+     150
+    ]
+   },
+   "landmarkTiers": {
+    "黄鹤楼": "hero",
+    "武汉大学樱花（老斋舍·老图书馆）": "midground",
+    "武汉长江大桥": "foreground"
+   },
+   "motionProfile": {
+    "personality": "江桥横贯、书卷气",
+    "rhythmScale": 1,
+    "delayOrder": "锚点 0.08；中景 0.03；大桥 0.10（横向）",
+    "rotation": "中景 ±3°→0°；锚点 −1°→0°",
+    "path": "大桥水平横移（dx −0.6W，dy 0）；其余直上/外弧 12%W",
+    "foregroundFlying": "樱花花瓣从左右两侧飞入（6–8 片，比南京更飘）"
+   }
+  },
+  {
+   "scrollSlot": 12,
+   "id": "kunming",
+   "dataSourceOrder": 12,
+   "tier": "light",
+   "nameZh": "昆明",
+   "iata": "KMG",
+   "heroClass": "hero-solo",
+   "paletteSource": {
+    "primary": "#6F7B76",
+    "primaryName": "石林青灰",
+    "accent": "#D9556B",
+    "accentName": "春城花红"
+   },
+   "ladder": {
+    "hsl": {
+     "h": 155.0,
+     "s": 5,
+     "l": 46
+    },
+    "shiftL": -1,
+    "deep": "#545e5a",
+    "hero": "#6F7B76",
+    "mid": "#919b97",
+    "far": "#c4c9c8",
+    "stepDeltaL": {
+     "deepToHero": 11,
+     "heroToMid": 13,
+     "midToFar": 19
+    }
+   },
+   "texture": {
+    "id": "cumabu-mian",
+    "label": "粗麻布纹棉纸：灰绿底、麻点粗粝、草木染不均感"
+   },
+   "ui": {
+    "accent": "#6F7B76",
+    "ink": "#4B5F59",
+    "note": "原型已评审实值；ui.accent 供章节眉标圆点与数字强调"
+   },
+   "flags": {
+    "fgSplit": false,
+    "l6Enabled": true
+   },
+   "motion": {
+    "l2Delay": 0.04,
+    "l3Delay": 0.06,
+    "l2Rot": 0,
+    "l3Rot": 0,
+    "l4Rot": 0,
+    "arcX": 0.1,
+    "overshoot": 1.01,
+    "fgSplit": false,
+    "flyDir": "ltr"
+   },
+   "assets": {
+    "l1": {
+     "file": "assets/cities/kunming/l1_far.png",
+     "exists": true
+    },
+    "l4": {
+     "file": "assets/cities/kunming/l4_hero.png",
+     "exists": true
+    },
+    "l5": {
+     "file": "assets/cities/kunming/l5_fg.png",
+     "exists": true
+    },
+    "l6": {
+     "file": "assets/cities/kunming/l6_fly.png",
+     "exists": true
+    }
+   },
+   "layerOverrides": {
+    "l6": [
+     16,
+     108,
+     358,
+     152
+    ]
+   },
+   "landmarkTiers": {
+    "石林": "hero",
+    "滇池·红嘴鸥": "midground",
+    "金马碧鸡坊": "foreground"
+   },
+   "motionProfile": {
+    "personality": "鸥群绕飞、轻盈",
+    "rhythmScale": 1.05,
+    "delayOrder": "锚点 0.08；中景鸥群 0.10；牌坊 0.10",
+    "rotation": "中景 ±3°→0°；锚点 0°",
+    "path": "石林直上；鸥群走弧线交叉飞行",
+    "foregroundFlying": "红嘴鸥群从左右两侧飞入（标志性飞行元素）"
+   }
+  },
+  {
+   "scrollSlot": 13,
+   "id": "xiamen",
+   "dataSourceOrder": 13,
+   "tier": "light",
+   "nameZh": "厦门",
+   "iata": "XMN",
+   "heroClass": "hero-solo",
+   "paletteSource": {
+    "primary": "#B5533C",
+    "primaryName": "闽南砖红",
+    "accent": "#2F86A6",
+    "accentName": "海蓝"
+   },
+   "ladder": {
+    "hsl": {
+     "h": 11.4,
+     "s": 50,
+     "l": 47
+    },
+    "shiftL": 0,
+    "deep": "#8b402e",
+    "hero": "#B5533C",
+    "mid": "#c87d6b",
+    "far": "#dfb7b5",
+    "stepDeltaL": {
+     "deepToHero": 11,
+     "heroToMid": 13,
+     "midToFar": 19
+    }
+   },
+   "texture": {
+    "id": "haiyan-shadian",
+    "label": "海盐砂点牛皮纸：暖棕红底、细盐粒白点、海水微皱"
+   },
+   "ui": {
+    "accent": "#B5533C",
+    "ink": "#A04631",
+    "note": "原型已评审实值；ui.accent 供章节眉标圆点与数字强调"
+   },
+   "flags": {
+    "fgSplit": true,
+    "l6Enabled": false
+   },
+   "motion": {
+    "l2Delay": 0.04,
+    "l3Delay": 0.06,
+    "l2Rot": 0,
+    "l3Rot": 0,
+    "l4Rot": -1,
+    "arcX": 0.1,
+    "overshoot": 1.01,
+    "fgSplit": true,
+    "flyDir": "ltr"
+   },
+   "assets": {
+    "l1": {
+     "file": "assets/cities/xiamen/l1_far.png",
+     "exists": true
+    },
+    "l4": {
+     "file": "assets/cities/xiamen/l4_hero.png",
+     "exists": true
+    },
+    "l5": {
+     "file": "assets/cities/xiamen/l5_fg.png",
+     "exists": true
+    },
+    "l5Left": {
+     "file": "assets/cities/xiamen/l5_fg_left.png",
+     "exists": true
+    },
+    "l5Right": {
+     "file": "assets/cities/xiamen/l5_fg_right.png",
+     "exists": true
+    }
+   },
+   "layerOverrides": {
+    "l5VariantsTop": 376,
+    "l5VariantsHeight": 192
+   },
+   "landmarkTiers": {
+    "鼓浪屿·日光岩": "hero",
+    "厦门世茂双子塔": "midground",
+    "环岛路·椰风寨": "foreground"
+   },
+   "motionProfile": {
+    "personality": "海浪横推、清新",
+    "rhythmScale": 1,
+    "delayOrder": "锚点 0.085；双子塔 0.085；海浪 0.10",
+    "rotation": "中景 ±3.5°→0°",
+    "path": "海浪从左右水平对推；鼓浪屿直上",
+    "foregroundFlying": "海浪层从两侧；无飞行（或 1 只白鹭）"
+   }
+  },
+  {
+   "scrollSlot": 14,
+   "id": "harbin",
+   "dataSourceOrder": 14,
+   "tier": "light",
+   "nameZh": "哈尔滨",
+   "iata": "HRB",
+   "heroClass": "hero-solo",
+   "paletteSource": {
+    "primary": "#6BAED3",
+    "primaryName": "冰蓝",
+    "accent": "#3E7A5E",
+    "accentName": "洋葱顶绿"
+   },
+   "ladder": {
+    "hsl": {
+     "h": 201.3,
+     "s": 54,
+     "l": 62
+    },
+    "shiftL": 15,
+    "deep": "#3382ad",
+    "hero": "#6BAED3",
+    "mid": "#a1c9df",
+    "far": "#d3e1ee",
+    "stepDeltaL": {
+     "deepToHero": 18,
+     "heroToMid": 13,
+     "midToFar": 13
+    }
+   },
+   "texture": {
+    "id": "binghua-xuehua",
+    "label": "冰花雪花点白卡：冷白底、细雪花点压纹、局部半透硫酸纸模拟冰晶"
+   },
+   "ui": {
+    "accent": "#6BAED3",
+    "ink": "#2E6F99",
+    "note": "原型已评审实值；ui.accent 供章节眉标圆点与数字强调"
+   },
+   "flags": {
+    "fgSplit": false,
+    "l6Enabled": false
+   },
+   "motion": {
+    "l2Delay": 0.05,
+    "l3Delay": 0.05,
+    "l2Rot": 0,
+    "l3Rot": 0,
+    "l4Rot": 0,
+    "arcX": 0.06,
+    "overshoot": 1.004,
+    "fgSplit": false,
+    "flyDir": "rtl"
+   },
+   "assets": {
+    "l1": {
+     "file": "assets/cities/harbin/l1_far.png",
+     "exists": true
+    },
+    "l4": {
+     "file": "assets/cities/harbin/l4_hero.png",
+     "exists": true
+    },
+    "l5": {
+     "file": "assets/cities/harbin/l5_fg.png",
+     "exists": true
+    }
+   },
+   "layerOverrides": {},
+   "landmarkTiers": {
+    "圣·索菲亚大教堂": "hero",
+    "中央大街": "midground",
+    "哈尔滨冰雪大世界": "foreground"
+   },
+   "motionProfile": {
+    "personality": "厚重、冷、慢",
+    "rhythmScale": 1.12,
+    "delayOrder": "锚点 0.09；中央大街 0.03 / 0.055；冰城堡 0.10",
+    "rotation": "中景 ±3.5°→0°；锚点 0°",
+    "path": "中景外弧 10%W（收一点）；锚点直上",
+    "foregroundFlying": "雪丘从底；雪粒/冰晶从左右上角与底部飘入（8–12 粒）"
+   }
+  },
+  {
+   "scrollSlot": 15,
+   "id": "sanya",
+   "dataSourceOrder": 15,
+   "tier": "light",
+   "nameZh": "三亚",
+   "iata": "SYX",
+   "heroClass": "hero-tall",
+   "paletteSource": {
+    "primary": "#2A8C72",
+    "primaryName": "椰青绿",
+    "accent": "#F29B4B",
+    "accentName": "落日橙"
+   },
+   "ladder": {
+    "hsl": {
+     "h": 164.1,
+     "s": 54,
+     "l": 36
+    },
+    "shiftL": -11,
+    "deep": "#1d614f",
+    "hero": "#2A8C72",
+    "mid": "#50c4a5",
+    "far": "#a7dcd5",
+    "stepDeltaL": {
+     "deepToHero": 11,
+     "heroToMid": 18,
+     "midToFar": 22
+    }
+   },
+   "texture": {
+    "id": "yebang-sha",
+    "label": "椰棕纤维纸 / 细沙纹：暖绿底、细沙粒、边缘微粗糙"
+   },
+   "ui": {
+    "accent": "#2A8C72",
+    "ink": "#1E7A62",
+    "note": "原型已评审实值；ui.accent 供章节眉标圆点与数字强调"
+   },
+   "flags": {
+    "fgSplit": true,
+    "l6Enabled": false
+   },
+   "motion": {
+    "l2Delay": 0.05,
+    "l3Delay": 0.05,
+    "l2Rot": 0,
+    "l3Rot": 0,
+    "l4Rot": 0,
+    "arcX": 0.06,
+    "overshoot": 1.004,
+    "fgSplit": true,
+    "flyDir": "ltr"
+   },
+   "assets": {
+    "l1": {
+     "file": "assets/cities/sanya/l1_far.png",
+     "exists": true
+    },
+    "l4": {
+     "file": "assets/cities/sanya/l4_hero.png",
+     "exists": true
+    },
+    "l5": {
+     "file": "assets/cities/sanya/l5_fg.png",
+     "exists": true
+    },
+    "l5Left": {
+     "file": "assets/cities/sanya/l5_fg_left.png",
+     "exists": true
+    },
+    "l5Right": {
+     "file": "assets/cities/sanya/l5_fg_right.png",
+     "exists": true
+    }
+   },
+   "layerOverrides": {},
+   "landmarkTiers": {
+    "南山海上观音": "hero",
+    "亚龙湾·椰林海岸": "midground",
+    "天涯海角": "foreground"
+   },
+   "motionProfile": {
+    "personality": "慢、稳、庄重（观音）",
+    "rhythmScale": 1.15,
+    "delayOrder": "观音 0.08（时长 0.30）；三层海浪 0.09 / 0.11 / 0.13；礁石 0.12",
+    "rotation": "全部 0°",
+    "path": "直线直上 + 三层海浪左右错峰横推",
+    "foregroundFlying": "三层海浪从左右横推（错峰）；可选椰叶 1–2 片从右入"
+   }
+  }
+ ],
+ "assemblyOrder": {
+  "mode": "A（owner 评审版 longscroll.html A_SLOTS）",
+  "scrollSlots": [
+   {
+    "type": "city",
+    "id": "hangzhou"
+   },
+   {
+    "type": "city",
+    "id": "beijing"
+   },
+   {
+    "type": "city",
+    "id": "chongqing"
+   },
+   {
+    "type": "intermezzo",
+    "id": "thatday"
+   },
+   {
+    "type": "city",
+    "id": "shanghai"
+   },
+   {
+    "type": "city",
+    "id": "chengdu"
+   },
+   {
+    "type": "city",
+    "id": "xian"
+   },
+   {
+    "type": "city",
+    "id": "guangzhou"
+   },
+   {
+    "type": "city",
+    "id": "nanjing"
+   },
+   {
+    "type": "city",
+    "id": "changsha"
+   },
+   {
+    "type": "city",
+    "id": "shenzhen"
+   },
+   {
+    "type": "intermezzo",
+    "id": "dunhuang"
+   },
+   {
+    "type": "city",
+    "id": "wuhan"
+   },
+   {
+    "type": "city",
+    "id": "kunming"
+   },
+   {
+    "type": "city",
+    "id": "xiamen"
+   },
+   {
+    "type": "city",
+    "id": "harbin"
+   },
+   {
+    "type": "city",
+    "id": "sanya"
+   }
+  ],
+  "intermezzi": [
+   {
+    "afterSlot": 3,
+    "id": "thatday",
+    "label": "你的轨迹 · 那一天"
+   },
+   {
+    "afterSlot": 11,
+    "id": "dunhuang",
+    "label": "还没去成的那一站 · 敦煌"
+   }
+  ],
+  "dataSourceOrderNote": "city-landmarks.json cities[].order 为数据源编号（1 beijing…15 sanya）；上卷顺序以本表 scrollSlot 为准，两者通过 id 映射，不得混用。"
+ },
+ "adjacencyCheck": {
+  "rule": "相邻城市主色 Δhue ≥ 25°（atlas §0.3 校准结论；间奏纸底页隔开的两城仅记录不强制）",
+  "pairs": [
+   {
+    "a": null,
+    "b": "hangzhou",
+    "deltaHue": null,
+    "pass": true,
+    "intermezzoBetween": false,
+    "note": "首城，无相邻约束"
+   },
+   {
+    "a": "hangzhou",
+    "b": "beijing",
+    "deltaHue": 164,
+    "deltaL": 2,
+    "pass": true,
+    "passBy": "hue",
+    "intermezzoBetween": false,
+    "note": "⚠ 双条款均未达标，需 Owner 复核"
+   },
+   {
+    "a": "beijing",
+    "b": "chongqing",
+    "deltaHue": 24,
+    "deltaL": 10,
+    "pass": true,
+    "passBy": "lightness",
+    "intermezzoBetween": false,
+    "note": "Δhue<25°，按 atlas「明度/饱和度显著不同」条款通过（ΔL=10pp）"
+   },
+   {
+    "a": "chongqing",
+    "b": "shanghai",
+    "deltaHue": 179,
+    "deltaL": 23,
+    "pass": true,
+    "passBy": "hue",
+    "intermezzoBetween": true,
+    "note": "间奏隔开，仅记录不强制"
+   },
+   {
+    "a": "shanghai",
+    "b": "chengdu",
+    "deltaHue": 156,
+    "deltaL": 20,
+    "pass": true,
+    "passBy": "hue",
+    "intermezzoBetween": false,
+    "note": "Δhue<25°，按 atlas「明度/饱和度显著不同」条款通过（ΔL=20pp）"
+   },
+   {
+    "a": "chengdu",
+    "b": "xian",
+    "deltaHue": 158,
+    "deltaL": 13,
+    "pass": true,
+    "passBy": "hue",
+    "intermezzoBetween": false,
+    "note": "Δhue<25°，按 atlas「明度/饱和度显著不同」条款通过（ΔL=13pp）"
+   },
+   {
+    "a": "xian",
+    "b": "guangzhou",
+    "deltaHue": 159,
+    "deltaL": 13,
+    "pass": true,
+    "passBy": "hue",
+    "intermezzoBetween": false,
+    "note": "Δhue<25°，按 atlas「明度/饱和度显著不同」条款通过（ΔL=13pp）"
+   },
+   {
+    "a": "guangzhou",
+    "b": "nanjing",
+    "deltaHue": 119,
+    "deltaL": 8,
+    "pass": true,
+    "passBy": "hue",
+    "intermezzoBetween": false,
+    "note": "Δhue<25°，按 atlas「明度/饱和度显著不同」条款通过（ΔL=8pp）"
+   },
+   {
+    "a": "nanjing",
+    "b": "changsha",
+    "deltaHue": 119,
+    "deltaL": 5,
+    "pass": true,
+    "passBy": "hue",
+    "intermezzoBetween": false,
+    "note": "⚠ 双条款均未达标，需 Owner 复核"
+   },
+   {
+    "a": "changsha",
+    "b": "shenzhen",
+    "deltaHue": 166,
+    "deltaL": 7,
+    "pass": true,
+    "passBy": "hue",
+    "intermezzoBetween": false,
+    "note": "⚠ 双条款均未达标，需 Owner 复核"
+   },
+   {
+    "a": "shenzhen",
+    "b": "wuhan",
+    "deltaHue": 148,
+    "deltaL": 36,
+    "pass": true,
+    "passBy": "hue",
+    "intermezzoBetween": true,
+    "note": "间奏隔开，仅记录不强制"
+   },
+   {
+    "a": "wuhan",
+    "b": "kunming",
+    "deltaHue": 167,
+    "deltaL": 29,
+    "pass": true,
+    "passBy": "hue",
+    "intermezzoBetween": false,
+    "note": "Δhue<25°，按 atlas「明度/饱和度显著不同」条款通过（ΔL=29pp）"
+   },
+   {
+    "a": "kunming",
+    "b": "xiamen",
+    "deltaHue": 144,
+    "deltaL": 1,
+    "pass": true,
+    "passBy": "hue",
+    "intermezzoBetween": false,
+    "note": "⚠ 双条款均未达标，需 Owner 复核"
+   },
+   {
+    "a": "xiamen",
+    "b": "harbin",
+    "deltaHue": 170,
+    "deltaL": 15,
+    "pass": true,
+    "passBy": "hue",
+    "intermezzoBetween": false,
+    "note": "Δhue<25°，按 atlas「明度/饱和度显著不同」条款通过（ΔL=15pp）"
+   },
+   {
+    "a": "harbin",
+    "b": "sanya",
+    "deltaHue": 37,
+    "deltaL": 27,
+    "pass": true,
+    "passBy": "hue",
+    "intermezzoBetween": false,
+    "note": "Δhue<25°，按 atlas「明度/饱和度显著不同」条款通过（ΔL=27pp）"
+   }
+  ],
+  "minDelta": 24
+ },
+ "readExample": {
+  "python": "import json\ntokens = json.load(open('docs/design-tokens.json', encoding='utf-8'))\np = tokens['applyVariablesPayload']\nprint(p['zx/global/paper/base'], p['zx/hangzhou/paper/hero'])\nfor c in tokens['cities']:\n    print(c['scrollSlot'], c['id'], c['ladder']['deep'], c['ladder']['shiftL'])\n",
+  "node": "const t = require('./docs/design-tokens.json');\nconst p = t.applyVariablesPayload;\nconsole.log(p['zx/global/accent/stamp'], p['zx/chongqing/paper/accent']);\n",
+  "ardot": "ApplyVariables({ variables: { \"ZHEXING2026\": { modes: [\"Light\"], variables: <applyVariablesPayload> } } })\n// COLOR 值若实机要求 {r,g,b,a} 对象格式，先用 readExample 的 hex→rgba helper 转换；\n// 变量总数 200+，一次 ApplyVariables 为 1 个 operation（playbook §0 上限 500 ops），\n// 建议按 global → cities 1–8 → cities 9–15 分 3 批提交便于回滚定位。\n"
+ },
+ "consistency": {
+  "paletteMatch": "15/15 城 paper.hero 与 accent 与 city-landmarks.json 逐字节一致（脚本校验）",
+  "prototypeUiColors": "ui.accent/ui.ink 取 owner 评审原型实值；wuhan 的 ui.accent(#D47B8E) 比 palette.primary(#E39AA9) 深 1 档——原型为可读性有意压深，纸层仍以 palette.primary 为准",
+  "assetManifestCheck": "见 cities[].assets[].exists；缺失清单见 generationReport.missingAssets",
+  "geometryMaster": "city-design-principles.md §1.1 表为 v1 参考值；本 JSON 层位框以 owner 评审原型实值为准（如 l1 顶 118 vs 文档 110、城市名 34px vs 文档 36px），差异属 v2 迭代非冲突",
+  "shadowMaster": "投影数值以原型实值（本 JSON shadowPresets）为准；style-conversion-research §2.1 与 principles §2.2 的 v1 参考值（如 Hero 0 7 16 @0.17）归档不用，同一画布不得混用两套"
+ },
+ "generationReport": {
+  "missingAssets": []
+ }
+}
