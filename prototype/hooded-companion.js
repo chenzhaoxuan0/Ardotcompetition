@@ -9,7 +9,7 @@
   ];
   const slots = [
     ['palette','配色',palettes.map(p => p[0])], ['hood','兜帽',['原款','小熊','短兔','新芽']],
-    ['face','表情',['好奇','眯眼笑','眨眼']], ['coat','雨衣',['渐染','撞色','双层','泡泡']],
+    ['hair','发型',['软糯刘海','侧分鬓发','卷翘刘海','双丸子']], ['face','表情',['好奇','眯眼笑','眨眼']], ['coat','雨衣',['渐染','撞色','双层','泡泡']],
     ['boots','鞋履',['果冻鞋','雨靴','云朵鞋']], ['gear','随身物',['轻装','相机','斜挎包','背包']]
   ];
   const defaults = Object.fromEntries(slots.map(([key]) => [key,0]));
@@ -224,6 +224,71 @@
       return [x,y,surface(x,y)+.002];
     }),.006,rgb('b5513a'),.12);
   }
+  function makeHair(parent,style,ink) {
+    parent.rotation.z=.106;
+    parent.position.set(.19,.034,0);
+    const fringe=new T.Shape();
+    fringe.moveTo(-.442,2.075);
+    if(style===2) {
+      fringe.bezierCurveTo(-.396,2.009,-.346,1.988,-.285,2.014);
+      fringe.bezierCurveTo(-.243,1.946,-.177,1.934,-.106,1.99);
+      fringe.bezierCurveTo(-.052,1.914,.03,1.911,.087,1.987);
+      fringe.bezierCurveTo(.14,1.937,.218,1.954,.252,2.013);
+      fringe.bezierCurveTo(.31,1.977,.376,2.015,.417,2.075);
+    } else if(style===1) {
+      fringe.bezierCurveTo(-.382,2.067,-.298,2.098,-.202,2.106);
+      fringe.bezierCurveTo(-.063,2.119,.051,2.082,.156,2.014);
+      fringe.bezierCurveTo(.235,1.957,.331,1.969,.417,2.075);
+    } else {
+      fringe.bezierCurveTo(-.414,2.006,-.376,1.998,-.328,2.007);
+      fringe.bezierCurveTo(-.281,1.962,-.206,1.962,-.143,2.009);
+      fringe.bezierCurveTo(-.091,1.955,-.003,1.954,.054,2.01);
+      fringe.bezierCurveTo(.111,1.964,.187,1.956,.245,1.99);
+      fringe.bezierCurveTo(.306,1.943,.372,1.963,.417,2.075);
+    }
+    fringe.bezierCurveTo(.396,2.166,.364,2.226,.312,2.229);
+    fringe.bezierCurveTo(.172,2.29,-.12,2.29,-.266,2.223);
+    fringe.bezierCurveTo(-.359,2.192,-.404,2.132,-.442,2.075);
+    fringe.closePath();
+    const cap=new T.ShapeGeometry(fringe,36);
+    const points=cap.attributes.position;
+    for(let i=0;i<points.count;i++){
+      const x=points.getX(i),y=points.getY(i);
+      const faceRadius=.513*Math.pow(Math.max(0,1-Math.abs((y-1.795)/.498)**2.58),1/2.58);
+      points.setZ(i,.117+.86*Math.sqrt(Math.max(.012,faceRadius*faceRadius-x*x))+.038);
+    }
+    cap.computeVertexNormals();
+    part(parent,'顺滑刘海',cap,(x,y)=>{
+      const sweep=style===1?x-.38*(y-2.08):x;
+      const strand=Math.pow(.5+.5*Math.cos(sweep*39+(style===2?1.2:0)),8)*.14;
+      const crown=bell((y-2.16)/.13)*.13;
+      return mix(ink,[.94,.66,.53],strand+crown);
+    },.96,.18);
+
+    if(style===1||style===3) {
+      for(const side of [-1,1]) {
+        if(style===1) {
+          const lock=shape([
+            [1.368,.025,.038,0],[1.405,.058,.067,.015],[1.49,.078,.075,.028],
+            [1.624,.084,.073,.032],[1.755,.101,.071,.025],[1.884,.12,.063,.006],
+            [1.997,.071,.052,-.014],[2.062,.012,.016,-.018]
+          ],40,5);
+          part(parent,side<0?'左侧长鬓发':'右侧长鬓发',lock,(x,y,z)=>{
+            const wisp=bell((Math.abs(x)-.06)/.02)*.08;
+            return mix(ink,[.94,.68,.54],wisp+.09*bell((y-1.94)/.12));
+          },.9,.19,[side*.408,0,.23]);
+        } else {
+          const bun=group(parent,side<0?'左侧丸子':'右侧丸子',[side*.415,2.205,-.015]);
+          oval(bun,'圆润发髻',[0,0,0],[.137,.148,.116],ink,.87,.16);
+          const wrap=Array.from({length:17},(_,i)=>{
+            const a=tau*i/16;
+            return [Math.cos(a)*.138,Math.sin(a)*.147,.075+.018*Math.cos(a*2)];
+          });
+          line(bun,'发髻缎带',wrap,.011,mix(ink,[1,.76,.59],.37),.66,true);
+        }
+      }
+    }
+  }
   function makeCoat(parent,style,[cream,peach,accent]){
     const puff=style===3;
     const coat=shape([
@@ -350,6 +415,7 @@
       const colors=palettes[next.palette].slice(1,5).map(rgb);
       const changed=key=>!prev||prev.palette!==next.palette||prev[key]!==next[key];
       if(changed('hood'))this._replace('兜帽',g=>makeHood(g,next.hood,colors));
+      if(changed('hair'))this._replace('发型',g=>makeHair(g,next.hair,colors[3]));
       if(prev?.face!==next.face)this._replace('脸与五官',g=>makeFace(g,next.face));
       if(changed('coat'))this._replace('雨衣',g=>makeCoat(g,next.coat,colors));
       if(changed('boots'))this._replace('鞋履',g=>{

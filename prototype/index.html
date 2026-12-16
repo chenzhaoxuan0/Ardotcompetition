@@ -1369,14 +1369,14 @@
       <div class="workshop-modal" id="workshopModal">
         <div class="ws-header">
           <div>
-      <div class="ws-kicker">ACT 01 · 旅伴工坊 / 2,304 种组合</div>
+      <div class="ws-kicker">ACT 01 · 旅伴工坊 / 9,216 种组合</div>
             <div class="ws-title">装扮你的连帽小旅伴</div>
             <div class="ws-sub">从兜帽到果冻鞋，选好就带它一起启程。</div>
           </div>
         </div>
 
         <div class="ws-preview-stage">
-          <div class="ws-combo-tag" id="wsComboTag">3D VINYL · PEACH #11111</div>
+          <div class="ws-combo-tag" id="wsComboTag">3D VINYL · PEACH #111111</div>
           <button class="ws-rand-btn" id="wsRandBtn">🎲 随机手办</button>
           <div id="wsAvatarPreview" style="width:100%;height:100%;"></div>
           <div class="ws-angle-bar">
@@ -1555,7 +1555,7 @@ function syncAllAvatars(walkPhase = 0) {
   document.getElementById('stageTraveler').innerHTML = getTravelerMarkup(walkPhase);
   document.getElementById('outroAvatar').innerHTML = getTravelerMarkup(0);
   const pal = AVATAR_PALETTES[avatarState.palette].id.toUpperCase();
-  const code = `${avatarState.hood+1}${avatarState.face+1}${avatarState.coat+1}${avatarState.boots+1}${avatarState.gear+1}`;
+  const code = `${avatarState.hood+1}${avatarState.hair+1}${avatarState.face+1}${avatarState.coat+1}${avatarState.boots+1}${avatarState.gear+1}`;
   document.getElementById('wsComboTag').textContent = `${(figurine3D && figurine3D.ready) ? '3D VINYL · ' : '3D · '}${pal} #${code}`;
 }
 
