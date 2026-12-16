@@ -24,9 +24,9 @@ window.ALL_15_CITIES = {
     spot: { x: 266, y: 416 },
     motion: { l2Delay: 0.035, l3Delay: 0.055, l2Rot: -3, l3Rot: 3, l4Rot: 0, arcX: 0.08, overshoot: 1.010, fgSplit: false, flyDir: 'ltr' },
     assets: {
-      l1: 'assets/cities/shanghai/l1_far_v2.png',
+      l1: 'assets/cities/shanghai/l1_far_v5.png',
       l2: 'assets/cities/shanghai/l2_mid_left_v2.png',
-      l3: 'assets/cities/shanghai/l3_mid_right_v2.png',
+      l3: null,
       l4: 'assets/cities/shanghai/l4_hero.png',
       l5: 'assets/cities/shanghai/l5_fg.png',
       l6: null
@@ -97,7 +97,7 @@ window.ALL_15_CITIES = {
     assets: {
       l1: 'assets/cities/guangzhou/l1_far.png',
       l2: 'assets/cities/guangzhou/l2_mid_left_v2.png',
-      l3: 'assets/cities/guangzhou/l3_mid_right_v2.png',
+      l3: 'assets/cities/guangzhou/l3_mid_right.png',
       l4: 'assets/cities/guangzhou/l4_hero_v2.png',
       l5: 'assets/cities/guangzhou/l5_fg.png',
       l6: null
@@ -138,9 +138,9 @@ window.ALL_15_CITIES = {
     motion: { l2Delay: 0.02, l3Delay: 0.04, l2Rot: 0, l3Rot: 0, l4Rot: 0, arcX: 0.05, overshoot: 1.006, fgSplit: false, flyDir: 'ltr' },
     assets: {
       l1: 'assets/cities/shenzhen/l1_far.png',
-      l2: 'assets/cities/shenzhen/l2_mid_left_v2.png',
-      l3: 'assets/cities/shenzhen/l3_mid_right_v2.png',
-      l4: 'assets/cities/shenzhen/l4_hero_v2.png',
+      l2: 'assets/cities/shenzhen/l2_mid_left_v3.png',
+      l3: 'assets/cities/shenzhen/l3_mid_right.png',
+      l4: 'assets/cities/shenzhen/l4_hero.png',
       l5: 'assets/cities/shenzhen/l5_fg_v2.png',
       l6: null
     }
@@ -165,7 +165,7 @@ window.ALL_15_CITIES = {
     motion: { l2Delay: 0.04, l3Delay: 0.06, l2Rot: 0, l3Rot: 0, l4Rot: 0, arcX: 0.10, overshoot: 1.010, fgSplit: false, flyDir: 'ltr' },
     assets: {
       l1: 'assets/cities/kunming/l1_far.png',
-      l2: null, l3: null,
+      l2: 'assets/cities/kunming/l2_mid_left.png', l3: 'assets/cities/kunming/l3_mid_right.png',
       l4: 'assets/cities/kunming/l4_hero.png',
       l5: 'assets/cities/kunming/l5_fg.png',
       l6: 'assets/cities/kunming/l6_fly.png', l6Mode: 'bird'
@@ -178,10 +178,11 @@ window.ALL_15_CITIES = {
     motion: { l2Delay: 0.04, l3Delay: 0.06, l2Rot: 0, l3Rot: 0, l4Rot: -1, arcX: 0.10, overshoot: 1.010, fgSplit: true, flyDir: 'ltr' },
     assets: {
       l1: 'assets/cities/xiamen/l1_far.png',
-      l2: null, l3: null,
+      l2: 'assets/cities/xiamen/l2_mid_left.png', l3: 'assets/cities/xiamen/l3_mid_right.png',
       l4: 'assets/cities/xiamen/l4_hero.png',
-      l5Left: 'assets/cities/xiamen/l5_fg_left.png',
-      l5Right: 'assets/cities/xiamen/l5_fg_right.png',
+      l5: 'assets/cities/xiamen/l5_fg_v2.png',
+      l5Left: 'assets/cities/xiamen/l5_fg_v2_left.png',
+      l5Right: 'assets/cities/xiamen/l5_fg_v2_right.png',
       l6: null
     }
   },
@@ -192,7 +193,7 @@ window.ALL_15_CITIES = {
     motion: { l2Delay: 0.05, l3Delay: 0.05, l2Rot: 0, l3Rot: 0, l4Rot: 0, arcX: 0.06, overshoot: 1.004, fgSplit: false, flyDir: 'rtl' },
     assets: {
       l1: 'assets/cities/harbin/l1_far.png',
-      l2: null, l3: null,
+      l2: 'assets/cities/harbin/l2_mid_left.png', l3: 'assets/cities/harbin/l3_mid_right.png',
       l4: 'assets/cities/harbin/l4_hero.png',
       l5: 'assets/cities/harbin/l5_fg.png',
       l6: null

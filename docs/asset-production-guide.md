@@ -1,6 +1,6 @@
 # 《城市多层纸雕素材生产指南 & 批量执行 SOP》
 
-> **状态**：✅ 15 城首版 73 张透明 PNG 已全量接入原型；**2026-12-16 最新返工决策见 [docs/decisions/2026-12-16-v2-upgrade-spec.md](decisions/2026-12-16-v2-upgrade-spec.md)**（上海/深圳/广州 v2 构图重构清单）
+> **状态**：✅ 15 城首版 73 张透明 PNG 已全量接入原型；**2026-12-16 最新返工决策见 [docs/decisions/2026-12-16-v2-upgrade-spec.md](decisions/2026-12-16-v2-upgrade-spec.md)**（上海/深圳/广州 v2 构图重构清单）；**2026-12-16 晚 Owner 七城构图评审返工（v3）见 [docs/decisions/2026-12-16-owner-seven-city-v3-composition.md](decisions/2026-12-16-owner-seven-city-v3-composition.md)**（三亚/哈尔滨/昆明/厦门/上海/深圳/广州——主体居中、底部被前景压住 10%–18%、中景不挡主体且底边藏进前景；新增 8 张生图 + 2 张派生，台账见 §3.1）
 > **⚠️ 最高红线（见 [AGENTS.md](../AGENTS.md)）**：**本项目下任何素材只能以新增版本文件方式添加（如 `l4_hero_v2.png`、`l1_far_v2.png`），绝对禁止覆盖或删除已有 PNG！** 切换版本只改 `prototype/cities-data.js` 中的路径指向。
 > **用途**：供后续所有执行 Agent（Antigravity / ZCode / MCode / Manager Bot）按统一标准批量生产剩余城市的分层纸雕素材，确保全 15 城 70+ 张素材**风格 100% 像同一位纸艺大师用同一把刻刀裁出**、零绿边/品红边残留，并能直接热接入 [prototype/index.html](../prototype/index.html) 与 Ardot 画布。
 > **配套工具**：[scripts/cutout_pipeline.py](../scripts/cutout_pipeline.py)（本机已验：`PIL` / `numpy` / `cv2` 全部就绪）
@@ -68,18 +68,18 @@ CRITICAL BACKGROUND FOR CUTOUT: Isolated completely over a 100% FLAT, UNIFORM, S
 | **样板标杆** | `hangzhou` | 杭州 | 深度 | `#3F8B7F` 黛青 | `magenta` | ✅ `--split-lr` | ✅ `l1_far` ✅ `l2_mid_left` ✅ `l3_mid_right` ✅ `l4_hero` ✅ `l5_fg`（+左右拆分） **（5/5 满配完工）** |
 | **P0 补齐** | `beijing` | 北京 | 深度 | `#A8382B` 宫墙红 | `green` | 否 | ✅ `l1_far` ✅ `l2_mid_left`（故宫角楼） ✅ `l3_mid_right`（天安门纯建筑无像无字） ✅ `l4_hero` ✅ `l5_fg` **（5/5 满配完工）** |
 | **P0 补齐** | `chongqing` | 重庆 | 深度 | `#D9832E` 洪崖暖橙 | `green` | 否 | ✅ `l1_far` ✅ `l2_mid_left`（李子坝轻轨穿楼） ✅ `l3_mid_right`（朝天门来福士） ✅ `l4_hero` ✅ `l5_fg` ✅ `l6_fly` **（6/6 满配完工）** |
-| **P1 深度** | `shanghai` | 上海 | 深度 | `#234A6E` 外滩雾蓝 | `green` | 否 | ✅ `l1_far`（浦江远岸） ✅ `l2_mid_left`（外滩万国建筑群立面） ✅ `l3_mid_right`（陆家嘴三件套） ✅ `l4_hero`（东方明珠） ✅ `l5_fg`（外滩石堤与黄浦江波） **（5/5 满配完工）** |
+| **P1 深度** | `shanghai` | 上海 | 深度 | `#234A6E` 外滩雾蓝 | `green` | 否 | ✅ `l1_far`（浦江远岸） ✅ `l2_mid_left`（外滩万国建筑群立面） ⤵ `l3_mid_right`（陆家嘴三件套；**v3 停用**，三件套并入远景） ✅ `l4_hero`（东方明珠） ✅ `l5_fg`（外滩石堤与黄浦江波） ✅ `l2_mid_left_v2`（外滩暖石横带） ✅ **`l1_far_v5`（陆家嘴天际线 + 江水延展，v3 在用；`_v3` / `_v4` 为未接入中间版）** **（5/5 满配完工）** |
 | **P1 深度** | `chengdu` | 成都 | 深度 | `#C63A2F` 红墙朱砂 | `magenta` | 否 | ✅ `l1_far`（川西远山薄雾） ✅ `l2_mid_left`（宽窄巷子川西门头） ✅ `l3_mid_right`（安顺廊桥） ✅ `l4_hero`（竹影红墙与剪纸大熊猫） ✅ `l5_fg`（武侯祠红墙与竹叶基底） **（5/5 满配完工）** |
 | **P1 深度** | `xian` | 西安 | 深度 | `#465B6B` 古城青灰 | `green` | 否 | ✅ `l1_far`（秦岭远山） ✅ `l2_mid_left`（西安钟楼） ✅ `l3_mid_right`（大唐不夜城飞檐灯廊） ✅ `l4_hero`（大雁塔七层方塔） ✅ `l5_fg`（永宁门明城墙青砖垛口） **（5/5 满配完工）** |
-| **P1 深度** | `guangzhou` | 广州 | 深度 | `#C63C2F` 木棉暖红 | `green` | 否 | ✅ `l1_far`（白云山远影） ✅ `l2_mid_left`（陈家祠岭南灰塑镬耳墙） ✅ `l3_mid_right`（镇海楼红楼） ✅ `l4_hero`（广州塔小蛮腰网格镂空） ✅ `l5_fg`（珠江水波与五羊剪影） **（5/5 满配完工）** |
+| **P1 深度** | `guangzhou` | 广州 | 深度 | `#C63C2F` 木棉暖红 | `green` | 否 | ✅ `l1_far`（白云山远影） ✅ `l2_mid_left`（陈家祠岭南灰塑镬耳墙） ✅ `l3_mid_right`（镇海楼红楼，**v3 在用**） ✅ `l4_hero`（广州塔小蛮腰网格镂空） ✅ `l5_fg`（珠江水波与五羊剪影） ✅ `l2_mid_left_v2`（岭南骑楼横带，v3 在用） ✅ `l4_hero_v2`（银白小蛮腰，v3 在用） ⤵ `l3_mid_right_v2`（镇海楼 + 猎德大桥；**v3 停用**，桥不得遮主体） **（5/5 满配完工）** |
 | **P1 深度** | `nanjing` | 南京 | 深度 | `#4F7F52` 紫金松绿 | `magenta` | 否 | ✅ `l1_far`（紫金山苍翠远岭） ✅ `l2_mid_left`（鸡鸣寺药师佛塔） ✅ `l3_mid_right`（南京长江大桥双桥头堡） ✅ `l4_hero`（中山陵蓝瓦祭堂与长石阶） ✅ `l5_fg`（秦淮河画舫与明城墙） **（5/5 满配完工）** |
 | **P1 深度** | `changsha` | 长沙 | 深度 | `#B8392E` 橘洲橘红 | `green` | 否 | ✅ `l1_far`（岳麓山秋枫远岭） ✅ `l2_mid_left`（爱晚亭重檐八角亭） ✅ `l3_mid_right`（杜甫江阁） ✅ `l4_hero`（天心阁古城楼飞檐） ✅ `l5_fg`（湘江夜波与橘子洲岸） **（5/5 满配完工）** |
-| **P1 深度** | `shenzhen` | 深圳 | 深度 | `#2378A0` 深湾晴蓝 | `green` | 否 | ✅ `l1_far`（大南山与海湾远影） ✅ `l2_mid_left`（地王大厦双尖塔） ✅ `l3_mid_right`（华润春笋子弹头塔） ✅ `l4_hero`（平安金融中心竖向折纸摩天塔） ✅ `l5_fg`（深圳湾海面与春茧白弧） **（5/5 满配完工）** |
+| **P1 深度** | `shenzhen` | 深圳 | 深度 | `#2378A0` 深湾晴蓝 | `green` | 否 | ✅ `l1_far`（大南山与海湾远影） ✅ `l2_mid_left`（地王大厦双尖塔） ✅ `l3_mid_right`（华润春笋子弹头塔，**v3 在用**） ✅ `l4_hero`（平安金融中心竖向折纸摩天塔，**v3 在用**） ✅ `l5_fg`（深圳湾海面与春茧白弧） ✅ `l5_fg_v2`（深圳湾大桥斜拉弧，v3 在用） ✅ **`l2_mid_left_v3`（地王 + 市民中心屋顶合成，v3 新增在用）** ⤵ `l4_hero_v2`（平安 + 伴生楼群；**v3 停用**，楼群拥挤） ⤵ `l2_mid_left_v2` / `l3_mid_right_v2` **（5/5 满配完工）** |
 | **P2 轻量** | `wuhan` | 武汉 | 轻量 | `#E39AA9` 樱花粉 | **`green`** ⚠️ | 否 | ✅ `l1_far`（蛇山龟山远影） ✅ `l4_hero`（黄鹤楼五层金顶飞檐） ✅ `l5_fg`（武汉长江大桥双层钢梁与江波） ✅ `l6_fly`（樱花花瓣） **（4/4 满配完工）** |
-| **P2 轻量** | `kunming` | 昆明 | 轻量 | `#6F7B76` 滇池灰青 | `magenta` | 否 | ✅ `l1_far`（西山睡美人远影） ✅ `l4_hero`（云南石林层叠剑峰） ✅ `l5_fg`（滇池碧波与金马碧鸡坊剪影） ✅ `l6_fly`（红嘴鸥群） **（4/4 满配完工）** |
-| **P2 轻量** | `xiamen` | 厦门 | 轻量 | `#B5533C` 闽南红砖 | `green` | ✅ `--split-lr` | ✅ `l1_far`（鼓浪屿日光岩远礁） ✅ `l4_hero`（鼓浪屿红砖八卦楼穹顶） ✅ `l5_fg`（环岛路海浪与双子塔剪影，+左右拆分） **（3/3 满配完工）** |
-| **P2 轻量** | `harbin` | 哈尔滨 | 轻量 | `#6BAED3` 冰城冰蓝 | `green`（`l4_hero` 用 `magenta`） | 否 | ✅ `l1_far`（雪原远林） ✅ `l4_hero`（圣·索菲亚大教堂绿红洋葱头穹顶，已按提醒用 `magenta`） ✅ `l5_fg`（冰雪大世界冰雕城墙与雪丘） **（3/3 满配完工）** |
-| **P2 轻量** | `sanya` | 三亚 | 轻量 | `#2A8C72` 热带翠绿 | `magenta` | ✅ `--split-lr` | ✅ `l1_far`（南山与海平线） ✅ `l4_hero`（南山海上观音纯白庄严剪纸像） ✅ `l5_fg`（亚龙湾三层翡翠海浪与椰林剪影，+左右拆分） **（3/3 满配完工）** |
+| **P2 轻量** | `kunming` | 昆明 | 轻量 | `#6F7B76` 滇池灰青 | `magenta` | 否 | ✅ `l1_far`（西山睡美人远影） ✅ `l4_hero`（云南石林层叠剑峰） ✅ `l5_fg`（滇池碧波与金马碧鸡坊剪影） ✅ `l6_fly`（红嘴鸥群） ✅ **`l2_mid_left`（西山龙门崖壁，v3 新增，`magenta`）** ✅ **`l3_mid_right`（云大会泽院 + 银杏，v3 新增，`green`）** **（v3 起升为 6/6，含左右配角）** |
+| **P2 轻量** | `xiamen` | 厦门 | 轻量 | `#B5533C` 闽南红砖 | `green` | ✅ `--split-lr` | ✅ `l1_far`（鼓浪屿日光岩远礁） ✅ `l4_hero`（鼓浪屿红砖八卦楼穹顶） ⤵ `l5_fg`（环岛路海浪 + 双子塔；**v3 停用**，双子塔不得在前景遮主体） ✅ **`l5_fg_v2`（无塔海浪 + 两侧椰树，v3 新增在用，`magenta` `--split-lr`，+左右拆分）** ✅ **`l2_mid_left`（集美学村南薰楼，v3 新增）** ✅ **`l3_mid_right`（世茂双子塔，v3 新增）** **（v3 起升为 5/5）** |
+| **P2 轻量** | `harbin` | 哈尔滨 | 轻量 | `#6BAED3` 冰城冰蓝 | `green`（`l4_hero` 用 `magenta`） | 否 | ✅ `l1_far`（雪原远林） ✅ `l4_hero`（圣·索菲亚大教堂绿红洋葱头穹顶，已按提醒用 `magenta`） ✅ `l5_fg`（冰雪大世界冰雕城墙与雪丘） ✅ **`l2_mid_left`（中央大街欧式立面横带，v3 新增，`green` `--bottom-anchor`）** ✅ **`l3_mid_right`（防洪纪念塔，v3 新增，`green`）** **（v3 起升为 5/5）** |
+| **P2 轻量** | `sanya` | 三亚 | 轻量 | `#2A8C72` 热带翠绿 | `magenta` | ✅ `--split-lr` | ✅ `l1_far`（南山与海平线） ✅ `l4_hero`（南山海上观音纯白庄严剪纸像） ✅ `l5_fg`（亚龙湾三层翡翠海浪与椰林剪影，+左右拆分） **（3/3 满配完工；v3 仅调层位，素材未变）** |
 
 > ⚠️ **哈尔滨特别提醒**：圣·索菲亚大教堂穹顶为标志性复古绿铜顶，因此 `harbin/l4_hero` 请用 **`magenta`（`#FF00FF`）**，其余冰蓝/红砖层用 `green`！每次生图前花 3 秒核对“画面中是否出现绿色”，有绿就切品红。
 
@@ -133,3 +133,5 @@ python scripts/cutout_pipeline.py --qa prototype/assets/cities --qa-out prototyp
 4. **Ardot 正式画布落地（Phase 3 / 4）**：
    - 比赛硬性要求为**图层拆分的完整设计稿，整图不受理**；
    - 因此**绝不允许把整座城市合成 1 张图放进 Ardot**，必须通过 `ardot-local` MCP 的 `upload_images`（单次最多 20 张）将每城的 `l1_far.png`、`l2_mid_left.png`、`l3_mid_right.png`、`l4_hero.png`、`l5_fg.png`、`l6_fly.png` 分别作为**独立语义命名图层**置入 `city/{id}/l1-far-backdrop` … `city/{id}/l6-flying-motif` Frame 中，并配合原生矢量 `L0.5` 轨迹线、`L5.5` 矢量纸偶组件、`L7` 原生文本层与 Design Tokens 变量体系。
+5. **构图四铁律（2026-12-16 Owner 七城评审后新增，详见 [decisions/2026-12-16-owner-seven-city-v3-composition.md](decisions/2026-12-16-owner-seven-city-v3-composition.md) §1）**：主体居中；主体底部必须被前景横条压住 10%–18%；除前景外任何中景不得遮挡主体（中景 z 固定 20/21）；中景可见底边必须藏到前景不透明线以下（镂空门洞、桥下、栏杆缝后方同样算）。生图时就要为「中景底边能被前景盖住」留出高度，不要生成「悬浮单脚」的构图。
+6. **`--bottom-anchor` 产物的底部透明留白坑**：部分横带原图底部带极淡半透明像素，抠图后 `getbbox()` 把画布撑到原图底边，于是 PNG 底部出现成片全透明行（实测：上海外滩带 84px、广州骑楼带 46px、深圳市民中心带 165px、厦门环岛路海浪 43px）。用 `contain + center bottom` 时可见内容会比盒子底边高出一截——判断「底边是否藏进前景」必须按**可见内容底边**算，不能按图片底边算（测量脚本思路见决策书 §2）。

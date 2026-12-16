@@ -137,6 +137,48 @@
   .city-scene[data-city="xiamen"] .layer-l5-left,
   .city-scene[data-city="xiamen"] .layer-l5-right { top: 376px; height: 192px; }
 
+  /* ====== v3 构图返工（2026-12-16 Owner 七城评审，与 index.html 同段同步）======
+   * 口径（停留态 p≈0.48）：主体居中，底边落在 y≈495–508；前景上沿压住主体底部 10%–18%；
+   * 中景配角退到主体之后（z=20/21），底边藏进前景不透明线以下。回滚：删除本段即回到 v2 层位。 */
+  .city-scene[data-city="sanya"] .layer-l4 { top: 154px; }
+  .city-scene[data-city="sanya"] .layer-l5-base,
+  .city-scene[data-city="sanya"] .layer-l5-left,
+  .city-scene[data-city="sanya"] .layer-l5-right { top: 380px; height: 173px; }
+
+  .city-scene[data-city="harbin"] .layer-l4 { top: 174px; }
+  .city-scene[data-city="harbin"] .layer-l5 { top: 347px; height: 220px; }
+  .city-scene[data-city="harbin"] .layer-l5 .pc-fg { object-position: right bottom; }
+  .city-scene[data-city="harbin"] .layer-l2 { left: -118px; top: 335px; width: 300px; height: 143px; }
+  .city-scene[data-city="harbin"] .layer-l3 { left: 258px; top: 324px; width: 128px; height: 159px; }
+
+  .city-scene[data-city="kunming"] .layer-l4 { top: 174px; }
+  .city-scene[data-city="kunming"] .layer-l5 { top: 378px; height: 164px; }
+  .city-scene[data-city="kunming"] .layer-l2 { left: -42px; top: 236px; width: 158px; height: 240px; }
+  .city-scene[data-city="kunming"] .layer-l3 { left: 140px; top: 269px; width: 250px; height: 210px; }
+
+  .city-scene[data-city="xiamen"] .layer-l4 { top: 180px; }
+  .city-scene[data-city="xiamen"] .layer-l5-base,
+  .city-scene[data-city="xiamen"] .layer-l5-left,
+  .city-scene[data-city="xiamen"] .layer-l5-right { top: 386px; height: 147px; }
+  .city-scene[data-city="xiamen"] .layer-l2 { left: -8px; top: 231px; width: 109px; height: 240px; }
+  .city-scene[data-city="xiamen"] .layer-l3 { left: 266px; top: 233px; width: 124px; height: 240px; }
+
+  .city-scene[data-city="shanghai"] .layer-l4 { left: 45px; top: 154px; width: 300px; height: 336px; }
+  .city-scene[data-city="shanghai"] .layer-l1 { left: 0; top: 206px; width: 390px; height: 330px; }
+  .city-scene[data-city="shanghai"] .layer-l2 { left: -70px; top: 372px; width: 300px; height: 143px; }
+
+  .city-scene[data-city="shenzhen"] .layer-l4 { left: 45px; top: 154px; width: 300px; height: 356px; }
+  .city-scene[data-city="shenzhen"] .layer-l5 { top: 358px; height: 190px; }
+  .city-scene[data-city="shenzhen"] .layer-l5 .pc-fg { object-position: right bottom; }
+  .city-scene[data-city="shenzhen"] .layer-l2 { left: -55px; top: 285px; width: 280px; height: 215px; z-index: 20; }
+  .city-scene[data-city="shenzhen"] .layer-l3 { left: 228px; top: 251px; width: 150px; height: 250px; }
+
+  .city-scene[data-city="guangzhou"] .layer-l4 { left: 45px; top: 154px; width: 300px; height: 356px; }
+  .city-scene[data-city="guangzhou"] .layer-l5 { top: 334px; height: 230px; }
+  .city-scene[data-city="guangzhou"] .layer-l5 .pc-fg { object-position: left bottom; }
+  .city-scene[data-city="guangzhou"] .layer-l2 { left: -45px; top: 406px; width: 200px; height: 87px; }
+  .city-scene[data-city="guangzhou"] .layer-l3 { left: 212px; top: 262px; width: 173px; height: 235px; z-index: 21; }
+
   .pc-img { width: 100%; height: 100%; display: block; user-select: none; pointer-events: none; }
   .pc-far {
     object-fit: cover; object-position: center bottom; opacity: 0.94;
@@ -146,17 +188,18 @@
   }
   .pc-mid { object-fit: contain; object-position: center bottom; filter: drop-shadow(0 5px 10px rgba(28,25,22,0.16)); }
   .pc-hero { object-fit: contain; object-position: center bottom; filter: drop-shadow(0 10px 18px rgba(28,25,22,0.22)); }
+  /* 前景底部渐隐固定 40px（与 index.html 同源；百分比写法在前景盒子变高后会渐隐掉实体） */
   .pc-fg {
     object-fit: cover; object-position: center bottom;
     filter: drop-shadow(0 7px 14px rgba(28,25,22,0.18));
-    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 72%, rgba(0,0,0,0.45) 88%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 0%, #000 72%, rgba(0,0,0,0.45) 88%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0px, #000 calc(100% - 40px), rgba(0,0,0,0.45) calc(100% - 12px), transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0px, #000 calc(100% - 40px), rgba(0,0,0,0.45) calc(100% - 12px), transparent 100%);
   }
   .pc-fg-split {
     object-fit: contain; object-position: center bottom;
     filter: drop-shadow(0 7px 14px rgba(28,25,22,0.18));
-    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 78%, rgba(0,0,0,0.4) 92%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 0%, #000 78%, rgba(0,0,0,0.4) 92%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0px, #000 calc(100% - 40px), rgba(0,0,0,0.45) calc(100% - 12px), transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0px, #000 calc(100% - 40px), rgba(0,0,0,0.45) calc(100% - 12px), transparent 100%);
   }
   .pc-fly-img { width: 100%; height: 100%; object-fit: contain; object-position: center top; filter: drop-shadow(0 4px 7px rgba(28,25,22,0.16)); }
   .pc-fly-car { position: absolute; left: 0; top: 0; width: 74px; height: auto; will-change: transform, opacity; filter: drop-shadow(0 5px 8px rgba(28,25,22,0.26)); }
@@ -477,7 +520,7 @@
       id: 'shanghai', nameZh: '上海', iata: 'SHA', coords: '31.23°N 121.47°E', lat: 31.2,
       color: '#234A6E', ink: '#234A6E', tier: 'deep', heroClass: 'hero-tall',
       motion: { l2Delay: 0.035, l3Delay: 0.055, l2Rot: -3, l3Rot: 3, l4Rot: 0, arcX: 0.08, overshoot: 1.010, fgSplit: false, flyDir: 'ltr' },
-      assets: { l1: 'assets/cities/shanghai/l1_far_v2.png', l2: 'assets/cities/shanghai/l2_mid_left_v2.png', l3: 'assets/cities/shanghai/l3_mid_right_v2.png', l4: 'assets/cities/shanghai/l4_hero.png', l5: 'assets/cities/shanghai/l5_fg.png', l6: null },
+      assets: { l1: 'assets/cities/shanghai/l1_far_v5.png', l2: 'assets/cities/shanghai/l2_mid_left_v2.png', l3: null, l4: 'assets/cities/shanghai/l4_hero.png', l5: 'assets/cities/shanghai/l5_fg.png', l6: null },
       chapter: '深度主线 · 都市节奏',
       copy: { stay: '4天3晚 · 出差顺路', persona: '一半出差，一半顺手偷出两天的法租界咖啡香', metric: '5 杯手冲', metricNote: '武康路暴走 18,400 步 · 外滩海关钟声听见 2 回', stories: ['周五散会后合上电脑，沿着梧桐树影连逛 3 家独立书店', '晚上在浦东江边看东方明珠与三件套一起亮起暖灯'], whisperBefore: '九月开始出差变多，你学会了周五顺手多留一个周末' }
     },
@@ -501,7 +544,7 @@
       id: 'guangzhou', nameZh: '广州', iata: 'CAN', coords: '23.13°N 113.26°E', lat: 23.1,
       color: '#C63C2F', ink: '#B53A2E', tier: 'deep', heroClass: 'hero-tall',
       motion: { l2Delay: 0.03, l3Delay: 0.05, l2Rot: -2.5, l3Rot: 2.5, l4Rot: 0, arcX: 0.11, overshoot: 1.015, fgSplit: false, flyDir: 'ltr' },
-      assets: { l1: 'assets/cities/guangzhou/l1_far.png', l2: 'assets/cities/guangzhou/l2_mid_left_v2.png', l3: 'assets/cities/guangzhou/l3_mid_right_v2.png', l4: 'assets/cities/guangzhou/l4_hero_v2.png', l5: 'assets/cities/guangzhou/l5_fg.png', l6: null },
+      assets: { l1: 'assets/cities/guangzhou/l1_far.png', l2: 'assets/cities/guangzhou/l2_mid_left_v2.png', l3: 'assets/cities/guangzhou/l3_mid_right.png', l4: 'assets/cities/guangzhou/l4_hero_v2.png', l5: 'assets/cities/guangzhou/l5_fg.png', l6: null },
       chapter: '深度主线 · 人间食味',
       copy: { stay: '3天2晚 · 老字号巡礼', persona: '从早茶吃到深夜糖水，在沙面躲过一场午后阵雨', metric: '9 家老店', metricNote: '3 天打卡陈家祠灰塑、镇海楼与珠江畔小蛮腰夜景', stories: ['在沙面骑楼下躲了 40 分钟阵雨，顺手喝完一碗姜撞奶', '珠江夜风吹过小蛮腰镂空塔身，才发现南方十一月还穿着短袖'], whisperBefore: '出差结束不想立刻回家，干脆坐半小时城轨去广州喝早茶' }
     },
@@ -525,7 +568,7 @@
       id: 'shenzhen', nameZh: '深圳', iata: 'SZX', coords: '22.54°N 114.06°E', lat: 22.5,
       color: '#2378A0', ink: '#2378A0', tier: 'deep', heroClass: 'hero-tall',
       motion: { l2Delay: 0.02, l3Delay: 0.04, l2Rot: 0, l3Rot: 0, l4Rot: 0, arcX: 0.05, overshoot: 1.006, fgSplit: false, flyDir: 'ltr' },
-      assets: { l1: 'assets/cities/shenzhen/l1_far.png', l2: 'assets/cities/shenzhen/l2_mid_left_v2.png', l3: 'assets/cities/shenzhen/l3_mid_right_v2.png', l4: 'assets/cities/shenzhen/l4_hero_v2.png', l5: 'assets/cities/shenzhen/l5_fg_v2.png', l6: null },
+      assets: { l1: 'assets/cities/shenzhen/l1_far.png', l2: 'assets/cities/shenzhen/l2_mid_left_v3.png', l3: 'assets/cities/shenzhen/l3_mid_right.png', l4: 'assets/cities/shenzhen/l4_hero.png', l5: 'assets/cities/shenzhen/l5_fg_v2.png', l6: null },
       chapter: '深度主线 · 极速切片',
       copy: { stay: '2天2晚 · 24h 闪现', persona: '日程最满的一次出差，还是偷出了 45 分钟看海', metric: '45 min', metricNote: '深圳湾海风散步 · 看完平安金融中心与春笋天际线再赶夜班机', stories: ['白天连开 4 场会，傍晚直接打车冲向深圳湾日落栈道', '海面泛起微蓝时觉得，再忙的城市也留着给人的透风口'], whisperBefore: '十月底临时加急出差，24 小时里你仍挤出 45 分钟去看海' }
     },
@@ -541,7 +584,7 @@
       id: 'kunming', nameZh: '昆明', iata: 'KMG', coords: '25.04°N 102.71°E', lat: 25.0,
       color: '#6F7B76', ink: '#4B5F59', tier: 'light', heroClass: 'hero-solo',
       motion: { l2Delay: 0.04, l3Delay: 0.06, l2Rot: 0, l3Rot: 0, l4Rot: 0, arcX: 0.10, overshoot: 1.010, fgSplit: false, flyDir: 'ltr' },
-      assets: { l1: 'assets/cities/kunming/l1_far.png', l2: null, l3: null, l4: 'assets/cities/kunming/l4_hero.png', l5: 'assets/cities/kunming/l5_fg.png', l6: 'assets/cities/kunming/l6_fly.png', l6Mode: 'bird' },
+      assets: { l1: 'assets/cities/kunming/l1_far.png', l2: 'assets/cities/kunming/l2_mid_left.png', l3: 'assets/cities/kunming/l3_mid_right.png', l4: 'assets/cities/kunming/l4_hero.png', l5: 'assets/cities/kunming/l5_fg.png', l6: 'assets/cities/kunming/l6_fly.png', l6Mode: 'bird' },
       chapter: '轻量收束 · 暖冬铺垫',
       copy: { stay: '2天1晚 · 滇池喂鸥', persona: '十一月末逃离阴冷，去滇池边看红嘴鸥掠过肩头', metric: '20℃ 暖冬', metricNote: '石林剑峰与滇池碧波 · 站在海埂大坝喂了一上午鸥群', stories: ['阳光直晒在脸上的那一刻，彻底忘了北方已经开始供暖', '买了一束 10 块钱的斗南洋桔梗，抱着上了回程航班'], whisperBefore: '收藏夹里躺了 214 天的敦煌留给明年，冬天先去云南晒个太阳' }
     },
@@ -549,7 +592,7 @@
       id: 'xiamen', nameZh: '厦门', iata: 'XMN', coords: '24.48°N 118.09°E', lat: 24.5,
       color: '#B5533C', ink: '#A04631', tier: 'light', heroClass: 'hero-solo',
       motion: { l2Delay: 0.04, l3Delay: 0.06, l2Rot: 0, l3Rot: 0, l4Rot: -1, arcX: 0.10, overshoot: 1.010, fgSplit: true, flyDir: 'ltr' },
-      assets: { l1: 'assets/cities/xiamen/l1_far.png', l2: null, l3: null, l4: 'assets/cities/xiamen/l4_hero.png', l5: 'assets/cities/xiamen/l5_fg.png', l5Left: 'assets/cities/xiamen/l5_fg_left.png', l5Right: 'assets/cities/xiamen/l5_fg_right.png', l6: null },
+      assets: { l1: 'assets/cities/xiamen/l1_far.png', l2: 'assets/cities/xiamen/l2_mid_left.png', l3: 'assets/cities/xiamen/l3_mid_right.png', l4: 'assets/cities/xiamen/l4_hero.png', l5: 'assets/cities/xiamen/l5_fg_v2.png', l5Left: 'assets/cities/xiamen/l5_fg_v2_left.png', l5Right: 'assets/cities/xiamen/l5_fg_v2_right.png', l6: null },
       chapter: '轻量收束 · 海风快剪',
       copy: { stay: '2天1晚 · 听海放空', persona: '沿着环岛路骑进咸咸的海风里', metric: '19:08', metricNote: '鼓浪屿日光岩斜坡日落 · 红砖老楼被海风吹软了边角', stories: ['没有做任何景点清单，只在老巷口听了一下午钢琴和海浪', '傍晚在椰风寨踩完水，决定下次把年假留给海岛'], whisperBefore: '连吃三天夜宵之后，你突然很想听听海浪的声音' }
     },
@@ -557,7 +600,7 @@
       id: 'harbin', nameZh: '哈尔滨', iata: 'HRB', coords: '45.80°N 126.53°E', lat: 45.8,
       color: '#6BAED3', ink: '#2E6F99', tier: 'light', heroClass: 'hero-solo',
       motion: { l2Delay: 0.05, l3Delay: 0.05, l2Rot: 0, l3Rot: 0, l4Rot: 0, arcX: 0.06, overshoot: 1.004, fgSplit: false, flyDir: 'rtl' },
-      assets: { l1: 'assets/cities/harbin/l1_far.png', l2: null, l3: null, l4: 'assets/cities/harbin/l4_hero.png', l5: 'assets/cities/harbin/l5_fg.png', l6: null },
+      assets: { l1: 'assets/cities/harbin/l1_far.png', l2: 'assets/cities/harbin/l2_mid_left.png', l3: 'assets/cities/harbin/l3_mid_right.png', l4: 'assets/cities/harbin/l4_hero.png', l5: 'assets/cities/harbin/l5_fg.png', l6: null },
       chapter: '轻量收束 · 极寒高潮',
       copy: { stay: '2天2晚 · 零下 19℃', persona: '不看一场真雪，总觉得这一年少了一页', metric: '-19℃', metricNote: '圣·索菲亚绿穹顶飘雪 · 睫毛结霜也要走完中央大街', stories: ['在零下 19℃ 咬下第一口马迭尔冰棍，手冻红了却笑得很开心', '冰雪大世界亮灯那一瞬，像一头撞进了透明的折纸城堡'], whisperBefore: '晒完暖阳，你偏想体验一次零下 19℃ 的真冬天' }
     },

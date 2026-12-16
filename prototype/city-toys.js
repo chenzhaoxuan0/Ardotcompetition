@@ -102,8 +102,8 @@ window.CITY_TOYS = {
 
   guangzhou: () => `
     <svg viewBox="0 0 390 420" width="100%" height="100%">
-      <!-- 广式竹编早茶小蒸笼 + 袅袅热气 -->
-      <g transform="translate(66, 354)">
+      <!-- 广式竹编早茶小蒸笼 + 袅袅热气（v3：随五羊放大，移到旅人右侧的珠江浪面上） -->
+      <g transform="translate(356, 394)">
         <path class="toy-steam s1" d="M-6,-14 Q-12,-28 -5,-40" fill="none" stroke="#F7F1E3" stroke-width="2" stroke-linecap="round"/>
         <path class="toy-steam s2" d="M5,-16 Q11,-30 4,-42" fill="none" stroke="#F7F1E3" stroke-width="1.8" stroke-linecap="round"/>
         <rect x="-17" y="-8" width="34" height="16" rx="3" fill="#DEB887" stroke="#8C5A2B" stroke-width="1.4"/>
@@ -111,9 +111,9 @@ window.CITY_TOYS = {
         <circle cx="-6" cy="-10" r="4.5" fill="#FDFBF5"/>
         <circle cx="5" cy="-10" r="4.5" fill="#FDFBF5"/>
       </g>
-      <!-- 珠江塔尖柔光星芒 -->
-      <g class="toy-twinkle" style="transform-origin:195px 38px">
-        <path d="M195,28 L197,36 L205,38 L197,40 L195,48 L193,40 L185,38 L193,36 Z" fill="#FFE082"/>
+      <!-- 珠江塔尖柔光星芒（v3：小蛮腰下沉后贴回塔尖） -->
+      <g class="toy-twinkle" style="transform-origin:195px 70px">
+        <path d="M195,60 L197,68 L205,70 L197,72 L195,80 L193,72 L185,70 L193,68 Z" fill="#FFE082"/>
       </g>
     </svg>`,
 
@@ -165,7 +165,8 @@ window.CITY_TOYS = {
           <path d="M-26,4 Q-8,2 0,0" fill="none" stroke="#5CB8E4" stroke-width="1.2" opacity="0.55"/>
         </g>
       </g>
-      <circle class="toy-twinkle" cx="195" cy="34" r="3" fill="#7CD4FA" style="transform-origin:195px 34px"/>
+      <!-- 平安塔尖微光（v3：主体下沉后贴回塔尖） -->
+      <circle class="toy-twinkle" cx="195" cy="60" r="3" fill="#7CD4FA" style="transform-origin:195px 60px"/>
     </svg>`,
 
   wuhan: () => `
@@ -190,10 +191,10 @@ window.CITY_TOYS = {
 
   xiamen: () => `
     <svg viewBox="0 0 390 420" width="100%" height="100%">
-      <!-- 鼓浪屿飘出的钢琴音符 ♪ ♫ -->
-      <text class="toy-note n1" x="78" y="138" font-size="20" fill="#B5533C" font-weight="700">♪</text>
-      <text class="toy-note n2" x="288" y="122" font-size="22" fill="#2A7B9B" font-weight="700">♫</text>
-      <text class="toy-note n3" x="116" y="96" font-size="16" fill="#D9832E" font-weight="700">♩</text>
+      <!-- 鼓浪屿飘出的钢琴音符 ♪ ♫（v3：随八卦楼下移 44px，仍从红砖穹顶飘出） -->
+      <text class="toy-note n1" x="78" y="182" font-size="20" fill="#B5533C" font-weight="700">♪</text>
+      <text class="toy-note n2" x="288" y="166" font-size="22" fill="#2A7B9B" font-weight="700">♫</text>
+      <text class="toy-note n3" x="116" y="140" font-size="16" fill="#D9832E" font-weight="700">♩</text>
     </svg>`,
 
   harbin: () => `
