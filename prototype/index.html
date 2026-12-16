@@ -648,9 +648,14 @@
   .city-scene[data-city="wuhan"] .layer-l6 { left: 20px; top: 112px; width: 350px; height: 150px; }
   .city-scene[data-city="kunming"] .layer-l6 { left: 16px; top: 108px; width: 358px; height: 152px; }
 
-  .city-scene[data-city="shenzhen"] .layer-l3 { left: 230px; top: 236px; width: 156px; height: 232px; }
-  .city-scene[data-city="guangzhou"] .layer-l2 { left: 4px; top: 232px; width: 158px; height: 228px; }
-  .city-scene[data-city="guangzhou"] .layer-l3 { left: 224px; top: 228px; width: 160px; height: 234px; }
+  /* v2 素材（2026-12-16 三城重构）：按新素材长宽比与景深咬合重新标定层位（旧 PNG 保留，回滚需同时回退本段） */
+  .city-scene[data-city="shanghai"] .layer-l2 { left: -10px; top: 300px; width: 256px; height: 150px; }
+  .city-scene[data-city="shanghai"] .layer-l3 { left: 222px; top: 178px; width: 175px; height: 282px; }
+  .city-scene[data-city="shenzhen"] .layer-l2 { left: -24px; top: 296px; width: 262px; height: 166px; z-index: 33; }
+  .city-scene[data-city="shenzhen"] .layer-l3 { left: 238px; top: 250px; width: 176px; height: 224px; }
+  .city-scene[data-city="guangzhou"] .layer-l2 { left: -16px; top: 300px; width: 240px; height: 160px; }
+  .city-scene[data-city="guangzhou"] .layer-l3 { left: 184px; top: 240px; width: 206px; height: 182px; z-index: 34; }
+  .city-scene[data-city="guangzhou"] .layer-l4 { left: 45px; top: 104px; width: 300px; height: 372px; }
   .city-scene[data-city="nanjing"] .layer-l3 { left: 242px; top: 228px; width: 152px; height: 232px; }
   .city-scene[data-city="xiamen"] .layer-l5-left,
   .city-scene[data-city="xiamen"] .layer-l5-right { top: 376px; height: 192px; }

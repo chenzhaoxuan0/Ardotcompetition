@@ -88,8 +88,51 @@
 
 | 城市 | 新增目标文件（严禁覆盖原文件！） | 状态 | 负责人 | 备注 |
 | --- | --- | --- | --- | --- |
-| `shanghai` | `l1_far_v2.png`（纯净无重影远岸） | ⬜ 待生产 | 待认领 | 严禁出现东方明珠/三件套 |
-| `shanghai` | `l2_mid_left_v2.png` / `l3_mid_right_v2.png` | ⬜ 待生产 | 待认领 | 强化与主峰前后遮挡咬合 |
-| `shenzhen` | `l4_hero_v2.png` / `l2_mid_left_v2.png` / `l3_mid_right_v2.png` | ⬜ 待生产 | 待认领 | 打破三棍杵立，符合格式塔叠放+大鹏展翅横体量 |
-| `guangzhou` | `l4_hero_v2.png`（银白珍珠色真实比例小蛮腰） | ⬜ 待生产 | 待认领 | **绝非红色！** 修长双曲钢格栅 |
-| `guangzhou` | `l2_mid_left_v2.png` / `l3_mid_right_v2.png` | ⬜ 待生产 | 待认领 | 建立四层纵深重叠关系 |
+| `shanghai` | `l1_far_v2.png`（纯净无重影远岸） | ✅ 已完成 | MCode | 900×285 / 168KB，仅低矮雾岸+薄云+水面，无任何东方明珠/三件套轮廓；QA 绿溢 0px |
+| `shanghai` | `l2_mid_left_v2.png` / `l3_mid_right_v2.png` | ✅ 已完成 | MCode | l2 900×429 / 347KB 外滩暖石横带（海关钟楼/穹顶/坡顶）；l3 393×720 / 315KB 三件套聚拢斜坡群组；QA 绿溢 2 / 0 px |
+| `shenzhen` | `l4_hero_v2.png` / `l2_mid_left_v2.png` / `l3_mid_right_v2.png` | ✅ 已完成 | MCode | l4 528×720 / 314KB 平安+伴生楼群+阶梯裙楼一体簇；l2 900×330 / 152KB 市民中心大鹏展翅金顶横体量；l3 561×720 / 249KB 春笋+科技园裙楼（显示高度为 hero 的 63%）；QA 绿溢 0 / 0（内部固有青绿 64px）/ 0 |
+| `guangzhou` | `l4_hero_v2.png`（银白珍珠色真实比例小蛮腰） | ✅ 已完成 | MCode | 164×720 / 106KB，珍珠象牙白/暖银灰镂空钢格栅 + 顶部天线桅杆，腰环仅极淡暮光珊瑚金微光，无红色；QA 绿溢 0px |
+| `guangzhou` | `l2_mid_left_v2.png` / `l3_mid_right_v2.png` | ✅ 已完成 | MCode | l2 900×391 / 517KB 岭南骑楼镬耳墙横带（木棉红灯笼点缀）；l3 720×631 / 484KB 淡墨镇海楼+猎德大桥贝壳桥塔斜拉弧；QA 绿溢 5 / 3 px |
+| `shenzhen`（可选） | `l5_fg_v2.png`（深圳湾大桥斜拉弧） | ✅ 已完成 | MCode | 900×374 / 303KB，斜拉单塔+扇形拉索+湾水波纹+右侧春茧白弧；已一并接入热切换 |
+
+### 完成登记详情（2026-12-16 · MCode，双倍窗 12:00–14:00）
+
+**生产链路**：gpt-image-2 @ apilio（`quality=high`、`images` 后端）→ 原始图写入 `prototype/assets/_raw/`（新增 10 张 `{city}_{layer}_v2.png`）→ `scripts/cutout_pipeline.py --mode green`（L1/L2/L5 加 `--bottom-anchor`）→ `*_v2.png` → 边缘环带二次去溢色 → `#F7F1E3` 宣纸底 QA。旧 v1 PNG 与旧原图一字节未动；每批并发 2–3 张。
+
+| # | 产物（新增） | 原始图（_raw） | 抠图参数 | 输出 / 体积 | 边缘绿溢残留 | 结果 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | `shanghai/l1_far_v2.png` | `shanghai_l1_far_v2.png` | green `--bottom-anchor` | 900×285 / 168KB | 0 px（ring 0） | ✅ 一次成功 |
+| 2 | `shanghai/l2_mid_left_v2.png` | `shanghai_l2_mid_left_v2.png` | green `--bottom-anchor` | 900×429 / 347KB | 2 px（ring 0） | ✅ 一次成功 |
+| 3 | `shanghai/l3_mid_right_v2.png` | `shanghai_l3_mid_right_v2.png` | green | 393×720 / 315KB | 0 px（ring 0） | ✅ 一次成功 |
+| 4 | `shenzhen/l4_hero_v2.png` | `shenzhen_l4_hero_v2.png` | green | 528×720 / 314KB | 0 px（ring 0） | ✅ 一次成功 |
+| 5 | `shenzhen/l2_mid_left_v2.png` | `shenzhen_l2_mid_left_v2.png` | green `--bottom-anchor` | 900×330 / 152KB | 0 px（另 64px 为花窗玻璃内部固有青绿，非溢色） | ✅ 一次成功 |
+| 6 | `shenzhen/l3_mid_right_v2.png` | `shenzhen_l3_mid_right_v2.png` | green | 561×720 / 249KB | 0 px（ring 0） | ✅ 一次成功 |
+| 7 | `shenzhen/l5_fg_v2.png`（可选） | `shenzhen_l5_fg_v2.png` | green `--bottom-anchor` | 900×374 / 303KB | 0 px（ring 0） | ✅ 一次成功 |
+| 8 | `guangzhou/l4_hero_v2.png` | `guangzhou_l4_hero_v2.png` | green | 164×720 / 106KB | 1 px（ring 0） | ✅ 一次成功 |
+| 9 | `guangzhou/l2_mid_left_v2.png` | `guangzhou_l2_mid_left_v2.png` | green `--bottom-anchor` | 900×391 / 517KB | 5 px（ring 0） | ✅ 一次成功 |
+| 10 | `guangzhou/l3_mid_right_v2.png` | `guangzhou_l3_mid_right_v2_r2.png` | green | 720×631 / 484KB | 3 px（ring 0） | ✅ 第 1 次 `SSL: UNEXPECTED_EOF`，同 prompt 重试（_r2 原始图）成功 |
+
+> 去溢色补充：`cutout_pipeline.py` 出图后再对 v2 PNG 做一次**仅限抠图边缘环带**（半透明像素及紧邻透明区 3px 环）的 `g = min(g, max(r,b)+4)` 清理，不改实体纸面色；10 张全部通过「宣纸底零肉眼可见绿边/裁切穿帮」核查。QA 拼图：`prototype/assets/qa_v2_contact_sheet.png`（10 张，920×2300）。
+
+**构图方向自检（对照决策一）**
+
+- **上海（消除重影 + 一体咬合）**：`l1_far_v2` 画面只有低矮雾岸、薄云纸条与极浅水面，**无东方明珠 / 三件套 / 任何高塔轮廓**；`l2_mid_left_v2` 为暖砂石色外滩横带（海关大楼钟楼居中、左侧穹顶、右侧蓝灰坡顶，无绿顶）；`l3_mid_right_v2` 三件套紧贴聚拢为左低右高斜坡群组（金茂↔环球↔上海中心零缝隙 + 共用阶梯底座）。层位重排后读序为「外滩低平横线 → 东方明珠中轴挑高（在 l2/l3 之前遮挡）→ 陆家嘴阶梯群峰」。
+- **深圳（打破三棍杵立，格式塔叠放）**：`l4_hero_v2` 为平安金融中心（尖顶）+ 左右 6 栋错层伴生楼 + 阶梯裙楼的一体纸雕簇；`l2_mid_left_v2` 市民中心大鹏展翅金色横弧屋顶以 `z-index:33` 压在主峰左麓前，打破竖向单调；`l3_mid_right_v2` 春笋改为带科技园低层裙楼的伴峰，屏幕显示高度 = 主峰 `356px` 的约 `63%`（≈224px），贴靠主峰右后方不再悬浮；`l5_fg_v2` 深圳湾大桥斜拉弧从底部兜住整组天际线。
+- **广州（真实色形比例 + 四层纵深）**：`l4_hero_v2` 为修长收腰双曲面镂空斜交钢格栅 + 顶部天线桅杆，整体珍珠象牙白/暖银灰（均值 RGB≈214/206/191），仅腰环一处极淡暖金微光，**无任何红色/砖红**；`l2_mid_left_v2` 岭南骑楼镬耳墙横带（浅暖灰砖 + 木棉红灯笼/灰塑点缀）；`l3_mid_right_v2` 淡墨镇海楼 + 猎德大桥贝壳形桥塔与拉索弧，以 `z-index:34` 让桥面与桥塔**横穿叠加在广州塔底座前方**；读序为「江波五羊前景(l5) → 骑楼/猎德桥中景(l2/l3) → 银白小蛮腰主峰(l4) → 白云山远影(l1)」四层真纵深。
+
+**代码侧热切换（旧 PNG 全保留）**
+
+- `prototype/cities-data.js`（`index.html` 数据源）三城 `assets` 路径指向 `_v2`：上海 `l1/l2/l3`→v2（l4/l5 仍 v1）；深圳 `l2/l3/l4/l5`→v2（l1 仍 v1）；广州 `l2/l3/l4`→v2（l1/l5 仍 v1）。
+- `prototype/longscroll.html` 内联 `CITIES` 的三城 `assets` 同步指向 `_v2`。
+- 新素材长宽比变化，按「景深咬合」重标定三城层位 CSS（`longscroll.html` 与 `index.html` 同段同步）：
+  - 上海：l2 `-10,300,256×150`；l3 `222,178,175×282`
+  - 深圳：l2 `-24,296,262×166, z=33`；l3 `238,250,176×224`
+  - 广州：l2 `-16,300,240×160`；l3 `184,240,206×182, z=34`；l4 `45,104,300×372`
+- **回滚方法**：把上述三城 `assets` 路径改回无 `_v2` 的 v1 文件名，并回退同段层位 CSS 即可；v1 PNG 始终在盘。
+- **实机验证**：无头 Chrome 390×844 截取 `longscroll.html?city=shanghai|shenzhen|guangzhou&p=0.48` 与 `index.html?view=…&guides=0` 共 6 张停留态，全部资源加载成功、零 console 报错；三城停留态构图与上表自检一致。
+
+**遗留 / 待 owner 决定**
+
+- 上海 `l4_hero`（东方明珠，v1）、上海 `l5_fg`、广州 `l1_far`/`l5_fg`、深圳 `l1_far` 未在本次清单内，保持 v1；如 owner 希望全套统一笔触可另行安排。
+- 三城层位 CSS 按 v2 标定，若切回 v1 需一并回退（见上「回滚方法」）。
+
