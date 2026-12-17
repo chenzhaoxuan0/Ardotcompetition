@@ -3,7 +3,7 @@
 > **盘点日期**：2026-12-17（数据取自磁盘当前状态；生成日期 = 成品 PNG 文件修改时间 mtime，精确到分钟）
 > **数据源**：`prototype/assets/cities/` 实际扫描（PIL 读尺寸/透明通道 + MD5），与 `docs/asset-production-guide.md` §3.1 台账、`docs/production-report-mcode-p0p1.md`、`docs/production-report-mcode-p2.md`、`docs/decisions/2026-12-16-v2-upgrade-spec.md`、`docs/decisions/2026-12-16-owner-seven-city-v3-composition.md` 交叉核对。
 > **配套原图索引**：[asset-raw-registry.md](asset-raw-registry.md)（`prototype/assets/_raw/` 133 张 PNG 的逐张编目）
-> **增量提示**：2026-12-17 Owner 四城 v4 修订批次后，磁盘成品为 **106 张**（+6）、`_raw/` PNG 为 **138 张**（+5）；§1–§7 为 100 / 133 张快照，v4 批次增量见 **§8**；2026-12-17 深圳实拍派生再 +2（**108 张**），见 **§9**。
+> **增量提示**：2026-12-17 Owner 四城 v4 修订批次后，磁盘成品为 **106 张**（+6）、`_raw/` PNG 为 **138 张**（+5）；§1–§7 为 100 / 133 张快照，v4 批次增量见 **§8**；2026-12-17 深圳实拍派生再 +2（**108 张**），见 **§9**；2026-12-18 深圳中景两层改矢量抽象稿再 +2（**110 张**），见 **§10**。
 
 ## 1. 口径与总账
 
@@ -318,3 +318,14 @@
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 107 | 深圳 | l4 | `prototype/assets/cities/shenzhen/l4_hero_v4.png` | 136×720 | 118.5 KB | v4 | 在用（v5 批次，主体） | `prototype/assets/_raw/photo/shenzhen_chunshun_commons_Nord794ub_CC-BY-SA-4.0.jpg`（Wikimedia Commons《China Resources Headquarters 2019》5010×3444 / 3457.6KB，MD5 `00190712ce`） | —（**非 AI**：本机 OpenCV 轮廓提取 + 色阶量化，`scripts/photo_to_papercut.py`） | 2026-12-17 | 已 QA：轮廓校验图全程贴合；宣纸底 + 场景内 7 态截图通过；118.5KB → 通过。**授权 CC BY-SA 4.0（作者 Nord794ub），派生件须署名并同授权** | `56abab2809` |
 | 108 | 深圳 | l2 | `prototype/assets/cities/shenzhen/l2_mid_left_v5.png` | 661×349 | 125.4 KB | v5 | 在用（v5 批次，深圳湾文化广场白色巨石） | `prototype/assets/_raw/photo/shenzhen_bay_culture_plaza_commons_NAN_LIU_CC-BY-SA-4.0.jpg`（Wikimedia Commons《深圳湾文化广场》4032×3024 / 1822.4KB，MD5 `5dc9b7a681`） | —（**非 AI**：同上，`mode: bright`） | 2026-12-17 | 已 QA：亮部提取 + 树线以下补色无暗带；冷光青色残留 83px 不可见；125.4KB → 通过。**授权 CC BY-SA 4.0（作者 NAN LIU），派生件须署名并同授权** | `23bfe45ed3` |
+
+
+## 10. 2026-12-18 增量登记 · 深圳 v6 矢量抽象稿（ZCode，2 张，零 AI 生图）
+
+> Owner 指出 v5 巨石「像一坨烟雾」、右侧春茧「看不出是什么」。工具 `scripts/papercut_abstract.py`（实拍量形 → 矢量抽象纸片），配方 `scripts/papercut_recipes/shenzhen_{plaza_v6,cocoon_v4}.json`，详见 [决策书](../decisions/2026-12-18-shenzhen-abstract-v6.md)。
+> 磁盘成品：**108 → 110 张**。本批次引起的「原型状态」变更：`shenzhen/l2_mid_left_v5.png`（夜景抠图巨石）、`l3_mid_right_v3.png`（AI 春茧）转为 **v6 停用**（文件保留）。
+
+| # | 城市 | 层级 | 文件路径 | 尺寸 (px) | 体积 | 版本 | 原型状态 | 来源参考 | 生成方式 | 生成日期 | QA 结论 | MD5(前10) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 109 | 深圳 | l2 | `prototype/assets/cities/shenzhen/l2_mid_left_v6.png` | 504×468 | 219.1 KB | v6 | 在用（v6 批次，深圳湾文化广场抽象稿） | 量形参考 `prototype/assets/_raw/photo/shenzhen_bay_culture_plaza_commons_NAN_LIU_CC-BY-SA-4.0.jpg`（巨石顶部轮廓 36 点逐点量取；台基结构另参考 `…_plaza_stones_…jpg`） | 矢量抽象（`papercut_abstract.py`，不含照片像素） | 2026-12-18 | 已 QA | `10949aa427` |
+| 110 | 深圳 | l3 | `prototype/assets/cities/shenzhen/l3_mid_right_v4.png` | 534×300 | 171.0 KB | v4 | 在用（v6 批次，春茧抽象稿） | 量形参考 `prototype/assets/_raw/photo/shenzhen_chunjian_commons_Charlie_fong_CC-BY-SA-4.0.jpg`（按东立面形态重画，高宽比夸张为约 2.2:1） | 矢量抽象（`papercut_abstract.py`，不含照片像素） | 2026-12-18 | 已 QA | `471b90e2ef` |

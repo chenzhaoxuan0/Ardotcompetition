@@ -3,7 +3,7 @@
 > **盘点日期**：2026-12-17（数据取自磁盘当前状态；规格 = 原图像素尺寸与文件体积，MD5 取前 10 位）
 > **范围**：`prototype/assets/_raw/` 目录下全部 PNG 133 张（目录内另有 16 个 `.py` 工具脚本，不属原图，见 §5）。
 > **配套成品登记**：[asset-ledger.md](asset-ledger.md)（`prototype/assets/cities/` 100 张成品逐张登记）
-> **增量提示**：2026-12-17 Owner 四城 v4 修订批次后，`_raw/` PNG 为 **138 张**（+5，已采用生图原图 74 → 79）、成品为 **106 张**；§1–§6 为 133 / 100 张快照，v4 批次增量见 **§7**；2026-12-17 另在 `_raw/photo/` 新增 2 张**实拍原图（JPG，非生图）**，见 **§8**。
+> **增量提示**：2026-12-17 Owner 四城 v4 修订批次后，`_raw/` PNG 为 **138 张**（+5，已采用生图原图 74 → 79）、成品为 **106 张**；§1–§6 为 133 / 100 张快照，v4 批次增量见 **§7**；2026-12-17 另在 `_raw/photo/` 新增 2 张**实拍原图（JPG，非生图）**，见 **§8**；2026-12-18 再新增 2 张**实拍参考图（仅用于量形 / 核对结构，不做像素派生）**，见 **§9**。
 
 ## 1. 口径与盘点结果
 
@@ -215,3 +215,13 @@
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 80 | `photo/shenzhen_chunshun_commons_Nord794ub_CC-BY-SA-4.0.jpg` | shenzhen | l4_hero_v4 | 实拍（2019-07-04） | 5010×3444 / 3457.6KB | 是 | `shenzhen/l4_hero_v4.png`（在用） | [Commons File:China Resources Headquarters 2019.jpg](https://commons.wikimedia.org/wiki/File:China_Resources_Headquarters_2019.jpg) / Nord794ub / CC BY-SA 4.0 | `00190712ce` |
 | 81 | `photo/shenzhen_bay_culture_plaza_commons_NAN_LIU_CC-BY-SA-4.0.jpg` | shenzhen | l2_mid_left_v5 | 实拍（2025 夜景） | 4032×3024 / 1822.4KB | 是 | `shenzhen/l2_mid_left_v5.png`（在用） | [Commons File:深圳湾文化广场.jpg](https://commons.wikimedia.org/wiki/File:%E6%B7%B1%E5%9C%B3%E6%B9%BE%E6%96%87%E5%8C%96%E5%B9%BF%E5%9C%BA.jpg) / NAN LIU / CC BY-SA 4.0 | `5dc9b7a681` |
+
+
+## 9. 2026-12-18 增量登记 · 深圳 v6 实拍参考图（ZCode，`_raw/photo/` 2 张 JPG）
+
+> 这两张是矢量抽象稿的**量形参考**：只从图里量轮廓与比例，成品不含照片像素。授权均为 **CC BY-SA 4.0**，本仓库按保守口径同样要求署名。
+
+| # | 原图文件名 | 归属城市 | 对应层级 | 版本 | 规格 (px / KB) | 是否被采用 | 采用的成品 | 来源 / 作者 / 授权 | MD5(前10) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 82 | `photo/shenzhen_chunjian_commons_Charlie_fong_CC-BY-SA-4.0.jpg` | shenzhen | l3_mid_right_v4 | 实拍（2020-12-18，1920px 缩图） | 1920×1080 / 701.7KB | 是（量形参考） | `shenzhen/l3_mid_right_v4.png`（在用） | [Commons File:Shenzhen BaySports Center Exterior（east）.jpg](https://commons.wikimedia.org/wiki/File:Shenzhen_BaySports_Center_Exterior%EF%BC%88east%EF%BC%89.jpg) / Charlie fong / CC BY-SA 4.0 | `0f3fbbc856` |
+| 83 | `photo/shenzhen_bay_culture_plaza_stones_commons_NAN_LIU_CC-BY-SA-4.0.jpg` | shenzhen | （仅参考） | 实拍（2025-10-04） | 4032×3024 / 2218.2KB | 否（仅核对台基结构：前景三块是石鸟雕塑而非建筑） | — | [Commons File:深圳湾文化广场 1.jpg](https://commons.wikimedia.org/wiki/File:%E6%B7%B1%E5%9C%B3%E6%B9%BE%E6%96%87%E5%8C%96%E5%B9%BF%E5%9C%BA_1.jpg) / NAN LIU / CC BY-SA 4.0 | `f52a158398` |

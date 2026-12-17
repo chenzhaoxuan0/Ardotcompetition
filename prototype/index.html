@@ -737,6 +737,16 @@
   .city-scene[data-city="shenzhen"] .layer-l2 { left: -90px; top: 294px; width: 300px; height: 159px; z-index: 20; }
   .city-scene[data-city="shenzhen"] .layer-l2 .pc-mid { transform: none; }
 
+  /* ====== v6 深圳抽象重做（2026-12-18 Owner：文化广场像一坨烟雾、右侧春茧看不出是什么）======
+   * 两层都改为「实拍量形 → 矢量抽象」纸片，渲染器 scripts/papercut_abstract.py + scripts/papercut_recipes/*.json。
+   * L2 深圳湾文化广场 l2_mid_left_v6（巨石 + 树冠带 + 草坡 + 波浪檐 + 暖光拱洞；巨石顶部轮廓 36 点按 Commons 实拍逐点量取）。
+   * L3 春茧 l3_mid_right_v4（菱形网格壳 + 屋顶椭圆开口 + 前缘飘带），按可读性放大抬高、取消镜像。
+   * 两层画布底边落到 y≥453（未位移态），入场 / 退场全程被桥面压住。回滚：删除本段并把 l2 / l3 路径退回 _v5 / _v3。 */
+  .city-scene[data-city="shenzhen"] .layer-l2 { left: -6px; top: 298px; width: 168px; height: 156px; z-index: 20; }
+  .city-scene[data-city="shenzhen"] .layer-l2 .pc-mid { transform: none; }
+  .city-scene[data-city="shenzhen"] .layer-l3 { left: 172px; top: 353px; width: 206px; height: 116px; z-index: 21; }
+  .city-scene[data-city="shenzhen"] .layer-l3 .pc-mid { transform: none; }
+
   /* 序章卡片微纸雕预览 */
   .intro-mini-art {
     width: 86%;

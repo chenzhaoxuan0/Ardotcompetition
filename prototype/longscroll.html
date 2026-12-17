@@ -199,6 +199,16 @@
   .city-scene[data-city="shenzhen"] .layer-l2 { left: -90px; top: 294px; width: 300px; height: 159px; z-index: 20; }
   .city-scene[data-city="shenzhen"] .layer-l2 .pc-mid { transform: none; }
 
+  /* ====== v6 深圳抽象重做（2026-12-18 Owner：文化广场像一坨烟雾、右侧春茧看不出是什么）======
+   * 两层都改为「实拍量形 → 矢量抽象」纸片，渲染器 scripts/papercut_abstract.py + scripts/papercut_recipes/*.json。
+   * L2 深圳湾文化广场 l2_mid_left_v6（巨石 + 树冠带 + 草坡 + 波浪檐 + 暖光拱洞；巨石顶部轮廓 36 点按 Commons 实拍逐点量取）。
+   * L3 春茧 l3_mid_right_v4（菱形网格壳 + 屋顶椭圆开口 + 前缘飘带），按可读性放大抬高、取消镜像。
+   * 两层画布底边落到 y≥453（未位移态），入场 / 退场全程被桥面压住。回滚：删除本段并把 l2 / l3 路径退回 _v5 / _v3。 */
+  .city-scene[data-city="shenzhen"] .layer-l2 { left: -6px; top: 298px; width: 168px; height: 156px; z-index: 20; }
+  .city-scene[data-city="shenzhen"] .layer-l2 .pc-mid { transform: none; }
+  .city-scene[data-city="shenzhen"] .layer-l3 { left: 172px; top: 353px; width: 206px; height: 116px; z-index: 21; }
+  .city-scene[data-city="shenzhen"] .layer-l3 .pc-mid { transform: none; }
+
 
   .pc-img { width: 100%; height: 100%; display: block; user-select: none; pointer-events: none; }
   .pc-far {
@@ -589,7 +599,7 @@
       id: 'shenzhen', nameZh: '深圳', iata: 'SZX', coords: '22.54°N 114.06°E', lat: 22.5,
       color: '#2378A0', ink: '#2378A0', tier: 'deep', heroClass: 'hero-tall',
       motion: { l2Delay: 0.02, l3Delay: 0.04, l2Rot: 0, l3Rot: 0, l4Rot: 0, arcX: 0.05, overshoot: 1.006, fgSplit: false, flyDir: 'ltr' },
-      assets: { l1: 'assets/cities/shenzhen/l1_far.png', l2: 'assets/cities/shenzhen/l2_mid_left_v5.png', l3: 'assets/cities/shenzhen/l3_mid_right_v3.png', l4: 'assets/cities/shenzhen/l4_hero_v4.png', l5: 'assets/cities/shenzhen/l5_fg_v3.png', l6: null },
+      assets: { l1: 'assets/cities/shenzhen/l1_far.png', l2: 'assets/cities/shenzhen/l2_mid_left_v6.png', l3: 'assets/cities/shenzhen/l3_mid_right_v4.png', l4: 'assets/cities/shenzhen/l4_hero_v4.png', l5: 'assets/cities/shenzhen/l5_fg_v3.png', l6: null },
       chapter: '深度主线 · 极速切片',
       copy: { stay: '2天2晚 · 24h 闪现', persona: '日程最满的一次出差，还是偷出了 45 分钟看海', metric: '45 min', metricNote: '深圳湾海风散步 · 看完春笋与深圳湾大桥的海岸天际线再赶夜班机', stories: ['白天连开 4 场会，傍晚直接打车冲向深圳湾日落栈道', '海面泛起微蓝时觉得，再忙的城市也留着给人的透风口'], whisperBefore: '十月底临时加急出差，24 小时里你仍挤出 45 分钟去看海' }
     },
