@@ -3,6 +3,7 @@
 > **盘点日期**：2026-12-17（数据取自磁盘当前状态；规格 = 原图像素尺寸与文件体积，MD5 取前 10 位）
 > **范围**：`prototype/assets/_raw/` 目录下全部 PNG 133 张（目录内另有 16 个 `.py` 工具脚本，不属原图，见 §5）。
 > **配套成品登记**：[asset-ledger.md](asset-ledger.md)（`prototype/assets/cities/` 100 张成品逐张登记）
+> **增量提示**：2026-12-17 Owner 四城 v4 修订批次后，`_raw/` PNG 为 **138 张**（+5，已采用生图原图 74 → 79）、成品为 **106 张**；§1–§6 为 133 / 100 张快照，增量逐张见 **§7**。
 
 ## 1. 口径与盘点结果
 
@@ -191,3 +192,16 @@
 - **无重复 MD5 的原图**：除 `_zoom_l5.png` / `zoom_l5_v2.png` 这一对审图副本外，其余 131 张 PNG MD5 互不相同。
 
 > 数据获取：`.work/scan_assets.py`（PIL 读尺寸/模式 + 文件体积 / mtime / MD5）、`.work/analyze.py`（分类计数与映射校验）、`.work/qa_metrics.py`（成品色度残留复检）。本表只做登记，未移动/重命名/删除/覆盖任何 `_raw/` 文件。
+
+
+## 7. 2026-12-17 增量登记 · Owner 四城 v4 修订批次（ZCode，5 张）
+
+> 本节为 §1–§6 盘点（133 张快照）之后的增量，口径与表 A 相同。`_raw/` PNG：**133 → 138 张**；已采用生图原图：**74 → 79 张**。配套成品登记见 [asset-ledger.md](asset-ledger.md) §8。
+
+| # | 原图文件名 | 归属城市 | 对应层级 | 版本 | 规格 (px / KB) | 是否已被采用 | 采用的成品（`prototype/assets/cities/…`） | 备注 | MD5(前10) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 75 | `zcode_shenzhen_l4_hero_v3a.png` | shenzhen | l4_hero_v3 | v3（原图） | 1024×1536 / 1279.7KB | 是 | `shenzhen/l4_hero_v3.png`（在用） | v4 新增；纯文字 prompt，还原版春笋（高≈5.8×底宽，银白细网格），胜出版 | `37c2190c76` |
+| 76 | `zcode_shenzhen_l4_hero_v3b.png` | shenzhen | l4_hero_v3b | v3b（原图） | 1024×1536 / 1313.9KB | 是 | `shenzhen/l4_hero_v3b.png`（未接入·备选） | v4 新增；`edit_image` + 参考照片 `chunshun-crtower-1.jpg`，偏夜景质感，留档备选 | `5d6a4dc0fc` |
+| 77 | `zcode_shanghai_l3_mid_right_v3.png` | shanghai | l3_mid_right_v3 | v3（原图） | 1536×1024 / 2360.9KB | 是 | `shanghai/l3_mid_right_v3.png`（在用） | v4 新增；`edit_image` + 参考照片 `wukang-1.jpg`，武康大楼 | `8d3ad28686` |
+| 78 | `zcode_shenzhen_l3_mid_right_v3.png` | shenzhen | l3_mid_right_v3 | v3（原图） | 1536×1024 / 1311.4KB | 是 | `shenzhen/l3_mid_right_v3.png`（在用） | v4 新增；春茧横向地标，`green` | `ac5db7471d` |
+| 79 | `zcode_shenzhen_l2_mid_left_v4.png` | shenzhen | l2_mid_left_v4 | v4（原图） | 1536×1024 / 1628.0KB | 是 | `shenzhen/l2_mid_left_v4.png`（在用） | v4 新增；深圳湾公园海滨栈道，`magenta`（含椰树 / 草坪） | `50f9fd7111` |

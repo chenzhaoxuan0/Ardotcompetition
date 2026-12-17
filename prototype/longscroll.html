@@ -179,6 +179,21 @@
   .city-scene[data-city="guangzhou"] .layer-l2 { left: -45px; top: 406px; width: 200px; height: 87px; }
   .city-scene[data-city="guangzhou"] .layer-l3 { left: 212px; top: 262px; width: 173px; height: 235px; z-index: 21; }
 
+  /* ====== v4 构图修订（2026-12-17 Owner 四城反馈，与 index.html 同段同步）======
+   * 仅覆盖下列四城的对应层，其余沿用 v3；v3 段原样保留供回滚。 */
+  /* 哈尔滨：防洪纪念塔放大 1.47 倍，右侧按 Owner 允许做出血 */
+  .city-scene[data-city="harbin"] .layer-l3 { left: 250px; top: 256px; width: 188px; height: 233px; }
+  /* 上海：右侧新增武康大楼(v3)，底边藏进外滩石栏 */
+  .city-scene[data-city="shanghai"] .layer-l3 { left: 170px; top: 337px; width: 225px; height: 150px; z-index: 21; }
+  /* 深圳：春笋(v3)主体 + 海滨栈道(v4，左后，水平镜像) + 春茧(v3，右后，水平镜像) + 深圳湾大桥(v3 派生前景) */
+  .city-scene[data-city="shenzhen"] .layer-l2 { left: -80px; top: 323px; width: 250px; height: 130px; z-index: 20; }
+  .city-scene[data-city="shenzhen"] .layer-l2 .pc-mid { transform: scaleX(-1); }
+  .city-scene[data-city="shenzhen"] .layer-l3 { left: 150px; top: 399px; width: 242px; height: 60px; }
+  .city-scene[data-city="shenzhen"] .layer-l3 .pc-mid { transform: scaleX(-1); }
+  /* 广州：岭南骑楼带放大 1.8 倍 */
+  .city-scene[data-city="guangzhou"] .layer-l2 { left: -70px; top: 359px; width: 360px; height: 157px; }
+
+
   .pc-img { width: 100%; height: 100%; display: block; user-select: none; pointer-events: none; }
   .pc-far {
     object-fit: cover; object-position: center bottom; opacity: 0.94;
@@ -520,7 +535,7 @@
       id: 'shanghai', nameZh: '上海', iata: 'SHA', coords: '31.23°N 121.47°E', lat: 31.2,
       color: '#234A6E', ink: '#234A6E', tier: 'deep', heroClass: 'hero-tall',
       motion: { l2Delay: 0.035, l3Delay: 0.055, l2Rot: -3, l3Rot: 3, l4Rot: 0, arcX: 0.08, overshoot: 1.010, fgSplit: false, flyDir: 'ltr' },
-      assets: { l1: 'assets/cities/shanghai/l1_far_v5.png', l2: 'assets/cities/shanghai/l2_mid_left_v2.png', l3: null, l4: 'assets/cities/shanghai/l4_hero.png', l5: 'assets/cities/shanghai/l5_fg.png', l6: null },
+      assets: { l1: 'assets/cities/shanghai/l1_far_v5.png', l2: 'assets/cities/shanghai/l2_mid_left_v2.png', l3: 'assets/cities/shanghai/l3_mid_right_v3.png', l4: 'assets/cities/shanghai/l4_hero.png', l5: 'assets/cities/shanghai/l5_fg.png', l6: null },
       chapter: '深度主线 · 都市节奏',
       copy: { stay: '4天3晚 · 出差顺路', persona: '一半出差，一半顺手偷出两天的法租界咖啡香', metric: '5 杯手冲', metricNote: '武康路暴走 18,400 步 · 外滩海关钟声听见 2 回', stories: ['周五散会后合上电脑，沿着梧桐树影连逛 3 家独立书店', '晚上在浦东江边看东方明珠与三件套一起亮起暖灯'], whisperBefore: '九月开始出差变多，你学会了周五顺手多留一个周末' }
     },
@@ -568,9 +583,9 @@
       id: 'shenzhen', nameZh: '深圳', iata: 'SZX', coords: '22.54°N 114.06°E', lat: 22.5,
       color: '#2378A0', ink: '#2378A0', tier: 'deep', heroClass: 'hero-tall',
       motion: { l2Delay: 0.02, l3Delay: 0.04, l2Rot: 0, l3Rot: 0, l4Rot: 0, arcX: 0.05, overshoot: 1.006, fgSplit: false, flyDir: 'ltr' },
-      assets: { l1: 'assets/cities/shenzhen/l1_far.png', l2: 'assets/cities/shenzhen/l2_mid_left_v3.png', l3: 'assets/cities/shenzhen/l3_mid_right.png', l4: 'assets/cities/shenzhen/l4_hero.png', l5: 'assets/cities/shenzhen/l5_fg_v2.png', l6: null },
+      assets: { l1: 'assets/cities/shenzhen/l1_far.png', l2: 'assets/cities/shenzhen/l2_mid_left_v4.png', l3: 'assets/cities/shenzhen/l3_mid_right_v3.png', l4: 'assets/cities/shenzhen/l4_hero_v3.png', l5: 'assets/cities/shenzhen/l5_fg_v3.png', l6: null },
       chapter: '深度主线 · 极速切片',
-      copy: { stay: '2天2晚 · 24h 闪现', persona: '日程最满的一次出差，还是偷出了 45 分钟看海', metric: '45 min', metricNote: '深圳湾海风散步 · 看完平安金融中心与春笋天际线再赶夜班机', stories: ['白天连开 4 场会，傍晚直接打车冲向深圳湾日落栈道', '海面泛起微蓝时觉得，再忙的城市也留着给人的透风口'], whisperBefore: '十月底临时加急出差，24 小时里你仍挤出 45 分钟去看海' }
+      copy: { stay: '2天2晚 · 24h 闪现', persona: '日程最满的一次出差，还是偷出了 45 分钟看海', metric: '45 min', metricNote: '深圳湾海风散步 · 看完春笋与深圳湾大桥的海岸天际线再赶夜班机', stories: ['白天连开 4 场会，傍晚直接打车冲向深圳湾日落栈道', '海面泛起微蓝时觉得，再忙的城市也留着给人的透风口'], whisperBefore: '十月底临时加急出差，24 小时里你仍挤出 45 分钟去看海' }
     },
     wuhan: {
       id: 'wuhan', nameZh: '武汉', iata: 'WUH', coords: '30.59°N 114.31°E', lat: 30.6,

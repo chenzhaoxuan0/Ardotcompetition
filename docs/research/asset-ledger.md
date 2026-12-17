@@ -3,6 +3,7 @@
 > **盘点日期**：2026-12-17（数据取自磁盘当前状态；生成日期 = 成品 PNG 文件修改时间 mtime，精确到分钟）
 > **数据源**：`prototype/assets/cities/` 实际扫描（PIL 读尺寸/透明通道 + MD5），与 `docs/asset-production-guide.md` §3.1 台账、`docs/production-report-mcode-p0p1.md`、`docs/production-report-mcode-p2.md`、`docs/decisions/2026-12-16-v2-upgrade-spec.md`、`docs/decisions/2026-12-16-owner-seven-city-v3-composition.md` 交叉核对。
 > **配套原图索引**：[asset-raw-registry.md](asset-raw-registry.md)（`prototype/assets/_raw/` 133 张 PNG 的逐张编目）
+> **增量提示**：2026-12-17 Owner 四城 v4 修订批次后，磁盘成品为 **106 张**（+6）、`_raw/` PNG 为 **138 张**（+5）；§1–§7 为 100 / 133 张快照，增量逐张见 **§8**。
 
 ## 1. 口径与总账
 
@@ -287,3 +288,21 @@
 4. **自动复检残留偏高（dom>60 >7px）3 张**：`chengdu/l3_mid_right.png` 44px（P0/P1 报告已说明放大目视不可见、判过）；`beijing/l4_hero.png` 14px、`hangzhou/l3_mid_right.png` 11px（均早期基线件，历史报告未逐张说明）——建议宣纸底放大目视复核一次。其余 97 张 dom>60 ≤7px。
 5. **§3.1 汇总数字过期**：头部「73 张」与磁盘/报告不符（见 §3.3）；另 7 张缺失项建议补齐（见 §4）。
 6. **本次未修改任何素材/代码**：仅新增本文件与 `asset-raw-registry.md`，未重生成、未覆盖任何 PNG，未改 `prototype/`、Ardot 画布与 `PLAN.md`。
+
+
+## 8. 2026-12-17 增量登记 · Owner 四城 v4 修订批次（ZCode）
+
+> 本节为 §1–§7 盘点（100 张快照）之后的增量，口径与 §2 相同；数据取自磁盘当前状态（PIL + MD5）。批次决策书：[2026-12-17-owner-four-city-v4-revision.md](../decisions/2026-12-17-owner-four-city-v4-revision.md)。
+
+- 磁盘成品 PNG：**100 → 106 张**（本节 +6：生图抠图 5 + 派生 1）。其中 **在用 5 张**、**未接入备选 1 张**（`shenzhen/l4_hero_v3b.png`）。
+- 本批次引起的「原型状态」变更（§2 既有行不再改写，以本节为准）：`shanghai/l3_mid_right_v2.png`、`shenzhen/l2_mid_left_v2.png`、`shenzhen/l2_mid_left_v3.png`、`shenzhen/l3_mid_right.png`、`shenzhen/l3_mid_right_v2.png`、`shenzhen/l4_hero.png`、`shenzhen/l4_hero_v2.png`、`shenzhen/l5_fg_v2.png` 由「在用 / v3 在用」转为 **v4 停用**（文件全部保留，供回滚）；`guangzhou/l2_mid_left_v2.png`、`harbin/l3_mid_right.png` 素材未变、仅层位放大。
+- §3.1 台账已同步补入本节 5 张在用件（`docs/asset-production-guide.md` §3.1 上海 / 深圳 / 广州 / 哈尔滨行）。
+
+| # | 城市 | 层级 | 文件路径 | 尺寸 (px) | 体积 | 版本 | 原型状态 | 来源原图 | 生成模型 | 生成日期 | QA 结论 | MD5(前10) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 101 | 上海 | l3 | `prototype/assets/cities/shanghai/l3_mid_right_v3.png` | 720×479 | 549.7 KB | v3 | 在用（v4 批次） | `zcode_shanghai_l3_mid_right_v3.png`（`edit_image`，参考照片 `docs/assets/references/shanghai/wukang-1.jpg`） | gpt-image-2（image-gen MCP @ apilio.ai，quality=high） | 2026-12-17 12:25 | 已 QA：宣纸底目检 0 绿边（半透明边缘 green 占优 905px，均为金黄树叶过渡色，3× 放大无绿边）；549.7KB → 通过 | `6f0c4b19db` |
+| 102 | 深圳 | l4 | `prototype/assets/cities/shenzhen/l4_hero_v3.png` | 165×720 | 145.2 KB | v3 | 在用（v4 批次，主体） | `zcode_shenzhen_l4_hero_v3a.png`（纯文字 prompt） | gpt-image-2（image-gen MCP @ apilio.ai，quality=high） | 2026-12-17 12:25 | 已 QA：宣纸底目检 0 绿边（34px）；145.2KB → 通过 | `f04df1a15d` |
+| 103 | 深圳 | l4 | `prototype/assets/cities/shenzhen/l4_hero_v3b.png` | 145×720 | 166.7 KB | v3b | 未接入·备选（v4 批次） | `zcode_shenzhen_l4_hero_v3b.png`（`edit_image`，参考照片 `chunshun-crtower-1.jpg`） | gpt-image-2（image-gen MCP @ apilio.ai，quality=high） | 2026-12-17 12:25 | 已 QA：宣纸底目检 0 绿边（87px）；偏夜景质感，文字版 v3 胜出，留档备选 | `753ccbc497` |
+| 104 | 深圳 | l3 | `prototype/assets/cities/shenzhen/l3_mid_right_v3.png` | 720×177 | 198.6 KB | v3 | 在用（v4 批次） | `zcode_shenzhen_l3_mid_right_v3.png` | gpt-image-2（image-gen MCP @ apilio.ai，quality=high） | 2026-12-17 12:28 | 已 QA：宣纸底目检 0 绿边（70px）；198.6KB → 通过 | `f8b1f59151` |
+| 105 | 深圳 | l2 | `prototype/assets/cities/shenzhen/l2_mid_left_v4.png` | 720×372 | 290.4 KB | v4 | 在用（v4 批次，`magenta`） | `zcode_shenzhen_l2_mid_left_v4.png` | gpt-image-2（image-gen MCP @ apilio.ai，quality=high） | 2026-12-17 12:28 | 已 QA：宣纸底目检 0 品红边（半透明边缘 magenta 占优 3501px，均为黄绿叶片过渡色）；290.4KB → 通过 | `104ac66218` |
+| 106 | 深圳 | l5 | `prototype/assets/cities/shenzhen/l5_fg_v3.png` | 900×374 | 302.7 KB | v3 | 在用（v4 批次，派生） | 派生自 `shenzhen/l5_fg_v2.png`（抹掉右下角小白弧，左侧桥面按坡度平移补齐）；源头原图 `shenzhen_l5_fg_v2.png` | —（衍生/后处理，未二次生图） | 2026-12-17 12:30 | 已 QA：宣纸底接缝连续（`.work/v4/qa_l5_fg_v3_seam.png`）；302.7KB → 通过 | `613c59bb61` |

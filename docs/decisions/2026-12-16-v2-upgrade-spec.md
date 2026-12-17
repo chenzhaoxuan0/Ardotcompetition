@@ -142,3 +142,6 @@
 
 Owner 评审全卷后对本文「决策一」三城结论做了修订：上海取消「三件套聚拢交错」中景、背景改为陆家嘴天际线；深圳回到平安单体 + 春笋 v1，地王 / 市民中心退到主体之后；广州猎德大桥退出画面、镇海楼放大。**以 [2026-12-16-owner-seven-city-v3-composition.md](2026-12-16-owner-seven-city-v3-composition.md) 为准**（其 §6 列有逐条修订对照表）。本文的 v2 素材与层位 CSS 段仍原样保留在原型中供回滚对照。
 
+## 后续修订二：Owner 四城 v4 修订（2026-12-17）
+
+Owner 进一步修订「决策一·深圳」：**不要平安 / 地王 / 春笋三座高楼并立**，两侧改用横向大型地标或景点，主体换成更还原的春笋。v4 已落地：主体 `shenzhen/l4_hero_v3.png`（还原版春笋），左后 `l2_mid_left_v4.png`（深圳湾公园海滨栈道），右后 `l3_mid_right_v3.png`（春茧），前景 `l5_fg_v3.png`（深圳湾大桥派生）；本文「深圳」v2 素材（`l4_hero_v2` / `l2_mid_left_v2` / `l3_mid_right_v2` / `l5_fg_v2`）全部转为停用留档。同时上海右侧新增武康大楼（`l3_mid_right_v3.png`，即本文当初预留的上海 `l3` 位）。**以 [2026-12-17-owner-four-city-v4-revision.md](2026-12-17-owner-four-city-v4-revision.md) 为准**；本文所有 v2 素材与层位 CSS 段继续原样保留供回滚对照。

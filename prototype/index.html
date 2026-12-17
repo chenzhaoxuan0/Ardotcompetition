@@ -712,6 +712,24 @@
   .city-scene[data-city="guangzhou"] .layer-l2 { left: -45px; top: 406px; width: 200px; height: 87px; }
   .city-scene[data-city="guangzhou"] .layer-l3 { left: 212px; top: 262px; width: 173px; height: 235px; z-index: 21; }
 
+  /* ====== v4 构图修订（2026-12-17 Owner 四城反馈）======
+   * 仅覆盖下列四城的对应层，其余沿用 v3；v3 段原样保留供回滚（素材路径需同步回退 cities-data.js）。 */
+  /* 哈尔滨：防洪纪念塔放大 1.47 倍，右侧按 Owner 允许做出血（右翼廊柱被屏幕右缘裁掉约 33px），底座沉入冰墙 */
+  .city-scene[data-city="harbin"] .layer-l3 { left: 250px; top: 256px; width: 188px; height: 233px; }
+
+  /* 上海：右侧新增武康大楼(v3)——船头转角朝向明珠，长翼伸向右缘；屋顶压在三件套下 1/4 之前，天际线主体仍露出；底边藏进外滩石栏 */
+  .city-scene[data-city="shanghai"] .layer-l3 { left: 170px; top: 337px; width: 225px; height: 150px; z-index: 21; }
+
+  /* 深圳：主体换成还原版春笋(v3)，平安 / 地王 / 旧春笋全部退场；左后换成深圳湾公园海滨栈道(v4，水平镜像让高椰树靠内)，
+   * 右后换成横向地标春茧(v3，水平镜像让拱冠落在右侧可见区)，前景换成去掉重复小白弧的深圳湾大桥(v3 派生) */
+  .city-scene[data-city="shenzhen"] .layer-l2 { left: -80px; top: 323px; width: 250px; height: 130px; z-index: 20; }
+  .city-scene[data-city="shenzhen"] .layer-l2 .pc-mid { transform: scaleX(-1); }
+  .city-scene[data-city="shenzhen"] .layer-l3 { left: 150px; top: 399px; width: 242px; height: 60px; }
+  .city-scene[data-city="shenzhen"] .layer-l3 .pc-mid { transform: scaleX(-1); }
+
+  /* 广州：岭南骑楼带放大 1.8 倍（200→360 宽），左端出血，底边藏进珠江浪 */
+  .city-scene[data-city="guangzhou"] .layer-l2 { left: -70px; top: 359px; width: 360px; height: 157px; }
+
   /* 序章卡片微纸雕预览 */
   .intro-mini-art {
     width: 86%;

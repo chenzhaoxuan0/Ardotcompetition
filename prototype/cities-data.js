@@ -26,7 +26,7 @@ window.ALL_15_CITIES = {
     assets: {
       l1: 'assets/cities/shanghai/l1_far_v5.png',
       l2: 'assets/cities/shanghai/l2_mid_left_v2.png',
-      l3: null,
+      l3: 'assets/cities/shanghai/l3_mid_right_v3.png',
       l4: 'assets/cities/shanghai/l4_hero.png',
       l5: 'assets/cities/shanghai/l5_fg.png',
       l6: null
@@ -138,10 +138,10 @@ window.ALL_15_CITIES = {
     motion: { l2Delay: 0.02, l3Delay: 0.04, l2Rot: 0, l3Rot: 0, l4Rot: 0, arcX: 0.05, overshoot: 1.006, fgSplit: false, flyDir: 'ltr' },
     assets: {
       l1: 'assets/cities/shenzhen/l1_far.png',
-      l2: 'assets/cities/shenzhen/l2_mid_left_v3.png',
-      l3: 'assets/cities/shenzhen/l3_mid_right.png',
-      l4: 'assets/cities/shenzhen/l4_hero.png',
-      l5: 'assets/cities/shenzhen/l5_fg_v2.png',
+      l2: 'assets/cities/shenzhen/l2_mid_left_v4.png',
+      l3: 'assets/cities/shenzhen/l3_mid_right_v3.png',
+      l4: 'assets/cities/shenzhen/l4_hero_v3.png',
+      l5: 'assets/cities/shenzhen/l5_fg_v3.png',
       l6: null
     }
   },
@@ -302,7 +302,7 @@ window.NARRATIVE_MODES = {
       {
         baseId: 'shenzhen', index: '11', total: '15', chapter: '第三折 · 秋 · 极速切片',
         stay: '2天2晚 · 24h 闪现', persona: '日程最满的一次出差，还是偷出了 45 分钟看海',
-        metric: '45 min', metricNote: '深圳湾海风散步 · 看完平安金融中心与春笋天际线再赶夜班机',
+        metric: '45 min', metricNote: '深圳湾海风散步 · 看完春笋与深圳湾大桥的海岸天际线再赶夜班机',
         stories: ['白天连开 4 场会，傍晚直接打车冲向深圳湾日落栈道', '海面泛起微蓝时觉得，再忙的城市也留着给人的透风口'],
         whisperBefore: '十月底临时加急出差，24 小时里你仍挤出 45 分钟去看海'
       },

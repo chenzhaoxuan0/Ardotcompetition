@@ -30,8 +30,9 @@ window.CITY_TOYS = {
         <line class="toy-clock-m" x1="0" y1="0" x2="9" y2="0" stroke="#C83E2B" stroke-width="1.4" stroke-linecap="round"/>
         <circle cx="0" cy="0" r="2" fill="#C83E2B"/>
       </g>
-      <!-- 街角手冲咖啡杯 + 袅袅热气 -->
-      <g transform="translate(324, 336)">
+      <!-- 街角手冲咖啡杯 + 袅袅热气（v4：移到武康大楼街角，原先被旅伴挡住） -->
+      <!-- 旧位 translate(324, 336) 回滚即可 -->
+      <g transform="translate(257, 341)">
         <path class="toy-steam s1" d="M-4,-12 Q-9,-22 -3,-32" fill="none" stroke="#F7F1E3" stroke-width="1.8" stroke-linecap="round"/>
         <path class="toy-steam s2" d="M4,-14 Q9,-25 3,-36" fill="none" stroke="#F7F1E3" stroke-width="1.6" stroke-linecap="round"/>
         <rect x="-11" y="-8" width="22" height="17" rx="4" fill="#F7F1E3" stroke="#234A6E" stroke-width="1.5"/>
@@ -165,8 +166,8 @@ window.CITY_TOYS = {
           <path d="M-26,4 Q-8,2 0,0" fill="none" stroke="#5CB8E4" stroke-width="1.2" opacity="0.55"/>
         </g>
       </g>
-      <!-- 平安塔尖微光（v3：主体下沉后贴回塔尖） -->
-      <circle class="toy-twinkle" cx="195" cy="60" r="3" fill="#7CD4FA" style="transform-origin:195px 60px"/>
+      <!-- 春笋塔尖微光（v4：主体换成春笋 v3 后贴回塔尖） -->
+      <circle class="toy-twinkle" cx="195" cy="56" r="3" fill="#7CD4FA" style="transform-origin:195px 56px"/>
     </svg>`,
 
   wuhan: () => `
