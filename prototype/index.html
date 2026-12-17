@@ -730,6 +730,13 @@
   /* 广州：岭南骑楼带放大 1.8 倍（200→360 宽），左端出血，底边藏进珠江浪 */
   .city-scene[data-city="guangzhou"] .layer-l2 { left: -70px; top: 359px; width: 360px; height: 157px; }
 
+  /* ====== v5 深圳实拍重构（2026-12-17 Owner：不要 AI 生图，改用可免费使用的实拍照片本机加工）======
+   * 主体 l4_hero_v4（春笋，Commons《China Resources Headquarters 2019》Nord794ub / CC BY-SA 4.0）；
+   * 左后 l2_mid_left_v5（深圳湾文化广场白色巨石，Commons《深圳湾文化广场》NAN LIU / CC BY-SA 4.0），椰树栈道退场。
+   * 加工脚本 scripts/photo_to_papercut.py + scripts/papercut_recipes/*.json。回滚：删除本段并把 cities-data.js 的 l4 / l2 路径退回 _v3 / _v4。 */
+  .city-scene[data-city="shenzhen"] .layer-l2 { left: -90px; top: 294px; width: 300px; height: 159px; z-index: 20; }
+  .city-scene[data-city="shenzhen"] .layer-l2 .pc-mid { transform: none; }
+
   /* 序章卡片微纸雕预览 */
   .intro-mini-art {
     width: 86%;

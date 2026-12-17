@@ -1,0 +1,163 @@
+{
+ "_comment": "深圳春笋主体：来源 Wikimedia Commons《China Resources Headquarters 2019.jpg》作者 Nord794ub，CC BY-SA 4.0（衍生成品 l4_hero_v4.png 须同授权并署名）。原图隔深圳湾长焦拍摄，比例端正。",
+ "source": "prototype/assets/_raw/photo/shenzhen_chunshun_commons_Nord794ub_CC-BY-SA-4.0.jpg",
+ "license": {
+  "license": "CC BY-SA 4.0",
+  "author": "Nord794ub",
+  "page": "https://commons.wikimedia.org/wiki/File:China_Resources_Headquarters_2019.jpg",
+  "date": "2019-07-04"
+ },
+ "crop": [
+  2191,
+  678,
+  2922,
+  2922
+ ],
+ "tip": [
+  365,
+  122
+ ],
+ "rows": [
+  128,
+  2050
+ ],
+ "left": [
+  [
+   365,
+   122
+  ],
+  [
+   332,
+   200
+  ],
+  [
+   300,
+   300
+  ],
+  [
+   276,
+   400
+  ],
+  [
+   256,
+   500
+  ],
+  [
+   233,
+   650
+  ],
+  [
+   212,
+   800
+  ],
+  [
+   196,
+   1000
+  ],
+  [
+   189,
+   1100
+  ],
+  [
+   180,
+   1200
+  ],
+  [
+   174,
+   1400
+  ],
+  [
+   170,
+   1500
+  ],
+  [
+   167,
+   1600
+  ],
+  [
+   166,
+   1800
+  ],
+  [
+   165,
+   2050
+  ]
+ ],
+ "right": [
+  [
+   365,
+   122
+  ],
+  [
+   399,
+   200
+  ],
+  [
+   431,
+   300
+  ],
+  [
+   454,
+   400
+  ],
+  [
+   475,
+   500
+  ],
+  [
+   496,
+   650
+  ],
+  [
+   515,
+   800
+  ],
+  [
+   529,
+   1000
+  ],
+  [
+   537,
+   1100
+  ],
+  [
+   542,
+   1200
+  ],
+  [
+   546,
+   1400
+  ],
+  [
+   549,
+   1500
+  ],
+  [
+   550,
+   1600
+  ],
+  [
+   551,
+   1800
+  ],
+  [
+   551,
+   2050
+  ]
+ ],
+ "snap_window": 28,
+ "edge_blur": 3.0,
+ "smooth_window": 101,
+ "extend_px": 250,
+ "extend_band_px": 110,
+ "quantize": {
+  "k": 7,
+  "seed": 7
+ },
+ "paper_light": 0.06,
+ "grain": 2.2,
+ "out_height": 720,
+ "pad": 6,
+ "max_dev": 14,
+ "smooth_window_top": 31
+}

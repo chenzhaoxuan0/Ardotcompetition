@@ -3,7 +3,7 @@
 > **盘点日期**：2026-12-17（数据取自磁盘当前状态；规格 = 原图像素尺寸与文件体积，MD5 取前 10 位）
 > **范围**：`prototype/assets/_raw/` 目录下全部 PNG 133 张（目录内另有 16 个 `.py` 工具脚本，不属原图，见 §5）。
 > **配套成品登记**：[asset-ledger.md](asset-ledger.md)（`prototype/assets/cities/` 100 张成品逐张登记）
-> **增量提示**：2026-12-17 Owner 四城 v4 修订批次后，`_raw/` PNG 为 **138 张**（+5，已采用生图原图 74 → 79）、成品为 **106 张**；§1–§6 为 133 / 100 张快照，增量逐张见 **§7**。
+> **增量提示**：2026-12-17 Owner 四城 v4 修订批次后，`_raw/` PNG 为 **138 张**（+5，已采用生图原图 74 → 79）、成品为 **106 张**；§1–§6 为 133 / 100 张快照，v4 批次增量见 **§7**；2026-12-17 另在 `_raw/photo/` 新增 2 张**实拍原图（JPG，非生图）**，见 **§8**。
 
 ## 1. 口径与盘点结果
 
@@ -205,3 +205,13 @@
 | 77 | `zcode_shanghai_l3_mid_right_v3.png` | shanghai | l3_mid_right_v3 | v3（原图） | 1536×1024 / 2360.9KB | 是 | `shanghai/l3_mid_right_v3.png`（在用） | v4 新增；`edit_image` + 参考照片 `wukang-1.jpg`，武康大楼 | `8d3ad28686` |
 | 78 | `zcode_shenzhen_l3_mid_right_v3.png` | shenzhen | l3_mid_right_v3 | v3（原图） | 1536×1024 / 1311.4KB | 是 | `shenzhen/l3_mid_right_v3.png`（在用） | v4 新增；春茧横向地标，`green` | `ac5db7471d` |
 | 79 | `zcode_shenzhen_l2_mid_left_v4.png` | shenzhen | l2_mid_left_v4 | v4（原图） | 1536×1024 / 1628.0KB | 是 | `shenzhen/l2_mid_left_v4.png`（在用） | v4 新增；深圳湾公园海滨栈道，`magenta`（含椰树 / 草坪） | `50f9fd7111` |
+
+
+## 8. 2026-12-17 增量登记 · 深圳 v5 实拍原图（ZCode，`_raw/photo/` 2 张 JPG）
+
+> 这两张不是生图产出，而是 Wikimedia Commons 上可免费使用的实拍照片（Owner 2026-12-17 指示：不要 AI 生图，用实拍原图加工）。授权均为 **CC BY-SA 4.0**，派生成品须署名并同授权。
+
+| # | 原图文件名 | 归属城市 | 对应层级 | 版本 | 规格 (px / KB) | 是否已被采用 | 采用的成品 | 来源 / 作者 / 授权 | MD5(前10) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 80 | `photo/shenzhen_chunshun_commons_Nord794ub_CC-BY-SA-4.0.jpg` | shenzhen | l4_hero_v4 | 实拍（2019-07-04） | 5010×3444 / 3457.6KB | 是 | `shenzhen/l4_hero_v4.png`（在用） | [Commons File:China Resources Headquarters 2019.jpg](https://commons.wikimedia.org/wiki/File:China_Resources_Headquarters_2019.jpg) / Nord794ub / CC BY-SA 4.0 | `00190712ce` |
+| 81 | `photo/shenzhen_bay_culture_plaza_commons_NAN_LIU_CC-BY-SA-4.0.jpg` | shenzhen | l2_mid_left_v5 | 实拍（2025 夜景） | 4032×3024 / 1822.4KB | 是 | `shenzhen/l2_mid_left_v5.png`（在用） | [Commons File:深圳湾文化广场.jpg](https://commons.wikimedia.org/wiki/File:%E6%B7%B1%E5%9C%B3%E6%B9%BE%E6%96%87%E5%8C%96%E5%B9%BF%E5%9C%BA.jpg) / NAN LIU / CC BY-SA 4.0 | `5dc9b7a681` |

@@ -1,0 +1,176 @@
+{
+ "_comment": "深圳湾文化广场（左侧横向新地标）：来源 Wikimedia Commons《深圳湾文化广场.jpg》作者 NAN LIU，CC BY-SA 4.0（衍生成品 l2_mid_left_v5.png 须同授权并署名）。夜景实拍：取被泛光灯打亮的白色巨石壳体，树 / 灯杆 / 眩光遮挡处用壳体自身颜色补全。",
+ "mode": "bright",
+ "source": "prototype/assets/_raw/photo/shenzhen_bay_culture_plaza_commons_NAN_LIU_CC-BY-SA-4.0.jpg",
+ "license": {
+  "license": "CC BY-SA 4.0",
+  "author": "NAN LIU",
+  "page": "https://commons.wikimedia.org/wiki/File:%E6%B7%B1%E5%9C%B3%E6%B9%BE%E6%96%87%E5%8C%96%E5%B9%BF%E5%9C%BA.jpg"
+ },
+ "crop": [
+  1040,
+  140,
+  2900,
+  1140
+ ],
+ "bright": {
+  "threshold": 75,
+  "blur": 2.0,
+  "open_kernel": 15,
+  "close_kernel": 25,
+  "smooth_outline": 3.0,
+  "roi": [
+   [
+    55,
+    665
+   ],
+   [
+    135,
+    500
+   ],
+   [
+    285,
+    325
+   ],
+   [
+    435,
+    230
+   ],
+   [
+    635,
+    140
+   ],
+   [
+    835,
+    75
+   ],
+   [
+    1035,
+    45
+   ],
+   [
+    1235,
+    25
+   ],
+   [
+    1460,
+    40
+   ],
+   [
+    1600,
+    100
+   ],
+   [
+    1705,
+    205
+   ],
+   [
+    1765,
+    335
+   ],
+   [
+    1785,
+    500
+   ],
+   [
+    1785,
+    690
+   ],
+   [
+    1775,
+    860
+   ],
+   [
+    1500,
+    1000
+   ],
+   [
+    900,
+    1010
+   ],
+   [
+    300,
+    880
+   ]
+  ],
+  "bottom": [
+   [
+    60,
+    672
+   ],
+   [
+    900,
+    1010
+   ],
+   [
+    1760,
+    950
+   ]
+  ],
+  "exclude": [
+   [
+    "rect",
+    0,
+    620,
+    228,
+    712
+   ],
+   [
+    "disk",
+    1410,
+    810,
+    125
+   ],
+   [
+    "rect",
+    1420,
+    780,
+    1495,
+    1000
+   ],
+   [
+    "rect",
+    1700,
+    640,
+    1860,
+    1000
+   ]
+  ],
+  "fill_sigma": 45.0,
+  "known_threshold": 95,
+  "known_bottom": [
+   [
+    60,
+    680
+   ],
+   [
+    900,
+    650
+   ],
+   [
+    1760,
+    800
+   ]
+  ],
+  "top_smooth": 21
+ },
+ "quantize": {
+  "k": 4,
+  "seed": 7
+ },
+ "bilateral": {
+  "d": 9,
+  "sigma_color": 30,
+  "sigma_space": 9,
+  "times": 2
+ },
+ "lift": {
+  "gain": 0.45,
+  "lift": 145,
+  "chroma": 0.25
+ },
+ "paper_light": 0.04,
+ "grain": 2.2,
+ "out_width": 720,
+ "pad": 6
+}

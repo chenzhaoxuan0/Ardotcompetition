@@ -3,7 +3,7 @@
 > **盘点日期**：2026-12-17（数据取自磁盘当前状态；生成日期 = 成品 PNG 文件修改时间 mtime，精确到分钟）
 > **数据源**：`prototype/assets/cities/` 实际扫描（PIL 读尺寸/透明通道 + MD5），与 `docs/asset-production-guide.md` §3.1 台账、`docs/production-report-mcode-p0p1.md`、`docs/production-report-mcode-p2.md`、`docs/decisions/2026-12-16-v2-upgrade-spec.md`、`docs/decisions/2026-12-16-owner-seven-city-v3-composition.md` 交叉核对。
 > **配套原图索引**：[asset-raw-registry.md](asset-raw-registry.md)（`prototype/assets/_raw/` 133 张 PNG 的逐张编目）
-> **增量提示**：2026-12-17 Owner 四城 v4 修订批次后，磁盘成品为 **106 张**（+6）、`_raw/` PNG 为 **138 张**（+5）；§1–§7 为 100 / 133 张快照，增量逐张见 **§8**。
+> **增量提示**：2026-12-17 Owner 四城 v4 修订批次后，磁盘成品为 **106 张**（+6）、`_raw/` PNG 为 **138 张**（+5）；§1–§7 为 100 / 133 张快照，v4 批次增量见 **§8**；2026-12-17 深圳实拍派生再 +2（**108 张**），见 **§9**。
 
 ## 1. 口径与总账
 
@@ -306,3 +306,15 @@
 | 104 | 深圳 | l3 | `prototype/assets/cities/shenzhen/l3_mid_right_v3.png` | 720×177 | 198.6 KB | v3 | 在用（v4 批次） | `zcode_shenzhen_l3_mid_right_v3.png` | gpt-image-2（image-gen MCP @ apilio.ai，quality=high） | 2026-12-17 12:28 | 已 QA：宣纸底目检 0 绿边（70px）；198.6KB → 通过 | `f8b1f59151` |
 | 105 | 深圳 | l2 | `prototype/assets/cities/shenzhen/l2_mid_left_v4.png` | 720×372 | 290.4 KB | v4 | 在用（v4 批次，`magenta`） | `zcode_shenzhen_l2_mid_left_v4.png` | gpt-image-2（image-gen MCP @ apilio.ai，quality=high） | 2026-12-17 12:28 | 已 QA：宣纸底目检 0 品红边（半透明边缘 magenta 占优 3501px，均为黄绿叶片过渡色）；290.4KB → 通过 | `104ac66218` |
 | 106 | 深圳 | l5 | `prototype/assets/cities/shenzhen/l5_fg_v3.png` | 900×374 | 302.7 KB | v3 | 在用（v4 批次，派生） | 派生自 `shenzhen/l5_fg_v2.png`（抹掉右下角小白弧，左侧桥面按坡度平移补齐）；源头原图 `shenzhen_l5_fg_v2.png` | —（衍生/后处理，未二次生图） | 2026-12-17 12:30 | 已 QA：宣纸底接缝连续（`.work/v4/qa_l5_fg_v3_seam.png`）；302.7KB → 通过 | `613c59bb61` |
+
+
+## 9. 2026-12-17 增量登记 · 深圳 v5 实拍派生（ZCode，2 张，零 AI 生图）
+
+> Owner 指示深圳不用 AI 生图、改用可免费使用的实拍原图本机加工。工具 `scripts/photo_to_papercut.py`，配方 `scripts/papercut_recipes/`，图源与授权见该目录 README 与 [决策书](../decisions/2026-12-17-shenzhen-photo-derived-v5.md)。
+> 磁盘成品：**106 → 108 张**；`_raw/` 下新增子目录 `photo/` 存放 2 张实拍原图（JPG，不在原 133 张 PNG 口径内）。原 `_raw/*.png` 仍为 138 张。
+> 本批次引起的「原型状态」变更：`shenzhen/l4_hero_v3.png`、`l4_hero_v3b.png`、`l2_mid_left_v4.png` 转为 **v5 停用**（文件保留）。
+
+| # | 城市 | 层级 | 文件路径 | 尺寸 (px) | 体积 | 版本 | 原型状态 | 来源原图 | 生成模型 | 生成日期 | QA 结论 | MD5(前10) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 107 | 深圳 | l4 | `prototype/assets/cities/shenzhen/l4_hero_v4.png` | 136×720 | 118.5 KB | v4 | 在用（v5 批次，主体） | `prototype/assets/_raw/photo/shenzhen_chunshun_commons_Nord794ub_CC-BY-SA-4.0.jpg`（Wikimedia Commons《China Resources Headquarters 2019》5010×3444 / 3457.6KB，MD5 `00190712ce`） | —（**非 AI**：本机 OpenCV 轮廓提取 + 色阶量化，`scripts/photo_to_papercut.py`） | 2026-12-17 | 已 QA：轮廓校验图全程贴合；宣纸底 + 场景内 7 态截图通过；118.5KB → 通过。**授权 CC BY-SA 4.0（作者 Nord794ub），派生件须署名并同授权** | `56abab2809` |
+| 108 | 深圳 | l2 | `prototype/assets/cities/shenzhen/l2_mid_left_v5.png` | 661×349 | 125.4 KB | v5 | 在用（v5 批次，深圳湾文化广场白色巨石） | `prototype/assets/_raw/photo/shenzhen_bay_culture_plaza_commons_NAN_LIU_CC-BY-SA-4.0.jpg`（Wikimedia Commons《深圳湾文化广场》4032×3024 / 1822.4KB，MD5 `5dc9b7a681`） | —（**非 AI**：同上，`mode: bright`） | 2026-12-17 | 已 QA：亮部提取 + 树线以下补色无暗带；冷光青色残留 83px 不可见；125.4KB → 通过。**授权 CC BY-SA 4.0（作者 NAN LIU），派生件须署名并同授权** | `23bfe45ed3` |

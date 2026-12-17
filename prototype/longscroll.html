@@ -193,6 +193,12 @@
   /* 广州：岭南骑楼带放大 1.8 倍 */
   .city-scene[data-city="guangzhou"] .layer-l2 { left: -70px; top: 359px; width: 360px; height: 157px; }
 
+  /* ====== v5 深圳实拍重构（2026-12-17 Owner：不要 AI 生图，改用可免费使用的实拍照片本机加工；与 index.html 同段同步）======
+   * 主体 l4_hero_v4（春笋，Commons / Nord794ub / CC BY-SA 4.0）；左后 l2_mid_left_v5（深圳湾文化广场白色巨石，Commons / NAN LIU / CC BY-SA 4.0）。
+   * 加工脚本 scripts/photo_to_papercut.py + scripts/papercut_recipes/*.json。回滚：删除本段并把内联 assets 的 l4 / l2 路径退回 _v3 / _v4。 */
+  .city-scene[data-city="shenzhen"] .layer-l2 { left: -90px; top: 294px; width: 300px; height: 159px; z-index: 20; }
+  .city-scene[data-city="shenzhen"] .layer-l2 .pc-mid { transform: none; }
+
 
   .pc-img { width: 100%; height: 100%; display: block; user-select: none; pointer-events: none; }
   .pc-far {
@@ -583,7 +589,7 @@
       id: 'shenzhen', nameZh: '深圳', iata: 'SZX', coords: '22.54°N 114.06°E', lat: 22.5,
       color: '#2378A0', ink: '#2378A0', tier: 'deep', heroClass: 'hero-tall',
       motion: { l2Delay: 0.02, l3Delay: 0.04, l2Rot: 0, l3Rot: 0, l4Rot: 0, arcX: 0.05, overshoot: 1.006, fgSplit: false, flyDir: 'ltr' },
-      assets: { l1: 'assets/cities/shenzhen/l1_far.png', l2: 'assets/cities/shenzhen/l2_mid_left_v4.png', l3: 'assets/cities/shenzhen/l3_mid_right_v3.png', l4: 'assets/cities/shenzhen/l4_hero_v3.png', l5: 'assets/cities/shenzhen/l5_fg_v3.png', l6: null },
+      assets: { l1: 'assets/cities/shenzhen/l1_far.png', l2: 'assets/cities/shenzhen/l2_mid_left_v5.png', l3: 'assets/cities/shenzhen/l3_mid_right_v3.png', l4: 'assets/cities/shenzhen/l4_hero_v4.png', l5: 'assets/cities/shenzhen/l5_fg_v3.png', l6: null },
       chapter: '深度主线 · 极速切片',
       copy: { stay: '2天2晚 · 24h 闪现', persona: '日程最满的一次出差，还是偷出了 45 分钟看海', metric: '45 min', metricNote: '深圳湾海风散步 · 看完春笋与深圳湾大桥的海岸天际线再赶夜班机', stories: ['白天连开 4 场会，傍晚直接打车冲向深圳湾日落栈道', '海面泛起微蓝时觉得，再忙的城市也留着给人的透风口'], whisperBefore: '十月底临时加急出差，24 小时里你仍挤出 45 分钟去看海' }
     },
