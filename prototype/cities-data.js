@@ -134,14 +134,14 @@ window.ALL_15_CITIES = {
   shenzhen: {
     id: 'shenzhen', nameZh: '深圳', iata: 'SZX', coords: '22.54°N 114.06°E', lat: 22.5,
     color: '#2378A0', tier: 'deep', heroClass: 'hero-tall',
-    spot: { x: 60, y: 416 },
+    spot: { x: 268, y: 422 },
     motion: { l2Delay: 0.02, l3Delay: 0.04, l2Rot: 0, l3Rot: 0, l4Rot: 0, arcX: 0.05, overshoot: 1.006, fgSplit: false, flyDir: 'ltr' },
     assets: {
       l1: 'assets/cities/shenzhen/l1_far.png',
-      l2: 'assets/cities/shenzhen/l2_mid_left_v6.png',
-      l3: 'assets/cities/shenzhen/l3_mid_right_v4.png',
-      l4: 'assets/cities/shenzhen/l4_hero_v4.png',
-      l5: 'assets/cities/shenzhen/l5_fg_v3.png',
+      l2: 'assets/cities/shenzhen/l2_mid_left_v8.png',
+      l3: 'assets/cities/shenzhen/l3_mid_right_v6.png',
+      l4: 'assets/cities/shenzhen/l4_hero_v5.png',
+      l5: 'assets/cities/shenzhen/l5_fg_v5.png',
       l6: null
     }
   },

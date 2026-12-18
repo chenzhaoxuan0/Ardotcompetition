@@ -166,8 +166,12 @@ window.CITY_TOYS = {
           <path d="M-26,4 Q-8,2 0,0" fill="none" stroke="#5CB8E4" stroke-width="1.2" opacity="0.55"/>
         </g>
       </g>
-      <!-- 春笋塔尖微光（v4：主体换成春笋 v3 后贴回塔尖） -->
-      <circle class="toy-twinkle" cx="195" cy="56" r="3" fill="#7CD4FA" style="transform-origin:195px 56px"/>
+      <!-- 春笋塔尖夕阳暖金微光（v7：贴合 l4_hero_v5 塔尖） -->
+      <circle class="toy-twinkle" cx="195" cy="46" r="3.2" fill="#F6D58E" style="transform-origin:195px 46px"/>
+      <!-- 深圳湾浪脊夕阳暖金波光 -->
+      <circle class="toy-twinkle t2" cx="98" cy="382" r="2.4" fill="#FFE6A8" style="transform-origin:98px 382px"/>
+      <circle class="toy-twinkle" cx="212" cy="396" r="2.2" fill="#FFE6A8" style="transform-origin:212px 396px"/>
+      <circle class="toy-twinkle t2" cx="318" cy="386" r="2.4" fill="#FFE6A8" style="transform-origin:318px 386px"/>
     </svg>`,
 
   wuhan: () => `
