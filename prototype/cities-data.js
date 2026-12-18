@@ -5,7 +5,7 @@
 
 window.ALL_15_CITIES = {
   beijing: {
-    id: 'beijing', nameZh: '北京', iata: 'PEK', coords: '39.90°N 116.41°E', lat: 39.9,
+    id: 'beijing', nameZh: '北京', enName: 'BEIJING', seal: '京', typo: 'heritage', iata: 'PEK', coords: '39.90°N 116.41°E', lat: 39.9,
     color: '#A8382B', tier: 'deep', heroClass: '',
     spot: { x: 252, y: 412 },
     motion: { l2Delay: 0.045, l3Delay: 0.045, l2Rot: 0, l3Rot: 0, l4Rot: 0, arcX: 0.04, overshoot: 1.008, fgSplit: false, flyDir: 'rtl' },
@@ -19,7 +19,7 @@ window.ALL_15_CITIES = {
     }
   },
   shanghai: {
-    id: 'shanghai', nameZh: '上海', iata: 'SHA', coords: '31.23°N 121.47°E', lat: 31.2,
+    id: 'shanghai', nameZh: '上海', enName: 'SHANGHAI', seal: '沪', typo: 'deco', iata: 'SHA', coords: '31.23°N 121.47°E', lat: 31.2,
     color: '#234A6E', tier: 'deep', heroClass: 'hero-tall',
     spot: { x: 266, y: 416 },
     motion: { l2Delay: 0.035, l3Delay: 0.055, l2Rot: -3, l3Rot: 3, l4Rot: 0, arcX: 0.08, overshoot: 1.010, fgSplit: false, flyDir: 'ltr' },
@@ -33,7 +33,7 @@ window.ALL_15_CITIES = {
     }
   },
   hangzhou: {
-    id: 'hangzhou', nameZh: '杭州', iata: 'HGH', coords: '30.27°N 120.15°E', lat: 30.3,
+    id: 'hangzhou', nameZh: '杭州', enName: 'HANGZHOU', seal: '杭', typo: 'jiangnan', iata: 'HGH', coords: '30.27°N 120.15°E', lat: 30.3,
     color: '#3F8B7F', tier: 'deep', heroClass: '',
     spot: { x: 274, y: 418 },
     motion: { l2Delay: 0.04, l3Delay: 0.06, l2Rot: -2.5, l3Rot: 2.5, l4Rot: -1, arcX: 0.10, overshoot: 1.008, fgSplit: true, flyDir: 'ltr' },
@@ -49,7 +49,7 @@ window.ALL_15_CITIES = {
     }
   },
   chongqing: {
-    id: 'chongqing', nameZh: '重庆', iata: 'CKG', coords: '29.56°N 106.55°E', lat: 29.6,
+    id: 'chongqing', nameZh: '重庆', enName: 'CHONGQING', seal: '渝', typo: 'kinetic', iata: 'CKG', coords: '29.56°N 106.55°E', lat: 29.6,
     color: '#D9832E', tier: 'deep', heroClass: '',
     spot: { x: 52, y: 418 },
     motion: { l2Delay: 0.025, l3Delay: 0.055, l2Rot: -5, l3Rot: 5, l4Rot: -2, arcX: 0.14, overshoot: 1.015, fgSplit: false, flyDir: 'ltr' },
@@ -63,7 +63,7 @@ window.ALL_15_CITIES = {
     }
   },
   chengdu: {
-    id: 'chengdu', nameZh: '成都', iata: 'CTU', coords: '30.57°N 104.07°E', lat: 30.6,
+    id: 'chengdu', nameZh: '成都', enName: 'CHENGDU', seal: '蓉', typo: 'jiangnan', iata: 'CTU', coords: '30.57°N 104.07°E', lat: 30.6,
     color: '#C63A2F', tier: 'deep', heroClass: '',
     spot: { x: 268, y: 416 },
     motion: { l2Delay: 0.03, l3Delay: 0.06, l2Rot: -3, l3Rot: 3, l4Rot: -1, arcX: 0.14, overshoot: 1.014, fgSplit: false, flyDir: 'ltr' },
@@ -77,7 +77,7 @@ window.ALL_15_CITIES = {
     }
   },
   xian: {
-    id: 'xian', nameZh: '西安', iata: 'XIY', coords: '34.34°N 108.94°E', lat: 34.3,
+    id: 'xian', nameZh: '西安', enName: 'XI’AN', seal: '陕', typo: 'heritage', iata: 'XIY', coords: '34.34°N 108.94°E', lat: 34.3,
     color: '#465B6B', tier: 'deep', heroClass: '',
     spot: { x: 64, y: 414 },
     motion: { l2Delay: 0.05, l3Delay: 0.05, l2Rot: 0, l3Rot: 0, l4Rot: 0, arcX: 0.04, overshoot: 1.008, fgSplit: false, flyDir: 'ltr' },
@@ -91,7 +91,7 @@ window.ALL_15_CITIES = {
     }
   },
   guangzhou: {
-    id: 'guangzhou', nameZh: '广州', iata: 'CAN', coords: '23.13°N 113.26°E', lat: 23.1,
+    id: 'guangzhou', nameZh: '广州', enName: 'GUANGZHOU', seal: '穗', typo: 'deco', iata: 'CAN', coords: '23.13°N 113.26°E', lat: 23.1,
     color: '#C63C2F', tier: 'deep', heroClass: 'hero-tall',
     spot: { x: 268, y: 418 },
     motion: { l2Delay: 0.03, l3Delay: 0.05, l2Rot: -2.5, l3Rot: 2.5, l4Rot: 0, arcX: 0.11, overshoot: 1.015, fgSplit: false, flyDir: 'ltr' },
@@ -105,7 +105,7 @@ window.ALL_15_CITIES = {
     }
   },
   nanjing: {
-    id: 'nanjing', nameZh: '南京', iata: 'NKG', coords: '32.06°N 118.80°E', lat: 32.1,
+    id: 'nanjing', nameZh: '南京', enName: 'NANJING', seal: '宁', typo: 'heritage', iata: 'NKG', coords: '32.06°N 118.80°E', lat: 32.1,
     color: '#4F7F52', tier: 'deep', heroClass: '',
     spot: { x: 56, y: 416 },
     motion: { l2Delay: 0.045, l3Delay: 0.045, l2Rot: -2, l3Rot: 2, l4Rot: 0, arcX: 0.06, overshoot: 1.008, fgSplit: false, flyDir: 'rtl' },
@@ -119,7 +119,7 @@ window.ALL_15_CITIES = {
     }
   },
   changsha: {
-    id: 'changsha', nameZh: '长沙', iata: 'CSX', coords: '28.23°N 112.94°E', lat: 28.2,
+    id: 'changsha', nameZh: '长沙', enName: 'CHANGSHA', seal: '长', typo: 'kinetic', iata: 'CSX', coords: '28.23°N 112.94°E', lat: 28.2,
     color: '#B8392E', tier: 'deep', heroClass: '',
     spot: { x: 264, y: 416 },
     motion: { l2Delay: 0.025, l3Delay: 0.05, l2Rot: -4, l3Rot: 4, l4Rot: -1.5, arcX: 0.13, overshoot: 1.016, fgSplit: false, flyDir: 'ltr' },
@@ -133,7 +133,7 @@ window.ALL_15_CITIES = {
     }
   },
   shenzhen: {
-    id: 'shenzhen', nameZh: '深圳', iata: 'SZX', coords: '22.54°N 114.06°E', lat: 22.5,
+    id: 'shenzhen', nameZh: '深圳', enName: 'SHENZHEN', seal: '深', typo: 'swiss', iata: 'SZX', coords: '22.54°N 114.06°E', lat: 22.5,
     color: '#2378A0', tier: 'deep', heroClass: 'hero-tall',
     spot: { x: 268, y: 422 },
     motion: { l2Delay: 0.02, l3Delay: 0.04, l2Rot: 0, l3Rot: 0, l4Rot: 0, arcX: 0.05, overshoot: 1.006, fgSplit: false, flyDir: 'ltr' },
@@ -147,7 +147,7 @@ window.ALL_15_CITIES = {
     }
   },
   wuhan: {
-    id: 'wuhan', nameZh: '武汉', iata: 'WUH', coords: '30.59°N 114.31°E', lat: 30.6,
+    id: 'wuhan', nameZh: '武汉', enName: 'WUHAN', seal: '汉', typo: 'jiangnan', iata: 'WUH', coords: '30.59°N 114.31°E', lat: 30.6,
     color: '#D47B8E', tier: 'light', heroClass: 'hero-solo',
     spot: { x: 266, y: 416 },
     motion: { l2Delay: 0.04, l3Delay: 0.06, l2Rot: 0, l3Rot: 0, l4Rot: -1, arcX: 0.10, overshoot: 1.010, fgSplit: false, flyDir: 'rtl' },
@@ -160,7 +160,7 @@ window.ALL_15_CITIES = {
     }
   },
   kunming: {
-    id: 'kunming', nameZh: '昆明', iata: 'KMG', coords: '25.04°N 102.71°E', lat: 25.0,
+    id: 'kunming', nameZh: '昆明', enName: 'KUNMING', seal: '昆', typo: 'jiangnan', iata: 'KMG', coords: '25.04°N 102.71°E', lat: 25.0,
     color: '#6F7B76', tier: 'light', heroClass: 'hero-solo',
     spot: { x: 58, y: 418 },
     motion: { l2Delay: 0.04, l3Delay: 0.06, l2Rot: 0, l3Rot: 0, l4Rot: 0, arcX: 0.10, overshoot: 1.010, fgSplit: false, flyDir: 'ltr' },
@@ -173,7 +173,7 @@ window.ALL_15_CITIES = {
     }
   },
   xiamen: {
-    id: 'xiamen', nameZh: '厦门', iata: 'XMN', coords: '24.48°N 118.09°E', lat: 24.5,
+    id: 'xiamen', nameZh: '厦门', enName: 'XIAMEN', seal: '厦', typo: 'horizon', iata: 'XMN', coords: '24.48°N 118.09°E', lat: 24.5,
     color: '#B5533C', tier: 'light', heroClass: 'hero-solo',
     spot: { x: 268, y: 418 },
     motion: { l2Delay: 0.04, l3Delay: 0.06, l2Rot: 0, l3Rot: 0, l4Rot: -1, arcX: 0.10, overshoot: 1.010, fgSplit: true, flyDir: 'ltr' },
@@ -188,7 +188,7 @@ window.ALL_15_CITIES = {
     }
   },
   harbin: {
-    id: 'harbin', nameZh: '哈尔滨', iata: 'HRB', coords: '45.80°N 126.53°E', lat: 45.8,
+    id: 'harbin', nameZh: '哈尔滨', enName: 'HARBIN', seal: '冰', typo: 'horizon', iata: 'HRB', coords: '45.80°N 126.53°E', lat: 45.8,
     color: '#6BAED3', tier: 'light', heroClass: 'hero-solo',
     spot: { x: 56, y: 418 },
     motion: { l2Delay: 0.05, l3Delay: 0.05, l2Rot: 0, l3Rot: 0, l4Rot: 0, arcX: 0.06, overshoot: 1.004, fgSplit: false, flyDir: 'rtl' },
@@ -201,7 +201,7 @@ window.ALL_15_CITIES = {
     }
   },
   sanya: {
-    id: 'sanya', nameZh: '三亚', iata: 'SYX', coords: '18.25°N 109.51°E', lat: 18.3,
+    id: 'sanya', nameZh: '三亚', enName: 'SANYA', seal: '琼', typo: 'horizon', iata: 'SYX', coords: '18.25°N 109.51°E', lat: 18.3,
     color: '#2A8C72', tier: 'light', heroClass: 'hero-tall',
     spot: { x: 270, y: 420 },
     motion: { l2Delay: 0.05, l3Delay: 0.05, l2Rot: 0, l3Rot: 0, l4Rot: 0, arcX: 0.06, overshoot: 1.004, fgSplit: true, flyDir: 'ltr' },
@@ -384,7 +384,7 @@ window.NARRATIVE_MODES = {
       cardType: 'grid15',
       totalNum: '15 城 · 23,860 km',
       totalSub: '林川的 2026 折行纸卷 · 48 天 / 36 晚',
-      nextLabel: '收藏夹躺了 214 天还没去的城（柔软遗憾页）',
+      nextLabel: '收藏夹里躺了 214 天还没去的城',
       nextDest: '2027 下一站 → 敦煌'
     }
   },
@@ -614,7 +614,7 @@ window.NARRATIVE_MODES = {
       }
     ],
     outro: {
-      kicker: 'MODE D · 少城人群专属珍藏卡（0 灰色空格）',
+      kicker: 'MODE D · 少城人群专属珍藏卡',
       title: '不必去满 15 城，记住 2 城就够了',
       badge: '2026 慢行珍藏',
       personaName: '深耕记忆的慢行者',

@@ -13,9 +13,15 @@
     --ink-3: #8C8375;
     --stamp: #C83E2B;
     --line: rgba(31, 28, 24, 0.10);
-    --font-serif: "Source Han Serif SC", "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
-    --font-sans: "MiSans", "HarmonyOS Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
-    --font-mono: "DIN Alternate", "Geist Mono", "Fira Code", ui-monospace, SFMono-Regular, Consolas, monospace;
+    --font-serif: "Source Han Serif SC", "思源宋体", "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+    --font-sans: "Source Han Sans SC", "思源黑体", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    --font-num: "DINPro", "DIN", "DIN Alternate", "Inter", "Bahnschrift", "Helvetica Neue", sans-serif;
+    --font-mono: "DINPro", "DIN", "DIN Alternate", "Inter", "Bahnschrift", ui-sans-serif, sans-serif;
+    --font-ming: "Huiwen-mincho", "汇文明朝体", "方正书宋_GBK", "Source Han Serif SC", "思源宋体", serif;
+    --font-kai: "LXGW WenKai", "霞鹜文楷", "Kaiti SC", "STKaiti", serif;
+    --font-kinetic: "Smiley Sans", "得意黑", "Alimama ShuHeiTi", "阿里妈妈数黑体", "Source Han Sans SC", sans-serif;
+    --font-deco: "方正小标宋简体", "FZXiaoBiaoSong-B05S", "Source Han Serif SC", "思源宋体", serif;
+    --font-swiss: "Alimama ShuHeiTi", "阿里妈妈数黑体", "Source Han Sans SC", "思源黑体", "PingFang SC", sans-serif;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -120,20 +126,21 @@
     transition: opacity 0.25s ease;
   }
 
-  /* 顶部固定状态栏 + 极细边沿进度条 */
+  /* 顶部固定页眉（与 24px 网格严丝合缝） */
   .top-chrome {
     position: absolute;
     top: 0; left: 0; right: 0;
-    height: 58px;
-    padding: 16px 22px 0;
+    height: 48px;
+    padding: 16px 24px 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
     z-index: 65;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--ink-2);
-    letter-spacing: 0.04em;
+    font-family: var(--font-num);
+    font-variant-numeric: tabular-nums;
+    font-size: 10px;
+    color: var(--ink-3);
+    letter-spacing: 0.08em;
     pointer-events: none;
   }
   .brand-pill {
@@ -142,11 +149,12 @@
     gap: 6px;
     font-family: var(--font-sans);
     font-weight: 600;
-    font-size: 12px;
+    font-size: 11.5px;
+    letter-spacing: 0.06em;
     color: var(--ink);
   }
   .stamp-dot {
-    width: 7px; height: 7px;
+    width: 6px; height: 6px;
     border-radius: 50%;
     background: var(--stamp);
     display: inline-block;
@@ -439,18 +447,18 @@
     will-change: transform, opacity;
   }
 
-  /* 序章场景 */
+  /* 序章场景（严格 24px 网格 + 出版级账本结构） */
   .intro-scene {
     z-index: 45;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 78px 26px 46px;
+    padding: 68px 24px 34px;
   }
   .intro-paper-stack {
     position: relative;
-    height: 280px;
-    margin-top: 10px;
+    height: 274px;
+    margin-top: 6px;
   }
   .intro-card-piece {
     position: absolute;
@@ -462,49 +470,85 @@
     font-family: var(--font-serif);
     font-size: 33px;
     font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: -0.02em;
+    line-height: 1.24;
+    letter-spacing: 0.01em;
     color: var(--ink);
+    text-wrap: balance;
   }
   .intro-lead {
-    margin-top: 12px;
-    font-size: 15px;
-    line-height: 1.6;
+    margin-top: 10px;
+    font-size: 13.5px;
+    line-height: 1.66;
     color: var(--ink-2);
+    max-width: 334px;
+    text-wrap: pretty;
+    line-break: strict;
   }
   .intro-hero-stat {
-    margin-top: 22px;
-    padding-top: 16px;
+    margin-top: 18px;
+    padding-top: 14px;
     border-top: 1px solid var(--line);
   }
   .intro-big-num {
-    font-family: var(--font-mono);
-    font-size: 40px;
+    font-family: var(--font-num);
+    font-variant-numeric: tabular-nums;
+    font-size: 44px;
     font-weight: 700;
     color: var(--stamp);
-    line-height: 1.05;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
   }
   .intro-big-unit {
-    font-size: 13px;
-    color: var(--ink-2);
-    margin-top: 4px;
-  }
-  .intro-sub-row {
-    margin-top: 10px;
     font-size: 12px;
+    line-height: 1.56;
+    color: var(--ink-2);
+    margin-top: 6px;
+    text-wrap: pretty;
+    line-break: strict;
+  }
+  .intro-ledger {
+    margin-top: 14px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .intro-ledger-cell {
+    padding: 9px 6px 9px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+  .intro-ledger-cell + .intro-ledger-cell {
+    padding-left: 10px;
+    border-left: 1px solid var(--line);
+  }
+  .intro-ledger-cell b {
+    font-family: var(--font-num);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+  .intro-ledger-cell span {
+    font-size: 10.5px;
     color: var(--ink-3);
-    font-family: var(--font-mono);
+    line-height: 1.3;
   }
   .scroll-cue {
     display: flex;
     align-items: center;
-    gap: 8px;
-    font-size: 12px;
-    color: var(--ink-2);
-    margin-top: 16px;
+    gap: 9px;
+    font-family: var(--font-num);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--ink-3);
+    margin-top: 12px;
   }
   .scroll-cue-line {
-    width: 24px; height: 1px;
+    width: 20px; height: 1px;
     background: var(--stamp);
   }
 
@@ -516,15 +560,18 @@
   }
   .city-meta-bar {
     position: absolute;
-    top: 66px; left: 24px; right: 24px;
+    top: 48px; left: 24px; right: 24px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--ink-2);
+    font-family: var(--font-num);
+    font-variant-numeric: tabular-nums;
+    font-size: 10px;
+    letter-spacing: 0.09em;
+    color: var(--ink-3);
     z-index: 52;
   }
+  .city-meta-bar strong { font-weight: 700; }
   .city-layer {
     position: absolute;
     will-change: transform, opacity;
@@ -876,24 +923,28 @@
   }
   .tr-copy {
     position: absolute;
-    left: 28px;
-    right: 28px;
-    top: 416px;
+    left: 24px;
+    right: 24px;
+    top: 412px;
     z-index: 56;
   }
   .tr-tag {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-family: var(--font-mono);
+    gap: 8px;
+    font-family: var(--font-num);
     font-size: 10.5px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
+    font-weight: 600;
+    letter-spacing: 0.12em;
     color: var(--stamp);
-    background: rgba(200, 62, 43, 0.08);
-    padding: 3px 9px;
-    border-radius: 4px;
     will-change: transform, opacity;
+  }
+  .tr-tag::before {
+    content: "";
+    width: 16px;
+    height: 1.5px;
+    background: currentColor;
+    flex-shrink: 0;
   }
   .tr-shift-bar {
     margin-top: 16px;
@@ -903,9 +954,11 @@
     will-change: transform, opacity;
   }
   .tr-shift-label {
-    font-family: var(--font-mono);
+    font-family: var(--font-num);
+    font-variant-numeric: tabular-nums;
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 600;
+    letter-spacing: 0.04em;
     white-space: nowrap;
   }
   .tr-shift-track {
@@ -917,7 +970,7 @@
   }
   .tr-shift-line {
     width: 100%;
-    height: 1.5px;
+    height: 1px;
     border-radius: 2px;
     transform-origin: left center;
     will-change: transform, opacity;
@@ -926,11 +979,11 @@
     position: absolute;
     left: 0;
     top: 50%;
-    width: 8px;
-    height: 8px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
-    margin-top: -4px;
-    margin-left: -4px;
+    margin-top: -3.5px;
+    margin-left: -3.5px;
     border: 1.5px solid var(--paper);
     box-shadow: 0 2px 5px rgba(28, 25, 22, 0.20);
     will-change: transform;
@@ -938,18 +991,22 @@
   .tr-headline {
     margin-top: 18px;
     font-family: var(--font-serif);
-    font-size: 25px;
+    font-size: 24.5px;
     font-weight: 700;
-    line-height: 1.38;
+    line-height: 1.36;
     color: var(--ink);
-    letter-spacing: -0.01em;
+    letter-spacing: 0;
+    text-wrap: balance;
     will-change: transform, opacity;
   }
   .tr-sub {
     margin-top: 12px;
     font-size: 13px;
-    line-height: 1.65;
+    line-height: 1.68;
     color: var(--ink-2);
+    max-width: 332px;
+    text-wrap: pretty;
+    line-break: strict;
     will-change: transform, opacity;
   }
   .tr-next-wrap {
@@ -959,27 +1016,29 @@
     will-change: transform, opacity;
   }
   .tr-next-title {
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    letter-spacing: 0.06em;
+    font-family: var(--font-num);
+    font-size: 10px;
+    letter-spacing: 0.10em;
     color: var(--ink-3);
-    margin-bottom: 8px;
+    margin-bottom: 9px;
   }
   .tr-next-pills {
     display: flex;
     flex-wrap: wrap;
-    gap: 7px;
+    gap: 8px;
   }
   .tr-city-pill {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: 6px;
     padding: 5px 11px;
-    border-radius: 99px;
-    background: rgba(255, 255, 255, 0.72);
+    border-radius: 4px;
+    background: rgba(253, 251, 245, 0.88);
     border: 1px solid rgba(31, 28, 24, 0.12);
+    font-family: var(--font-serif);
     font-size: 12px;
     font-weight: 600;
+    letter-spacing: 0.06em;
     color: var(--ink);
     will-change: transform, opacity;
   }
@@ -1193,117 +1252,338 @@
     filter: url(#cottonPaperFilter) drop-shadow(0 5px 10px rgba(28,25,22,0.16));
   }
 
-  /* L7 城市文案信息区（顶边严守 y=566px） */
+  /* L7 城市文案信息区（24px 网格 + 出版级报头 Masthead + 悬挂缩进有序回忆 + 6 套一城一格字体性格） */
   .layer-l7 {
     position: absolute;
     left: 24px;
-    top: 566px;
+    top: 560px;
     width: 342px;
     z-index: 55;
   }
-  .l7-line, .l7-chapter, .l7-title-row, .l7-persona, .l7-metric, .l7-story-item {
+  .l7-eyebrow, .city-name-group, .l7-metric, .l7-persona, .l7-story-item {
     will-change: transform, opacity;
   }
-  .city-title-wrap {
-    padding-bottom: 6px;
-  }
-  .city-title-row {
+  .l7-eyebrow {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
+    margin-bottom: 4px;
+  }
+  .city-en-tag {
+    font-family: var(--font-num);
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: var(--ink-3);
+    text-transform: uppercase;
+  }
+  .city-stay-tag {
+    font-family: var(--font-sans);
+    font-size: 10.5px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    color: var(--ink-3);
+    white-space: nowrap;
+  }
+  .city-title-wrap {
+    padding-bottom: 2px;
+  }
+  .city-masthead {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .city-name-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
   }
   .city-name-zh {
     font-family: var(--font-serif);
-    font-size: 34px;
+    font-size: 38px;
     font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-  }
-  .city-stay-tag {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--ink-2);
-    background: rgba(31, 28, 24, 0.06);
-    padding: 3px 8px;
-    border-radius: 4px;
+    line-height: 1.06;
+    letter-spacing: 0.08em;
+    color: var(--city-ink, var(--ink));
     white-space: nowrap;
   }
-  .city-persona {
-    margin-top: 9px;
-    font-size: 14px;
+  .city-seal {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 17px;
+    height: 17px;
+    font-family: var(--font-serif);
+    font-size: 9.5px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--city-ink, var(--stamp));
+    border: 1px solid color-mix(in srgb, var(--city-ink, var(--stamp)) 55%, transparent);
+    border-radius: 2px;
+    transform: translateY(-2px);
+    flex-shrink: 0;
+  }
+  .city-metric-block {
+    text-align: right;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transform-origin: right baseline;
+    font-variant-numeric: tabular-nums;
+  }
+  .metric-val {
+    font-family: var(--font-num);
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.025em;
+    color: var(--city-ink, var(--stamp));
+  }
+  .metric-unit {
+    font-family: var(--font-sans);
+    font-size: 11px;
     font-weight: 500;
-    color: var(--ink);
-    line-height: 1.45;
+    color: var(--ink-2);
+    margin-left: 3px;
+    letter-spacing: 0.02em;
   }
   .city-title-rule {
+    position: relative;
     height: 1.5px;
-    margin-top: 7px;
+    margin-top: 8px;
     background: var(--line);
     transform-origin: left center;
     will-change: transform, opacity;
+  }
+  .city-persona {
+    margin-top: 10px;
+    font-family: var(--font-sans);
+    font-size: 14.5px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.52;
+    text-wrap: pretty;
+    line-break: strict;
   }
   .q-ch {
     display: inline-block;
     white-space: pre;
     will-change: transform, opacity;
   }
-  .city-metric-row {
-    margin-top: 10px;
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-  }
-  .city-metric-num {
-    font-family: var(--font-mono);
-    font-size: 24px;
-    font-weight: 700;
-    line-height: 1.1;
-    white-space: nowrap;
-    flex-shrink: 0;
-    transform-origin: left baseline;
-    will-change: transform;
-  }
-  .city-metric-note {
-    font-size: 12px;
-    color: var(--ink-2);
-    line-height: 1.4;
-  }
   .city-story-list {
-    position: relative;
-    margin-top: 8px;
+    margin-top: 10px;
     display: flex;
     flex-direction: column;
     gap: 5px;
-    font-size: 12.5px;
-    color: var(--ink-2);
-    line-height: 1.55;
-  }
-  .story-thread {
-    position: absolute;
-    left: 1.75px;
-    top: 8px;
-    bottom: 8px;
-    width: 1.5px;
-    border-radius: 1px;
-    opacity: 0.28;
-    transform-origin: top center;
-    will-change: transform, opacity;
   }
   .city-story-item {
-    display: flex;
-    gap: 7px;
-    align-items: flex-start;
+    display: grid;
+    grid-template-columns: 20px 1fr;
+    column-gap: 6px;
+    align-items: start;
   }
-  .story-bullet {
-    width: 5px; height: 5px;
-    border-radius: 1px;
-    background: var(--stamp);
-    margin-top: 7px;
-    flex-shrink: 0;
-    position: relative;
-    z-index: 1;
-    transform-origin: center center;
-    will-change: transform;
+  .story-idx {
+    font-family: var(--font-num);
+    font-variant-numeric: tabular-nums;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.56;
+    padding-top: 1.5px;
+    letter-spacing: 0.04em;
+    color: var(--city-ink, var(--ink-3));
+    opacity: 0.72;
+  }
+  .story-body {
+    font-family: var(--font-sans);
+    font-size: 11.75px;
+    line-height: 1.56;
+    color: var(--ink-2);
+    text-wrap: pretty;
+    line-break: strict;
+  }
+  .story-lead {
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .story-sep {
+    color: var(--ink-3);
+  }
+
+  /* ---- 6 套一城一格字体性格（与各城纸雕肌理和地理气质严密咬合） ---- */
+  /* 1. heritage · 古都碑刻（北京 / 西安 / 南京）：思源宋体 + 印章微章 + 古籍文武双线 */
+  .city-scene[data-typo="heritage"] .city-name-zh {
+    font-family: var(--font-serif);
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+  .city-scene[data-typo="heritage"] .city-seal {
+    display: inline-flex;
+  }
+  .city-scene[data-typo="heritage"] .city-title-rule {
+    height: 3.5px;
+    background: transparent;
+    border-top: 1.5px solid color-mix(in srgb, var(--city-ink) 56%, transparent);
+    border-bottom: 0.6px solid color-mix(in srgb, var(--city-ink) 26%, transparent);
+  }
+  .city-scene[data-typo="heritage"] .city-persona {
+    font-family: var(--font-serif);
+    font-size: 14.5px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+  .city-scene[data-typo="heritage"] .story-idx {
+    border-right: 1px solid color-mix(in srgb, var(--city-ink) 26%, transparent);
+    padding-right: 5px;
+  }
+
+  /* 2. jiangnan · 书卷烟雨（杭州 / 武汉 / 成都 / 昆明）：汇文明朝体 + 渐淡墨线 + 霞鹜文楷金句 */
+  .city-scene[data-typo="jiangnan"] .city-name-zh {
+    font-family: var(--font-ming);
+    font-size: 38px;
+    font-weight: 400;
+    letter-spacing: 0.10em;
+  }
+  .city-scene[data-typo="jiangnan"] .city-seal {
+    display: inline-flex;
+    border-radius: 50%;
+    font-family: var(--font-kai);
+    font-size: 9.5px;
+    border-color: color-mix(in srgb, var(--city-ink) 40%, transparent);
+  }
+  .city-scene[data-typo="jiangnan"] .city-title-rule {
+    height: 1px;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--city-ink) 68%, transparent) 0%, color-mix(in srgb, var(--city-ink) 20%, transparent) 62%, transparent 100%);
+  }
+  .city-scene[data-typo="jiangnan"] .city-persona {
+    font-family: var(--font-kai);
+    font-size: 15.5px;
+    font-weight: 400;
+    line-height: 1.50;
+    letter-spacing: 0.02em;
+  }
+  .city-scene[data-typo="jiangnan"] .story-idx {
+    font-weight: 500;
+    opacity: 0.62;
+  }
+
+  /* 3. kinetic · 热辣山城（重庆 / 长沙）：得意黑街招体 + 断节动感线 + 实色反白编号 */
+  .city-scene[data-typo="kinetic"] .city-name-zh {
+    font-family: var(--font-kinetic);
+    font-size: 40px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+  }
+  .city-scene[data-typo="kinetic"] .city-title-rule {
+    height: 2px;
+    background: linear-gradient(90deg, var(--city-ink) 0 36px, transparent 36px 42px, color-mix(in srgb, var(--city-ink) 24%, transparent) 42px 100%);
+  }
+  .city-scene[data-typo="kinetic"] .city-persona {
+    font-family: var(--font-sans);
+    font-size: 14.5px;
+    font-weight: 600;
+    letter-spacing: 0.005em;
+  }
+  .city-scene[data-typo="kinetic"] .story-idx {
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--paper);
+    background: var(--city-ink);
+    opacity: 0.86;
+    border-radius: 2px;
+    text-align: center;
+    padding: 0 2px;
+    line-height: 15px;
+    height: 15px;
+    margin-top: 2px;
+  }
+
+  /* 4. deco · 都会画报（上海 / 广州）：方正小标宋 + 菱形星标分隔线 */
+  .city-scene[data-typo="deco"] .city-name-zh {
+    font-family: var(--font-deco);
+    font-size: 38px;
+    font-weight: 400;
+    letter-spacing: 0.07em;
+  }
+  .city-scene[data-typo="deco"] .city-title-rule {
+    height: 1px;
+    background: color-mix(in srgb, var(--city-ink) 30%, transparent);
+  }
+  .city-scene[data-typo="deco"] .city-title-rule::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 5px;
+    height: 5px;
+    background: var(--city-ink);
+    transform: translate(-50%, -50%) rotate(45deg);
+    opacity: 0.72;
+  }
+  .city-scene[data-typo="deco"] .city-persona {
+    font-family: var(--font-sans);
+    font-size: 14.5px;
+    font-weight: 500;
+    letter-spacing: 0.015em;
+  }
+  .city-scene[data-typo="deco"] .story-idx::after {
+    content: ".";
+  }
+
+  /* 5. swiss · 现代极简（深圳）：阿里妈妈数黑体 + 精密网格首段实线 */
+  .city-scene[data-typo="swiss"] .city-name-zh {
+    font-family: var(--font-swiss);
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .city-scene[data-typo="swiss"] .city-title-rule {
+    height: 1px;
+    background: rgba(31, 28, 24, 0.14);
+  }
+  .city-scene[data-typo="swiss"] .city-title-rule::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: -0.5px;
+    width: 24px;
+    height: 2px;
+    background: var(--city-ink);
+  }
+  .city-scene[data-typo="swiss"] .city-persona {
+    font-family: var(--font-sans);
+    font-size: 14.5px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+  }
+  .city-scene[data-typo="swiss"] .story-idx {
+    font-weight: 700;
+    border-right: 1.5px solid color-mix(in srgb, var(--city-ink) 40%, transparent);
+    padding-right: 5px;
+  }
+
+  /* 6. horizon · 海风极境（厦门 / 三亚 / 哈尔滨）：疏朗宋体 + 轻透虚线地平线 */
+  .city-scene[data-typo="horizon"] .city-name-zh {
+    font-family: var(--font-serif);
+    font-size: 37px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+  }
+  .city-scene[data-typo="horizon"] .city-title-rule {
+    height: 0;
+    background: transparent;
+    border-top: 1px dashed color-mix(in srgb, var(--city-ink) 38%, transparent);
+  }
+  .city-scene[data-typo="horizon"] .city-persona {
+    font-family: var(--font-sans);
+    font-size: 14.5px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+  .city-scene[data-typo="horizon"] .story-idx {
+    font-weight: 400;
+    opacity: 0.58;
   }
 
   /* L5.5 全局跟随 3D 骨骼绑定小旅伴 */
@@ -1331,12 +1611,12 @@
     filter: drop-shadow(0 14px 22px rgba(28,25,22,0.34));
   }
 
-  /* 尾页：15 城邮票合影分享卡 */
+  /* 尾页：15 城邮票合影分享卡（对齐 24px 网格） */
   .outro-scene {
     position: absolute;
     inset: 0;
     z-index: 58;
-    padding: 72px 22px 28px;
+    padding: 66px 24px 28px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -1414,15 +1694,19 @@
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
+    gap: 10px;
   }
   .share-total-num {
-    font-family: var(--font-mono);
+    font-family: var(--font-num);
+    font-variant-numeric: tabular-nums;
     font-size: 22px;
     font-weight: 700;
+    letter-spacing: -0.02em;
     color: var(--ink);
   }
   .share-total-sub {
-    font-size: 11px;
+    font-size: 10.5px;
+    line-height: 1.4;
     color: var(--ink-2);
   }
   .outro-next-stop {
@@ -1670,9 +1954,9 @@
             <p class="intro-lead" id="introLead">不用地球仪，也不用成绩单。往下滑，让今年走过的地标一张张从纸里立起来。</p>
 
             <div class="intro-hero-stat">
-              <div class="intro-big-num" id="introBigNum">23,860 <span style="font-size:15px;font-weight:500;">km</span></div>
+              <div class="intro-big-num" id="introBigNum">23,860 <span style="font-size:14px;font-weight:500;">km</span></div>
               <div class="intro-big-unit" id="introBigUnit">全年总步数 684,200 步 · 约等于把南京明城墙来回走 13 圈</div>
-              <div class="intro-sub-row" id="introSubRow">18 次出发 · 48 天在路上 · 36 晚异乡落脚</div>
+              <div class="intro-ledger" id="introLedger"></div>
             </div>
           </div>
 
@@ -1696,8 +1980,8 @@
         <!-- 幕五：尾页自适应分享卡 -->
         <div class="outro-scene" id="outroScene">
           <div>
-            <div id="outroKicker" style="font-family:var(--font-mono);font-size:11px;color:var(--stamp);letter-spacing:0.05em;">FINALE · 2026 年度旅行结语</div>
-            <div id="outroTitle" style="font-family:var(--font-serif);font-size:26px;font-weight:700;margin-top:4px;line-height:1.25;">有人替你记得这一年</div>
+            <div id="outroKicker" style="font-family:var(--font-num);font-size:10px;font-weight:600;color:var(--stamp);letter-spacing:0.12em;">FINALE · 2026 年度旅行结语</div>
+            <div id="outroTitle" style="font-family:var(--font-serif);font-size:28px;font-weight:700;margin-top:5px;line-height:1.22;letter-spacing:0.01em;">有人替你记得这一年</div>
           </div>
 
           <div class="share-card">
@@ -2114,11 +2398,56 @@ function renderTransitionArtSVG(tr) {
   };
 }
 
+function escapeHTML(str) {
+  return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
 function buildQuoteCharsHTML(text) {
   const tokens = String(text || '').match(/[A-Za-z0-9.,%+:°-]+|\s+|./g) || [];
-  return tokens.map(tok =>
-    `<span class="q-ch">${tok.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</span>`
-  ).join('');
+  return tokens.map(tok => `<span class="q-ch">${escapeHTML(tok)}</span>`).join('');
+}
+
+function formatMetricHTML(metricStr, metricNoteStr) {
+  const raw = String(metricStr || '').trim();
+  const note = String(metricNoteStr || '');
+  let val = raw;
+  let unit = '';
+  const mDeg = raw.match(/^([+-]?\d[\d.,:]*℃)\s+(.+)$/);
+  const mUnit = raw.match(/^([+-]?\d[\d.,:]*)\s*(℃|km|h|min|.+)$/i);
+  if (mDeg) {
+    val = mDeg[1];
+    unit = mDeg[2];
+  } else if (/^\d[\d.,]*$/.test(raw)) {
+    val = raw;
+    if (note.includes('日均步数')) unit = '步/日';
+    else if (note.includes('步') || note.includes('暴走')) unit = '步';
+  } else if (!/^\d{1,2}:\d{2}$/.test(raw) && mUnit) {
+    val = mUnit[1];
+    unit = mUnit[2].trim();
+  }
+  return `<span class="metric-val">${escapeHTML(val)}</span>${unit ? `<span class="metric-unit">${escapeHTML(unit)}</span>` : ''}`;
+}
+
+function formatMemoryItemHTML(text) {
+  const str = String(text || '');
+  const idx = str.indexOf(' · ');
+  if (idx > 0 && idx <= 16) {
+    const lead = str.slice(0, idx);
+    const rest = str.slice(idx + 3);
+    return `<strong class="story-lead">${escapeHTML(lead)}</strong><span class="story-sep"> · </span>${escapeHTML(rest)}`;
+  }
+  return escapeHTML(str);
+}
+
+function renderIntroLedgerHTML(subRowStr) {
+  const parts = String(subRowStr || '').split(/\s*·\s*/).filter(Boolean);
+  return parts.map(item => {
+    const m = item.match(/^(\d[\d.,]*\s*(?:次|天|晚|座城|城)?)\s*(.+)$/);
+    if (m) {
+      return `<div class="intro-ledger-cell"><b>${escapeHTML(m[1].trim())}</b><span>${escapeHTML(m[2].trim())}</span></div>`;
+    }
+    return `<div class="intro-ledger-cell"><b>·</b><span>${escapeHTML(item)}</span></div>`;
+  }).join('');
 }
 
 function applyNarrativeMode(modeId, resetScroll = true) {
@@ -2138,7 +2467,8 @@ function applyNarrativeMode(modeId, resetScroll = true) {
   document.getElementById('introLead').textContent = mode.introLead;
   document.getElementById('introBigNum').innerHTML = mode.introBigNum;
   document.getElementById('introBigUnit').textContent = mode.introBigUnit;
-  document.getElementById('introSubRow').textContent = mode.introSubRow;
+  const ledgerEl = document.getElementById('introLedger');
+  if (ledgerEl) ledgerEl.innerHTML = renderIntroLedgerHTML(mode.introSubRow);
   document.getElementById('introScrollCue').textContent = mode.scrollCue;
 
   const latRailEl = document.getElementById('latRail');
@@ -2236,6 +2566,8 @@ function applyNarrativeMode(modeId, resetScroll = true) {
     const sec = document.createElement('div');
     sec.className = 'city-scene';
     sec.dataset.city = c.id;
+    sec.dataset.typo = c.typo || 'heritage';
+    sec.style.setProperty('--city-ink', c.color);
     const ra = c.assets || {};
 
     const l1HTML = ra.l1 ? `<div class="city-layer layer-l1"><img class="pc-img pc-far" src="${ra.l1}" alt="${c.nameZh}远景"/></div>` : '';
@@ -2264,10 +2596,12 @@ function applyNarrativeMode(modeId, resetScroll = true) {
     const toyMaker = window.CITY_TOYS && window.CITY_TOYS[c.id];
     const l65ToyHTML = toyMaker ? `<div class="city-layer layer-l65-toy">${toyMaker()}</div>` : '';
 
+    const memories = [c.metricNote, ...(c.stories || [])].filter(Boolean);
+    const enLabel = `${c.iata}${c.enName ? ' · ' + c.enName : ''}`;
     sec.innerHTML = `
       <div class="city-meta-bar">
         <span><strong style="color:${c.color}">${c.index}</strong> / ${c.total}</span>
-        <span>${c.iata} · ${c.coords}</span>
+        <span>${c.coords}</span>
       </div>
       ${l1HTML}
       ${l2HTML}
@@ -2277,22 +2611,23 @@ function applyNarrativeMode(modeId, resetScroll = true) {
       ${l6HTML}
       ${l65ToyHTML}
       <div class="layer-l7">
-        <div class="l7-chapter"><span class="city-chapter-tag">${c.chapter}</span></div>
+        <div class="l7-eyebrow">
+          <span class="city-en-tag">${enLabel}</span>
+          <span class="city-stay-tag">${c.stay}</span>
+        </div>
         <div class="city-title-wrap">
-          <div class="l7-title-row city-title-row">
-            <div class="city-name-zh" style="color:${c.color}">${c.nameZh}</div>
-            <div class="city-stay-tag">${c.stay}</div>
+          <div class="l7-title-row city-masthead">
+            <div class="city-name-group">
+              <div class="city-name-zh">${c.nameZh}</div>
+              ${c.seal ? `<span class="city-seal" aria-hidden="true">${c.seal}</span>` : ''}
+            </div>
+            <div class="l7-metric city-metric-block">${formatMetricHTML(c.metric, c.metricNote)}</div>
           </div>
-          <div class="city-title-rule" style="background:${c.color}33"></div>
+          <div class="city-title-rule"></div>
         </div>
         <div class="l7-persona city-persona">${buildQuoteCharsHTML(c.persona)}</div>
-        <div class="l7-metric city-metric-row">
-          <div class="city-metric-num" style="color:${c.color}">${c.metric}</div>
-          <div class="city-metric-note">${c.metricNote}</div>
-        </div>
         <div class="city-story-list">
-          <div class="story-thread" style="background:${c.color}"></div>
-          ${c.stories.map(s => `<div class="l7-story-item city-story-item"><span class="story-bullet" style="background:${c.color}"></span><span>${s}</span></div>`).join('')}
+          ${memories.map((txt, mi) => `<div class="l7-story-item city-story-item"><span class="story-idx">${String(mi + 1).padStart(2, '0')}</span><span class="story-body">${formatMemoryItemHTML(txt)}</span></div>`).join('')}
         </div>
       </div>`;
     citiesMount.appendChild(sec);
@@ -2316,17 +2651,13 @@ function applyNarrativeMode(modeId, resetScroll = true) {
       l65Toy: sec.querySelector('.layer-l65-toy'),
       cableLine: sec.querySelector('.cable-line'),
       cableCar: sec.querySelector('.pc-fly-car'),
-      l7Chapter: sec.querySelector('.l7-chapter'),
-      l7TitleRow: sec.querySelector('.l7-title-row'),
+      l7Eyebrow: sec.querySelector('.l7-eyebrow'),
+      l7NameGroup: sec.querySelector('.city-name-group'),
       l7Rule: sec.querySelector('.city-title-rule'),
-      l7Stay: sec.querySelector('.city-stay-tag'),
+      l7Metric: sec.querySelector('.l7-metric'),
       l7Persona: sec.querySelector('.l7-persona'),
       l7Chars: Array.from(sec.querySelectorAll('.q-ch')),
-      l7Metric: sec.querySelector('.l7-metric'),
-      l7MetricNum: sec.querySelector('.city-metric-num'),
-      l7Thread: sec.querySelector('.story-thread'),
       l7Stories: Array.from(sec.querySelectorAll('.l7-story-item')),
-      l7Bullets: Array.from(sec.querySelectorAll('.story-bullet')),
       _lastQuoteP: -1
     };
   });
@@ -2616,33 +2947,35 @@ function updateStage(y, dt = 0.016, snapPose = false) {
 
     cn.meta.style.opacity = (clamp(seg(p, 0.16, 0.08)) * (1 - seg(p, 0.74, 0.08))).toFixed(3);
 
-    // 舒适阅读节拍揭示：图 (0.00-0.24) → 章节/城名/墨线 (0.22-0.35) → 逐字金句 (0.32-0.44) → 刻度 (0.43-0.50) → 回忆串珠 (0.49-0.62)
-    if (cn.l7Chapter) {
-      const chIn = easeCubicOut(seg(p, 0.22, 0.06));
-      const chOut = easePower2In(seg(p, 0.74, 0.08));
-      cn.l7Chapter.style.transform = `translate3d(0, ${((1 - chIn) * 14 - chOut * 12).toFixed(1)}px, 0)`;
-      cn.l7Chapter.style.opacity = (chIn * (1 - chOut)).toFixed(3);
+    // 舒适阅读节拍揭示：图 (0.00-0.24) → 眉标 (0.22-0.29) → 城名/分隔线 (0.24-0.33) → 右栏主数据 (0.28-0.35) → 逐字金句 (0.33-0.45) → 悬挂回忆 01/02/03 (0.46-0.62)
+    if (cn.l7Eyebrow) {
+      const ebIn = easeCubicOut(seg(p, 0.22, 0.07));
+      const ebOut = easePower2In(seg(p, 0.74, 0.08));
+      cn.l7Eyebrow.style.transform = `translate3d(0, ${((1 - ebIn) * 10 - ebOut * 12).toFixed(1)}px, 0)`;
+      cn.l7Eyebrow.style.opacity = (ebIn * (1 - ebOut)).toFixed(3);
     }
 
-    if (cn.l7TitleRow) {
-      const tIn = easeCubicOut(seg(p, 0.25, 0.07));
+    if (cn.l7NameGroup) {
+      const tIn = easeCubicOut(seg(p, 0.24, 0.08));
       const tOut = easePower2In(seg(p, 0.75, 0.08));
-      cn.l7TitleRow.style.transform = `translate3d(0, ${((1 - tIn) * 18 - tOut * 14).toFixed(1)}px, 0)`;
-      cn.l7TitleRow.style.opacity = (tIn * (1 - tOut)).toFixed(3);
-      if (cn.l7Stay) {
-        const sIn = easeCubicOut(seg(p, 0.28, 0.06));
-        cn.l7Stay.style.opacity = sIn.toFixed(3);
-        cn.l7Stay.style.transform = `translate3d(${((1 - sIn) * 10).toFixed(1)}px, 0, 0)`;
-      }
+      cn.l7NameGroup.style.transform = `translate3d(0, ${((1 - tIn) * 16 - tOut * 14).toFixed(1)}px, 0)`;
+      cn.l7NameGroup.style.opacity = (tIn * (1 - tOut)).toFixed(3);
       if (cn.l7Rule) {
-        const ruleScale = easeExpoOut(seg(p, 0.27, 0.08));
+        const ruleScale = easeExpoOut(seg(p, 0.26, 0.08));
         cn.l7Rule.style.transform = `scaleX(${ruleScale.toFixed(3)})`;
         cn.l7Rule.style.opacity = (ruleScale * (1 - tOut)).toFixed(3);
       }
     }
 
+    if (cn.l7Metric) {
+      const mIn = easeCubicOut(seg(p, 0.28, 0.07));
+      const mOut = easePower2In(seg(p, 0.75, 0.08));
+      cn.l7Metric.style.transform = `translate3d(${((1 - mIn) * 10).toFixed(1)}px, ${(-mOut * 14).toFixed(1)}px, 0) scale(${(0.94 + 0.06 * mIn).toFixed(3)})`;
+      cn.l7Metric.style.opacity = (mIn * (1 - mOut)).toFixed(3);
+    }
+
     if (cn.l7Persona) {
-      const qP = clamp(seg(p, 0.32, 0.12));
+      const qP = clamp(seg(p, 0.33, 0.12));
       const qOut = easePower2In(seg(p, 0.76, 0.08));
       cn.l7Persona.style.opacity = (qP > 0.002 ? (1 - qOut) : 0).toFixed(3);
       cn.l7Persona.style.transform = `translate3d(0, ${(-qOut * 14).toFixed(1)}px, 0)`;
@@ -2666,32 +2999,11 @@ function updateStage(y, dt = 0.016, snapPose = false) {
       }
     }
 
-    if (cn.l7Metric) {
-      const mIn = easeCubicOut(seg(p, 0.43, 0.07));
-      const mOut = easePower2In(seg(p, 0.77, 0.08));
-      cn.l7Metric.style.transform = `translate3d(0, ${((1 - mIn) * 14 - mOut * 14).toFixed(1)}px, 0)`;
-      cn.l7Metric.style.opacity = (mIn * (1 - mOut)).toFixed(3);
-      if (cn.l7MetricNum) {
-        cn.l7MetricNum.style.transform = `scale(${(0.92 + 0.08 * mIn).toFixed(3)})`;
-      }
-    }
-
-    if (cn.l7Thread) {
-      const thIn = easeCubicOut(seg(p, 0.50, 0.10));
-      const thOut = easePower2In(seg(p, 0.78, 0.08));
-      cn.l7Thread.style.transform = `scaleY(${thIn.toFixed(3)})`;
-      cn.l7Thread.style.opacity = (0.28 * thIn * (1 - thOut)).toFixed(3);
-    }
     cn.l7Stories.forEach((item, si) => {
-      const stIn = easeCubicOut(seg(p, 0.49 + si * 0.06, 0.07));
+      const stIn = easeCubicOut(seg(p, 0.46 + si * 0.05, 0.065));
       const stOut = easePower2In(seg(p, 0.78 + si * 0.01, 0.08));
-      item.style.transform = `translate3d(0, ${((1 - stIn) * 12 - stOut * 14).toFixed(1)}px, 0)`;
+      item.style.transform = `translate3d(0, ${((1 - stIn) * 10 - stOut * 14).toFixed(1)}px, 0)`;
       item.style.opacity = (stIn * (1 - stOut)).toFixed(3);
-      const bullet = cn.l7Bullets[si];
-      if (bullet) {
-        const bs = stIn <= 0 ? 0.2 : 0.2 + 0.8 * easeSoftOvershoot(stIn, 1.18);
-        bullet.style.transform = `scale(${bs.toFixed(3)})`;
-      }
     });
   });
 
@@ -2793,7 +3105,7 @@ function updateStage(y, dt = 0.016, snapPose = false) {
       document.getElementById('topRightMeta').textContent = activeSlot.cfg.tag;
     } else {
       const c = activeSlot.cfg;
-      document.getElementById('topRightMeta').textContent = `${c.iata} · ${c.nameZh}`;
+      document.getElementById('topRightMeta').textContent = c.chapter || `${c.iata} · ${c.nameZh}`;
     }
   } else {
     document.getElementById('topRightMeta').textContent = NARRATIVE_MODES[currentModeId]?.topMeta || '折行 2026';

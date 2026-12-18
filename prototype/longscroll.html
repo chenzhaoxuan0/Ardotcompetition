@@ -14,9 +14,15 @@
     --ink-3: #8C8375;
     --stamp: #C83E2B;
     --line: rgba(31, 28, 24, 0.10);
-    --font-serif: "Source Han Serif SC", "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
-    --font-sans: "MiSans", "HarmonyOS Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
-    --font-mono: "DIN Alternate", "Geist Mono", "Fira Code", ui-monospace, SFMono-Regular, Consolas, monospace;
+    --font-serif: "Source Han Serif SC", "思源宋体", "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+    --font-sans: "Source Han Sans SC", "思源黑体", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    --font-num: "DINPro", "DIN", "DIN Alternate", "Inter", "Bahnschrift", "Helvetica Neue", sans-serif;
+    --font-mono: "DINPro", "DIN", "DIN Alternate", "Inter", "Bahnschrift", ui-sans-serif, sans-serif;
+    --font-ming: "Huiwen-mincho", "汇文明朝体", "方正书宋_GBK", "Source Han Serif SC", "思源宋体", serif;
+    --font-kai: "LXGW WenKai", "霞鹜文楷", "Kaiti SC", "STKaiti", serif;
+    --font-kinetic: "Smiley Sans", "得意黑", "Alimama ShuHeiTi", "阿里妈妈数黑体", "Source Han Sans SC", sans-serif;
+    --font-deco: "方正小标宋简体", "FZXiaoBiaoSong-B05S", "Source Han Serif SC", "思源宋体", serif;
+    --font-swiss: "Alimama ShuHeiTi", "阿里妈妈数黑体", "Source Han Sans SC", "思源黑体", "PingFang SC", sans-serif;
     --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -261,33 +267,74 @@
   .pc-fly-car { position: absolute; left: 0; top: 0; width: 74px; height: auto; will-change: transform, opacity; filter: drop-shadow(0 5px 8px rgba(28,25,22,0.26)); }
 
   .city-meta-bar {
-    position: absolute; top: 66px; left: 24px; right: 24px;
+    position: absolute; top: 48px; left: 24px; right: 24px;
     display: flex; justify-content: space-between; align-items: center;
-    font-family: var(--font-mono); font-size: 11px; color: var(--ink-2); z-index: 52;
+    font-family: var(--font-num); font-variant-numeric: tabular-nums;
+    font-size: 10px; letter-spacing: 0.09em; color: var(--ink-3); z-index: 52;
   }
   .city-meta-bar strong { font-weight: 700; }
 
-  /* ===== L7 城市叙事信息区（顶边严守 y=566px） ===== */
-  .layer-l7 { position: absolute; left: 24px; top: 566px; width: 342px; z-index: 55; }
+  /* ===== L7 城市叙事信息区（24px 网格 + 出版级报头 + 悬挂缩进 + 6 套字体性格） ===== */
+  .layer-l7 { position: absolute; left: 24px; top: 560px; width: 342px; z-index: 55; }
   .l7-line { will-change: transform, opacity; }
-  .city-chapter-tag {
-    display: flex; align-items: center; gap: 6px; margin-bottom: 8px;
-    font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.08em; color: var(--ink-2);
+  .l7-eyebrow { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 4px; }
+  .city-en-tag { font-family: var(--font-num); font-size: 9.5px; font-weight: 600; letter-spacing: 0.14em; color: var(--ink-3); text-transform: uppercase; }
+  .city-stay-tag { font-family: var(--font-sans); font-size: 10.5px; font-weight: 400; letter-spacing: 0.02em; color: var(--ink-3); white-space: nowrap; }
+  .city-title-wrap { padding-bottom: 2px; }
+  .city-masthead { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .city-name-group { display: inline-flex; align-items: center; gap: 7px; min-width: 0; }
+  .city-name-zh { font-family: var(--font-serif); font-size: 38px; font-weight: 700; line-height: 1.06; letter-spacing: 0.08em; color: var(--city-ink, var(--ink)); white-space: nowrap; }
+  .city-seal {
+    display: none; align-items: center; justify-content: center; width: 17px; height: 17px;
+    font-family: var(--font-serif); font-size: 9.5px; font-weight: 700; line-height: 1;
+    color: var(--city-ink, var(--stamp)); border: 1px solid color-mix(in srgb, var(--city-ink, var(--stamp)) 55%, transparent);
+    border-radius: 2px; transform: translateY(-2px); flex-shrink: 0;
   }
-  .city-chapter-tag i { display: inline-block; width: 5px; height: 5px; border-radius: 50%; flex: 0 0 5px; }
-  .city-title-wrap { padding-bottom: 6px; }
-  .city-title-row { display: flex; align-items: baseline; justify-content: space-between; }
-  .city-title-rule { height: 1.5px; margin-top: 7px; transform-origin: left center; will-change: transform, opacity; }
-  .city-name-zh { font-family: var(--font-serif); font-size: 34px; font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; }
-  .city-stay-tag { font-family: var(--font-mono); font-size: 11px; color: var(--ink-2); background: rgba(31,28,24,0.06); padding: 3px 8px; border-radius: 4px; white-space: nowrap; }
-  .city-persona { margin-top: 9px; font-size: 14px; font-weight: 500; color: var(--ink); line-height: 1.45; }
-  .city-metric-row { margin-top: 8px; display: flex; align-items: baseline; gap: 10px; }
-  .city-metric-num { font-family: var(--font-mono); font-size: 25px; font-weight: 700; line-height: 1.1; white-space: nowrap; flex-shrink: 0; letter-spacing: -0.01em; }
-  .city-metric-note { font-size: 12px; color: var(--ink-2); line-height: 1.42; }
-  .city-story-list { position: relative; margin-top: 5px; display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; color: var(--ink-2); line-height: 1.53; }
-  .story-thread { position: absolute; left: 1.75px; top: 8px; bottom: 8px; width: 1.5px; border-radius: 1px; opacity: 0.28; transform-origin: top center; will-change: transform, opacity; }
-  .city-story-item { display: flex; gap: 7px; align-items: flex-start; }
-  .story-bullet { width: 5px; height: 5px; border-radius: 1px; margin-top: 7px; flex-shrink: 0; position: relative; z-index: 1; }
+  .city-metric-block { text-align: right; white-space: nowrap; flex-shrink: 0; transform-origin: right baseline; font-variant-numeric: tabular-nums; }
+  .metric-val { font-family: var(--font-num); font-size: 26px; font-weight: 700; line-height: 1; letter-spacing: -0.025em; color: var(--city-ink, var(--stamp)); }
+  .metric-unit { font-family: var(--font-sans); font-size: 11px; font-weight: 500; color: var(--ink-2); margin-left: 3px; letter-spacing: 0.02em; }
+  .city-title-rule { position: relative; height: 1.5px; margin-top: 8px; background: var(--line); transform-origin: left center; will-change: transform, opacity; }
+  .city-persona { margin-top: 10px; font-family: var(--font-sans); font-size: 14.5px; font-weight: 500; color: var(--ink); line-height: 1.52; text-wrap: pretty; line-break: strict; }
+  .city-story-list { margin-top: 10px; display: flex; flex-direction: column; gap: 5px; }
+  .city-story-item { display: grid; grid-template-columns: 20px 1fr; column-gap: 6px; align-items: start; }
+  .story-idx { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-size: 10px; font-weight: 600; line-height: 1.56; padding-top: 1.5px; letter-spacing: 0.04em; color: var(--city-ink, var(--ink-3)); opacity: 0.72; }
+  .story-body { font-family: var(--font-sans); font-size: 11.75px; line-height: 1.56; color: var(--ink-2); text-wrap: pretty; line-break: strict; }
+  .story-lead { font-weight: 500; color: var(--ink); }
+  .story-sep { color: var(--ink-3); }
+
+  .scene[data-typo="heritage"] .city-name-zh { font-family: var(--font-serif); font-size: 38px; font-weight: 700; letter-spacing: 0.12em; }
+  .scene[data-typo="heritage"] .city-seal { display: inline-flex; }
+  .scene[data-typo="heritage"] .city-title-rule { height: 3.5px; background: transparent; border-top: 1.5px solid color-mix(in srgb, var(--city-ink) 56%, transparent); border-bottom: 0.6px solid color-mix(in srgb, var(--city-ink) 26%, transparent); }
+  .scene[data-typo="heritage"] .city-persona { font-family: var(--font-serif); font-size: 14.5px; font-weight: 500; letter-spacing: 0.02em; }
+  .scene[data-typo="heritage"] .story-idx { border-right: 1px solid color-mix(in srgb, var(--city-ink) 26%, transparent); padding-right: 5px; }
+
+  .scene[data-typo="jiangnan"] .city-name-zh { font-family: var(--font-ming); font-size: 38px; font-weight: 400; letter-spacing: 0.10em; }
+  .scene[data-typo="jiangnan"] .city-seal { display: inline-flex; border-radius: 50%; font-family: var(--font-kai); font-size: 9.5px; border-color: color-mix(in srgb, var(--city-ink) 40%, transparent); }
+  .scene[data-typo="jiangnan"] .city-title-rule { height: 1px; background: linear-gradient(90deg, color-mix(in srgb, var(--city-ink) 68%, transparent) 0%, color-mix(in srgb, var(--city-ink) 20%, transparent) 62%, transparent 100%); }
+  .scene[data-typo="jiangnan"] .city-persona { font-family: var(--font-kai); font-size: 15.5px; font-weight: 400; line-height: 1.50; letter-spacing: 0.02em; }
+  .scene[data-typo="jiangnan"] .story-idx { font-weight: 500; opacity: 0.62; }
+
+  .scene[data-typo="kinetic"] .city-name-zh { font-family: var(--font-kinetic); font-size: 40px; font-weight: 400; letter-spacing: 0.04em; }
+  .scene[data-typo="kinetic"] .city-title-rule { height: 2px; background: linear-gradient(90deg, var(--city-ink) 0 36px, transparent 36px 42px, color-mix(in srgb, var(--city-ink) 24%, transparent) 42px 100%); }
+  .scene[data-typo="kinetic"] .city-persona { font-family: var(--font-sans); font-size: 14.5px; font-weight: 600; letter-spacing: 0.005em; }
+  .scene[data-typo="kinetic"] .story-idx { font-size: 9px; font-weight: 700; color: var(--paper); background: var(--city-ink); opacity: 0.86; border-radius: 2px; text-align: center; padding: 0 2px; line-height: 15px; height: 15px; margin-top: 2px; }
+
+  .scene[data-typo="deco"] .city-name-zh { font-family: var(--font-deco); font-size: 38px; font-weight: 400; letter-spacing: 0.07em; }
+  .scene[data-typo="deco"] .city-title-rule { height: 1px; background: color-mix(in srgb, var(--city-ink) 30%, transparent); }
+  .scene[data-typo="deco"] .city-title-rule::after { content: ""; position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; background: var(--city-ink); transform: translate(-50%, -50%) rotate(45deg); opacity: 0.72; }
+  .scene[data-typo="deco"] .city-persona { font-family: var(--font-sans); font-size: 14.5px; font-weight: 500; letter-spacing: 0.015em; }
+  .scene[data-typo="deco"] .story-idx::after { content: "."; }
+
+  .scene[data-typo="swiss"] .city-name-zh { font-family: var(--font-swiss); font-size: 36px; font-weight: 700; letter-spacing: 0.02em; }
+  .scene[data-typo="swiss"] .city-title-rule { height: 1px; background: rgba(31,28,24,0.14); }
+  .scene[data-typo="swiss"] .city-title-rule::before { content: ""; position: absolute; left: 0; top: -0.5px; width: 24px; height: 2px; background: var(--city-ink); }
+  .scene[data-typo="swiss"] .city-persona { font-family: var(--font-sans); font-size: 14.5px; font-weight: 500; letter-spacing: 0.01em; }
+  .scene[data-typo="swiss"] .story-idx { font-weight: 700; border-right: 1.5px solid color-mix(in srgb, var(--city-ink) 40%, transparent); padding-right: 5px; }
+
+  .scene[data-typo="horizon"] .city-name-zh { font-family: var(--font-serif); font-size: 37px; font-weight: 600; letter-spacing: 0.14em; }
+  .scene[data-typo="horizon"] .city-title-rule { height: 0; background: transparent; border-top: 1px dashed color-mix(in srgb, var(--city-ink) 38%, transparent); }
+  .scene[data-typo="horizon"] .city-persona { font-family: var(--font-sans); font-size: 14.5px; font-weight: 400; letter-spacing: 0.02em; }
+  .scene[data-typo="horizon"] .story-idx { font-weight: 400; opacity: 0.58; }
 
   /* ===== 跨城轨迹独白 ===== */
   .whispers { position: absolute; inset: 0; z-index: 62; pointer-events: none; }
@@ -552,7 +599,7 @@
   /* ---------------- 15 城资产 + 动效性格旋钮 + Mode A 占位文案 ---------------- */
   var CITIES = {
     hangzhou: {
-      id: 'hangzhou', nameZh: '杭州', iata: 'HGH', coords: '30.27°N 120.15°E', lat: 30.3,
+      id: 'hangzhou', nameZh: '杭州', enName: 'HANGZHOU', seal: '杭', typo: 'jiangnan', iata: 'HGH', coords: '30.27°N 120.15°E', lat: 30.3,
       color: '#3F8B7F', ink: '#2E7469', tier: 'deep', heroClass: '',
       motion: { l2Delay: 0.04, l3Delay: 0.06, l2Rot: -2.5, l3Rot: 2.5, l4Rot: -1, arcX: 0.10, overshoot: 1.008, fgSplit: true, flyDir: 'ltr' },
       assets: { l1: 'assets/cities/hangzhou/l1_far.png', l2: 'assets/cities/hangzhou/l2_mid_left.png', l3: 'assets/cities/hangzhou/l3_mid_right.png', l4: 'assets/cities/hangzhou/l4_hero.png', l5: 'assets/cities/hangzhou/l5_fg.png', l5Left: 'assets/cities/hangzhou/l5_fg_left.png', l5Right: 'assets/cities/hangzhou/l5_fg_right.png', l6: 'assets/cities/hangzhou/l6_fly.png', l6Mode: 'leaves' },
@@ -560,7 +607,7 @@
       copy: { stay: '4天3晚 · 到访2次', persona: '三月逃出会议室，独自去接一场江南晨雾', metric: '14.8 km', metricNote: '环西湖骑行 · 06:10 独自走过还没醒来的断桥', stories: ['03.24 清晨 · 赶在人潮之前看完雷峰塔晨雾，买了 2 盒明前龙井', '去了 2 回依然没打卡完所有茶馆，决定把慢节奏留给下一次'], whisperBefore: '三月加班到周五，你临时买了张去江南的早班票' }
     },
     beijing: {
-      id: 'beijing', nameZh: '北京', iata: 'PEK', coords: '39.90°N 116.41°E', lat: 39.9,
+      id: 'beijing', nameZh: '北京', enName: 'BEIJING', seal: '京', typo: 'heritage', iata: 'PEK', coords: '39.90°N 116.41°E', lat: 39.9,
       color: '#A8382B', ink: '#A8382B', tier: 'deep', heroClass: '',
       motion: { l2Delay: 0.045, l3Delay: 0.045, l2Rot: 0, l3Rot: 0, l4Rot: 0, arcX: 0.04, overshoot: 1.008, fgSplit: false, flyDir: 'rtl' },
       assets: { l1: 'assets/cities/beijing/l1_far.png', l2: 'assets/cities/beijing/l2_mid_left.png', l3: 'assets/cities/beijing/l3_mid_right.png', l4: 'assets/cities/beijing/l4_hero.png', l5: 'assets/cities/beijing/l5_fg.png', l6: 'assets/cities/beijing/l6_fly.png', l6Mode: 'bird' },
@@ -568,7 +615,7 @@
       copy: { stay: '5天4晚 · 到访2次', persona: '开年先把自己从工位里拔出来', metric: '18,420', metricNote: '日均步数 · 在祈年殿前等过午后 15:00 的斜光', stories: ['04.12 下午 · 在故宫角楼护城河边等了 1 次日落，拍下 3 张倒影', '骑共享单车穿过长安街 4 回，听过 2 场胡同口鸽子哨'], whisperBefore: '开年第一趟出门，包里还塞着没合上的电脑' }
     },
     chongqing: {
-      id: 'chongqing', nameZh: '重庆', iata: 'CKG', coords: '29.56°N 106.55°E', lat: 29.6,
+      id: 'chongqing', nameZh: '重庆', enName: 'CHONGQING', seal: '渝', typo: 'kinetic', iata: 'CKG', coords: '29.56°N 106.55°E', lat: 29.6,
       color: '#D9832E', ink: '#B9661B', tier: 'deep', heroClass: '',
       motion: { l2Delay: 0.025, l3Delay: 0.055, l2Rot: -5, l3Rot: 5, l4Rot: -2, arcX: 0.14, overshoot: 1.015, fgSplit: false, flyDir: 'ltr' },
       assets: { l1: 'assets/cities/chongqing/l1_far.png', l2: 'assets/cities/chongqing/l2_mid_left.png', l3: 'assets/cities/chongqing/l3_mid_right.png', l4: 'assets/cities/chongqing/l4_hero.png', l5: 'assets/cities/chongqing/l5_fg.png', l6: 'assets/cities/chongqing/l6_fly.png', l6Mode: 'cableway' },
@@ -576,7 +623,7 @@
       copy: { stay: '5天4晚 · 年度最常去', persona: '把夏夜和 8D 山城的热浪过到最满', metric: '31,420', metricNote: '05.02 单日暴走 · 导航第 3 次说已到达，你在 11 楼马路', stories: ['08.16 · 00:42 全年最晚到站重庆北，出站吃了碗 14 块豌杂面', '坐长江索道跨江 2 趟，在千厮门大桥吹了半小时江风'], whisperBefore: '五一前夜，你突然想在 8D 山城走丢一回' }
     },
     shanghai: {
-      id: 'shanghai', nameZh: '上海', iata: 'SHA', coords: '31.23°N 121.47°E', lat: 31.2,
+      id: 'shanghai', nameZh: '上海', enName: 'SHANGHAI', seal: '沪', typo: 'deco', iata: 'SHA', coords: '31.23°N 121.47°E', lat: 31.2,
       color: '#234A6E', ink: '#234A6E', tier: 'deep', heroClass: 'hero-tall',
       motion: { l2Delay: 0.035, l3Delay: 0.055, l2Rot: -3, l3Rot: 3, l4Rot: 0, arcX: 0.08, overshoot: 1.010, fgSplit: false, flyDir: 'ltr' },
       assets: { l1: 'assets/cities/shanghai/l1_far_v5.png', l2: 'assets/cities/shanghai/l2_mid_left_v2.png', l3: 'assets/cities/shanghai/l3_mid_right_v3.png', l4: 'assets/cities/shanghai/l4_hero.png', l5: 'assets/cities/shanghai/l5_fg.png', l6: null },
@@ -584,7 +631,7 @@
       copy: { stay: '4天3晚 · 出差顺路', persona: '一半出差，一半顺手偷出两天的法租界咖啡香', metric: '5 杯手冲', metricNote: '武康路暴走 18,400 步 · 外滩海关钟声听见 2 回', stories: ['周五散会后合上电脑，沿着梧桐树影连逛 3 家独立书店', '晚上在浦东江边看东方明珠与三件套一起亮起暖灯'], whisperBefore: '九月开始出差变多，你学会了周五顺手多留一个周末' }
     },
     chengdu: {
-      id: 'chengdu', nameZh: '成都', iata: 'CTU', coords: '30.57°N 104.07°E', lat: 30.6,
+      id: 'chengdu', nameZh: '成都', enName: 'CHENGDU', seal: '蓉', typo: 'jiangnan', iata: 'CTU', coords: '30.57°N 104.07°E', lat: 30.6,
       color: '#C63A2F', ink: '#C63A2F', tier: 'deep', heroClass: '',
       motion: { l2Delay: 0.03, l3Delay: 0.06, l2Rot: -3, l3Rot: 3, l4Rot: -1, arcX: 0.14, overshoot: 1.014, fgSplit: false, flyDir: 'ltr' },
       assets: { l1: 'assets/cities/chengdu/l1_far.png', l2: 'assets/cities/chengdu/l2_mid_left.png', l3: 'assets/cities/chengdu/l3_mid_right.png', l4: 'assets/cities/chengdu/l4_hero.png', l5: 'assets/cities/chengdu/l5_fg.png', l6: null },
@@ -592,7 +639,7 @@
       copy: { stay: '5天4晚 · 停留最慢', persona: '在竹影红墙与盖碗茶里，把夏天彻底过慢', metric: '6 碗茶', metricNote: '人民公园竹椅发呆 3 小时 · 顺便拍了 47 张熊猫打盹', stories: ['在武侯祠红墙竹影间避开正午日头，傍晚散步到安顺廊桥', '终于学会在一座城市里什么都不赶，只等晚饭开锅'], whisperBefore: '盛夏尾巴，你挑了一座最适合发呆的城市把步频降下来' }
     },
     xian: {
-      id: 'xian', nameZh: '西安', iata: 'XIY', coords: '34.34°N 108.94°E', lat: 34.3,
+      id: 'xian', nameZh: '西安', enName: 'XI’AN', seal: '陕', typo: 'heritage', iata: 'XIY', coords: '34.34°N 108.94°E', lat: 34.3,
       color: '#465B6B', ink: '#465B6B', tier: 'deep', heroClass: '',
       motion: { l2Delay: 0.05, l3Delay: 0.05, l2Rot: 0, l3Rot: 0, l4Rot: 0, arcX: 0.04, overshoot: 1.008, fgSplit: false, flyDir: 'ltr' },
       assets: { l1: 'assets/cities/xian/l1_far.png', l2: 'assets/cities/xian/l2_mid_left.png', l3: 'assets/cities/xian/l3_mid_right.png', l4: 'assets/cities/xian/l4_hero.png', l5: 'assets/cities/xian/l5_fg.png', l6: null },
@@ -600,7 +647,7 @@
       copy: { stay: '4天3晚 · 古都尺度', persona: '在 600 年青砖城墙上，把长安城骑完一整圈', metric: '13.7 km', metricNote: '永宁门明城墙完整环骑 · 22:30 还在大唐不夜城看灯', stories: ['在大雁塔北广场看暮色一点点沉进青灰飞檐', '回民街深巷里一碗热腾腾的羊肉泡馍，自己掰了整整二十分钟'], whisperBefore: '秋意深了，你想去看看城墙最厚重的那座古都' }
     },
     guangzhou: {
-      id: 'guangzhou', nameZh: '广州', iata: 'CAN', coords: '23.13°N 113.26°E', lat: 23.1,
+      id: 'guangzhou', nameZh: '广州', enName: 'GUANGZHOU', seal: '穗', typo: 'deco', iata: 'CAN', coords: '23.13°N 113.26°E', lat: 23.1,
       color: '#C63C2F', ink: '#B53A2E', tier: 'deep', heroClass: 'hero-tall',
       motion: { l2Delay: 0.03, l3Delay: 0.05, l2Rot: -2.5, l3Rot: 2.5, l4Rot: 0, arcX: 0.11, overshoot: 1.015, fgSplit: false, flyDir: 'ltr' },
       assets: { l1: 'assets/cities/guangzhou/l1_far.png', l2: 'assets/cities/guangzhou/l2_mid_left_v2.png', l3: 'assets/cities/guangzhou/l3_mid_right.png', l4: 'assets/cities/guangzhou/l4_hero_v2.png', l5: 'assets/cities/guangzhou/l5_fg.png', l6: null },
@@ -608,7 +655,7 @@
       copy: { stay: '3天2晚 · 老字号巡礼', persona: '从早茶吃到深夜糖水，在沙面躲过一场午后阵雨', metric: '9 家老店', metricNote: '3 天打卡陈家祠灰塑、镇海楼与珠江畔小蛮腰夜景', stories: ['在沙面骑楼下躲了 40 分钟阵雨，顺手喝完一碗姜撞奶', '珠江夜风吹过小蛮腰镂空塔身，才发现南方十一月还穿着短袖'], whisperBefore: '出差结束不想立刻回家，干脆坐半小时城轨去广州喝早茶' }
     },
     nanjing: {
-      id: 'nanjing', nameZh: '南京', iata: 'NKG', coords: '32.06°N 118.80°E', lat: 32.1,
+      id: 'nanjing', nameZh: '南京', enName: 'NANJING', seal: '宁', typo: 'heritage', iata: 'NKG', coords: '32.06°N 118.80°E', lat: 32.1,
       color: '#4F7F52', ink: '#4F7F52', tier: 'deep', heroClass: '',
       motion: { l2Delay: 0.045, l3Delay: 0.045, l2Rot: -2, l3Rot: 2, l4Rot: 0, arcX: 0.06, overshoot: 1.008, fgSplit: false, flyDir: 'rtl' },
       assets: { l1: 'assets/cities/nanjing/l1_far.png', l2: 'assets/cities/nanjing/l2_mid_left.png', l3: 'assets/cities/nanjing/l3_mid_right.png', l4: 'assets/cities/nanjing/l4_hero.png', l5: 'assets/cities/nanjing/l5_fg.png', l6: null },
@@ -616,7 +663,7 @@
       copy: { stay: '3天2晚 · 秋叶慢行', persona: '爬完 392 级台阶，把秋天走成满眼松绿与金黄', metric: '392 级', metricNote: '中山陵石阶一步没歇 · 傍晚走过中华门明城墙', stories: ['在鸡鸣寺药师塔下避开人潮，吃掉 4 碗滚烫鸭血粉丝汤', '秦淮河画舫灯影晃起来的时候，觉得秋风刚好不冷'], whisperBefore: '趁着梧桐叶子刚变黄，你坐 1 小时高铁拐去了金陵' }
     },
     changsha: {
-      id: 'changsha', nameZh: '长沙', iata: 'CSX', coords: '28.23°N 112.94°E', lat: 28.2,
+      id: 'changsha', nameZh: '长沙', enName: 'CHANGSHA', seal: '长', typo: 'kinetic', iata: 'CSX', coords: '28.23°N 112.94°E', lat: 28.2,
       color: '#B8392E', ink: '#B8392E', tier: 'deep', heroClass: '',
       motion: { l2Delay: 0.025, l3Delay: 0.05, l2Rot: -4, l3Rot: 4, l4Rot: -1.5, arcX: 0.13, overshoot: 1.016, fgSplit: false, flyDir: 'ltr' },
       assets: { l1: 'assets/cities/changsha/l1_far.png', l2: 'assets/cities/changsha/l2_mid_left.png', l3: 'assets/cities/changsha/l3_mid_right.png', l4: 'assets/cities/changsha/l4_hero.png', l5: 'assets/cities/changsha/l5_fg.png', l6: null },
@@ -624,7 +671,7 @@
       copy: { stay: '3天3晚 · 深夜觅食', persona: '越夜越清醒，凌晨一点还在湘江边排队', metric: '01:20', metricNote: '坡子街夜宵打卡 · 3 天喝掉 7 杯茶颜，走了 6.2 km 橘子洲', stories: ['傍晚爬完岳麓山在爱晚亭避了一场夏阵雨', '江风配臭豆腐和冰绿豆沙，把白天的暑气全部冲散'], whisperBefore: '意犹未尽的辣意，把你直接送进了湘江边的夏夜' }
     },
     shenzhen: {
-      id: 'shenzhen', nameZh: '深圳', iata: 'SZX', coords: '22.54°N 114.06°E', lat: 22.5,
+      id: 'shenzhen', nameZh: '深圳', enName: 'SHENZHEN', seal: '深', typo: 'swiss', iata: 'SZX', coords: '22.54°N 114.06°E', lat: 22.5,
       color: '#2378A0', ink: '#2378A0', tier: 'deep', heroClass: 'hero-tall',
       motion: { l2Delay: 0.02, l3Delay: 0.04, l2Rot: 0, l3Rot: 0, l4Rot: 0, arcX: 0.05, overshoot: 1.006, fgSplit: false, flyDir: 'ltr' },
       assets: { l1: 'assets/cities/shenzhen/l1_far.png', l2: 'assets/cities/shenzhen/l2_mid_left_v8.png', l3: 'assets/cities/shenzhen/l3_mid_right_v6.png', l4: 'assets/cities/shenzhen/l4_hero_v5.png', l5: 'assets/cities/shenzhen/l5_fg_v5.png', l6: null },
@@ -632,7 +679,7 @@
       copy: { stay: '2天2晚 · 24h 闪现', persona: '日程最满的一次出差，还是偷出了 45 分钟看海', metric: '45 min', metricNote: '深圳湾海风散步 · 看完春笋与深圳湾大桥的海岸天际线再赶夜班机', stories: ['白天连开 4 场会，傍晚直接打车冲向深圳湾日落栈道', '海面泛起微蓝时觉得，再忙的城市也留着给人的透风口'], whisperBefore: '十月底临时加急出差，24 小时里你仍挤出 45 分钟去看海' }
     },
     wuhan: {
-      id: 'wuhan', nameZh: '武汉', iata: 'WUH', coords: '30.59°N 114.31°E', lat: 30.6,
+      id: 'wuhan', nameZh: '武汉', enName: 'WUHAN', seal: '汉', typo: 'jiangnan', iata: 'WUH', coords: '30.59°N 114.31°E', lat: 30.6,
       color: '#D47B8E', ink: '#B0566C', tier: 'light', heroClass: 'hero-solo',
       motion: { l2Delay: 0.04, l3Delay: 0.06, l2Rot: 0, l3Rot: 0, l4Rot: -1, arcX: 0.10, overshoot: 1.010, fgSplit: false, flyDir: 'rtl' },
       assets: { l1: 'assets/cities/wuhan/l1_far.png', l2: null, l3: null, l4: 'assets/cities/wuhan/l4_hero.png', l5: 'assets/cities/wuhan/l5_fg.png', l6: 'assets/cities/wuhan/l6_fly.png', l6Mode: 'leaves' },
@@ -640,7 +687,7 @@
       copy: { stay: '2天1晚 · 周末闪现', persona: '赶在樱花落尽前 48 小时，走过长江大桥', metric: '48 h', metricNote: '周末高铁往返 · 老斋舍檐下接住一整场粉色风', stories: ['清晨 07:20 在粮道街捧着热干面边走边看黄鹤楼飞檐', '傍晚走完武汉长江大桥人行道，看橘色江面驶过鸣笛轮渡'], whisperBefore: '听说樱花只剩最后两天，你把双肩包一背就上了高铁' }
     },
     kunming: {
-      id: 'kunming', nameZh: '昆明', iata: 'KMG', coords: '25.04°N 102.71°E', lat: 25.0,
+      id: 'kunming', nameZh: '昆明', enName: 'KUNMING', seal: '昆', typo: 'jiangnan', iata: 'KMG', coords: '25.04°N 102.71°E', lat: 25.0,
       color: '#6F7B76', ink: '#4B5F59', tier: 'light', heroClass: 'hero-solo',
       motion: { l2Delay: 0.04, l3Delay: 0.06, l2Rot: 0, l3Rot: 0, l4Rot: 0, arcX: 0.10, overshoot: 1.010, fgSplit: false, flyDir: 'ltr' },
       assets: { l1: 'assets/cities/kunming/l1_far.png', l2: 'assets/cities/kunming/l2_mid_left.png', l3: 'assets/cities/kunming/l3_mid_right.png', l4: 'assets/cities/kunming/l4_hero.png', l5: 'assets/cities/kunming/l5_fg.png', l6: 'assets/cities/kunming/l6_fly.png', l6Mode: 'bird' },
@@ -648,7 +695,7 @@
       copy: { stay: '2天1晚 · 滇池喂鸥', persona: '十一月末逃离阴冷，去滇池边看红嘴鸥掠过肩头', metric: '20℃ 暖冬', metricNote: '石林剑峰与滇池碧波 · 站在海埂大坝喂了一上午鸥群', stories: ['阳光直晒在脸上的那一刻，彻底忘了北方已经开始供暖', '买了一束 10 块钱的斗南洋桔梗，抱着上了回程航班'], whisperBefore: '收藏夹里躺了 214 天的敦煌留给明年，冬天先去云南晒个太阳' }
     },
     xiamen: {
-      id: 'xiamen', nameZh: '厦门', iata: 'XMN', coords: '24.48°N 118.09°E', lat: 24.5,
+      id: 'xiamen', nameZh: '厦门', enName: 'XIAMEN', seal: '厦', typo: 'horizon', iata: 'XMN', coords: '24.48°N 118.09°E', lat: 24.5,
       color: '#B5533C', ink: '#A04631', tier: 'light', heroClass: 'hero-solo',
       motion: { l2Delay: 0.04, l3Delay: 0.06, l2Rot: 0, l3Rot: 0, l4Rot: -1, arcX: 0.10, overshoot: 1.010, fgSplit: true, flyDir: 'ltr' },
       assets: { l1: 'assets/cities/xiamen/l1_far.png', l2: 'assets/cities/xiamen/l2_mid_left.png', l3: 'assets/cities/xiamen/l3_mid_right.png', l4: 'assets/cities/xiamen/l4_hero.png', l5: 'assets/cities/xiamen/l5_fg_v2.png', l5Left: 'assets/cities/xiamen/l5_fg_v2_left.png', l5Right: 'assets/cities/xiamen/l5_fg_v2_right.png', l6: null },
@@ -656,7 +703,7 @@
       copy: { stay: '2天1晚 · 听海放空', persona: '沿着环岛路骑进咸咸的海风里', metric: '19:08', metricNote: '鼓浪屿日光岩斜坡日落 · 红砖老楼被海风吹软了边角', stories: ['没有做任何景点清单，只在老巷口听了一下午钢琴和海浪', '傍晚在椰风寨踩完水，决定下次把年假留给海岛'], whisperBefore: '连吃三天夜宵之后，你突然很想听听海浪的声音' }
     },
     harbin: {
-      id: 'harbin', nameZh: '哈尔滨', iata: 'HRB', coords: '45.80°N 126.53°E', lat: 45.8,
+      id: 'harbin', nameZh: '哈尔滨', enName: 'HARBIN', seal: '冰', typo: 'horizon', iata: 'HRB', coords: '45.80°N 126.53°E', lat: 45.8,
       color: '#6BAED3', ink: '#2E6F99', tier: 'light', heroClass: 'hero-solo',
       motion: { l2Delay: 0.05, l3Delay: 0.05, l2Rot: 0, l3Rot: 0, l4Rot: 0, arcX: 0.06, overshoot: 1.004, fgSplit: false, flyDir: 'rtl' },
       assets: { l1: 'assets/cities/harbin/l1_far.png', l2: 'assets/cities/harbin/l2_mid_left.png', l3: 'assets/cities/harbin/l3_mid_right.png', l4: 'assets/cities/harbin/l4_hero.png', l5: 'assets/cities/harbin/l5_fg.png', l6: null },
@@ -664,7 +711,7 @@
       copy: { stay: '2天2晚 · 零下 19℃', persona: '不看一场真雪，总觉得这一年少了一页', metric: '-19℃', metricNote: '圣·索菲亚绿穹顶飘雪 · 睫毛结霜也要走完中央大街', stories: ['在零下 19℃ 咬下第一口马迭尔冰棍，手冻红了却笑得很开心', '冰雪大世界亮灯那一瞬，像一头撞进了透明的折纸城堡'], whisperBefore: '晒完暖阳，你偏想体验一次零下 19℃ 的真冬天' }
     },
     sanya: {
-      id: 'sanya', nameZh: '三亚', iata: 'SYX', coords: '18.25°N 109.51°E', lat: 18.3,
+      id: 'sanya', nameZh: '三亚', enName: 'SANYA', seal: '琼', typo: 'horizon', iata: 'SYX', coords: '18.25°N 109.51°E', lat: 18.3,
       color: '#2A8C72', ink: '#1E7A62', tier: 'light', heroClass: 'hero-tall',
       motion: { l2Delay: 0.05, l3Delay: 0.05, l2Rot: 0, l3Rot: 0, l4Rot: 0, arcX: 0.06, overshoot: 1.004, fgSplit: true, flyDir: 'ltr' },
       assets: { l1: 'assets/cities/sanya/l1_far.png', l2: null, l3: null, l4: 'assets/cities/sanya/l4_hero.png', l5: 'assets/cities/sanya/l5_fg.png', l5Left: 'assets/cities/sanya/l5_fg_left.png', l5Right: 'assets/cities/sanya/l5_fg_right.png', l6: null },
@@ -829,6 +876,22 @@
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
   function toCn(n) { return ['', '一', '二', '三', '四', '五'][n] || String(n); }
 
+  function escapeHTML(str) { return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function formatMetricHTML(metricStr, metricNoteStr) {
+    var raw = String(metricStr || '').trim(), note = String(metricNoteStr || ''), val = raw, unit = '';
+    var mDeg = raw.match(/^([+-]?\d[\d.,:]*℃)\s+(.+)$/);
+    var mUnit = raw.match(/^([+-]?\d[\d.,:]*)\s*(℃|km|h|min|.+)$/i);
+    if (mDeg) { val = mDeg[1]; unit = mDeg[2]; }
+    else if (/^\d[\d.,]*$/.test(raw)) { val = raw; if (note.indexOf('日均步数') >= 0) unit = '步/日'; else if (note.indexOf('步') >= 0 || note.indexOf('暴走') >= 0) unit = '步'; }
+    else if (!/^\d{1,2}:\d{2}$/.test(raw) && mUnit) { val = mUnit[1]; unit = mUnit[2].trim(); }
+    return '<span class="metric-val">' + escapeHTML(val) + '</span>' + (unit ? '<span class="metric-unit">' + escapeHTML(unit) + '</span>' : '');
+  }
+  function formatMemoryItemHTML(text) {
+    var str = String(text || ''), idx = str.indexOf(' · ');
+    if (idx > 0 && idx <= 16) return '<strong class="story-lead">' + escapeHTML(str.slice(0, idx)) + '</strong><span class="story-sep"> · </span>' + escapeHTML(str.slice(idx + 3));
+    return escapeHTML(str);
+  }
+
   /* ---------------- HTML 构建器 ---------------- */
   function citySceneHTML(c, seqIndex, seqTotal, slot) {
     var ra = c.assets || {};
@@ -836,7 +899,6 @@
     var k;
     for (k in c.copy) { if (Object.prototype.hasOwnProperty.call(c.copy, k)) copy[k] = c.copy[k]; }
     if (slot && slot.copy) { for (k in slot.copy) { if (Object.prototype.hasOwnProperty.call(slot.copy, k)) copy[k] = slot.copy[k]; } }
-    var chapter = (slot && slot.chapter) || c.chapter;
     var idx = pad2(seqIndex), total = pad2(seqTotal);
     var l1 = ra.l1 ? '<div class="city-layer layer-l1"><img class="pc-img pc-far" src="' + ra.l1 + '" alt="' + c.nameZh + '远景" draggable="false"></div>' : '';
     var l2 = ra.l2 ? '<div class="city-layer layer-l2"><img class="pc-img pc-mid" src="' + ra.l2 + '" alt="' + c.nameZh + '中景左" draggable="false"></div>' : '';
@@ -858,21 +920,25 @@
         l6 = '<div class="city-layer layer-l6"><img class="pc-fly-img" src="' + ra.l6 + '" alt="' + c.nameZh + '飞行剪纸" draggable="false"></div>';
       }
     }
-    var stories = copy.stories.map(function (s, si) {
-      return '<div class="l7-line city-story-item" data-beat="' + (4 + si) + '"><span class="story-bullet" style="background:' + c.ink + '"></span><span>' + s + '</span></div>';
+    var memories = [copy.metricNote].concat(copy.stories || []).filter(Boolean);
+    var stories = memories.map(function (s, si) {
+      return '<div class="l7-line city-story-item" data-beat="' + (4 + si) + '"><span class="story-idx">' + pad2(si + 1) + '</span><span class="story-body">' + formatMemoryItemHTML(s) + '</span></div>';
     }).join('');
+    var enLabel = c.iata + (c.enName ? ' · ' + c.enName : '');
     var l7 = '<div class="layer-l7">' +
-      '<div class="l7-line city-chapter-tag" data-beat="0"><i style="background:' + c.ink + '"></i>' + chapter + '</div>' +
+      '<div class="l7-line l7-eyebrow" data-beat="0"><span class="city-en-tag">' + enLabel + '</span><span class="city-stay-tag">' + copy.stay + '</span></div>' +
       '<div class="city-title-wrap">' +
-        '<div class="l7-line city-title-row" data-beat="1"><div class="city-name-zh" style="color:' + c.ink + '">' + c.nameZh + '</div><div class="city-stay-tag">' + copy.stay + '</div></div>' +
-        '<div class="city-title-rule" style="background:' + c.ink + '33"></div>' +
+        '<div class="city-masthead">' +
+          '<div class="l7-line city-name-group" data-beat="1"><div class="city-name-zh">' + c.nameZh + '</div>' + (c.seal ? '<span class="city-seal" aria-hidden="true">' + c.seal + '</span>' : '') + '</div>' +
+          '<div class="l7-line city-metric-block" data-beat="2">' + formatMetricHTML(copy.metric, copy.metricNote) + '</div>' +
+        '</div>' +
+        '<div class="city-title-rule"></div>' +
       '</div>' +
-      '<div class="l7-line city-persona" data-beat="2">' + copy.persona + '</div>' +
-      '<div class="l7-line city-metric-row" data-beat="3"><div class="city-metric-num" style="color:' + c.ink + '">' + copy.metric + '</div><div class="city-metric-note">' + copy.metricNote + '</div></div>' +
-      '<div class="city-story-list"><div class="story-thread" style="background:' + c.ink + '"></div>' + stories + '</div>' +
+      '<div class="l7-line city-persona" data-beat="3">' + copy.persona + '</div>' +
+      '<div class="city-story-list">' + stories + '</div>' +
     '</div>';
-    return '<div class="scene city-scene" data-city="' + c.id + '">' +
-      '<div class="city-meta-bar"><span><strong style="color:' + c.ink + '">' + idx + '</strong> / ' + total + '</span><span>' + c.iata + ' · ' + c.coords + '</span></div>' +
+    return '<div class="scene city-scene" data-city="' + c.id + '" data-typo="' + (c.typo || 'heritage') + '" style="--city-ink:' + c.ink + '">' +
+      '<div class="city-meta-bar"><span><strong style="color:' + c.ink + '">' + idx + '</strong> / ' + total + '</span><span>' + c.coords + '</span></div>' +
       l1 + l2 + l3 + l4 + fg + l6 + l7 +
     '</div>';
   }
@@ -1124,23 +1190,17 @@
     var ruleEl = L('.city-title-rule');
     if (ruleEl) {
       gsap.set(ruleEl, { scaleX: 0, opacity: 0 });
-      tl.to(ruleEl, { scaleX: 1, opacity: 1, duration: 0.08 * S, ease: E.enterMain }, at(0.27));
+      tl.to(ruleEl, { scaleX: 1, opacity: 1, duration: 0.08 * S, ease: E.enterMain }, at(0.26));
       tl.to(ruleEl, { opacity: 0, duration: 0.08 * S, ease: E.exitEase }, at(0.75));
     }
-    var threadEl = L('.story-thread');
-    if (threadEl) {
-      gsap.set(threadEl, { scaleY: 0, opacity: 0 });
-      tl.to(threadEl, { scaleY: 1, opacity: 0.28, duration: 0.10 * S, ease: E.textIn }, at(0.50));
-      tl.to(threadEl, { opacity: 0, duration: 0.08 * S, ease: E.exitEase }, at(0.78));
-    }
-    var beatStarts = [0.22, 0.25, 0.32, 0.43, 0.49, 0.55, 0.61];
+    var beatStarts = [0.22, 0.24, 0.28, 0.33, 0.46, 0.51, 0.56];
     lines.forEach(function (line, i) {
       var beatIdx = parseInt(line.getAttribute('data-beat'), 10);
       if (isNaN(beatIdx)) beatIdx = i;
       var tIn = beatStarts[Math.min(beatIdx, beatStarts.length - 1)] || (0.22 + beatIdx * 0.06);
-      var durIn = beatIdx === 2 ? 0.10 * S : 0.075 * S;
-      var tOut = 0.74 + Math.min(beatIdx, 5) * 0.01;
-      gsap.set(line, { y: 16, opacity: 0 });
+      var durIn = beatIdx === 3 ? 0.10 * S : 0.07 * S;
+      var tOut = 0.74 + Math.min(beatIdx, 6) * 0.008;
+      gsap.set(line, { y: 14, opacity: 0 });
       tl.to(line, { y: 0, opacity: 1, duration: durIn, ease: E.textIn }, at(tIn));
       tl.to(line, { y: -14, opacity: 0, duration: 0.08 * S, ease: E.exitEase }, at(tOut));
     });
