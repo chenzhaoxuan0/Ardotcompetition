@@ -265,7 +265,7 @@
   }
   .ws-preview-stage {
     position: relative;
-    height: 336px;
+    height: clamp(220px, calc(100vh - 492px), 336px);
     flex-shrink: 0;
     border-radius: 16px;
     background:
@@ -299,19 +299,27 @@
     font-family: var(--font-sans);
   }
   .ws-angle-btn:hover { border-color: var(--stamp); color: var(--stamp); }
-  .ws-3d-hint {
+  .ws-hood-switch {
     position: absolute;
     right: 10px;
-    bottom: 9px;
-    font-size: 10px;
-    color: var(--ink-3);
-    background: rgba(247,241,227,0.84);
-    padding: 2px 8px;
-    border-radius: 99px;
-    border: 1px solid var(--line);
-    pointer-events: none;
+    bottom: 10px;
+    display: grid;
+    background: rgba(255,252,245,.9);
+    padding: 3px;
+    border-radius: 13px;
+    border: 1px solid rgba(31,28,24,.12);
     z-index: 4;
   }
+  .ws-hood-switch button {
+    border: none;
+    border-radius: 10px;
+    color: var(--ink-2);
+    background: transparent;
+    padding: 7px 10px;
+    font: 600 11px var(--font-sans);
+    cursor: pointer;
+  }
+  .ws-hood-switch [aria-pressed=true] { background: var(--ink); color: var(--paper); }
   .ws-combo-tag {
     position: absolute;
     left: 12px; top: 10px;
@@ -747,8 +755,15 @@
   .city-scene[data-city="shenzhen"] .layer-l3 { left: 172px; top: 353px; width: 206px; height: 116px; z-index: 21; }
   .city-scene[data-city="shenzhen"] .layer-l3 .pc-mid { transform: none; }
 
+  /* ====== v7 深圳底层重构（2026-12-18：统一 3D 多层特种卡纸纸雕 + 几何三原形 + 暖冷破局）======
+   * L1 l1_far_v2（大南山薄雾远岭 + 暖杏霞云 + 远景深圳湾大桥细弧，去掉旧版重复摩天楼群）
+   * L2 l2_mid_left_v7（深圳市民中心「大鹏展翅」，鎏金横翼 + 木棉红中央立面 + 四级宽阶台基，打破全冷蓝）
+   * L3 l3_mid_right_v5（欢乐港湾「湾区之光」摩天轮，象牙白/香槟金真镂空圆环，与主峰、横翼构成三角形）
+   * L4 l4_hero_v5（华润春笋，参考实拍 4.3:1 比例 + 夕阳暖金受光 + 双层圆弧裙房）
+   * L5 l5_fg_v4（实心深圳湾纸雕叠浪 + 滨海栈道白栏杆 + 勒杜鹃花簇，消除桥塔撞人与桥下透空穿帮）
+   * 回滚：删除本段并把 cities-data.js 深圳 5 层路径退回 v6。 */
   /* ====== v7.2 深圳精修（2026-12-18：市民中心左侧放大少遮挡 + 摩天轮去金调色 v6 + 前景轻盈亲水栈道 v5）======
-   * 回滚：删除本段并把 cities-data.js 退回 v6。 */
+   * 回滚：改回 v7.1 参数并把 l3/l5 退回 l3_mid_right_v5.png / l5_fg_v4.png。 */
   .city-scene[data-city="shenzhen"] .layer-l1 { left: 0; top: 152px; width: 390px; height: 288px; }
   .city-scene[data-city="shenzhen"] .layer-l1 .pc-far { object-position: 30% bottom; }
   .city-scene[data-city="shenzhen"] .layer-l2 { left: -68px; top: 365px; width: 340px; height: 88px; z-index: 20; }
@@ -758,6 +773,29 @@
   .city-scene[data-city="shenzhen"] .layer-l4 { left: 45px; top: 144px; width: 300px; height: 356px; z-index: 30; }
   .city-scene[data-city="shenzhen"] .layer-l5 { left: 0; top: 446px; width: 390px; height: 118px; z-index: 40; }
   .city-scene[data-city="shenzhen"] .layer-l5 .pc-fg { object-position: center bottom; }
+
+  /* ====== 上海 P0-2 层位修复（2026-12-17，素材台账审计）：只改层位 CSS，不动任何 PNG ======
+   * 问题：停留态 p≈0.48 时外滩石栏顶 y≈451 仅压住东方明珠基座 25px（7.6%，低于 v3 口径 10%–18%）；
+   *       入场态 p=0.15 时基座底边 y≈591 与石栏顶 y≈616 之间露出 ~25px 纸色竖缝，城市群似悬空。
+   * 改法：l5 前景 top 422→382 且高度 140→170（等比放大 1.21×，石栏顶升至 y≈421，压住基座 53px≈15.9%；
+   *       同时把 object-position 改为 left bottom，灯柱横移避开东方明珠下球体，不再出现灯柱穿球）；
+   *       l2 外滩横带 top 372→345、l3 武康大楼 top 337→312，随前景同步上移补位、底边仍藏在江堤实墙线之后。
+   * 回滚：删除本段即回到 v4 层位。 */
+  .city-scene[data-city="shanghai"] .layer-l5 { top: 382px; height: 170px; }
+  .city-scene[data-city="shanghai"] .layer-l5 .pc-fg { object-position: left bottom; }
+  .city-scene[data-city="shanghai"] .layer-l2 { left: -70px; top: 345px; width: 300px; height: 143px; }
+  .city-scene[data-city="shanghai"] .layer-l3 { left: 170px; top: 312px; width: 225px; height: 150px; z-index: 21; }
+
+  /* 序章分镜缓缓展开动画 */
+  .intro-scene.intro-animate .intro-paper-stack { animation: introBlockUp 0.95s cubic-bezier(0.16, 1, 0.30, 1) both; }
+  .intro-scene.intro-animate .intro-headline    { animation: introBlockUp 0.85s cubic-bezier(0.16, 1, 0.30, 1) 0.14s both; }
+  .intro-scene.intro-animate .intro-lead        { animation: introBlockUp 0.85s cubic-bezier(0.16, 1, 0.30, 1) 0.28s both; }
+  .intro-scene.intro-animate .intro-hero-stat   { animation: introBlockUp 0.85s cubic-bezier(0.16, 1, 0.30, 1) 0.42s both; }
+  .intro-scene.intro-animate .scroll-cue        { animation: introBlockUp 0.80s cubic-bezier(0.16, 1, 0.30, 1) 0.56s both; }
+  @keyframes introBlockUp {
+    from { opacity: 0; transform: translate3d(0, 20px, 0); }
+    to   { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
 
   /* 序章卡片微纸雕预览 */
   .intro-mini-art {
@@ -976,37 +1014,28 @@
     width: 342px;
     z-index: 55;
   }
-  .l7-line {
+  .l7-line, .l7-chapter, .l7-title-row, .l7-persona, .l7-metric, .l7-story-item {
     will-change: transform, opacity;
+  }
+  .city-title-wrap {
+    padding-bottom: 6px;
   }
   .city-title-row {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    border-bottom: 1px solid var(--line);
-    padding-bottom: 8px;
   }
-  .city-name-zh {
-    font-family: var(--font-serif);
-    font-size: 34px;
-    font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
+  .city-title-rule {
+    height: 1.5px;
+    margin-top: 7px;
+    background: var(--line);
+    transform-origin: left center;
+    will-change: transform, opacity;
   }
-  .city-stay-tag {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--ink-2);
-    background: rgba(31,28,24,0.06);
-    padding: 3px 8px;
-    border-radius: 4px;
-  }
-  .city-persona {
-    margin-top: 10px;
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--ink);
-    line-height: 1.45;
+  .q-ch {
+    display: inline-block;
+    white-space: pre;
+    will-change: transform, opacity;
   }
   .city-metric-row {
     margin-top: 10px;
@@ -1021,6 +1050,8 @@
     line-height: 1.1;
     white-space: nowrap;
     flex-shrink: 0;
+    transform-origin: left baseline;
+    will-change: transform;
   }
   .city-metric-note {
     font-size: 12px;
@@ -1028,13 +1059,25 @@
     line-height: 1.4;
   }
   .city-story-list {
+    position: relative;
     margin-top: 8px;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 5px;
     font-size: 12.5px;
     color: var(--ink-2);
     line-height: 1.55;
+  }
+  .story-thread {
+    position: absolute;
+    left: 1.75px;
+    top: 8px;
+    bottom: 8px;
+    width: 1.5px;
+    border-radius: 1px;
+    opacity: 0.28;
+    transform-origin: top center;
+    will-change: transform, opacity;
   }
   .city-story-item {
     display: flex;
@@ -1047,16 +1090,35 @@
     background: var(--stamp);
     margin-top: 7px;
     flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+    transform-origin: center center;
+    will-change: transform;
   }
 
-  /* L5.5 全局跟随剪纸旅人 */
+  /* L5.5 全局跟随 3D 骨骼绑定小旅伴 */
   .l55-traveler {
     position: absolute;
-    width: 82px;
-    height: 109px;
+    left: 0;
+    top: 0;
+    width: 124px;
+    height: 162px;
     z-index: 48;
+    transform-origin: 62px 132px;
     will-change: transform, opacity;
-    filter: drop-shadow(0 5px 8px rgba(28,25,22,0.22));
+    pointer-events: none;
+  }
+  .l55-traveler.depth-bg {
+    filter: drop-shadow(0 3px 5px rgba(28,25,22,0.14)) brightness(0.96);
+  }
+  .l55-traveler.depth-mid {
+    filter: drop-shadow(0 5px 8px rgba(28,25,22,0.20));
+  }
+  .l55-traveler.depth-fg {
+    filter: drop-shadow(0 8px 13px rgba(28,25,22,0.26));
+  }
+  .l55-traveler.depth-closeup {
+    filter: drop-shadow(0 14px 22px rgba(28,25,22,0.34));
   }
 
   /* 尾页：15 城邮票合影分享卡 */
@@ -1465,9 +1527,9 @@
       <div class="workshop-modal" id="workshopModal">
         <div class="ws-header">
           <div>
-      <div class="ws-kicker">ACT 01 · 旅伴工坊 / 9,216 种组合</div>
+            <div class="ws-kicker">ACT 01 · 旅伴工坊 / <span class="ws-count"></span> 种组合</div>
             <div class="ws-title">装扮你的连帽小旅伴</div>
-            <div class="ws-sub">从兜帽到果冻鞋，选好就带它一起启程。</div>
+            <div class="ws-sub">拖动小旅伴转一圈，试试戴帽和脱帽的样子。</div>
           </div>
         </div>
 
@@ -1480,7 +1542,10 @@
             <button class="ws-angle-btn" data-angle="1.570796">侧面</button>
             <button class="ws-angle-btn" data-angle="3.14">背面</button>
           </div>
-          <div class="ws-3d-hint">↻ 拖拽 360° 旋转</div>
+          <div class="ws-hood-switch" role="group" aria-label="兜帽穿戴">
+            <button id="wsHoodUp" aria-pressed="true">戴帽</button>
+            <button id="wsHoodDown" aria-pressed="false">脱帽</button>
+          </div>
         </div>
 
         <div class="ws-controls" id="wsControls"></div>
@@ -1512,14 +1577,15 @@
     </div>
 
     <div class="ins-block">
-      <div class="ins-block-label">01 · 快速跳转与巡航</div>
+      <div class="ins-block-label">01 · 快速跳转与叙事慢放巡航</div>
       <div class="ins-btn-grid" id="jumpBtnGrid">
-        <button class="ins-btn primary" id="btnAutoPlay">▶ 自动 60fps 慢速巡航全卷</button>
+        <button class="ins-btn primary" id="btnAutoPlay">▶ 自动叙事慢放全卷（变速呼吸）</button>
         <div class="speed-bar" style="grid-column:span 2;">
-          <button class="speed-pill" data-speed="2.5">0.6× 细品</button>
-          <button class="speed-pill active" data-speed="4.2">1.0× 标准</button>
-          <button class="speed-pill" data-speed="6.5">1.5× 快览</button>
+          <button class="speed-pill" data-speed="1.6">0.6× 细品</button>
+          <button class="speed-pill active" data-speed="2.5">1.0× 娓娓</button>
+          <button class="speed-pill" data-speed="4.2">1.6× 轻览</button>
         </div>
+        <button class="ins-btn" id="btnReplayCity" style="grid-column:span 2;text-align:center;border-color:rgba(200,62,43,0.38);color:var(--stamp);font-weight:600;">▶ 慢放当前城完整叙事（图 → 名 → 金句 → 回忆）</button>
         <button class="ins-btn" data-jump="workshop">幕一 · 3D 手办工坊</button>
         <button class="ins-btn" data-jump="intro">序章 · 封面总账</button>
         <div id="dynamicCityJumpBtns" class="city-jump-grid"></div>
@@ -1530,17 +1596,19 @@
     <div class="ins-block">
       <div class="ins-block-label">02 · Ardot 三态分镜一键定格（当前城）</div>
       <div class="ins-btn-grid">
-        <button class="ins-btn" id="btnStateA" style="grid-column:span 2;">State A · 入场分散态 (local p = 0.08)</button>
-        <button class="ins-btn" id="btnStateB" style="grid-column:span 2;">State B · 38.2% 黄金落位态 (local p = 0.48)</button>
-        <button class="ins-btn" id="btnStateC" style="grid-column:span 2;">State C · 双城 0.86 无缝重叠态 (local p = 0.86)</button>
+        <button class="ins-btn" id="btnStateA" style="grid-column:span 2;">State A · 景象初展态 (local p = 0.08)</button>
+        <button class="ins-btn" id="btnStateB" style="grid-column:span 2;">State B · 叙事完整停留态 (local p = 0.66)</button>
+        <button class="ins-btn" id="btnStateC" style="grid-column:span 2;">State C · 双城 0.86 跨城衔接态 (local p = 0.86)</button>
       </div>
     </div>
 
     <div class="ins-block">
-      <div class="ins-block-label">03 · 实时遥测（验收铁律自检）</div>
+      <div class="ins-block-label">03 · 实时遥测（叙事节拍 × 3D 骨骼状态）</div>
       <div class="telemetry-grid">
         <div class="tele-card"><div class="tele-k">CURRENT SCENE</div><div class="tele-v" id="teleScene">手办工坊</div></div>
         <div class="tele-card"><div class="tele-k">LOCAL PROGRESS</div><div class="tele-v" id="teleLocalP">0.00</div></div>
+        <div class="tele-card"><div class="tele-k">NARRATIVE BEAT</div><div class="tele-v" id="teleBeat">—</div></div>
+        <div class="tele-card"><div class="tele-k">3D MASCOT</div><div class="tele-v" id="teleMascot">—</div></div>
         <div class="tele-card"><div class="tele-k">VISIBLE LANDMARKS</div><div class="tele-v" id="teleVisible">≥1 ✅</div></div>
         <div class="tele-card"><div class="tele-k">SCROLL Y</div><div class="tele-v" id="teleScrollY">0 px</div></div>
       </div>
@@ -1557,7 +1625,7 @@
 
     <div class="ins-note">
       <strong>v2 升级验证看点（已接入 Git 代码存档）：</strong><br>
-      ① <strong>幕一 连帽小旅伴 A</strong>：奶油搪胶雨衣与玻璃眼，支持 360° 拖拽旋转与 2,304 组合实时同步至长卷；<br>
+      ① <strong>幕一 连帽小旅伴 A</strong>：可戴帽或脱帽，支持 360° 拖拽旋转与 <span class="ws-count"></span> 种组合实时同步至长卷；<br>
       ② <strong>15 城专属小玩意儿微动画</strong>：北京风筝、上海钟表咖啡、成都盖碗茶雾、长沙迷你烟花、厦门钢琴音符、哈尔滨飘雪等全部就绪；<br>
       ③ 上海/深圳/广州 v2 构图返工规范已同步写入 <code>docs/decisions/2026-12-16-v2-upgrade-spec.md</code>。
     </div>
@@ -1566,6 +1634,7 @@
 
 <script src="vendor/three.min.js"></script>
 <script src="hooded-companion.js"></script>
+<script src="mascot-choreography.js"></script>
 <script src="city-toys.js"></script>
 <script src="cities-data.js"></script>
 <script>
@@ -1583,6 +1652,10 @@ const AVATAR_SLOTS = window.HoodedCompanionSlots.map(([key, label, options]) => 
   }))
 }));
 const avatarState = { ...window.HoodedCompanionDefaults };
+const { HOOD_OFF } = window.HoodedCompanion;
+let lastHood = avatarState.hood;
+const comboCount = AVATAR_SLOTS.reduce((n, slot) => n * slot.options.length, 1);
+document.querySelectorAll('.ws-count').forEach(el => el.textContent = comboCount.toLocaleString('zh-CN'));
 
 /* ============================================================================
  * 2. 全 15 城纸雕资产与四套叙事引擎（数据由 cities-data.js 提供）
@@ -1600,7 +1673,20 @@ const ALL_15_STAMPS = [
  * 3. 构建 DOM（工坊、3座标杆城、15城邮票墙）
  * ============================================================================ */
 const wsControls = document.getElementById('wsControls');
+const hoodUp = document.getElementById('wsHoodUp');
+const hoodDown = document.getElementById('wsHoodDown');
+function choosePart(key, val) {
+  avatarState[key] = val;
+  buildWorkshopControls();
+  syncAllAvatars(0);
+}
+hoodUp.onclick = () => choosePart('hood', lastHood);
+hoodDown.onclick = () => choosePart('hood', HOOD_OFF);
 function buildWorkshopControls() {
+  const wearing = avatarState.hood !== HOOD_OFF;
+  if (wearing) lastHood = avatarState.hood;
+  hoodUp.setAttribute('aria-pressed', wearing);
+  hoodDown.setAttribute('aria-pressed', !wearing);
   wsControls.innerHTML = '';
   AVATAR_SLOTS.forEach(slot => {
     const row = document.createElement('div');
@@ -1609,14 +1695,12 @@ function buildWorkshopControls() {
     const pills = document.createElement('div');
     pills.className = 'slot-pills';
     slot.options.forEach(opt => {
+      if (slot.key === 'hood' && opt.val === HOOD_OFF) return;
       const b = document.createElement('button');
       b.className = 'slot-pill' + (avatarState[slot.key] === opt.val ? ' active' : '');
+      b.setAttribute('aria-pressed', avatarState[slot.key] === opt.val);
       b.innerHTML = (opt.color ? `<span class="palette-dot" style="background:${opt.color}"></span>` : '') + opt.text;
-      b.onclick = () => {
-        avatarState[slot.key] = opt.val;
-        buildWorkshopControls();
-        syncAllAvatars(0);
-      };
+      b.onclick = () => choosePart(slot.key, opt.val);
       pills.appendChild(b);
     });
     row.appendChild(pills);
@@ -1625,6 +1709,9 @@ function buildWorkshopControls() {
 }
 
 const figurine3D = new window.HoodedCompanion(document.getElementById('wsAvatarPreview'));
+const stageCompanion = new window.HoodedCompanion(document.getElementById('stageTraveler'), {
+  mode: 'stage', width: 124, height: 162
+});
 
 document.querySelectorAll('.ws-angle-btn').forEach(btn => {
   btn.onclick = () => {
@@ -1648,7 +1735,11 @@ function syncAllAvatars(walkPhase = 0) {
   } else {
     document.getElementById('wsAvatarPreview').innerHTML = '<span style="display:grid;place-items:center;width:100%;height:100%;font-size:12px;color:#764f49">3D 角色渲染不可用</span>';
   }
-  document.getElementById('stageTraveler').innerHTML = getTravelerMarkup(walkPhase);
+  if (stageCompanion && stageCompanion.ready) {
+    stageCompanion.build(avatarState);
+  } else {
+    document.getElementById('stageTraveler').innerHTML = getTravelerMarkup(walkPhase);
+  }
   document.getElementById('outroAvatar').innerHTML = getTravelerMarkup(0);
   const pal = AVATAR_PALETTES[avatarState.palette].id.toUpperCase();
   const code = `${avatarState.hood+1}${avatarState.hair+1}${avatarState.face+1}${avatarState.coat+1}${avatarState.boots+1}${avatarState.gear+1}`;
@@ -1660,12 +1751,12 @@ let activeCityList = [];
 let cityNodes = [];
 
 const W = 390, H = 844;
-const S = Math.round(1.40 * H);       // 1182px
-const STEP = Math.round(0.82 * S);    // 969px
-const INTRO_END = 680;
-const CITIES_START = 520;
+const S = Math.round(2.05 * H);       // 1730px：给每座城充裕的「图→名→金句→回忆」娓娓道来行程
+const STEP = Math.round(0.84 * S);    // 1453px：城间保持 ~0.16S 无缝重叠过渡
+const INTRO_END = 760;
+const CITIES_START = 580;
 let OUTRO_START = CITIES_START + 2 * STEP + Math.round(0.86 * S);
-let TOTAL_SCROLL = OUTRO_START + 560;
+let TOTAL_SCROLL = OUTRO_START + 620;
 
 const scrollDriver = document.getElementById('scrollDriver');
 const scrollSpacer = document.getElementById('scrollSpacer');
@@ -1751,11 +1842,18 @@ function applyNarrativeMode(modeId, resetScroll = true) {
   document.getElementById('outroNextDest').textContent = mode.outro.nextDest;
   renderShareCardBody(mode.outro.cardType);
 
+  function buildQuoteCharsHTML(text) {
+    const tokens = String(text || '').match(/[A-Za-z0-9.,%+:°-]+|\s+|./g) || [];
+    return tokens.map(tok =>
+      `<span class="q-ch">${tok.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</span>`
+    ).join('');
+  }
+
   // 动态重建当前模式对应的全量多城长卷节点（深度 5-6 层 + 轻量 3-4 层均原生支持）
   citiesMount.innerHTML = '';
   activeCityList = mode.citySeq.map(item => ({ ...ALL_15_CITIES[item.baseId], ...item }));
   OUTRO_START = CITIES_START + (activeCityList.length - 1) * STEP + Math.round(0.86 * S);
-  TOTAL_SCROLL = OUTRO_START + 560;
+  TOTAL_SCROLL = OUTRO_START + 620;
   scrollSpacer.style.height = (TOTAL_SCROLL + H) + 'px';
 
   cityNodes = activeCityList.map((c) => {
@@ -1808,18 +1906,22 @@ function applyNarrativeMode(modeId, resetScroll = true) {
       ${l6HTML}
       ${l65ToyHTML}
       <div class="layer-l7">
-        <div class="l7-line"><span class="city-chapter-tag">${c.chapter}</span></div>
-        <div class="l7-line city-title-row">
-          <div class="city-name-zh" style="color:${c.color}">${c.nameZh}</div>
-          <div class="city-stay-tag">${c.stay}</div>
+        <div class="l7-chapter"><span class="city-chapter-tag">${c.chapter}</span></div>
+        <div class="city-title-wrap">
+          <div class="l7-title-row city-title-row">
+            <div class="city-name-zh" style="color:${c.color}">${c.nameZh}</div>
+            <div class="city-stay-tag">${c.stay}</div>
+          </div>
+          <div class="city-title-rule" style="background:${c.color}33"></div>
         </div>
-        <div class="l7-line city-persona">${c.persona}</div>
-        <div class="l7-line city-metric-row">
+        <div class="l7-persona city-persona">${buildQuoteCharsHTML(c.persona)}</div>
+        <div class="l7-metric city-metric-row">
           <div class="city-metric-num" style="color:${c.color}">${c.metric}</div>
           <div class="city-metric-note">${c.metricNote}</div>
         </div>
-        <div class="l7-line city-story-list">
-          ${c.stories.map(s => `<div class="city-story-item"><span class="story-bullet" style="background:${c.color}"></span><span>${s}</span></div>`).join('')}
+        <div class="city-story-list">
+          <div class="story-thread" style="background:${c.color}"></div>
+          ${c.stories.map(s => `<div class="l7-story-item city-story-item"><span class="story-bullet" style="background:${c.color}"></span><span>${s}</span></div>`).join('')}
         </div>
       </div>`;
     citiesMount.appendChild(sec);
@@ -1839,18 +1941,29 @@ function applyNarrativeMode(modeId, resetScroll = true) {
       l65Toy: sec.querySelector('.layer-l65-toy'),
       cableLine: sec.querySelector('.cable-line'),
       cableCar: sec.querySelector('.pc-fly-car'),
-      l7Lines: Array.from(sec.querySelectorAll('.l7-line'))
+      l7Chapter: sec.querySelector('.l7-chapter'),
+      l7TitleRow: sec.querySelector('.l7-title-row'),
+      l7Rule: sec.querySelector('.city-title-rule'),
+      l7Stay: sec.querySelector('.city-stay-tag'),
+      l7Persona: sec.querySelector('.l7-persona'),
+      l7Chars: Array.from(sec.querySelectorAll('.q-ch')),
+      l7Metric: sec.querySelector('.l7-metric'),
+      l7MetricNum: sec.querySelector('.city-metric-num'),
+      l7Thread: sec.querySelector('.story-thread'),
+      l7Stories: Array.from(sec.querySelectorAll('.l7-story-item')),
+      l7Bullets: Array.from(sec.querySelectorAll('.story-bullet')),
+      _lastQuoteP: -1
     };
   });
 
-  // 重建右侧紧凑 3 列动态城市跳转按钮（支持 2/6/8/15 城无溢出）
+  // 重建右侧紧凑 3 列动态城市跳转按钮（直接落到 0.66 全文展开停留态，或按需触发重播）
   const jumpBox = document.getElementById('dynamicCityJumpBtns');
   jumpBox.innerHTML = '';
   activeCityList.forEach((c, i) => {
     const b = document.createElement('button');
     b.className = 'ins-btn';
     b.textContent = `${String(i + 1).padStart(2, '0')} ${c.nameZh}`;
-    b.onclick = () => jumpToScroll(CITIES_START + i * STEP + 0.48 * S);
+    b.onclick = () => jumpToScroll(CITIES_START + i * STEP + 0.66 * S);
     jumpBox.appendChild(b);
   });
 
@@ -1859,7 +1972,7 @@ function applyNarrativeMode(modeId, resetScroll = true) {
     currentScrollY = 0;
     scrollDriver.scrollTop = 0;
   }
-  updateStage(currentScrollY);
+  updateStage(currentScrollY, 0.016, true);
 }
 
 // 缓动工具
@@ -1886,8 +1999,11 @@ ribbonPath.style.strokeDasharray = `${ribbonLen}`;
 let targetScrollY = 0;
 let currentScrollY = 0;
 let autoPlaying = false;
-let cruiseSpeed = 4.2;
-let lastWalkKey = '';
+let autoStopAtY = null;
+let cruiseSpeed = 2.5;
+let currentPaceMult = 0.85;
+let stageClock = 0;
+let lastTickNow = 0;
 
 const introCards = [
   { el: document.getElementById('ip1'), dx: -110, dy: -160, dr: -18, baseR: -6 },
@@ -1900,7 +2016,17 @@ scrollDriver.addEventListener('scroll', () => {
   targetScrollY = scrollDriver.scrollTop;
 }, { passive: true });
 
-function updateStage(y) {
+function narrativeBeatLabel(p) {
+  if (p < 0.25) return '① 景象先展';
+  if (p < 0.35) return '② 城名落印';
+  if (p < 0.46) return '③ 金句娓娓';
+  if (p < 0.52) return '④ 关键刻度';
+  if (p < 0.65) return '⑤ 回忆串珠';
+  if (p < 0.74) return '⑥ 余韵停留';
+  return '⑦ 跨城过渡';
+}
+
+function updateStage(y, dt = 0.016, snapPose = false) {
   const globalP = clamp(y / TOTAL_SCROLL);
   document.getElementById('railFill').style.height = (globalP * 100).toFixed(1) + '%';
 
@@ -1909,12 +2035,12 @@ function updateStage(y) {
   const frac = ((rawCityPos % 1) + 1) % 1;
   const headP = clamp(
     0.16 + (
-      frac < 0.35 ? (frac / 0.35) * 0.40 :
-      frac < 0.68 ? 0.40 + ((frac - 0.35) / 0.33) * 0.14 :
-                    0.54 + ((frac - 0.68) / 0.32) * 0.30
+      frac < 0.28 ? (frac / 0.28) * 0.38 :
+      frac < 0.74 ? 0.38 + ((frac - 0.28) / 0.46) * 0.16 :
+                    0.54 + ((frac - 0.74) / 0.26) * 0.30
     )
   );
-  const tailP = clamp((frac - 0.68) / 0.32 * 0.52, 0, 0.52);
+  const tailP = clamp((frac - 0.74) / 0.26 * 0.52, 0, 0.52);
   const visibleLen = Math.max(ribbonLen * 0.18, (headP - tailP) * ribbonLen);
   ribbonPath.style.strokeDasharray = `${visibleLen.toFixed(1)} ${ribbonLen.toFixed(1)}`;
   ribbonPath.style.strokeDashoffset = `${(-tailP * ribbonLen).toFixed(1)}`;
@@ -1924,7 +2050,7 @@ function updateStage(y) {
   ribbonHead.style.opacity = (y > 80 && y < OUTRO_START + 120) ? '1' : '0';
 
   // 1) 序章退场（4 张真实纸雕缩略卡错峰扇形散开退场）
-  const introOut = seg(y, 100, INTRO_END - 100);
+  const introOut = seg(y, 120, INTRO_END - 120);
   const introEl = document.getElementById('introScene');
   introEl.style.transform = `translate3d(0, ${(-easePower2In(introOut) * H * 0.88).toFixed(1)}px, 0)`;
   introEl.style.opacity = (1 - clamp(introOut * 1.38)).toFixed(3);
@@ -1933,7 +2059,7 @@ function updateStage(y) {
     ic.el.style.transform = `translate3d(${(t * ic.dx).toFixed(1)}px, ${(t * ic.dy).toFixed(1)}px, 0) rotate(${(ic.baseR + t * ic.dr).toFixed(1)}deg)`;
   });
 
-  // 2) 3 座标杆城市逐层渲染
+  // 2) 多城长卷逐层渲染：先展景象（0.00-0.28）→ 城名金句回忆依次娓娓展开（0.25-0.66）→ 余韵与跨城（0.66-0.96）
   let activeCityIdx = -1;
   let activeLocalP = 0;
   let visibleLandmarkCount = 0;
@@ -1951,14 +2077,14 @@ function updateStage(y) {
       return;
     }
 
-    // 停留区漂移（0.34 -> 0.64 线性 −k × 28px）
-    const holdP = seg(p, 0.34, 0.30);
+    // 扩展停留区景深微漂移（0.28 -> 0.72 共 0.44 行程线性走完 −k × 28px）
+    const holdP = seg(p, 0.28, 0.44);
 
     // --- L1 远层 ---
     let l1Y = 999, l1Op = 0;
     if (cn.l1) {
-      const l1In = easeCubicOut(seg(p, 0.00, 0.26));
-      const l1Out = easePower2In(seg(p, 0.72, 0.22));
+      const l1In = easeCubicOut(seg(p, 0.00, 0.23));
+      const l1Out = easePower2In(seg(p, 0.76, 0.20));
       l1Y = (1 - l1In) * (0.42 * H) - holdP * (0.45 * 28) - l1Out * (0.85 * H + 235);
       const l1S = 1.08 - 0.08 * l1In;
       l1Op = clamp(seg(p, 0.00, 0.10)) * (1 - l1Out * 0.6);
@@ -1966,53 +2092,52 @@ function updateStage(y) {
       cn.l1.style.opacity = l1Op.toFixed(3);
     }
 
-    // --- L2 中景左（深度 10 城拥有，轻量 5 城跳过） ---
+    // --- L2 中景左 ---
     let l2Visible = false;
     if (cn.l2) {
-      const l2In = seg(p, m.l2Delay, 0.24);
+      const l2In = seg(p, m.l2Delay, 0.22);
       const l2Ex = easeExpoOut(l2In);
-      const l2Out = easePower2In(seg(p, 0.68, 0.24));
+      const l2Out = easePower2In(seg(p, 0.73, 0.21));
       const l2Arc = Math.sin(l2In * Math.PI) * (-m.arcX * W);
       const l2X = (1 - l2Ex) * (-0.55 * W) + l2Arc - l2Out * (0.04 * W);
       const l2Y = (1 - l2Ex) * (0.55 * H) - holdP * (0.80 * 28) - l2Out * (1.25 * H + 196);
       const l2R = (1 - easeCubicOut(clamp(l2In / 0.68))) * m.l2Rot - l2Out * 2;
       const l2S = 0.90 + 0.10 * l2Ex;
       cn.l2.style.transform = `translate3d(${l2X.toFixed(1)}px, ${l2Y.toFixed(1)}px, 0) rotate(${l2R.toFixed(2)}deg) scale(${l2S.toFixed(3)})`;
-      cn.l2.style.opacity = (1 - seg(p, 0.84, 0.10)).toFixed(3);
+      cn.l2.style.opacity = (1 - seg(p, 0.85, 0.10)).toFixed(3);
       l2Visible = l2Y > -420 && l2Y < 602;
     }
 
-    // --- L3 中景右（深度 10 城拥有，轻量 5 城跳过） ---
+    // --- L3 中景右 ---
     if (cn.l3) {
-      const l3In = seg(p, m.l3Delay, 0.24);
+      const l3In = seg(p, m.l3Delay, 0.22);
       const l3Ex = easeExpoOut(l3In);
-      const l3Out = easePower2In(seg(p, 0.68, 0.24));
+      const l3Out = easePower2In(seg(p, 0.73, 0.21));
       const l3Arc = Math.sin(l3In * Math.PI) * (m.arcX * W);
       const l3X = (1 - l3Ex) * (0.55 * W) + l3Arc + l3Out * (0.04 * W);
       const l3Y = (1 - l3Ex) * (0.55 * H) - holdP * (0.85 * 28) - l3Out * (1.25 * H + 205);
       const l3R = (1 - easeCubicOut(clamp(l3In / 0.68))) * m.l3Rot + l3Out * 2;
       const l3S = 0.90 + 0.10 * l3Ex;
       cn.l3.style.transform = `translate3d(${l3X.toFixed(1)}px, ${l3Y.toFixed(1)}px, 0) rotate(${l3R.toFixed(2)}deg) scale(${l3S.toFixed(3)})`;
-      cn.l3.style.opacity = (1 - seg(p, 0.84, 0.10)).toFixed(3);
+      cn.l3.style.opacity = (1 - seg(p, 0.85, 0.10)).toFixed(3);
     }
 
-    // --- L4 主锚点 C 位（正底直上至黄金分割线 y=322px + 软过冲落定） ---
-    const l4In = seg(p, 0.08, 0.26);
+    // --- L4 主锚点 C 位 ---
+    const l4In = seg(p, 0.06, 0.22);
     const l4Ex = easeExpoOut(l4In);
-    const l4Out = easePower2In(seg(p, 0.72, 0.24));
+    const l4Out = easePower2In(seg(p, 0.75, 0.21));
     const l4Y = (1 - l4Ex) * (0.80 * H) - holdP * (1.00 * 28) - l4Out * (0.98 * H + 304);
     const l4S = 0.88 + 0.12 * easeSoftOvershoot(l4In, m.overshoot) + l4Out * 0.02;
     const l4R = (1 - easeCubicOut(clamp(l4In / 0.55))) * m.l4Rot;
     cn.l4.style.transform = `translate3d(0, ${l4Y.toFixed(1)}px, 0) rotate(${l4R.toFixed(2)}deg) scale(${l4S.toFixed(3)})`;
     cn.l4.style.opacity = '1';
 
-    // 统计视口内真实可见的地标层（任一层进入视口即计入，验证 0 空白断层）
     const hasVisible = (l4Y > -474 && l4Y < 674) || l2Visible || (l1Op > 0.15 && l1Y > -340 && l1Y < 734);
     if (hasVisible) visibleLandmarkCount++;
 
-    // --- L5 前景基底（杭州/厦门/三亚水波左右水平对推，其余正底后发先至） ---
-    const l5In = easeCubicOut(seg(p, 0.10, 0.22));
-    const l5Out = easePower2In(seg(p, 0.66, 0.24));
+    // --- L5 前景基底 ---
+    const l5In = easeCubicOut(seg(p, 0.08, 0.20));
+    const l5Out = easePower2In(seg(p, 0.72, 0.20));
     const l5YOut = -holdP * (1.20 * 28) - l5Out * (1.25 * H + 130);
     if (m.fgSplit && cn.l5Left && cn.l5Right) {
       const lx = (1 - l5In) * (-240);
@@ -2025,24 +2150,24 @@ function updateStage(y) {
       cn.l5.style.transform = `translate3d(0, ${l5Y.toFixed(1)}px, 0) scale(${l5S.toFixed(3)})`;
     }
 
-    // --- L6 飞行元素（重庆长江索道沿钢索滑行；北京白鸽/杭州柳叶/武汉樱花/昆明红嘴鸥轻掠） ---
+    // --- L6 飞行元素 ---
     if (cn.l6) {
       if (cn.ra.l6Mode === 'cableway' && cn.cableCar && cn.cableLine) {
-        const cableOp = clamp(seg(p, 0.12, 0.12)) * (1 - seg(p, 0.70, 0.14));
+        const cableOp = clamp(seg(p, 0.12, 0.10)) * (1 - seg(p, 0.74, 0.12));
         cn.l6.style.transform = `translate3d(0, ${(-holdP * 14).toFixed(1)}px, 0)`;
         cn.l6.style.opacity = '1';
         cn.cableLine.style.opacity = cableOp.toFixed(3);
-        const carIn = easeCubicOut(seg(p, 0.16, 0.24));
-        const carHoldDrift = holdP * 0.08;
-        const carOut = easePower2In(seg(p, 0.68, 0.22));
-        const cableT = -0.18 + carIn * 0.90 + carHoldDrift + carOut * 0.44;
+        const carIn = easeCubicOut(seg(p, 0.14, 0.20));
+        const carHoldDrift = holdP * 0.12;
+        const carOut = easePower2In(seg(p, 0.72, 0.20));
+        const cableT = -0.18 + carIn * 0.88 + carHoldDrift + carOut * 0.44;
         const carX = cableT * 390 - 34;
         const carY = (106 + cableT * (-94)) - 14;
         cn.cableCar.style.transform = `translate3d(${carX.toFixed(1)}px, ${carY.toFixed(1)}px, 0)`;
-        cn.cableCar.style.opacity = (clamp(seg(p, 0.14, 0.08)) * (1 - seg(p, 0.84, 0.08))).toFixed(3);
+        cn.cableCar.style.opacity = (clamp(seg(p, 0.12, 0.08)) * (1 - seg(p, 0.86, 0.08))).toFixed(3);
       } else {
-        const l6In = easeCubicOut(seg(p, 0.18, 0.18));
-        const l6Out = easePower2In(seg(p, 0.68, 0.22));
+        const l6In = easeCubicOut(seg(p, 0.15, 0.16));
+        const l6Out = easePower2In(seg(p, 0.72, 0.20));
         const dir = m.flyDir === 'rtl' ? 1 : -1;
         const gentleFloat = Math.sin(holdP * Math.PI) * -6;
         const l6X = (1 - l6In) * (dir * 260) - holdP * (dir * 18) - l6Out * (dir * 180);
@@ -2053,99 +2178,155 @@ function updateStage(y) {
       }
     }
 
-    // --- L6.5 城市专属小玩意儿微动画（仅在停留区柔和浮现） ---
+    // --- L6.5 城市专属小玩意儿微动画 ---
     if (cn.l65Toy) {
       const showToys = document.getElementById('chkToys')?.checked ?? true;
-      const toyOp = showToys ? clamp(seg(p, 0.16, 0.14)) * (1 - seg(p, 0.66, 0.14)) : 0;
+      const toyOp = showToys ? clamp(seg(p, 0.18, 0.12)) * (1 - seg(p, 0.72, 0.12)) : 0;
       cn.l65Toy.style.opacity = toyOp.toFixed(3);
       cn.l65Toy.style.transform = `translate3d(0, ${(-holdP * 18).toFixed(1)}px, 0)`;
     }
 
-    // --- 顶部坐标条 + L7 文案逐行错峰上浮 ---
-    const metaOp = clamp(seg(p, 0.12, 0.12)) * (1 - seg(p, 0.66, 0.12));
+    // --- 顶部坐标条 + L7 娓娓道来分步叙事展开 ---
+    const metaOp = clamp(seg(p, 0.20, 0.08)) * (1 - seg(p, 0.73, 0.08));
     cn.meta.style.opacity = metaOp.toFixed(3);
 
-    cn.l7Lines.forEach((line, li) => {
-      const lineIn = easeCubicOut(seg(p, 0.20 + li * 0.03, 0.11));
-      const lineOut = easePower2In(seg(p, 0.66 + li * 0.015, 0.11));
-      const ly = (1 - lineIn) * 22 - lineOut * 18;
-      line.style.transform = `translate3d(0, ${ly.toFixed(1)}px, 0)`;
-      line.style.opacity = (lineIn * (1 - lineOut)).toFixed(3);
-    });
-  });
+    // Beat 2a: 章节标签 (0.25 -> 0.32)
+    if (cn.l7Chapter) {
+      const chIn = easeCubicOut(seg(p, 0.25, 0.07));
+      const chOut = easePower2In(seg(p, 0.73, 0.08));
+      cn.l7Chapter.style.transform = `translate3d(0, ${((1 - chIn) * 14 - chOut * 12).toFixed(1)}px, 0)`;
+      cn.l7Chapter.style.opacity = (chIn * (1 - chOut)).toFixed(3);
+    }
 
-  // 3) L5.5 全局跟随剪纸旅人（停留区稳立赏景、跨城区迈步沿轨迹走往下一城）
-  const travelerEl = document.getElementById('stageTraveler');
-  const showTraveler = document.getElementById('chkTraveler').checked;
-  const travEnter = clamp(seg(y, CITIES_START - 80, 240));
-  const travExit = clamp(seg(y, OUTRO_START - 180, 200));
-  const spots = activeCityList.map(c => c.spot || { x: 252, y: 416 });
-
-  if (showTraveler && spots.length > 0 && travEnter > 0 && travExit < 1) {
-    const cityFloat = (y - CITIES_START) / STEP;
-    let tx = spots[0].x;
-    let ty = spots[0].y;
-    let isWalking = false;
-    let walkLean = 0;
-
-    if (cityFloat <= 0.30) {
-      const t = easeCubicOut(clamp((cityFloat + 0.12) / 0.42));
-      tx = 154 + (spots[0].x - 154) * t;
-      ty = 468 + (spots[0].y - 468) * t;
-      isWalking = t > 0.04 && t < 0.96;
-      walkLean = isWalking ? 3 : 0;
-    } else {
-      const idx = clamp(Math.floor(cityFloat), 0, spots.length - 1);
-      const localStepP = cityFloat - idx;
-      const curSpot = spots[idx];
-      const nextSpot = spots[Math.min(idx + 1, spots.length - 1)];
-
-      if (localStepP < 0.72 || idx === spots.length - 1) {
-        const holdLocal = seg((y - (CITIES_START + idx * STEP)) / S, 0.34, 0.30);
-        tx = curSpot.x;
-        ty = curSpot.y - holdLocal * (1.20 * 28);
-        isWalking = false;
-      } else {
-        const wt = easeCubicOut(clamp((localStepP - 0.72) / 0.34));
-        tx = curSpot.x + (nextSpot.x - curSpot.x) * wt;
-        ty = curSpot.y - 34 + (nextSpot.y - (curSpot.y - 34)) * wt - Math.sin(wt * Math.PI) * 16;
-        isWalking = true;
-        walkLean = (nextSpot.x >= curSpot.x ? 3.2 : -3.2);
+    // Beat 2b: 城市主名 + 停留时长 + 墨线拉开 (0.28 -> 0.39)
+    if (cn.l7TitleRow) {
+      const tIn = easeCubicOut(seg(p, 0.28, 0.08));
+      const tOut = easePower2In(seg(p, 0.74, 0.08));
+      cn.l7TitleRow.style.transform = `translate3d(0, ${((1 - tIn) * 18 - tOut * 14).toFixed(1)}px, 0)`;
+      cn.l7TitleRow.style.opacity = (tIn * (1 - tOut)).toFixed(3);
+      if (cn.l7Stay) {
+        const sIn = easeCubicOut(seg(p, 0.31, 0.07));
+        cn.l7Stay.style.opacity = sIn.toFixed(3);
+        cn.l7Stay.style.transform = `translate3d(${((1 - sIn) * 10).toFixed(1)}px, 0, 0)`;
+      }
+      if (cn.l7Rule) {
+        const ruleScale = easeExpoOut(seg(p, 0.30, 0.09));
+        cn.l7Rule.style.transform = `scaleX(${ruleScale.toFixed(3)})`;
+        cn.l7Rule.style.opacity = (ruleScale * (1 - tOut)).toFixed(3);
       }
     }
 
-    const hop = isWalking ? Math.abs(Math.sin(y / 26)) * 4.5 : 0;
-    travelerEl.style.opacity = (travEnter * (1 - travExit)).toFixed(3);
-    travelerEl.style.transform = `translate3d(${tx.toFixed(1)}px, ${(ty - hop).toFixed(1)}px, 0) rotate(${walkLean.toFixed(1)}deg)`;
+    // Beat 2c: 城市记忆金句 · 逐字顺滑显现 (0.35 -> 0.47)
+    if (cn.l7Persona) {
+      const qP = clamp(seg(p, 0.35, 0.12));
+      const qOut = easePower2In(seg(p, 0.75, 0.08));
+      cn.l7Persona.style.opacity = (qP > 0.002 ? (1 - qOut) : 0).toFixed(3);
+      cn.l7Persona.style.transform = `translate3d(0, ${(-qOut * 14).toFixed(1)}px, 0)`;
+      if (Math.abs(qP - cn._lastQuoteP) > 0.002) {
+        cn._lastQuoteP = qP;
+        const nCh = cn.l7Chars.length;
+        for (let ci = 0; ci < nCh; ci++) {
+          const chEl = cn.l7Chars[ci];
+          if (qP <= 0) {
+            chEl.style.opacity = '0';
+            chEl.style.transform = 'translate3d(0, 6px, 0)';
+          } else if (qP >= 1) {
+            chEl.style.opacity = '1';
+            chEl.style.transform = 'translate3d(0, 0, 0)';
+          } else {
+            const chT = easeCubicOut(clamp((qP * (nCh + 3.5) - ci) / 4.2, 0, 1));
+            chEl.style.opacity = chT.toFixed(3);
+            chEl.style.transform = `translate3d(0, ${((1 - chT) * 6).toFixed(1)}px, 0)`;
+          }
+        }
+      }
+    }
 
-    const walkKey = isWalking ? `w_${Math.floor(y / 24)}` : 'idle';
-    if (walkKey !== lastWalkKey) {
-      lastWalkKey = walkKey;
-      const phase = isWalking ? Math.floor(y / 24) * 0.95 : 0;
-      travelerEl.innerHTML = getTravelerMarkup(phase);
+    // Beat 2d: 核心记忆数字刻度 (0.46 -> 0.54)
+    if (cn.l7Metric) {
+      const mIn = easeCubicOut(seg(p, 0.46, 0.08));
+      const mOut = easePower2In(seg(p, 0.76, 0.08));
+      cn.l7Metric.style.transform = `translate3d(0, ${((1 - mIn) * 14 - mOut * 14).toFixed(1)}px, 0)`;
+      cn.l7Metric.style.opacity = (mIn * (1 - mOut)).toFixed(3);
+      if (cn.l7MetricNum) {
+        const ms = 0.92 + 0.08 * mIn;
+        cn.l7MetricNum.style.transform = `scale(${ms.toFixed(3)})`;
+      }
+    }
+
+    // Beat 2e: 回忆要点一串串逐条展开 (0.52 + si * 0.065)
+    if (cn.l7Thread) {
+      const thIn = easeCubicOut(seg(p, 0.53, 0.11));
+      const thOut = easePower2In(seg(p, 0.77, 0.08));
+      cn.l7Thread.style.transform = `scaleY(${thIn.toFixed(3)})`;
+      cn.l7Thread.style.opacity = (0.28 * thIn * (1 - thOut)).toFixed(3);
+    }
+    cn.l7Stories.forEach((item, si) => {
+      const stIn = easeCubicOut(seg(p, 0.52 + si * 0.065, 0.075));
+      const stOut = easePower2In(seg(p, 0.77 + si * 0.01, 0.08));
+      item.style.transform = `translate3d(0, ${((1 - stIn) * 12 - stOut * 14).toFixed(1)}px, 0)`;
+      item.style.opacity = (stIn * (1 - stOut)).toFixed(3);
+      const bullet = cn.l7Bullets[si];
+      if (bullet) {
+        const bs = stIn <= 0 ? 0.2 : 0.2 + 0.8 * easeSoftOvershoot(stIn, 1.18);
+        bullet.style.transform = `scale(${bs.toFixed(3)})`;
+      }
+    });
+  });
+
+  // 3) L5.5 全局跟随 3D 骨骼绑定旅伴（含 15 城专属动作、前中后景穿插与透视衔接）
+  const travelerEl = document.getElementById('stageTraveler');
+  const showTraveler = document.getElementById('chkTraveler').checked;
+  let mascotTeleLabel = '已隐藏';
+
+  if (showTraveler && window.MASCOT_CHOREOGRAPHY && activeCityList.length > 0) {
+    const res = window.MASCOT_CHOREOGRAPHY.evaluateTraveler({
+      y,
+      cities: activeCityList,
+      CITIES_START,
+      STEP,
+      S,
+      OUTRO_START,
+      clockSec: stageClock,
+      scrollRatio: globalP
+    });
+    if (res && res.visible) {
+      travelerEl.style.opacity = res.opacity.toFixed(3);
+      travelerEl.style.zIndex = String(res.zIndex);
+      travelerEl.style.transform = `translate3d(${(res.footX - 62).toFixed(1)}px, ${(res.footY - 132).toFixed(1)}px, 0) scale(${res.scale.toFixed(3)})`;
+      const cls = `l55-traveler ${res.shadowClass || 'depth-fg'}`;
+      if (travelerEl.className !== cls) travelerEl.className = cls;
+
+      if (stageCompanion && stageCompanion.ready) {
+        stageCompanion.setPoseTarget(res.pose, snapPose);
+        if (!snapPose) stageCompanion.stepPose(dt, 11);
+        stageCompanion.renderNow();
+      }
+      mascotTeleLabel = `${res.modeLabel} · z=${res.zIndex}`;
+    } else {
+      travelerEl.style.opacity = '0';
+      mascotTeleLabel = '待启程 / 谢幕';
     }
   } else {
     travelerEl.style.opacity = '0';
   }
 
-  // 3.5) 跨城轨迹独白（Transition Whisper：仅在序→城1 与 城i→城i+1 交接窗柔和浮现）
+  // 3.5) 跨城轨迹独白（Transition Whisper：匹配新跨城窗 pPrev ∈ [0.75, 1.00]，峰值落于 0.875 / State C 0.86）
   const whisperEl = document.getElementById('transitionWhisper');
   const whisperTextEl = document.getElementById('whisperText');
   let whisperMsg = '';
   let whisperAlpha = 0;
 
   if (activeCityList.length > 0) {
-    // 序章 -> 第 1 城交接窗
-    const w0 = Math.sin(clamp((y - (CITIES_START - 140)) / 280) * Math.PI);
+    const w0 = Math.sin(clamp((y - (CITIES_START - 160)) / 320) * Math.PI);
     if (w0 > 0.05) {
       whisperMsg = activeCityList[0].whisperBefore;
       whisperAlpha = clamp(w0 * 1.15);
     }
-    // 城 i -> 城 i+1 交接窗（峰值正落于 State C = 0.86！）
     for (let i = 0; i < activeCityList.length - 1; i++) {
       const pPrev = (y - (CITIES_START + i * STEP)) / S;
-      if (pPrev > 0.72 && pPrev < 1.00) {
-        const w = Math.sin(clamp((pPrev - 0.72) / 0.28) * Math.PI);
+      if (pPrev > 0.75 && pPrev < 1.00) {
+        const w = Math.sin(clamp((pPrev - 0.75) / 0.25) * Math.PI);
         if (w > whisperAlpha) {
           whisperMsg = activeCityList[i + 1].whisperBefore;
           whisperAlpha = clamp(w * 1.25);
@@ -2162,7 +2343,7 @@ function updateStage(y) {
   }
 
   // 4) 尾页分享卡入场
-  const outroIn = easeCubicOut(seg(y, OUTRO_START - 80, 320));
+  const outroIn = easeCubicOut(seg(y, OUTRO_START - 80, 340));
   const outroEl = document.getElementById('outroScene');
   outroEl.style.transform = `translate3d(0, ${((1 - outroIn) * 90).toFixed(1)}px, 0)`;
   outroEl.style.opacity = outroIn.toFixed(3);
@@ -2171,7 +2352,7 @@ function updateStage(y) {
     document.getElementById('journeyRibbon').style.opacity = (1 - outroIn * 0.78).toFixed(3);
   }
 
-  // 4.5) 模式 B 动态纬度刻度尺高亮与显隐联动（仅在城市巡游段显示，绝不遮挡序章或尾页分享卡）
+  // 4.5) 模式 B 动态纬度刻度尺高亮与显隐联动
   const modeTicks = NARRATIVE_MODES[currentModeId]?.latTicks;
   const latRailEl = document.getElementById('latRail');
   if (Array.isArray(modeTicks) && modeTicks.length > 0) {
@@ -2187,18 +2368,22 @@ function updateStage(y) {
 
   // 5) 更新调试遥测台
   document.getElementById('teleScrollY').textContent = Math.round(y) + ' px';
+  document.getElementById('teleMascot').textContent = mascotTeleLabel;
   if (outroIn > 0.5) {
     document.getElementById('teleScene').textContent = '尾页·分享卡';
     document.getElementById('teleLocalP').textContent = outroIn.toFixed(2);
+    document.getElementById('teleBeat').textContent = '终章结语';
     document.getElementById('topRightMeta').textContent = `MODE ${currentModeId.toUpperCase()} · FINALE`;
   } else if (activeCityIdx >= 0 && activeCityList[activeCityIdx]) {
     const c = activeCityList[activeCityIdx];
     document.getElementById('teleScene').textContent = `${c.index}·${c.nameZh}`;
     document.getElementById('teleLocalP').textContent = activeLocalP.toFixed(2);
+    document.getElementById('teleBeat').textContent = narrativeBeatLabel(activeLocalP);
     document.getElementById('topRightMeta').textContent = `${c.iata} · ${c.nameZh}`;
   } else {
     document.getElementById('teleScene').textContent = `序章·模式${currentModeId.toUpperCase()}`;
     document.getElementById('teleLocalP').textContent = introOut.toFixed(2);
+    document.getElementById('teleBeat').textContent = '序章总账';
     document.getElementById('topRightMeta').textContent = NARRATIVE_MODES[currentModeId]?.topMeta || '折行 2026';
   }
   const inCityZone = y >= CITIES_START + 80 && y <= OUTRO_START - 100;
@@ -2207,19 +2392,49 @@ function updateStage(y) {
     : '非城段 —';
 }
 
-function tick() {
+function getStoryPaceMultiplier(y) {
+  if (y < CITIES_START - 40) return 0.78;
+  if (y >= OUTRO_START - 60) return 0.85;
+  const idx = clamp(Math.floor((y - CITIES_START) / STEP), 0, Math.max(0, activeCityList.length - 1));
+  const p = (y - (CITIES_START + idx * STEP)) / S;
+  if (idx > 0 && p < 0.13) return 1.06; // 跨城后半程保持流畅移行
+  if (p < 0.25) return 0.90;  // 先看图入场
+  if (p < 0.65) return 0.45;  // 城名/金句/回忆串珠放慢娓娓道来
+  if (p < 0.74) return 0.36;  // 停留余韵
+  return 1.08;                // 跨城衔接流畅过渡
+}
+
+function resetAutoButtons() {
+  document.getElementById('btnAutoPlay').textContent = '▶ 自动叙事慢放全卷（变速呼吸）';
+}
+
+function tick(now) {
+  const realDt = lastTickNow ? clamp((now - lastTickNow) / 1000, 0.001, 0.05) : 0.016;
+  lastTickNow = now;
+  stageClock += realDt;
+
   if (autoPlaying) {
-    targetScrollY = Math.min(TOTAL_SCROLL, targetScrollY + cruiseSpeed);
+    const targetMult = getStoryPaceMultiplier(currentScrollY);
+    currentPaceMult += (targetMult - currentPaceMult) * 0.06;
+    const stepPx = cruiseSpeed * currentPaceMult * (realDt * 60);
+    targetScrollY = Math.min(TOTAL_SCROLL, targetScrollY + stepPx);
     scrollDriver.scrollTop = targetScrollY;
-    if (targetScrollY >= TOTAL_SCROLL - 2) {
+
+    if (autoStopAtY !== null && targetScrollY >= autoStopAtY) {
+      targetScrollY = autoStopAtY;
+      scrollDriver.scrollTop = targetScrollY;
       autoPlaying = false;
-      document.getElementById('btnAutoPlay').textContent = '▶ 自动 60fps 慢速巡航全卷';
+      autoStopAtY = null;
+      resetAutoButtons();
+    } else if (targetScrollY >= TOTAL_SCROLL - 2) {
+      autoPlaying = false;
+      autoStopAtY = null;
+      resetAutoButtons();
     }
   }
-  // Lenis 同款 lerp: 0.11 平滑惯性
   currentScrollY += (targetScrollY - currentScrollY) * 0.13;
   if (Math.abs(targetScrollY - currentScrollY) < 0.1) currentScrollY = targetScrollY;
-  updateStage(currentScrollY);
+  updateStage(currentScrollY, realDt, false);
   requestAnimationFrame(tick);
 }
 
@@ -2236,16 +2451,26 @@ document.querySelectorAll('.speed-pill').forEach(btn => {
  * 5. 交互绑定（工坊开关、调试台跳转、Ardot 三态分镜一键定格）
  * ============================================================================ */
 const workshopModal = document.getElementById('workshopModal');
+const introSceneEl = document.getElementById('introScene');
+function triggerIntroAnimation() {
+  introSceneEl.classList.remove('intro-animate');
+  void introSceneEl.offsetWidth;
+  introSceneEl.classList.add('intro-animate');
+}
 function closeWorkshop(instant = false) {
+  const wasOpen = !workshopModal.classList.contains('hidden');
   if (instant) {
     workshopModal.classList.add('hidden', 'hidden-instant');
   } else {
     workshopModal.classList.remove('hidden-instant');
     workshopModal.classList.add('hidden');
   }
+  if (wasOpen && !instant) triggerIntroAnimation();
 }
 function openWorkshop() {
   autoPlaying = false;
+  autoStopAtY = null;
+  resetAutoButtons();
   workshopModal.classList.remove('hidden-instant');
   requestAnimationFrame(() => workshopModal.classList.remove('hidden'));
 }
@@ -2264,7 +2489,8 @@ document.getElementById('wsRandBtn').onclick = () => {
 function jumpToScroll(y, instant = false) {
   closeWorkshop(instant);
   autoPlaying = false;
-  document.getElementById('btnAutoPlay').textContent = '▶ 自动 60fps 慢速巡航全卷';
+  autoStopAtY = null;
+  resetAutoButtons();
   targetScrollY = clamp(y, 0, TOTAL_SCROLL);
   scrollDriver.scrollTop = targetScrollY;
   if (instant) currentScrollY = targetScrollY;
@@ -2282,14 +2508,14 @@ document.querySelectorAll('[data-jump]').forEach(btn => {
   btn.onclick = () => {
     const k = btn.dataset.jump;
     if (k === 'workshop') return openWorkshop();
-    if (k === 'intro') return jumpToScroll(0);
+    if (k === 'intro') { triggerIntroAnimation(); return jumpToScroll(0); }
     if (k === 'outro')  return jumpToScroll(TOTAL_SCROLL);
   };
 });
 
-// Ardot 三态分镜定格按钮（自动适配当前模式的城市数量）
+// Ardot 三态分镜定格按钮 & 单城慢放预览
 function getCurrentFocusCity() {
-  const idx = Math.round((currentScrollY - CITIES_START - 0.4 * S) / STEP);
+  const idx = Math.round((currentScrollY - CITIES_START - 0.48 * S) / STEP);
   return clamp(idx, 0, Math.max(0, activeCityList.length - 1));
 }
 document.getElementById('btnStateA').onclick = () => {
@@ -2298,20 +2524,29 @@ document.getElementById('btnStateA').onclick = () => {
 };
 document.getElementById('btnStateB').onclick = () => {
   const i = getCurrentFocusCity();
-  jumpToScroll(CITIES_START + i * STEP + 0.48 * S, true);
+  jumpToScroll(CITIES_START + i * STEP + 0.66 * S, true);
 };
 document.getElementById('btnStateC').onclick = () => {
   const i = Math.min(getCurrentFocusCity(), Math.max(0, activeCityList.length - 2));
   jumpToScroll(CITIES_START + i * STEP + 0.86 * S, true);
 };
+document.getElementById('btnReplayCity').onclick = () => {
+  const i = getCurrentFocusCity();
+  jumpToScroll(CITIES_START + i * STEP + 0.04 * S, true);
+  autoStopAtY = CITIES_START + i * STEP + 0.68 * S;
+  currentPaceMult = 0.85;
+  autoPlaying = true;
+  document.getElementById('btnAutoPlay').textContent = '⏸ 暂停慢放叙事';
+};
 
 document.getElementById('btnAutoPlay').onclick = () => {
   closeWorkshop();
+  autoStopAtY = null;
   if (currentScrollY >= TOTAL_SCROLL - 20) jumpToScroll(0, true);
   autoPlaying = !autoPlaying;
   document.getElementById('btnAutoPlay').textContent = autoPlaying
-    ? '⏸ 暂停自动巡航'
-    : '▶ 自动 60fps 慢速巡航全卷';
+    ? '⏸ 暂停自动叙事慢放'
+    : '▶ 自动叙事慢放全卷（变速呼吸）';
 };
 
 // 辅助线与调试边界框开关
@@ -2328,11 +2563,47 @@ document.getElementById('chkRibbon').onchange = (e) => {
   document.getElementById('journeyRibbon').style.opacity = e.target.checked ? '1' : '0';
 };
 
+// 暴露 QA 与叙事/3D 旅伴调校接口
+window.__MASCOT_DEBUG = {
+  snapAt(y, clockSecVal = 1.2) {
+    stageClock = clockSecVal;
+    targetScrollY = clamp(y, 0, TOTAL_SCROLL);
+    currentScrollY = targetScrollY;
+    scrollDriver.scrollTop = targetScrollY;
+    updateStage(currentScrollY, 0.016, true);
+    return this.getState();
+  },
+  jumpCity(idOrIdx, p = 0.66, clockSecVal = 1.2) {
+    closeWorkshop(true);
+    let idx = typeof idOrIdx === 'number'
+      ? clamp(idOrIdx, 0, Math.max(0, activeCityList.length - 1))
+      : activeCityList.findIndex(c => c.id === idOrIdx);
+    if (idx < 0) idx = 0;
+    const y = CITIES_START + idx * STEP + p * S;
+    return this.snapAt(y, clockSecVal);
+  },
+  getState() {
+    const tr = document.getElementById('stageTraveler');
+    return {
+      y: currentScrollY,
+      S, STEP, CITIES_START, OUTRO_START, TOTAL_SCROLL,
+      beat: document.getElementById('teleBeat').textContent,
+      mascot: document.getElementById('teleMascot').textContent,
+      scene: document.getElementById('teleScene').textContent,
+      localP: document.getElementById('teleLocalP').textContent,
+      travelerZ: tr.style.zIndex,
+      travelerTransform: tr.style.transform,
+      stageReady: !!(stageCompanion && stageCompanion.ready),
+      paceMult: getStoryPaceMultiplier(currentScrollY)
+    };
+  }
+};
+
 // 初始化
 buildWorkshopControls();
 syncAllAvatars(0);
 
-// 支持 URL query 或 hash 直达任意模式与任意城市：#mode=a&view=shanghai&guides=0 或 #mode=b&view=city5
+// 支持 URL query 或 hash 直达任意模式与任意城市：#mode=a&view=shanghai&p=0.66&guides=0
 const rawParams = location.search ? location.search.slice(1) : (location.hash ? location.hash.slice(1) : '');
 const qs = new URLSearchParams(rawParams);
 applyNarrativeMode(qs.get('mode') || 'a', true);
@@ -2341,6 +2612,7 @@ if (qs.get('guides') === '0') {
   chkGuides.checked = false;
   guideOverlay.classList.remove('visible');
 }
+const initP = qs.has('p') ? clamp(parseFloat(qs.get('p')) || 0.66, 0, 1) : 0.66;
 const initView = qs.get('view');
 if (initView === 'intro') {
   jumpToScroll(0, true);
@@ -2351,14 +2623,14 @@ if (initView === 'intro') {
   jumpToScroll(CITIES_START + clamp(oi, 0, Math.max(0, activeCityList.length - 2)) * STEP + 0.86 * S, true);
 } else if (initView && /^city(\d+)$/.test(initView)) {
   const ci = parseInt(initView.replace('city', ''), 10);
-  jumpToScroll(CITIES_START + clamp(ci, 0, Math.max(0, activeCityList.length - 1)) * STEP + 0.48 * S, true);
+  jumpToScroll(CITIES_START + clamp(ci, 0, Math.max(0, activeCityList.length - 1)) * STEP + initP * S, true);
 } else if (initView) {
   const foundIdx = activeCityList.findIndex(c => c.id === initView);
   if (foundIdx >= 0) {
-    jumpToScroll(CITIES_START + foundIdx * STEP + 0.48 * S, true);
+    jumpToScroll(CITIES_START + foundIdx * STEP + initP * S, true);
   }
 }
-updateStage(currentScrollY);
+updateStage(currentScrollY, 0.016, true);
 
 requestAnimationFrame(tick);
 </script>

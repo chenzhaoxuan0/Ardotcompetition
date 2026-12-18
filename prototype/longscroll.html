@@ -220,6 +220,17 @@
   .city-scene[data-city="shenzhen"] .layer-l5 { left: 0; top: 446px; width: 390px; height: 118px; z-index: 40; }
   .city-scene[data-city="shenzhen"] .layer-l5 .pc-fg { object-position: center bottom; }
 
+  /* ====== 上海 P0-2 层位修复（2026-12-17，素材台账审计）：只改层位 CSS，不动任何 PNG ======
+   * 问题：停留态 p≈0.48 时外滩石栏顶 y≈451 仅压住东方明珠基座 25px（7.6%，低于 v3 口径 10%–18%）；
+   *       入场态 p=0.15 时基座底边 y≈591 与石栏顶 y≈616 之间露出 ~25px 纸色竖缝，城市群似悬空。
+   * 改法：l5 前景 top 422→382 且高度 140→170（等比放大 1.21×，石栏顶升至 y≈421，压住基座 53px≈15.9%；
+   *       同时把 object-position 改为 left bottom，灯柱横移避开东方明珠下球体，不再出现灯柱穿球）；
+   *       l2 外滩横带 top 372→345、l3 武康大楼 top 337→312，随前景同步上移补位、底边仍藏在江堤实墙线之后。
+   * 回滚：删除本段即回到 v4 层位。 */
+  .city-scene[data-city="shanghai"] .layer-l5 { top: 382px; height: 170px; }
+  .city-scene[data-city="shanghai"] .layer-l5 .pc-fg { object-position: left bottom; }
+  .city-scene[data-city="shanghai"] .layer-l2 { left: -70px; top: 345px; width: 300px; height: 143px; }
+  .city-scene[data-city="shanghai"] .layer-l3 { left: 170px; top: 312px; width: 225px; height: 150px; z-index: 21; }
 
   .pc-img { width: 100%; height: 100%; display: block; user-select: none; pointer-events: none; }
   .pc-far {
@@ -261,16 +272,19 @@
     font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.08em; color: var(--ink-2);
   }
   .city-chapter-tag i { display: inline-block; width: 5px; height: 5px; border-radius: 50%; flex: 0 0 5px; }
-  .city-title-row { display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+  .city-title-wrap { padding-bottom: 6px; }
+  .city-title-row { display: flex; align-items: baseline; justify-content: space-between; }
+  .city-title-rule { height: 1.5px; margin-top: 7px; transform-origin: left center; will-change: transform, opacity; }
   .city-name-zh { font-family: var(--font-serif); font-size: 34px; font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; }
   .city-stay-tag { font-family: var(--font-mono); font-size: 11px; color: var(--ink-2); background: rgba(31,28,24,0.06); padding: 3px 8px; border-radius: 4px; white-space: nowrap; }
   .city-persona { margin-top: 9px; font-size: 14px; font-weight: 500; color: var(--ink); line-height: 1.45; }
   .city-metric-row { margin-top: 8px; display: flex; align-items: baseline; gap: 10px; }
   .city-metric-num { font-family: var(--font-mono); font-size: 25px; font-weight: 700; line-height: 1.1; white-space: nowrap; flex-shrink: 0; letter-spacing: -0.01em; }
   .city-metric-note { font-size: 12px; color: var(--ink-2); line-height: 1.42; }
-  .city-story-list { margin-top: 4px; display: flex; flex-direction: column; gap: 2px; font-size: 12.5px; color: var(--ink-2); line-height: 1.53; }
+  .city-story-list { position: relative; margin-top: 5px; display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; color: var(--ink-2); line-height: 1.53; }
+  .story-thread { position: absolute; left: 1.75px; top: 8px; bottom: 8px; width: 1.5px; border-radius: 1px; opacity: 0.28; transform-origin: top center; will-change: transform, opacity; }
   .city-story-item { display: flex; gap: 7px; align-items: flex-start; }
-  .story-bullet { width: 5px; height: 5px; border-radius: 1px; margin-top: 7px; flex-shrink: 0; }
+  .story-bullet { width: 5px; height: 5px; border-radius: 1px; margin-top: 7px; flex-shrink: 0; position: relative; z-index: 1; }
 
   /* ===== 跨城轨迹独白 ===== */
   .whispers { position: absolute; inset: 0; z-index: 62; pointer-events: none; }
@@ -516,15 +530,15 @@
 
   /* ==========================================================================
    * 折行 2026 · 全 15 城连续长卷（prototype/longscroll.html）
-   * 独立新页面：不改 prototype/index.html；素材直接复用 prototype/assets/cities 现有 70 张。
+   * 独立新页面：不改 prototype/index.html；素材直接复用 prototype/assets/cities 现有 82 张。
    * 参数口径：docs/motion-spec-v1.md §2.2 + docs/research/visual-motion-references.md §2.5–2.8
    *   基准视口 390 × 844，黄金线 y = 322px（0.382H）
    *   单城行程 S = 1.40H = 1181.6px，城间步进 STEP = 0.82S = 968.9px（0.12S 重叠窗）
    * ========================================================================== */
 
   var W = 390, H = 844, GOLD_Y = 322;
-  var S = 1.40 * H;
-  var STEP = 0.82 * S;
+  var S = Math.round(1.90 * H);
+  var STEP = Math.round(0.84 * S);
   var INTRO_LEN = 1.20 * H;
   var SLOTS_START = INTRO_LEN;
 
@@ -841,15 +855,18 @@
         l6 = '<div class="city-layer layer-l6"><img class="pc-fly-img" src="' + ra.l6 + '" alt="' + c.nameZh + '飞行剪纸" draggable="false"></div>';
       }
     }
-    var stories = copy.stories.map(function (s) {
-      return '<div class="city-story-item"><span class="story-bullet" style="background:' + c.ink + '"></span><span>' + s + '</span></div>';
+    var stories = copy.stories.map(function (s, si) {
+      return '<div class="l7-line city-story-item" data-beat="' + (4 + si) + '"><span class="story-bullet" style="background:' + c.ink + '"></span><span>' + s + '</span></div>';
     }).join('');
     var l7 = '<div class="layer-l7">' +
-      '<div class="l7-line city-chapter-tag"><i style="background:' + c.ink + '"></i>' + chapter + '</div>' +
-      '<div class="l7-line city-title-row"><div class="city-name-zh" style="color:' + c.ink + '">' + c.nameZh + '</div><div class="city-stay-tag">' + copy.stay + '</div></div>' +
-      '<div class="l7-line city-persona">' + copy.persona + '</div>' +
-      '<div class="l7-line city-metric-row"><div class="city-metric-num" style="color:' + c.ink + '">' + copy.metric + '</div><div class="city-metric-note">' + copy.metricNote + '</div></div>' +
-      '<div class="l7-line city-story-list">' + stories + '</div>' +
+      '<div class="l7-line city-chapter-tag" data-beat="0"><i style="background:' + c.ink + '"></i>' + chapter + '</div>' +
+      '<div class="city-title-wrap">' +
+        '<div class="l7-line city-title-row" data-beat="1"><div class="city-name-zh" style="color:' + c.ink + '">' + c.nameZh + '</div><div class="city-stay-tag">' + copy.stay + '</div></div>' +
+        '<div class="city-title-rule" style="background:' + c.ink + '33"></div>' +
+      '</div>' +
+      '<div class="l7-line city-persona" data-beat="2">' + copy.persona + '</div>' +
+      '<div class="l7-line city-metric-row" data-beat="3"><div class="city-metric-num" style="color:' + c.ink + '">' + copy.metric + '</div><div class="city-metric-note">' + copy.metricNote + '</div></div>' +
+      '<div class="city-story-list"><div class="story-thread" style="background:' + c.ink + '"></div>' + stories + '</div>' +
     '</div>';
     return '<div class="scene city-scene" data-city="' + c.id + '">' +
       '<div class="city-meta-bar"><span><strong style="color:' + c.ink + '">' + idx + '</strong> / ' + total + '</span><span>' + c.iata + ' · ' + c.coords + '</span></div>' +
@@ -991,14 +1008,14 @@
     var lines = Array.prototype.slice.call(scene.querySelectorAll('.l7-line'));
     var k, tt, ex, xv;
 
-    /* ---- L1 远层：延迟 0.000 / 时长 0.26 / 视差 k=0.45 ---- */
+    /* ---- L1 远层：先展图（0.000->0.23） / 延长停留 0.28->0.72 / 0.76 退场 ---- */
     if (l1) {
       gsap.set(l1, { y: 0.42 * H, scale: 1.08, opacity: 0, force3D: true });
-      tl.to(l1, { y: 0, scale: 1.0, duration: 0.26 * S, ease: E.enterFar }, at(0.000));
-      tl.to(l1, { opacity: 1, duration: 0.26 * S * 0.35, ease: 'power1.out' }, at(0.000));
-      tl.to(l1, { y: -0.45 * 28, duration: 0.30 * S, ease: 'none' }, at(0.34));
-      tl.to(l1, { y: -(0.8 * H + 235), duration: 0.22 * S, ease: E.exitEase }, at(0.72));
-      tl.to(l1, { opacity: 0, duration: 0.22 * S * 0.30, ease: 'none' }, at(0.72 + 0.22 * 0.70));
+      tl.to(l1, { y: 0, scale: 1.0, duration: 0.23 * S, ease: E.enterFar }, at(0.000));
+      tl.to(l1, { opacity: 1, duration: 0.23 * S * 0.35, ease: 'power1.out' }, at(0.000));
+      tl.to(l1, { y: -0.45 * 28, duration: 0.44 * S, ease: 'none' }, at(0.28));
+      tl.to(l1, { y: -(0.8 * H + 235), duration: 0.20 * S, ease: E.exitEase }, at(0.76));
+      tl.to(l1, { opacity: 0, duration: 0.20 * S * 0.30, ease: 'none' }, at(0.76 + 0.20 * 0.70));
     }
 
     /* ---- L2 / L3 中景双配角：左右下角外弧聚拢 + ±2°–5° 旋转归正 ---- */
@@ -1009,7 +1026,7 @@
     mids.forEach(function (o) {
       var el = o.el;
       if (!el) return;
-      var D = 0.24 * S;
+      var D = 0.22 * S;
       var startX = o.side * 0.55 * W;
       var arcDelta = o.side * (m.arcX || 0.10) * W;
       gsap.set(el, { x: startX, y: 0.55 * H, rotate: o.rot, scale: 0.90, opacity: 1, force3D: true });
@@ -1022,46 +1039,45 @@
       }
       tl.to(el, { y: 0, scale: 1, duration: D, ease: E.enterMain }, at(o.delay));
       tl.to(el, { rotate: 0, duration: D * 0.68, ease: 'power2.out' }, at(o.delay));
-      tl.to(el, { y: -o.drift * 28, duration: 0.30 * S, ease: 'none' }, at(0.34));
-      tl.to(el, { y: -(1.25 * H + o.h), x: o.side * 0.04 * W, rotate: o.side * 2, duration: 0.24 * S, ease: E.exitEase }, at(0.68));
-      tl.to(el, { opacity: 0, duration: 0.24 * S * 0.20, ease: 'none' }, at(0.68 + 0.24 * 0.80));
+      tl.to(el, { y: -o.drift * 28, duration: 0.44 * S, ease: 'none' }, at(0.28));
+      tl.to(el, { y: -(1.25 * H + o.h), x: o.side * 0.04 * W, rotate: o.side * 2, duration: 0.21 * S, ease: E.exitEase }, at(0.73));
+      tl.to(el, { opacity: 0, duration: 0.21 * S * 0.20, ease: 'none' }, at(0.73 + 0.21 * 0.80));
     });
 
     /* ---- L4 主锚点：正底直上至黄金线 y=322px，0.88→过冲→1.00 软着陆 ---- */
     if (l4) {
       var peak = m.overshoot || 1.008;
       gsap.set(l4, { y: 0.80 * H, scale: 0.88, rotate: m.l4Rot || 0, opacity: 1, force3D: true });
-      tl.to(l4, { y: 0, duration: 0.26 * S, ease: E.enterMain }, at(0.08));
-      tl.to(l4, { scale: peak, duration: 0.26 * S, ease: E.enterMain }, at(0.08));
-      tl.to(l4, { scale: 1, duration: 0.055 * S, ease: 'power1.inOut' }, at(0.34));
-      tl.to(l4, { rotate: 0, duration: 0.26 * S * 0.55, ease: 'power2.out' }, at(0.08));
-      tl.to(l4, { y: -1.00 * 28, duration: 0.30 * S, ease: 'none' }, at(0.34));
-      tl.to(l4, { y: -(1.25 * H + 304), scale: 1.02, rotate: 1, duration: 0.24 * S, ease: E.exitEase }, at(0.70));
+      tl.to(l4, { y: 0, duration: 0.22 * S, ease: E.enterMain }, at(0.06));
+      tl.to(l4, { scale: peak, duration: 0.22 * S, ease: E.enterMain }, at(0.06));
+      tl.to(l4, { scale: 1, duration: 0.05 * S, ease: 'power1.inOut' }, at(0.28));
+      tl.to(l4, { rotate: 0, duration: 0.22 * S * 0.55, ease: 'power2.out' }, at(0.06));
+      tl.to(l4, { y: -1.00 * 28, duration: 0.44 * S, ease: 'none' }, at(0.28));
+      tl.to(l4, { y: -(1.25 * H + 304), scale: 1.02, rotate: 1, duration: 0.21 * S, ease: E.exitEase }, at(0.75));
     }
 
     /* ---- L5 前景基底（杭州/厦门/三亚左右水平对推；其余正底后发先至） ---- */
     if (m.fgSplit && l5L && l5R) {
-      var D5 = 0.22 * S;
+      var D5 = 0.20 * S;
       gsap.set(l5L, { x: -0.62 * W, y: 0, scale: 1.03, opacity: 1, force3D: true });
       gsap.set(l5R, { x: 0.62 * W, y: 0, scale: 1.03, opacity: 1, force3D: true });
-      tl.to([l5L, l5R], { x: 0, scale: 1.0, duration: D5, ease: E.enterFg }, at(0.10));
-      tl.to([l5L, l5R], { y: -1.20 * 28, duration: 0.30 * S, ease: 'none' }, at(0.34));
-      tl.to([l5L, l5R], { y: -(1.25 * H + 154), scale: 1.04, duration: 0.24 * S, ease: E.exitEase }, at(0.66));
+      tl.to([l5L, l5R], { x: 0, scale: 1.0, duration: D5, ease: E.enterFg }, at(0.08));
+      tl.to([l5L, l5R], { y: -1.20 * 28, duration: 0.44 * S, ease: 'none' }, at(0.28));
+      tl.to([l5L, l5R], { y: -(1.25 * H + 154), scale: 1.04, duration: 0.20 * S, ease: E.exitEase }, at(0.72));
       if (l5B) {
-        /* 左右拆分片合拢后的中缝补底：0.30 起淡入整幅前景，消除双片 alpha 叠加造成的中缝透纸 */
         gsap.set(l5B, { opacity: 0, force3D: true });
-        tl.set(l5B, { opacity: 1 }, at(0.30));
-        tl.to(l5B, { y: -1.20 * 28, duration: 0.30 * S, ease: 'none' }, at(0.34));
-        tl.to(l5B, { y: -(1.25 * H + 154), scale: 1.04, duration: 0.24 * S, ease: E.exitEase }, at(0.66));
+        tl.set(l5B, { opacity: 1 }, at(0.26));
+        tl.to(l5B, { y: -1.20 * 28, duration: 0.44 * S, ease: 'none' }, at(0.28));
+        tl.to(l5B, { y: -(1.25 * H + 154), scale: 1.04, duration: 0.20 * S, ease: E.exitEase }, at(0.72));
       }
     } else if (l5) {
       gsap.set(l5, { y: 0.65 * H, scale: 1.03, opacity: 1, force3D: true });
-      tl.to(l5, { y: 0, scale: 1.0, duration: 0.22 * S, ease: E.enterFg }, at(0.10));
-      tl.to(l5, { y: -1.20 * 28, duration: 0.30 * S, ease: 'none' }, at(0.34));
-      tl.to(l5, { y: -(1.25 * H + 140), scale: 1.04, duration: 0.24 * S, ease: E.exitEase }, at(0.66));
+      tl.to(l5, { y: 0, scale: 1.0, duration: 0.20 * S, ease: E.enterFg }, at(0.08));
+      tl.to(l5, { y: -1.20 * 28, duration: 0.44 * S, ease: 'none' }, at(0.28));
+      tl.to(l5, { y: -(1.25 * H + 140), scale: 1.04, duration: 0.20 * S, ease: E.exitEase }, at(0.72));
     }
 
-    /* ---- L6 飞行元素（重庆长江索道沿斜拉索滑行；其余上抛弧线掠过） ---- */
+    /* ---- L6 飞行元素 ---- */
     if (l6) {
       if (c.assets.l6Mode === 'cableway') {
         var lineEl = L('.cable-line');
@@ -1069,43 +1085,61 @@
         if (lineEl && car) {
           gsap.set(lineEl, { opacity: 0 });
           gsap.set(car, { x: -0.18 * 390 - 34, y: (106 + (-0.18) * (-94)) - 14, opacity: 0, force3D: true });
-          tl.to(lineEl, { opacity: 0.85, duration: 0.12 * S, ease: 'power1.out' }, at(0.12));
-          tl.to(car, { opacity: 1, duration: 0.08 * S, ease: 'power1.out' }, at(0.14));
-          tl.to(car, { x: 0.72 * 390 - 34, y: (106 - 0.72 * 94) - 14, duration: 0.24 * S, ease: 'power2.out' }, at(0.16));
-          tl.to(car, { x: 0.80 * 390 - 34, y: (106 - 0.80 * 94) - 14, duration: 0.28 * S, ease: 'none' }, at(0.40));
-          tl.to(car, { x: 1.24 * 390 - 34, y: (106 - 1.24 * 94) - 14, duration: 0.22 * S, ease: 'power2.in' }, at(0.68));
-          tl.to(lineEl, { opacity: 0, duration: 0.14 * S, ease: 'power1.in' }, at(0.70));
-          tl.to(car, { opacity: 0, duration: 0.08 * S, ease: 'power1.in' }, at(0.84));
+          tl.to(lineEl, { opacity: 0.85, duration: 0.10 * S, ease: 'power1.out' }, at(0.12));
+          tl.to(car, { opacity: 1, duration: 0.08 * S, ease: 'power1.out' }, at(0.12));
+          tl.to(car, { x: 0.70 * 390 - 34, y: (106 - 0.70 * 94) - 14, duration: 0.20 * S, ease: 'power2.out' }, at(0.14));
+          tl.to(car, { x: 0.82 * 390 - 34, y: (106 - 0.82 * 94) - 14, duration: 0.38 * S, ease: 'none' }, at(0.34));
+          tl.to(car, { x: 1.24 * 390 - 34, y: (106 - 1.24 * 94) - 14, duration: 0.20 * S, ease: 'power2.in' }, at(0.72));
+          tl.to(lineEl, { opacity: 0, duration: 0.12 * S, ease: 'power1.in' }, at(0.74));
+          tl.to(car, { opacity: 0, duration: 0.08 * S, ease: 'power1.in' }, at(0.86));
         }
       } else {
         var dir = (m.flyDir === 'rtl') ? 1 : -1;
         var D6 = 0.16 * S;
         gsap.set(l6, { x: dir * 1.15 * W, y: 0.30 * H, rotate: dir * 8, scale: 0.70, opacity: 0, force3D: true });
-        tl.to(l6, { x: 0, rotate: 0, scale: 1.0, duration: D6, ease: E.flyOut }, at(0.18));
-        tl.to(l6, { opacity: 1, duration: D6 * 0.45, ease: 'power1.out' }, at(0.18));
+        tl.to(l6, { x: 0, rotate: 0, scale: 1.0, duration: D6, ease: E.flyOut }, at(0.15));
+        tl.to(l6, { opacity: 1, duration: D6 * 0.45, ease: 'power1.out' }, at(0.15));
         var s6 = 8;
         for (k = 1; k <= s6; k++) {
           tt = k / s6;
           ex = 1 - Math.pow(1 - tt, 2);
           xv = (1 - ex) * 0.30 * H - Math.sin(ex * Math.PI) * 0.18 * H;
-          tl.to(l6, { y: xv, duration: D6 / s6, ease: 'none' }, at(0.18) + (k - 1) * (D6 / s6));
+          tl.to(l6, { y: xv, duration: D6 / s6, ease: 'none' }, at(0.15) + (k - 1) * (D6 / s6));
         }
-        tl.to(l6, { y: -1.30 * 28, duration: 0.30 * S, ease: 'none' }, at(0.34));
-        tl.to(l6, { y: -(1.25 * H + 304), duration: 0.24 * S, ease: E.exitEase }, at(0.70));
-        tl.to(l6, { opacity: 0, duration: 0.24 * S * 0.25, ease: 'none' }, at(0.70 + 0.24 * 0.75));
+        tl.to(l6, { y: -1.30 * 28, duration: 0.44 * S, ease: 'none' }, at(0.28));
+        tl.to(l6, { y: -(1.25 * H + 304), duration: 0.20 * S, ease: E.exitEase }, at(0.72));
+        tl.to(l6, { opacity: 0, duration: 0.20 * S * 0.25, ease: 'none' }, at(0.72 + 0.20 * 0.75));
       }
     }
 
-    /* ---- 顶部档案条 + L7 文字逐行错峰上浮/退场 ---- */
+    /* ---- 顶部档案条 + L7 娓娓道来分步揭晓（图→章节→城名→墨线→金句→指标→回忆点1→回忆点2） ---- */
     if (meta) {
       gsap.set(meta, { opacity: 0 });
-      tl.to(meta, { opacity: 1, duration: 0.12 * S, ease: 'power1.out' }, at(0.12));
-      tl.to(meta, { opacity: 0, duration: 0.12 * S, ease: 'power1.in' }, at(0.66));
+      tl.to(meta, { opacity: 1, duration: 0.08 * S, ease: 'power1.out' }, at(0.20));
+      tl.to(meta, { opacity: 0, duration: 0.08 * S, ease: 'power1.in' }, at(0.73));
     }
+    var ruleEl = L('.city-title-rule');
+    if (ruleEl) {
+      gsap.set(ruleEl, { scaleX: 0, opacity: 0 });
+      tl.to(ruleEl, { scaleX: 1, opacity: 1, duration: 0.09 * S, ease: E.enterMain }, at(0.30));
+      tl.to(ruleEl, { opacity: 0, duration: 0.08 * S, ease: E.exitEase }, at(0.74));
+    }
+    var threadEl = L('.story-thread');
+    if (threadEl) {
+      gsap.set(threadEl, { scaleY: 0, opacity: 0 });
+      tl.to(threadEl, { scaleY: 1, opacity: 0.28, duration: 0.11 * S, ease: E.textIn }, at(0.53));
+      tl.to(threadEl, { opacity: 0, duration: 0.08 * S, ease: E.exitEase }, at(0.77));
+    }
+    var beatStarts = [0.25, 0.28, 0.35, 0.45, 0.52, 0.585, 0.65];
     lines.forEach(function (line, i) {
-      gsap.set(line, { y: 22, opacity: 0 });
-      tl.to(line, { y: 0, opacity: 1, duration: 0.11 * S, ease: E.textIn }, at(0.20 + 0.030 * i));
-      tl.to(line, { y: -18, opacity: 0, duration: 0.11 * S, ease: E.exitEase }, at(0.66 + 0.015 * i));
+      var beatIdx = parseInt(line.getAttribute('data-beat'), 10);
+      if (isNaN(beatIdx)) beatIdx = i;
+      var tIn = beatStarts[Math.min(beatIdx, beatStarts.length - 1)] || (0.25 + beatIdx * 0.065);
+      var durIn = beatIdx === 2 ? 0.105 * S : 0.085 * S;
+      var tOut = 0.73 + Math.min(beatIdx, 5) * 0.01;
+      gsap.set(line, { y: 18, opacity: 0 });
+      tl.to(line, { y: 0, opacity: 1, duration: durIn, ease: E.textIn }, at(tIn));
+      tl.to(line, { y: -14, opacity: 0, duration: 0.085 * S, ease: E.exitEase }, at(tOut));
     });
   }
 
@@ -1300,7 +1334,7 @@
       if (slotGeometry[i].id === id) { g = slotGeometry[i]; break; }
     }
     if (!g) return false;
-    if (p === undefined || isNaN(p)) p = 0.48;
+    if (p === undefined || isNaN(p)) p = 0.66;
     jumpToY(g.T0 + p * S, true);
     return true;
   }
@@ -1396,7 +1430,7 @@
 
     if (!REDUCED) {
       if (q.get('y')) jumpToY(parseFloat(q.get('y')), true);
-      else if (q.get('city')) jumpToCity(q.get('city'), parseFloat(q.get('p') || '0.48'));
+      else if (q.get('city')) jumpToCity(q.get('city'), parseFloat(q.get('p') || '0.66'));
       else if (q.has('outro')) jumpToY(outroStart + parseFloat(q.get('outro') || '0') * outroLen, true);
     }
   }

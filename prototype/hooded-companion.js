@@ -8,10 +8,11 @@
     ['青提','f3ffe4','bade91','6ab491','345141','lime']
   ];
   const slots = [
-    ['palette','配色',palettes.map(p => p[0])], ['hood','兜帽',['原款','小熊','短兔','新芽']],
-    ['hair','发型',['软糯刘海','侧分鬓发','卷翘刘海','双丸子']], ['face','表情',['好奇','眯眼笑','眨眼']], ['coat','雨衣',['渐染','撞色','双层','泡泡']],
+    ['palette','配色',palettes.map(p => p[0])], ['hood','兜帽',['原款','小熊','短兔','新芽','脱帽']],
+    ['hair','发型',['短碎刘海','侧分波波','卷卷短发','双丸子']], ['face','表情',['好奇','眯眼笑','眨眼']], ['coat','雨衣',['渐染','撞色','双层','泡泡']],
     ['boots','鞋履',['果冻鞋','雨靴','云朵鞋']], ['gear','随身物',['轻装','相机','斜挎包','背包']]
   ];
+  const HOOD_OFF=4;
   const defaults = Object.fromEntries(slots.map(([key]) => [key,0]));
   const rgb = hex => [0,2,4].map(i => parseInt(hex.slice(i,i+2),16)/255);
   const mix = (a,b,f) => a.map((v,i) => v+(b[i]-v)*Math.min(1,Math.max(0,f)));
@@ -120,9 +121,22 @@
   }
   // Closed section from the brow down to the zip, mirrored around the sagittal plane.
   // Travel from the back pole over the crown, roll around the lip, return inside.
-  function makeHood(parent,style,[cream,peach,accent]) {
+  function makeHood(parent,style,[cream,peach,accent],earsOut) {
+    if(style===HOOD_OFF){
+      part(parent,'领口内衬',shape([[1.17,.147,.147],[1.29,.155,.159],[1.38,.191,.17]]),peach,.3);
+      // Cross sections of the folded hood taper to a point between the shoulders.
+      const folds=smooth([
+        [.82,0,0,-.328],[.856,.125,.072,-.32],[.973,.256,.129,-.284],
+        [1.106,.37,.208,-.203],[1.19,.403,.275,-.116],[1.234,.395,.285,-.11],
+        [1.266,.35,.265,-.105],[1.246,.295,.207,-.105],[1.135,.154,.093,-.128],[1.11,0,0,-.16]
+      ],5);
+      part(parent,'后垂兜帽',loft(folds.map(([y,w,d,z])=>t=>[
+        w*Math.sin(t),y-(.055+.04*bell((y-1.24)/.064))*Math.cos(t)**2,z+d*Math.cos(t)
+      ]),80),(x,y,z,i)=>mix(cream,peach,.28*bell((y-.79)/.21)+Math.max(0,(i/80-29)/9)),.76);
+      return;
+    }
     const crown=[[0,2.47],[.245,2.423],[.46,2.28],[.61,2.04],[.69,1.77],[.723,1.54],[.656,1.37],[.48,1.28],[.225,1.24],[.08,1.235],[0,1.235]];
-    const aperture=[[0,2.119],[.18,2.08],[.36,1.97],[.513,1.816],[.618,1.656],[.636,1.50],[.574,1.395],[.44,1.337],[.218,1.32],[.069,1.312],[0,1.274]];
+    const aperture=[[0,2.216],[.18,2.18],[.36,2.079],[.513,1.927],[.618,1.656],[.636,1.50],[.574,1.395],[.44,1.337],[.218,1.32],[.069,1.312],[0,1.274]];
     // depth, size, morph into opening, inner warmth
     const profile=smooth([
       [-.648,0,0,0],[-.617,.34,0,0],[-.50,.65,0,0],[-.29,.894,0,0],[-.045,.995,0,0],
@@ -136,7 +150,7 @@
         const [a,b]=aperture[i];
         const h=1.82+k*(y-1.82+m*(b-y));
         // The visor projects forward at the forehead; the neckline tucks under the chin.
-        return [(x+m*(a-x))*k,h,z+m*(.155*(h-1.75)-.145*bell((i-10)/1.6))];
+        return [(x+m*(a-x))*k,h,z+m*(.037+.155*(h-1.75)-.145*bell((i-10)/1.6))];
       });
       const ring=half.concat(half.slice(1,-1).reverse().map(([x,y,z])=>[-x,y,z]));
       const spline=new T.CatmullRomCurve3(ring.map(v3),true,'catmullrom');
@@ -151,13 +165,24 @@
     for(const side of [-1,1]){
       if(style===1||style===2){
         const rabbit=style===2;
+        const baseZ=-side*(rabbit?.23:.48);
         const ear=group(parent,'帽耳',[side*(rabbit?.29:.407),rabbit?2.534:2.395,0]);
-        ear.rotation.z=-side*(rabbit?.23:.48);
+        ear.rotation.z=baseZ;
+        ear.userData.baseZ=baseZ;
+        ear.userData.side=side;
+        if(earsOut)earsOut.push(ear);
         const w=rabbit?.105:.169,h=rabbit?.30:.178;
         oval(ear,'奶油外耳',[0,0,0],[w,h,.116],cream);
         oval(ear,'果冻内耳',[0,.02,.068],[w*.66,h*.69,.057],peach);
       }
-      if(style===3)oval(parent,'嫩芽',[side*.112,2.548,0],[.084,.192,.068],accent).rotation.z=-side*.87;
+      if(style===3){
+        const baseZ=-side*.87;
+        const sprout=oval(parent,'嫩芽',[side*.112,2.548,0],[.084,.192,.068],accent);
+        sprout.rotation.z=baseZ;
+        sprout.userData.baseZ=baseZ;
+        sprout.userData.side=side;
+        if(earsOut)earsOut.push(sprout);
+      }
     }
   }
   const skin=rgb('ffe4d7');
@@ -224,69 +249,106 @@
       return [x,y,surface(x,y)+.002];
     }),.006,rgb('b5513a'),.12);
   }
-  function makeHair(parent,style,ink) {
+  // Longitude in radians, hairline height and depth of a moulded parting.
+  // The same silhouette continues behind the ears and around the nape.
+  const hairlines=[
+    [[-1.33,1.57,0],[-1.17,1.61,.1],[-1.04,1.818,.8],[-.91,1.749,0],[-.82,1.744,0],
+     [-.65,1.901,1],[-.52,1.825,0],[-.38,1.79,0],[-.29,1.805,0],[-.18,1.933,1],
+     [-.055,1.843,0],[.142,1.781,0],[.23,1.795,0],[.36,1.957,1],[.52,1.876,0],
+     [.71,1.82,0],[.8,1.84,0],[.895,1.919,.9],[1.04,1.655,0],[1.22,1.573,0],[1.34,1.62,0]],
+    [[-1.45,1.33,0],[-1.09,1.362,0],[-.92,1.467,0],[-.78,1.901,1],[-.68,1.871,0],
+     [-.36,1.908,0],[.11,2.036,0],[.23,2.092,1],[.32,2.019,0],[.67,1.90,0],
+     [.82,1.816,.6],[.96,1.464,0],[1.16,1.33,0],[1.43,1.321,0]],
+    [[-1.4,1.55,0],[-1.19,1.542,0],[-1.03,1.724,1],[-.84,1.69,0],[-.65,1.805,1],
+     [-.47,1.785,0],[-.25,1.929,1],[.01,1.824,0],[.24,1.895,1],[.46,1.769,0],
+     [.67,1.816,.9],[.82,1.758,0],[1.05,1.81,1],[1.22,1.606,0],[1.41,1.626,0]],
+    [[-1.37,1.65,0],[-1.12,1.544,0],[-.90,1.832,0],[-.78,1.901,.6],[-.54,1.893,0],
+     [-.14,1.889,0],[.09,1.894,0],[.19,1.992,1],[.22,1.898,0],[.60,1.893,0],[.82,1.916,.6],
+     [.96,1.841,0],[1.17,1.537,0],[1.42,1.65,0]]
+  ];
+  function makeHair(parent,style,ink,down) {
     parent.rotation.z=.106;
     parent.position.set(.19,.034,0);
-    const fringe=new T.Shape();
-    fringe.moveTo(-.442,2.075);
-    if(style===2) {
-      fringe.bezierCurveTo(-.396,2.009,-.346,1.988,-.285,2.014);
-      fringe.bezierCurveTo(-.243,1.946,-.177,1.934,-.106,1.99);
-      fringe.bezierCurveTo(-.052,1.914,.03,1.911,.087,1.987);
-      fringe.bezierCurveTo(.14,1.937,.218,1.954,.252,2.013);
-      fringe.bezierCurveTo(.31,1.977,.376,2.015,.417,2.075);
-    } else if(style===1) {
-      fringe.bezierCurveTo(-.382,2.067,-.298,2.098,-.202,2.106);
-      fringe.bezierCurveTo(-.063,2.119,.051,2.082,.156,2.014);
-      fringe.bezierCurveTo(.235,1.957,.331,1.969,.417,2.075);
-    } else {
-      fringe.bezierCurveTo(-.414,2.006,-.376,1.998,-.328,2.007);
-      fringe.bezierCurveTo(-.281,1.962,-.206,1.962,-.143,2.009);
-      fringe.bezierCurveTo(-.091,1.955,-.003,1.954,.054,2.01);
-      fringe.bezierCurveTo(.111,1.964,.187,1.956,.245,1.99);
-      fringe.bezierCurveTo(.306,1.943,.372,1.963,.417,2.075);
-    }
-    fringe.bezierCurveTo(.396,2.166,.364,2.226,.312,2.229);
-    fringe.bezierCurveTo(.172,2.29,-.12,2.29,-.266,2.223);
-    fringe.bezierCurveTo(-.359,2.192,-.404,2.132,-.442,2.075);
-    fringe.closePath();
-    const cap=new T.ShapeGeometry(fringe,36);
-    const points=cap.attributes.position;
-    for(let i=0;i<points.count;i++){
-      const x=points.getX(i),y=points.getY(i);
-      const faceRadius=.513*Math.pow(Math.max(0,1-Math.abs((y-1.795)/.498)**2.58),1/2.58);
-      points.setZ(i,.117+.86*Math.sqrt(Math.max(.012,faceRadius*faceRadius-x*x))+.038);
-    }
-    cap.computeVertexNormals();
-    part(parent,'顺滑刘海',cap,(x,y)=>{
-      const sweep=style===1?x-.38*(y-2.08):x;
-      const strand=Math.pow(.5+.5*Math.cos(sweep*39+(style===2?1.2:0)),8)*.14;
-      const crown=bell((y-2.16)/.13)*.13;
-      return mix(ink,[.94,.66,.53],strand+crown);
-    },.96,.18);
-
-    if(style===1||style===3) {
-      for(const side of [-1,1]) {
-        if(style===1) {
-          const lock=shape([
-            [1.368,.025,.038,0],[1.405,.058,.067,.015],[1.49,.078,.075,.028],
-            [1.624,.084,.073,.032],[1.755,.101,.071,.025],[1.884,.12,.063,.006],
-            [1.997,.071,.052,-.014],[2.062,.012,.016,-.018]
-          ],40,5);
-          part(parent,side<0?'左侧长鬓发':'右侧长鬓发',lock,(x,y,z)=>{
-            const wisp=bell((Math.abs(x)-.06)/.02)*.08;
-            return mix(ink,[.94,.68,.54],wisp+.09*bell((y-1.94)/.12));
-          },.9,.19,[side*.408,0,.23]);
-        } else {
-          const bun=group(parent,side<0?'左侧丸子':'右侧丸子',[side*.415,2.205,-.015]);
-          oval(bun,'圆润发髻',[0,0,0],[.137,.148,.116],ink,.87,.16);
-          const wrap=Array.from({length:17},(_,i)=>{
-            const a=tau*i/16;
-            return [Math.cos(a)*.138,Math.sin(a)*.147,.075+.018*Math.cos(a*2)];
-          });
-          line(bun,'发髻缎带',wrap,.011,mix(ink,[1,.76,.59],.37),.66,true);
+    const bob=style===1,curly=style===2,buns=style===3;
+    const n=288, top=down?2.394:2.346;
+    const extentAt=y=>Math.pow(Math.max(0,1-Math.abs((y-1.793)/(top-1.793))**2.36),1/2.36);
+    const nape=bob?1.37:buns?1.538:1.485;
+    const profile=smooth([[-Math.PI,nape,0],[-2.52,nape+.015,0],[-1.94,nape+.045,0],
+      ...hairlines[style],[1.94,nape+.05,0],[2.52,nape+.015,0],[Math.PI,nape,0]],12);
+    const meridians=Array.from({length:n},(_,i)=>{
+      const a=tau*i/n-Math.PI;
+      const k=profile.findIndex(p=>p[0]>a);
+      const left=profile[k-1],right=profile[k];
+      const f=(a-left[0])/(right[0]-left[0]);
+      const back=Math.min(1,Math.max(0,(Math.abs(a)-1.32)*2.4));
+      const wave=Math.cos((curly?12:bob?6:9)*a+.86*Math.sin(3*a)+.4);
+      const bottom=left[1]+f*(right[1]-left[1])+back*(bob||buns?.01:.044)*wave;
+      const groove=hairlines[style].reduce((sum,[angle,,weight])=>sum+weight*bell((a-angle)/.087),0)
+        +back*(buns?0:bob?.58:.95)*Math.pow((1+wave)/2,2);
+      return {a,bottom,groove,back};
+    });
+    // Shape the short layers directly in the crown so the roots blend into it.
+    const layers=down && style===0 ? [
+      [-.62,.21,2.112,.228],[.41,-.4,2.083,.259],[1.48,.38,2.013,.27],
+      [-1.74,.51,2.044,.254],[2.81,-.41,2.092,.28],[-2.64,.54,2.13,.23]
+    ] : [];
+    const rows=[];
+    // A turned edge, then a smooth dome. A shallow spiral pulls the fringe sideways.
+    const rings=[[0,-.28,.12],[0,-.125,.057],[0,-.072,.015],[0,-.047,.001],[0,-.024,.005],[0,-.009,.018]];
+    for(let i=0;i<=50;i++)rings.push([Math.sin(i*Math.PI/100),0,.052]);
+    for(const [u,inset,lift] of rings){
+      rows.push(t=>{
+        const {a,bottom,groove,back}=meridians[Math.round(t*n/tau)%n];
+        const y=bottom+lift+(top-bottom-lift)*u;
+        const front=bell(a/1.28);
+        const twist=bob?.52:curly?-.23:buns?-.08:-.38;
+        const angle=a+twist*Math.sin(u*2.55)*front+back*.16*Math.sin(u*3);
+        const curl=curly?-.037*Math.cos(12*a+u*2)*bell(u/.68):0;
+        // Draw gathered hair towards each bun in two curved, shallow channels.
+        const gathering=y-.32*Math.sin(Math.abs(a))**2;
+        const comb=buns?back*.016*(bell((gathering-1.746)/.04)+bell((gathering-1.875)/.047)):0;
+        const cut=(down?.038:.027)*groove*(1-u)**1.2+comb;
+        const extent=extentAt(y);
+        const flare=bob?(down?.242:.131)*bell((y-1.333)/.16):0;
+        let relief=0;
+        for(const [center,lean,tip,width] of layers){
+          const h=y-tip, axis=angle-center-lean*h;
+          const edge=h-.16*(Math.sin(axis/2)*2/width)**2;
+          const rise=.5+.5*Math.tanh(edge/.041);
+          relief+=(.067*rise-.013*bell(edge/.042))*bell(h/.19);
         }
-      }
+        const offset=inset+curl+flare-cut+relief;
+        const r=(down?.624:.57)+offset;
+        const depth=(down?.559:.511)+offset;
+        return [r*extent*Math.sin(angle),y,.095+depth*extent*Math.cos(angle)];
+      });
+    }
+    const base=mix(ink,rgb('9b4931'),.21), honey=mix(ink,rgb('ffc18a'),.65);
+    const hair=loft(rows,n);
+    part(parent,'发冠与立体刘海',hair,(x,y,z,i)=>{
+      const {groove}=meridians[i%n],row=Math.floor(i/n);
+      const light=.48*bell((y-2.136)/.33)+.12*bell((y-1.69)/.19);
+      const color=mix(base,honey,light);
+      return mix(color,ink.map(v=>v*.58),.41*groove*(1-rings[row][0])+.45*bell(row/4));
+    },.32,.23);
+    if(down && style===0){
+      const crest=loft(smooth([
+        [2.295,.162,.141,-.006],[2.36,.19,.147,-.042],[2.405,.137,.092,-.085],
+        [2.435,.082,.065,-.151],[2.443,.032,.033,-.192],[2.445,0,0,-.202]
+      ],6).map(([y,w,d,x])=>t=>[x+w*Math.sin(t),y,.12+d*Math.cos(t)]));
+      part(parent,'翘起的发梢',crest,(x,y)=>mix(base,honey,.32*bell((y-2.33)/.145)),.28,.23);
+    }
+    if(buns)for(const side of [-1,1]){
+      const bun=group(parent,'丸子髻',down?[side*.534,2.117,-.078]:[side*.5,1.55,.143]);
+      const size=down?.206:.121;
+      const knot=loft(Array.from({length:41},(_,i)=>{
+        const angle=Math.PI*(i/40-.5);
+        return t=>{
+          const r=size*Math.cos(angle)*(1-.053*bell(Math.sin(t*2+.85*angle)/.37));
+          return [r*Math.sin(t),size*.96*Math.sin(angle),r*Math.cos(t)];
+        };
+      }));
+      part(bun,'花苞',knot,(x,y)=>mix(base,honey,.43*bell((y-size*.46)/size)),.37,.3);
     }
   }
   function makeCoat(parent,style,[cream,peach,accent]){
@@ -303,20 +365,18 @@
     },1,.82);
     if(style===2)part(parent,'短披肩',shape([[.89,.293,.273],[.902,.36,.312],[.95,.357,.305],[1.19,.257,.22],[1.25,0,0]]),cream);
     part(parent,'立领',shape([[1.147,.161,.181],[1.165,.221,.214],[1.235,.246,.261],[1.286,.21,.209],[1.29,0,0]]),cream);
-    for(const side of [-1,1]){
-      const arm=group(parent,'喇叭袖',[side*.331,.973,0]);
-      arm.rotation.z=side*.502;
-      part(arm,'卷边袖口',shape([[-.272,0,0],[-.27,.122,.144],[-.254,.141,.157],[-.204,.138,.15],[.124,.119,.135],[.216,.098,.105],[.268,.023,.027],[.269,0,0]]),
-        (x,y)=>mix(cream,peach,.25*bell((y+.23)/.1)+.21*bell((y-.24)/.095)),.97);
-      oval(arm,'小手',[0,-.319,.018],[.094,.126,.097],(x,y)=>mix(skin,rgb('ff9779'),.46*bell((y+.09)/.094)+.34*bell((y-.07)/.05)),.43);
-      oval(arm,'拇指',[-side*.056,-.314,.086],[.038,.058,.036],rgb('ffc5ad'),.26);
-    }
     const pull=group(parent,'水滴拉链',[0,1.171,.247]);
     oval(pull,'滑块',[0,.048,0],[.027,.037,.035],accent);
     line(pull,'拉环',[[0,.057,.023],[.022,.029,.033],[.031,-.043,.041],[0,-.061,.042],[-.031,-.043,.041],[-.022,.029,.033]],.009,accent,1.35,true);
   }
-  function makeLeg(root,side,style,[cream,peach,accent]){
-    const leg=group(root,'腿与鞋履',[side*.18,.52,0]);
+  function makeArm(armPivot,side,[cream,peach]){
+    part(armPivot,'卷边袖口',shape([[-.272,0,0],[-.27,.122,.144],[-.254,.141,.157],[-.204,.138,.15],[.124,.119,.135],[.216,.098,.105],[.268,.023,.027],[.269,0,0]]),
+      (x,y)=>mix(cream,peach,.25*bell((y+.23)/.1)+.21*bell((y-.24)/.095)),.97);
+    oval(armPivot,'小手',[0,-.319,.018],[.094,.126,.097],(x,y)=>mix(skin,rgb('ff9779'),.46*bell((y+.09)/.094)+.34*bell((y-.07)/.05)),.43);
+    oval(armPivot,'拇指',[-side*.056,-.314,.086],[.038,.058,.036],rgb('ffc5ad'),.26);
+  }
+  function makeLeg(legPivot,side,style,[cream,peach,accent]){
+    const leg=group(legPivot,'腿与鞋履',[0,0,0]);
     part(leg,'小腿',shape([[-.34,.118,.119],[-.205,.13,.133],[-.045,.145,.15],[.072,.123,.128]]),
       (x,y)=>mix(skin,rgb('ef9374'),.51*bell((y+.035)/.126)+.15*bell((y+.28)/.03)),.36);
     const shoe=group(leg,'果冻鞋',[side*.009,-.52,.004]);
@@ -332,7 +392,7 @@
         (x,y)=>mix(accent,peach,.32+.25*bell((y-.085)/.035)),1.12,.69);
     }
     if(cloud)part(shoe,'云朵底',shape([[0,0,0,.07],[.01,.16,.221,.07],[.046,.189,.242,.07],[.083,.163,.221,.07]]),peach);
-    return leg;
+    return legPivot;
   }
   function makeGear(parent,style,[cream,peach,accent,ink]){
     if(!style)return;
@@ -355,33 +415,70 @@
       oval(pouch,'搭扣',[0,.015,bag?.186:.114],[.025,.023,.012],cream);
     }
   }
+  const POSE_KEYS=[
+    'yaw','pitch','roll','pelvisY','pelvisRx','pelvisRz',
+    'torsoRx','torsoRy','torsoRz','neckRx','neckRy','neckRz',
+    'armLRx','armLRz','armRRx','armRRz','legLRx','legRRx','legLRz','legRRz','earWiggle'
+  ];
+  const zeroPose=()=>{const o={};for(const k of POSE_KEYS)o[k]=0;return o;};
   class HoodedCompanion {
-    constructor(container) {
+    constructor(container,options={}) {
       this.container=container;
-
-      this.ready=false; this.autoSpin=true; this.rotY=-.24; this.targetY=-.24;
+      this.mode=options.mode||'workshop';
+      this.isStage=this.mode==='stage';
+      this.ready=false; this.autoSpin=!this.isStage; this.rotY=-.24; this.targetY=-.24;
       this.rotX=.035; this.targetX=.035; this.clock=0; this.sprites={idle:'',walkA:'',walkB:''};
+      this.poseCur=zeroPose();
+      this.poseTarget=zeroPose();
+      this.legs=[];
       try {
-        const w=Math.max(240,container.clientWidth||330),h=Math.max(200,container.clientHeight||244);
+        const w=Math.max(this.isStage?60:240,options.width||container.clientWidth||(this.isStage?124:330));
+        const h=Math.max(this.isStage?80:200,options.height||container.clientHeight||(this.isStage?162:244));
         this.scene=new T.Scene();
-        this.camera=new T.OrthographicCamera(-1,1,1,-1,.1,20);
-        this.camera.position.set(0,0,6);
-        this.snapCamera=this.camera.clone();
-        this.renderer=new T.WebGLRenderer({antialias:true,alpha:true});
+        if(this.isStage){
+          this.camera=new T.PerspectiveCamera(28,w/h,.1,30);
+          this.camera.position.set(0,.10,8.4);
+          this.camera.lookAt(0,.10,0);
+        }else{
+          this.camera=new T.OrthographicCamera(-1,1,1,-1,.1,20);
+          this.camera.position.set(0,0,6);
+          this.snapCamera=this.camera.clone();
+        }
+        this.renderer=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
         this.renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
         this.renderer.setSize(w,h,false);
-        this.renderer.domElement.style.cssText='width:100%;height:100%;display:block;touch-action:none;cursor:grab';
+        this.renderer.domElement.style.cssText=this.isStage
+          ? 'width:100%;height:100%;display:block;pointer-events:none;user-select:none'
+          : 'width:100%;height:100%;display:block;touch-action:none;cursor:grab';
         container.replaceChildren(this.renderer.domElement);
         this.turntable=group(this.scene,'turntable');
         this.root=group(this.turntable,'连帽小旅伴 A',[0,-1.24,0]);
-        this.resize=new ResizeObserver(()=>{
-          const {clientWidth:w,clientHeight:h}=container;
-          if(!w||!h)return;
-          this.renderer.setSize(w,h,false);
-          this._frame(this.camera,w/h);
-        });
-        this.resize.observe(container);
-        this._pointer();this.ready=true;this._animate();
+        const pelvis=group(this.root,'rig_pelvis',[0,.52,0]);
+        const legL=group(pelvis,'rig_legL',[-.18,0,0]);
+        const legR=group(pelvis,'rig_legR',[.18,0,0]);
+        const torso=group(pelvis,'rig_torso',[0,0,0]);
+        const coatMount=group(torso,'rig_coat_mount',[0,-.52,0]);
+        const armL=group(torso,'rig_armL',[-.331,.453,0]);
+        const armR=group(torso,'rig_armR',[.331,.453,0]);
+        armL.rotation.z=-.502;
+        armR.rotation.z=.502;
+        const neck=group(torso,'rig_neck',[0,.72,0]);
+        const headMount=group(neck,'rig_head_mount',[0,-1.24,0]);
+        this.rig={pelvis,legL,legR,torso,coatMount,armL,armR,neck,headMount,ears:[]};
+        if(!this.isStage){
+          this.resize=new ResizeObserver(()=>{
+            const {clientWidth:cw,clientHeight:ch}=container;
+            if(!cw||!ch)return;
+            this.renderer.setSize(cw,ch,false);
+            this._frame(this.camera,cw/ch);
+          });
+          this.resize.observe(container);
+          this._pointer();
+          this.ready=true;
+          this._animate();
+        }else{
+          this.ready=true;
+        }
       } catch(error) { console.error('[HoodedCompanion] WebGL initialization failed',error); }
     }
     _pointer(){
@@ -391,22 +488,72 @@
       const end=()=>{drag=null;el.style.cursor='grab'};el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
     }
     setViewAngle(a){this.autoSpin=false;this.targetY=a;this.targetX=.035}
-    _replace(name,make){
-      const prev=this.root.getObjectByName(name);
+    _disposeGroup(parent,name){
+      const prev=parent.getObjectByName(name);
       if(prev){
-        this.root.remove(prev);
+        parent.remove(prev);
         prev.traverse(node=>{
           node.geometry?.dispose();
           node.material?.dispose();
         });
       }
-      make(group(this.root,name));
+    }
+    _replace(parent,name,make){
+      this._disposeGroup(parent,name);
+      make(group(parent,name));
     }
     _frame(cam,aspect){
-      const height=[2.48,2.63,2.84,2.68][this.currentState?.hood||0];
+      if(this.isStage)return;
+      const height=[2.48,2.63,2.84,2.68,2.47][this.currentState?.hood||0];
       const half=Math.max(height*.56,.91/aspect);
       cam.top=half;cam.bottom=-half;cam.right=half*aspect;cam.left=-cam.right;
       cam.position.y=height/2-1.24;cam.updateProjectionMatrix();
+    }
+    resetPose(){
+      const p=zeroPose();
+      this.poseCur={...p};
+      this.poseTarget={...p};
+      this._applyPose(p);
+      if(this.isStage)this.turntable.rotation.set(0,0,0);
+    }
+    setPoseTarget(spec={},snap=false){
+      for(const k of POSE_KEYS){
+        const val=typeof spec[k]==='number'?spec[k]:0;
+        this.poseTarget[k]=val;
+        if(snap)this.poseCur[k]=val;
+      }
+      if(snap)this._applyPose(this.poseCur);
+    }
+    stepPose(dt=.016,damp=11){
+      const alpha=1-Math.exp(-damp*Math.min(.05,Math.max(.001,dt)));
+      for(const k of POSE_KEYS){
+        this.poseCur[k]+=(this.poseTarget[k]-this.poseCur[k])*alpha;
+      }
+      this._applyPose(this.poseCur);
+    }
+    _applyPose(p){
+      if(!this.rig)return;
+      const r=this.rig;
+      r.pelvis.position.set(0,.52+p.pelvisY,0);
+      r.pelvis.rotation.set(p.pelvisRx,0,p.pelvisRz);
+      r.torso.rotation.set(p.torsoRx,p.torsoRy,p.torsoRz);
+      r.neck.rotation.set(p.neckRx,p.neckRy,p.neckRz);
+      r.armL.rotation.set(p.armLRx,0,-.502+p.armLRz);
+      r.armR.rotation.set(p.armRRx,0,.502+p.armRRz);
+      r.legL.rotation.set(p.legLRx,0,p.legLRz);
+      r.legR.rotation.set(p.legRRx,0,p.legRRz);
+      for(const ear of r.ears){
+        if(typeof ear.userData.baseZ==='number'){
+          ear.rotation.z=ear.userData.baseZ+ear.userData.side*p.earWiggle;
+        }
+      }
+      if(this.isStage){
+        this.turntable.rotation.set(p.pitch,p.yaw,p.roll);
+      }
+    }
+    renderNow(){
+      if(!this.ready)return;
+      this.renderer.render(this.scene,this.camera);
     }
     build(state){
       if(!this.ready)return;
@@ -414,23 +561,49 @@
       const next=this.currentState={...defaults,...state};
       const colors=palettes[next.palette].slice(1,5).map(rgb);
       const changed=key=>!prev||prev.palette!==next.palette||prev[key]!==next[key];
-      if(changed('hood'))this._replace('兜帽',g=>makeHood(g,next.hood,colors));
-      if(changed('hair'))this._replace('发型',g=>makeHair(g,next.hair,colors[3]));
-      if(prev?.face!==next.face)this._replace('脸与五官',g=>makeFace(g,next.face));
-      if(changed('coat'))this._replace('雨衣',g=>makeCoat(g,next.coat,colors));
-      if(changed('boots'))this._replace('鞋履',g=>{
-        this.legs=[-1,1].map(side=>makeLeg(g,side,next.boots,colors));
-      });
-      if(changed('gear'))this._replace('随身物',g=>makeGear(g,next.gear,colors));
-      this._frame(this.camera,this.renderer.domElement.width/this.renderer.domElement.height);
-      this._frame(this.snapCamera,.75);
-      this._captureSprites();
+      const r=this.rig;
+      if(changed('hood')){
+        this._disposeGroup(r.headMount,'兜帽');
+        this._disposeGroup(r.coatMount,'兜帽');
+        r.ears=[];
+        const hoodParent=next.hood===HOOD_OFF?r.coatMount:r.headMount;
+        this._replace(hoodParent,'兜帽',g=>makeHood(g,next.hood,colors,r.ears));
+      }
+      const down=next.hood===HOOD_OFF;
+      if(changed('hair')||down!==(prev?.hood===HOOD_OFF)){
+        this._replace(r.headMount,'发型',g=>makeHair(g,next.hair,colors[3],down));
+      }
+      if(prev?.face!==next.face)this._replace(r.headMount,'脸与五官',g=>makeFace(g,next.face));
+      if(changed('coat')){
+        this._replace(r.coatMount,'雨衣',g=>makeCoat(g,next.coat,colors));
+        this._replace(r.armL,'左臂',g=>makeArm(g,-1,colors));
+        this._replace(r.armR,'右臂',g=>makeArm(g,1,colors));
+      }
+      if(changed('boots')){
+        this._replace(r.legL,'左腿',g=>makeLeg(g,-1,next.boots,colors));
+        this._replace(r.legR,'右腿',g=>makeLeg(g,1,next.boots,colors));
+        this.legs=[r.legL,r.legR];
+      }
+      if(changed('gear'))this._replace(r.coatMount,'随身物',g=>makeGear(g,next.gear,colors));
+      if(this.isStage){
+        this._applyPose(this.poseCur);
+        this.renderNow();
+      }else{
+        const savedPose={...this.poseCur};
+        this.resetPose();
+        this._frame(this.camera,this.renderer.domElement.width/this.renderer.domElement.height);
+        this._frame(this.snapCamera,.75);
+        this._captureSprites();
+        this.poseCur=savedPose;
+        this._applyPose(this.poseCur);
+      }
     }
     _pose(phase){
       this.root.position.y=-1.24+.012*Math.abs(Math.sin(phase));
       this.legs.forEach((leg,i)=>leg.rotation.x=(i?1:-1)*phase*.48);
     }
     _captureSprites(){
+      if(this.isStage)return;
       const {x:w,y:h}=this.renderer.getSize(new T.Vector2());
       const oldRot=this.turntable.rotation.clone();
       const take=phase=>{
@@ -449,7 +622,7 @@
       this.renderer.render(this.scene,this.camera);
     }
     getSpriteHTML(phase=0){
-      if(!this.ready)return null;
+      if(!this.ready||this.isStage)return null;
       const src=phase?this.sprites[Math.sin(phase)>=0?'walkA':'walkB']:this.sprites.idle;
       return `<img src="${src}" alt="连帽小旅伴" style="width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;user-select:none" />`;
     }
@@ -462,10 +635,19 @@
       this.rotY+=(this.targetY-this.rotY)*.09;
       this.rotX+=(this.targetX-this.rotX)*.09;
       this.turntable.rotation.set(this.rotX,this.rotY,0);
+      // 轻呼吸与微微点头的活体手感
+      if(this.rig){
+        const br=Math.sin(this.clock*1.4);
+        this.rig.pelvis.position.y=.52+br*.007;
+        this.rig.neck.rotation.z=Math.sin(this.clock*.7)*.022;
+        this.rig.armL.rotation.z=-.502+br*.025;
+        this.rig.armR.rotation.z=.502-br*.025;
+      }
       this.renderer.render(this.scene,this.camera);
     }
   }
   window.HoodedCompanion=HoodedCompanion;
+  window.HoodedCompanion.HOOD_OFF=HOOD_OFF;
   window.HoodedCompanionPalettes=palettes.map(p=>({id:p[5],primary:'#'+p[3]}));
   window.HoodedCompanionSlots=slots;
   window.HoodedCompanionDefaults=defaults;
