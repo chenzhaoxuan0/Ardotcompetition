@@ -42,6 +42,7 @@ window.ALL_15_CITIES = {
       l2: 'assets/cities/hangzhou/l2_mid_left.png',
       l3: 'assets/cities/hangzhou/l3_mid_right.png',
       l4: 'assets/cities/hangzhou/l4_hero.png',
+      l5: 'assets/cities/hangzhou/l5_fg.png',
       l5Left: 'assets/cities/hangzhou/l5_fg_left.png',
       l5Right: 'assets/cities/hangzhou/l5_fg_right.png',
       l6: 'assets/cities/hangzhou/l6_fly.png', l6Mode: 'leaves'
@@ -160,7 +161,7 @@ window.ALL_15_CITIES = {
   },
   kunming: {
     id: 'kunming', nameZh: '昆明', iata: 'KMG', coords: '25.04°N 102.71°E', lat: 25.0,
-    color: '#5F716B', tier: 'light', heroClass: 'hero-solo',
+    color: '#6F7B76', tier: 'light', heroClass: 'hero-solo',
     spot: { x: 58, y: 418 },
     motion: { l2Delay: 0.04, l3Delay: 0.06, l2Rot: 0, l3Rot: 0, l4Rot: 0, arcX: 0.10, overshoot: 1.010, fgSplit: false, flyDir: 'ltr' },
     assets: {
@@ -188,7 +189,7 @@ window.ALL_15_CITIES = {
   },
   harbin: {
     id: 'harbin', nameZh: '哈尔滨', iata: 'HRB', coords: '45.80°N 126.53°E', lat: 45.8,
-    color: '#4E8FB6', tier: 'light', heroClass: 'hero-solo',
+    color: '#6BAED3', tier: 'light', heroClass: 'hero-solo',
     spot: { x: 56, y: 418 },
     motion: { l2Delay: 0.05, l3Delay: 0.05, l2Rot: 0, l3Rot: 0, l4Rot: 0, arcX: 0.06, overshoot: 1.004, fgSplit: false, flyDir: 'rtl' },
     assets: {
@@ -208,6 +209,7 @@ window.ALL_15_CITIES = {
       l1: 'assets/cities/sanya/l1_far.png',
       l2: null, l3: null,
       l4: 'assets/cities/sanya/l4_hero.png',
+      l5: 'assets/cities/sanya/l5_fg.png',
       l5Left: 'assets/cities/sanya/l5_fg_left.png',
       l5Right: 'assets/cities/sanya/l5_fg_right.png',
       l6: null
@@ -228,107 +230,145 @@ window.NARRATIVE_MODES = {
     introSubRow: '18 次出发 · 48 天在路上 · 36 晚异乡落脚',
     scrollCue: '向下连续滑动 · 展开 15 城四季纸卷',
     latTicks: null,
+    transitions: [
+      {
+        afterCityIdx: 2, id: 't_a1_spring_summer', tag: '转折 · 01 / 春风入夏',
+        theme: 'warm-ember', fromLabel: '16℃ 江南春风', toLabel: '35℃ 盛夏夜色',
+        fromColor: '#3F8B7F', toColor: '#D9832E',
+        headline: '把微凉的春风收好，<br>一头扎进滚烫的夏夜。',
+        sub: '告别春日的清晨薄雾与樱花雨，接下来三座城，把步频交给辣椒、茶汤与江风。',
+        nextGroupTitle: '第二组 · 盛夏烟火',
+        nextCities: ['重庆', '长沙', '成都']
+      },
+      {
+        afterCityIdx: 5, id: 't_a2_summer_autumn', tag: '转折 · 02 / 盛夏入秋',
+        theme: 'amber-leaf', fromLabel: '沸腾市井烟火', toLabel: '18℃ 梧桐清秋',
+        fromColor: '#C63A2F', toColor: '#8B6232',
+        headline: '把夏夜的沸腾调小一格，<br>去城墙与梧桐下走慢一点。',
+        sub: '从巴蜀的松弛与夜宵热浪抽身，九月开始，风里有了落叶和青砖的味道。',
+        nextGroupTitle: '第三组 · 金秋漫步',
+        nextCities: ['上海', '南京', '西安']
+      },
+      {
+        afterCityIdx: 8, id: 't_a3_autumn_coast', tag: '转折 · 03 / 由冷入暖',
+        theme: 'coast-breeze', fromLabel: '11℃ 北方深秋', toLabel: '25℃ 岭南暖海',
+        fromColor: '#465B6B', toColor: '#2378A0',
+        headline: '告别北方转凉的城墙，<br>一路向南钻进 25℃ 的海风。',
+        sub: '当长安夜风开始需要添外套，你南下追上还在穿短袖的海岸天际线与骑楼烟火。',
+        nextGroupTitle: '第四组 · 暖海微风',
+        nextCities: ['深圳', '广州', '厦门']
+      },
+      {
+        afterCityIdx: 11, id: 't_a4_frost_to_sun', tag: '转折 · 04 / 跨季终章',
+        theme: 'frost-to-sun', fromLabel: '20℃ 滇池暖阳', toLabel: '-19℃ → +24℃',
+        fromColor: '#2A8C72', toColor: '#6BAED3',
+        headline: '在一年最后的日子里，<br>把真雪与暖海一起走完。',
+        sub: '先去高原晒一场暖冬，再偏要看一次零下 19℃ 的真雪，最后把整年风尘交给碧波。',
+        nextGroupTitle: '第五组 · 冰与海终章',
+        nextCities: ['昆明', '哈尔滨', '三亚']
+      }
+    ],
     citySeq: [
       {
-        baseId: 'beijing', index: '01', total: '15', chapter: '第一折 · 春 · 启程',
+        baseId: 'beijing', index: '01', total: '15', chapter: '第一组 · 早春启程',
         stay: '5天4晚 · 到访2次', persona: '开年先把自己从工位里拔出来',
         metric: '18,420', metricNote: '日均步数 · 在祈年殿前等过午后 15:00 的斜光',
         stories: ['04.12 下午 · 在故宫角楼护城河边等了 1 次日落，拍下 3 张倒影', '骑共享单车穿过长安街 4 回，听过 2 场胡同口鸽子哨'],
         whisperBefore: '开年第一趟出门，包里还塞着没合上的电脑'
       },
       {
-        baseId: 'hangzhou', index: '02', total: '15', chapter: '第一折 · 春 · 松弛',
+        baseId: 'hangzhou', index: '02', total: '15', chapter: '第一组 · 早春启程',
         stay: '4天3晚 · 到访2次', persona: '三月逃出会议室，独自去接一场江南晨雾',
         metric: '14.8 km', metricNote: '环西湖骑行 · 06:10 独自走过还没醒来的断桥',
         stories: ['03.24 清晨 · 赶在人潮之前看完雷峰塔晨雾，买了 2 盒明前龙井', '去了 2 回依然没打卡完所有茶馆，决定把慢节奏留给下一次'],
         whisperBefore: '三月加班到周五，你临时买了张去江南的早班票'
       },
       {
-        baseId: 'wuhan', index: '03', total: '15', chapter: '第一折 · 春 · 樱花快剪',
+        baseId: 'wuhan', index: '03', total: '15', chapter: '第一组 · 早春启程',
         stay: '2天1晚 · 周末闪现', persona: '赶在樱花落尽前 48 小时，走过长江大桥',
         metric: '48 h', metricNote: '周末高铁往返 · 老斋舍檐下接住一整场粉色风',
         stories: ['清晨 07:20 在粮道街捧着热干面边走边看黄鹤楼飞檐', '傍晚走完武汉长江大桥人行道，看橘色江面驶过鸣笛轮渡'],
         whisperBefore: '听说樱花只剩最后两天，你把双肩包一背就上了高铁'
       },
       {
-        baseId: 'chongqing', index: '04', total: '15', chapter: '第二折 · 夏 · 全篇高潮',
+        baseId: 'chongqing', index: '04', total: '15', chapter: '第二组 · 盛夏烟火',
         stay: '5天4晚 · 年度最常去', persona: '把夏夜和 8D 山城的热浪过到最满',
         metric: '31,420', metricNote: '05.02 单日暴走 · 导航第 3 次说已到达，你在 11 楼马路',
         stories: ['08.16 · 00:42 全年最晚到站重庆北，出站吃了碗 14 块豌杂面', '坐长江索道跨江 2 趟，在千厮门大桥吹了半小时江风'],
         whisperBefore: '五一前夜，你突然想在 8D 山城走丢一回'
       },
       {
-        baseId: 'changsha', index: '05', total: '15', chapter: '第二折 · 夏 · 烟火夜色',
+        baseId: 'changsha', index: '05', total: '15', chapter: '第二组 · 盛夏烟火',
         stay: '3天3晚 · 深夜觅食', persona: '越夜越清醒，凌晨一点还在湘江边排队',
         metric: '01:20', metricNote: '坡子街夜宵打卡 · 3 天喝掉 7 杯茶颜，走了 6.2 km 橘子洲',
         stories: ['傍晚爬完岳麓山在爱晚亭避了一场夏阵雨', '江风配臭豆腐和冰绿豆沙，把白天的暑气全部冲散'],
         whisperBefore: '意犹未尽的辣意，把你直接送进了湘江边的夏夜'
       },
       {
-        baseId: 'xiamen', index: '06', total: '15', chapter: '第二折 · 夏 · 海风快剪',
-        stay: '2天1晚 · 听海放空', persona: '沿着环岛路骑进咸咸的海风里',
-        metric: '19:08', metricNote: '鼓浪屿日光岩斜坡日落 · 红砖老楼被海风吹软了边角',
-        stories: ['没有做任何景点清单，只在老巷口听了一下午钢琴和海浪', '傍晚在椰风寨踩完水，决定下次把年假留给海岛'],
-        whisperBefore: '连吃三天夜宵之后，你突然很想听听海浪的声音'
-      },
-      {
-        baseId: 'chengdu', index: '07', total: '15', chapter: '第二折 · 夏 · 慢城收拍',
+        baseId: 'chengdu', index: '06', total: '15', chapter: '第二组 · 盛夏烟火',
         stay: '5天4晚 · 停留最慢', persona: '在竹影红墙与盖碗茶里，把夏天彻底过慢',
         metric: '6 碗茶', metricNote: '人民公园竹椅发呆 3 小时 · 顺便拍了 47 张熊猫打盹',
         stories: ['在武侯祠红墙竹影间避开正午日头，傍晚散步到安顺廊桥', '终于学会在一座城市里什么都不赶，只等晚饭开锅'],
         whisperBefore: '盛夏尾巴，你挑了一座最适合发呆的城市把步频降下来'
       },
       {
-        baseId: 'shanghai', index: '08', total: '15', chapter: '第三折 · 秋 · 都市漫步',
+        baseId: 'shanghai', index: '07', total: '15', chapter: '第三组 · 金秋漫步',
         stay: '4天3晚 · 出差顺路', persona: '一半出差，一半顺手偷出两天的法租界咖啡香',
         metric: '5 杯手冲', metricNote: '武康路暴走 18,400 步 · 外滩海关钟声听见 2 回',
         stories: ['周五散会后合上电脑，沿着梧桐树影连逛 3 家独立书店', '晚上在浦东江边看东方明珠与三件套一起亮起暖灯'],
         whisperBefore: '九月开始出差变多，你学会了周五顺手多留一个周末'
       },
       {
-        baseId: 'nanjing', index: '09', total: '15', chapter: '第三折 · 秋 · 梧桐城墙',
+        baseId: 'nanjing', index: '08', total: '15', chapter: '第三组 · 金秋漫步',
         stay: '3天2晚 · 秋叶慢行', persona: '爬完 392 级台阶，把秋天走成满眼松绿与金黄',
         metric: '392 级', metricNote: '中山陵石阶一步没歇 · 傍晚走过中华门明城墙',
         stories: ['在鸡鸣寺药师塔下避开人潮，吃掉 4 碗滚烫鸭血粉丝汤', '秦淮河画舫灯影晃起来的时候，觉得秋风刚好不冷'],
         whisperBefore: '趁着梧桐叶子刚变黄，你坐 1 小时高铁拐去了金陵'
       },
       {
-        baseId: 'xian', index: '10', total: '15', chapter: '第三折 · 秋 · 城墙夜骑',
+        baseId: 'xian', index: '09', total: '15', chapter: '第三组 · 金秋漫步',
         stay: '4天3晚 · 古都尺度', persona: '在 600 年青砖城墙上，把长安城骑完一整圈',
         metric: '13.7 km', metricNote: '永宁门明城墙完整环骑 · 22:30 还在大唐不夜城看灯',
         stories: ['在大雁塔北广场看暮色一点点沉进青灰飞檐', '回民街深巷里一碗热腾腾的羊肉泡馍，自己掰了整整二十分钟'],
         whisperBefore: '秋意深了，你想去看看城墙最厚重的那座古都'
       },
       {
-        baseId: 'shenzhen', index: '11', total: '15', chapter: '第三折 · 秋 · 极速切片',
+        baseId: 'shenzhen', index: '10', total: '15', chapter: '第四组 · 暖海微风',
         stay: '2天2晚 · 24h 闪现', persona: '日程最满的一次出差，还是偷出了 45 分钟看海',
-        metric: '45 min', metricNote: '深圳湾海风散步 · 看完春笋与深圳湾大桥的海岸天际线再赶夜班机',
+        metric: '45 min', metricNote: '深圳湾海风散步 · 看完春笋与湾区之光再赶夜班机',
         stories: ['白天连开 4 场会，傍晚直接打车冲向深圳湾日落栈道', '海面泛起微蓝时觉得，再忙的城市也留着给人的透风口'],
         whisperBefore: '十月底临时加急出差，24 小时里你仍挤出 45 分钟去看海'
       },
       {
-        baseId: 'guangzhou', index: '12', total: '15', chapter: '第三折 · 秋 · 人间食味',
+        baseId: 'guangzhou', index: '11', total: '15', chapter: '第四组 · 暖海微风',
         stay: '3天2晚 · 老字号巡礼', persona: '从早茶吃到深夜糖水，在沙面躲过一场午后阵雨',
         metric: '9 家老店', metricNote: '3 天打卡陈家祠灰塑、镇海楼与珠江畔小蛮腰夜景',
         stories: ['在沙面骑楼下躲了 40 分钟阵雨，顺手喝完一碗姜撞奶', '珠江夜风吹过小蛮腰镂空塔身，才发现南方十一月还穿着短袖'],
         whisperBefore: '出差结束不想立刻回家，干脆坐半小时城轨去广州喝早茶'
       },
       {
-        baseId: 'kunming', index: '13', total: '15', chapter: '第四折 · 冬 · 暖阳前奏',
+        baseId: 'xiamen', index: '12', total: '15', chapter: '第四组 · 暖海微风',
+        stay: '2天1晚 · 听海放空', persona: '沿着环岛路骑进咸咸的海风里',
+        metric: '19:08', metricNote: '鼓浪屿日光岩斜坡日落 · 红砖老楼被海风吹软了边角',
+        stories: ['没有做任何景点清单，只在老巷口听了一下午钢琴和海浪', '傍晚在椰风寨踩完水，决定下次把年假留给海岛'],
+        whisperBefore: '喝完早茶意犹未尽，又顺势拐去海风里吹了吹晚霞'
+      },
+      {
+        baseId: 'kunming', index: '13', total: '15', chapter: '第五组 · 冰与海终章',
         stay: '2天1晚 · 滇池喂鸥', persona: '十一月末逃离阴冷，去滇池边看红嘴鸥掠过肩头',
         metric: '20℃ 暖冬', metricNote: '石林剑峰与滇池碧波 · 站在海埂大坝喂了一上午鸥群',
         stories: ['阳光直晒在脸上的那一刻，彻底忘了北方已经开始供暖', '买了一束 10 块钱的斗南洋桔梗，抱着上了回程航班'],
         whisperBefore: '收藏夹里躺了 214 天的敦煌留给明年，冬天先去云南晒个太阳'
       },
       {
-        baseId: 'harbin', index: '14', total: '15', chapter: '第四折 · 冬 · 极寒高潮',
+        baseId: 'harbin', index: '14', total: '15', chapter: '第五组 · 冰与海终章',
         stay: '2天2晚 · 零下 19℃', persona: '不看一场真雪，总觉得这一年少了一页',
         metric: '-19℃', metricNote: '圣·索菲亚绿穹顶飘雪 · 睫毛结霜也要走完中央大街',
         stories: ['在零下 19℃ 咬下第一口马迭尔冰棍，手冻红了却笑得很开心', '冰雪大世界亮灯那一瞬，像一头撞进了透明的折纸城堡'],
         whisperBefore: '晒完暖阳，你偏想体验一次零下 19℃ 的真冬天'
       },
       {
-        baseId: 'sanya', index: '15', total: '15', chapter: '第四折 · 冬 · 43℃ 终章',
+        baseId: 'sanya', index: '15', total: '15', chapter: '第五组 · 冰与海终章',
         stay: '2天1晚 · 跨海收官', persona: '从暴雪直飞海浪，用 43℃ 温差给 2026 一个交代',
         metric: '+43℃ 跨越', metricNote: '12.05 哈尔滨 → 三亚 · 横跨 27.5° 纬度落进亚龙湾翡翠浪',
         stories: ['昨天还在穿羽绒服看索菲亚教堂，今天站在南山海上观音前吹海风', '把一年的奔波都交给三层海浪，准备轻装走进 2027'],
@@ -361,6 +401,17 @@ window.NARRATIVE_MODES = {
     introSubRow: '6 城南北纵贯线 · 单程最远直飞 3,380 km',
     scrollCue: '沿北纬 45.80° 向下滑 · 丈量你的南北经线',
     latTicks: ['45.8°N 哈', '39.9°N 京', '34.3°N 陕', '29.6°N 渝', '25.0°N 昆', '18.3°N 琼'],
+    transitions: [
+      {
+        afterCityIdx: 2, id: 't_b1_cold_to_warm', tag: '地理转折 · 翻越秦岭',
+        theme: 'frost-to-sun', fromLabel: '-19℃ 北方干冷', toLabel: '+24℃ 南方暖海',
+        fromColor: '#4E8FB6', toColor: '#2A8C72',
+        headline: '翻过秦岭分界线，<br>冷空气被留在了身后。',
+        sub: '离开哈尔滨的暴雪与关中的干燥晚风，海拔与暖意一起升高，一直延伸向热带翡翠浪。',
+        nextGroupTitle: '南段 · 立体山河与暖海',
+        nextCities: ['重庆', '昆明', '三亚']
+      }
+    ],
     citySeq: [
       {
         baseId: 'harbin', index: '45.8°N', total: '极北', chapter: '松嫩平原 · 北纬 45.80° · -19℃',
@@ -431,6 +482,26 @@ window.NARRATIVE_MODES = {
     introSubRow: '3 次临时改签留宿 · 4 次凌晨觅食 · 2 次 05:30 起床',
     scrollCue: '往下滑 · 看看你今年最真实的 8 次出逃',
     latTicks: null,
+    transitions: [
+      {
+        afterCityIdx: 2, id: 't_c1_work_to_fire', tag: '心境转折 · 01 / 离开工位',
+        theme: 'warm-ember', fromLabel: '出差顺手偷闲', toLabel: '投身热辣烟火',
+        fromColor: '#234A6E', toColor: '#C63A2F',
+        headline: '合上电脑之后，<br>去最热闹的夜里接住自己。',
+        sub: '前三程是工位缝隙里的短逃，接下来的四张票，只为彻底被市井热闹拥抱。',
+        nextGroupTitle: '切片 ② · 想被烟火吞没',
+        nextCities: ['重庆', '长沙', '成都', '广州']
+      },
+      {
+        afterCityIdx: 6, id: 't_c2_fire_to_quiet', tag: '心境转折 · 02 / 热闹散场',
+        theme: 'coast-breeze', fromLabel: '烟火喧嚣', toLabel: '06:10 独自安静',
+        fromColor: '#D9832E', toColor: '#3F8B7F',
+        headline: '看过所有热闹之后，<br>留一片清晨的湖给自己。',
+        sub: '不发朋友圈，也不找机位，把闹钟调到五点半，走一座还没醒来的城。',
+        nextGroupTitle: '切片 ③ · 想一个人静静',
+        nextCities: ['杭州']
+      }
+    ],
     citySeq: [
       {
         baseId: 'beijing', index: '动机 1/3', total: '偷闲', chapter: '切片 ① · 出差顺手偷一天 · 北京',
@@ -515,6 +586,17 @@ window.NARRATIVE_MODES = {
     introSubRow: '杭州重游 2 次 · 重庆全年唯一远行 · 零凑数',
     scrollCue: '慢慢往下滑 · 重温这两座你真正记住的城市',
     latTicks: null,
+    transitions: [
+      {
+        afterCityIdx: 0, id: 't_d1_lake_to_mountain', tag: '节奏转折 · 由慢入烈',
+        theme: 'amber-leaf', fromLabel: '江南慢游 2 次', toLabel: '年度唯一远行',
+        fromColor: '#3F8B7F', toColor: '#D9832E',
+        headline: '同一片湖看熟了，<br>年底想去彻底陌生的地形。',
+        sub: '从反复重返的温柔水波出发，把全年唯一一次长途冒险留给 8D 立交与凌晨小面。',
+        nextGroupTitle: '年度唯一远行',
+        nextCities: ['重庆']
+      }
+    ],
     citySeq: [
       {
         baseId: 'hangzhou', index: '01', total: '02', chapter: '深耕之城 · 一年重游 2 次',

@@ -120,7 +120,7 @@
     transition: opacity 0.25s ease;
   }
 
-  /* 顶部固定状态栏 + 进度刻尺 */
+  /* 顶部固定状态栏 + 极细边沿进度条 */
   .top-chrome {
     position: absolute;
     top: 0; left: 0; right: 0;
@@ -152,15 +152,16 @@
     display: inline-block;
   }
 
-  /* 右侧极简进度标尺 */
+  /* 右侧极细边沿进度刻尺（无侵入前景装饰） */
   .rail-progress {
     position: absolute;
-    right: 10px;
+    right: 7px;
     top: 124px;
     bottom: 124px;
-    width: 3px;
-    background: rgba(31, 28, 24, 0.08);
+    width: 2px;
+    background: rgba(31, 28, 24, 0.07);
     border-radius: 2px;
+    opacity: 0.36;
     z-index: 66;
   }
   .rail-progress-fill {
@@ -170,8 +171,18 @@
     border-radius: 2px;
   }
 
-  /* 黄金分割与安全区辅助线（调试开关） */
-  .guide-overlay {
+  /* 默认隐藏轨迹红线、工程辅助线与右侧进度条（仅在 ?debug=1 时启用） */
+  .l05-ribbon,
+  .guide-overlay,
+  .rail-progress {
+    display: none;
+  }
+  body.debug-mode .l05-ribbon,
+  body.debug-mode .rail-progress {
+    display: block;
+  }
+  body.debug-mode .guide-overlay {
+    display: block;
     position: absolute;
     inset: 0;
     z-index: 75;
@@ -179,7 +190,7 @@
     opacity: 0;
     transition: opacity 0.2s ease;
   }
-  .guide-overlay.visible { opacity: 1; }
+  body.debug-mode .guide-overlay.visible { opacity: 1; }
   .guide-gold {
     position: absolute;
     left: 0; right: 0;
@@ -527,6 +538,7 @@
   .layer-l4.hero-tall { left: 45px; top: 118px; width: 300px; height: 356px; }
   .layer-l4.hero-solo { left: 48px; top: 136px; width: 294px; height: 336px; }
   .layer-l5 { left: 0; top: 422px; width: 390px; height: 140px; z-index: 40; }
+  .layer-l5-base { left: 0; top: 410px; width: 390px; height: 154px; z-index: 39; }
   .layer-l5-left { left: 0; top: 410px; width: 390px; height: 154px; z-index: 40; }
   .layer-l5-right { left: 0; top: 410px; width: 390px; height: 154px; z-index: 41; }
   .layer-l6 { left: 0; top: 120px; width: 390px; height: 220px; z-index: 45; }
@@ -652,10 +664,13 @@
   .city-scene[data-city="chongqing"] .layer-l4 { left: 68px; top: 148px; width: 256px; height: 330px; }
   .city-scene[data-city="chongqing"] .layer-l6 { left: 0; top: 108px; width: 390px; height: 180px; }
 
-  .city-scene[data-city="hangzhou"] .layer-l2 { left: 4px; top: 210px; width: 162px; height: 232px; }
-  .city-scene[data-city="hangzhou"] .layer-l3 { left: 224px; top: 196px; width: 162px; height: 248px; }
+  .city-scene[data-city="hangzhou"] .layer-l2 { left: -4px; top: 210px; width: 170px; height: 232px; }
+  .city-scene[data-city="hangzhou"] .layer-l3 { left: 224px; top: 196px; width: 170px; height: 248px; }
   .city-scene[data-city="hangzhou"] .layer-l4 { left: 44px; top: 178px; width: 302px; height: 288px; }
-  .city-scene[data-city="hangzhou"] .layer-l6 { left: 28px; top: 126px; width: 320px; height: 110px; }
+  .city-scene[data-city="hangzhou"] .layer-l5-base,
+  .city-scene[data-city="hangzhou"] .layer-l5-left,
+  .city-scene[data-city="hangzhou"] .layer-l5-right { top: 392px; height: 168px; }
+  .city-scene[data-city="hangzhou"] .layer-l6 { left: 16px; top: 126px; width: 320px; height: 110px; }
 
   .city-scene[data-city="wuhan"] .layer-l6 { left: 20px; top: 112px; width: 350px; height: 150px; }
   .city-scene[data-city="kunming"] .layer-l6 { left: 16px; top: 108px; width: 358px; height: 152px; }
@@ -669,6 +684,7 @@
   .city-scene[data-city="guangzhou"] .layer-l3 { left: 184px; top: 240px; width: 206px; height: 182px; z-index: 34; }
   .city-scene[data-city="guangzhou"] .layer-l4 { left: 45px; top: 104px; width: 300px; height: 372px; }
   .city-scene[data-city="nanjing"] .layer-l3 { left: 242px; top: 228px; width: 152px; height: 232px; }
+  .city-scene[data-city="xiamen"] .layer-l5-base,
   .city-scene[data-city="xiamen"] .layer-l5-left,
   .city-scene[data-city="xiamen"] .layer-l5-right { top: 376px; height: 192px; }
 
@@ -678,6 +694,7 @@
    * 回滚：删除本段即回到 v2 层位（素材路径需同步回退 cities-data.js）。 */
   /* 三亚：观音下沉 36px 让莲花座没入浪尖；对推海浪按原图比例满幅（原 contain 在左右各留 21px 空缝） */
   .city-scene[data-city="sanya"] .layer-l4 { top: 154px; }
+  .city-scene[data-city="sanya"] .layer-l5-base,
   .city-scene[data-city="sanya"] .layer-l5-left,
   .city-scene[data-city="sanya"] .layer-l5-right { top: 380px; height: 173px; }
 
@@ -696,6 +713,7 @@
 
   /* 厦门：八卦楼下沉；前景换成无双子塔的环岛路海浪椰林(v2)；双子塔退为主体右后方，新增集美学村南薰楼(左) */
   .city-scene[data-city="xiamen"] .layer-l4 { top: 180px; }
+  .city-scene[data-city="xiamen"] .layer-l5-base,
   .city-scene[data-city="xiamen"] .layer-l5-left,
   .city-scene[data-city="xiamen"] .layer-l5-right { top: 386px; height: 147px; }
   .city-scene[data-city="xiamen"] .layer-l2 { left: -8px; top: 231px; width: 109px; height: 240px; }
@@ -830,7 +848,176 @@
     font-weight: 700;
   }
 
-  /* 跨城轨迹独白（Transition Whisper） */
+  /* ====== 组间情绪与气候过渡页（Transition Scene） ====== */
+  .transition-scene {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 36;
+  }
+  .tr-wash {
+    position: absolute;
+    inset: 0;
+    will-change: transform, opacity;
+  }
+  .tr-art-stage {
+    position: absolute;
+    left: 0; right: 0;
+    top: 78px;
+    height: 326px;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%);
+  }
+  .tr-art-layer {
+    position: absolute;
+    inset: 0;
+    will-change: transform, opacity;
+  }
+  .tr-copy {
+    position: absolute;
+    left: 28px;
+    right: 28px;
+    top: 416px;
+    z-index: 56;
+  }
+  .tr-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--stamp);
+    background: rgba(200, 62, 43, 0.08);
+    padding: 3px 9px;
+    border-radius: 4px;
+    will-change: transform, opacity;
+  }
+  .tr-shift-bar {
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    will-change: transform, opacity;
+  }
+  .tr-shift-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .tr-shift-track {
+    position: relative;
+    flex: 1;
+    height: 10px;
+    display: flex;
+    align-items: center;
+  }
+  .tr-shift-line {
+    width: 100%;
+    height: 1.5px;
+    border-radius: 2px;
+    transform-origin: left center;
+    will-change: transform, opacity;
+  }
+  .tr-shift-dot {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-top: -4px;
+    margin-left: -4px;
+    border: 1.5px solid var(--paper);
+    box-shadow: 0 2px 5px rgba(28, 25, 22, 0.20);
+    will-change: transform;
+  }
+  .tr-headline {
+    margin-top: 18px;
+    font-family: var(--font-serif);
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.38;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    will-change: transform, opacity;
+  }
+  .tr-sub {
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--ink-2);
+    will-change: transform, opacity;
+  }
+  .tr-next-wrap {
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    will-change: transform, opacity;
+  }
+  .tr-next-title {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    color: var(--ink-3);
+    margin-bottom: 8px;
+  }
+  .tr-next-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .tr-city-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 11px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(31, 28, 24, 0.12);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink);
+    will-change: transform, opacity;
+  }
+  .tr-city-pill i {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  /* 尾页无吉祥物时的朱红纸印签章 */
+  .outro-seal-stamp {
+    width: 58px;
+    height: 58px;
+    margin: 6px auto 0;
+    border-radius: 10px;
+    border: 2px solid var(--stamp);
+    background: rgba(200, 62, 43, 0.06);
+    color: var(--stamp);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 13px;
+    line-height: 1.12;
+    transform: rotate(-5deg);
+    box-shadow: 0 3px 10px rgba(200, 62, 43, 0.10);
+  }
+  .outro-seal-stamp small {
+    font-family: var(--font-mono);
+    font-size: 8.5px;
+    margin-top: 2px;
+    opacity: 0.85;
+  }
+
+  /* 跨城轨迹独白（Transition Whisper：仅在同组相邻两城间短促浮现） */
   .transition-whisper {
     position: absolute;
     left: 26px;
@@ -1024,6 +1211,29 @@
     display: flex;
     align-items: baseline;
     justify-content: space-between;
+  }
+  .city-name-zh {
+    font-family: var(--font-serif);
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .city-stay-tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-2);
+    background: rgba(31, 28, 24, 0.06);
+    padding: 3px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .city-persona {
+    margin-top: 9px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.45;
   }
   .city-title-rule {
     height: 1.5px;
@@ -1244,12 +1454,12 @@
     cursor: pointer;
   }
 
-  /* ====== 右侧设计评审与动效调试台 ====== */
+  /* ====== 右侧极简预览控制台 ====== */
   .inspector-panel {
-    width: 340px;
+    width: 300px;
     max-height: calc(100vh - 36px);
     overflow-y: auto;
-    background: rgba(250, 247, 240, 0.92);
+    background: rgba(250, 247, 240, 0.94);
     backdrop-filter: blur(12px);
     border: 1px solid rgba(31, 28, 24, 0.10);
     border-radius: 20px;
@@ -1268,7 +1478,7 @@
     font-size: 12px;
     color: var(--ink-2);
     line-height: 1.5;
-    margin-top: 3px;
+    margin-top: 4px;
   }
   .ins-block {
     padding-top: 12px;
@@ -1294,10 +1504,23 @@
     gap: 5px;
   }
   .city-jump-grid .ins-btn {
-    padding: 6px 5px;
+    padding: 6px 4px;
     font-size: 11px;
     text-align: center;
     white-space: nowrap;
+  }
+  .ins-btn.trans-pill {
+    grid-column: span 3;
+    background: rgba(200, 62, 43, 0.06);
+    border-color: rgba(200, 62, 43, 0.24);
+    color: var(--stamp);
+    font-weight: 600;
+    font-size: 11px;
+    padding: 5px 8px;
+  }
+  .ins-btn.trans-pill:hover {
+    background: rgba(200, 62, 43, 0.13);
+    border-color: var(--stamp);
   }
   .ins-btn {
     padding: 8px 10px;
@@ -1504,7 +1727,7 @@
               <strong id="outroNextDest" style="color:var(--stamp);font-family:var(--font-serif);font-size:15px;">2027 下一站 → 敦煌</strong>
             </div>
             <div class="outro-actions">
-              <button class="btn-ghost" id="btnReopenWorkshop">给小旅伴换装</button>
+              <button class="btn-ghost" id="btnReopenWorkshop">重看一遍长卷</button>
               <button class="btn-ghost" id="btnBackTop" style="background:var(--ink);color:#fff;border-color:var(--ink);">回到长卷起点</button>
             </div>
           </div>
@@ -1558,76 +1781,43 @@
     </div>
   </div>
 
-  <!-- 右侧设计评审与动效调试台 -->
+  <!-- 右侧极简最终呈现预览台 -->
   <aside class="inspector-panel">
     <div>
-      <div style="font-family:var(--font-mono);font-size:10px;color:var(--stamp);font-weight:700;">PHASE 2 SIGN-OFF PROTOTYPE</div>
-      <div class="ins-title">折行 2026 · 交互定稿验证台</div>
-      <div class="ins-subtitle">在左侧手机框内直接滚动鼠标滚轮，体验「四面聚拢 → 38.2% 黄金落位 → 0.12S 无缝跨城重叠 + S形轨迹小旅伴跟随」。</div>
+      <div class="ins-title">折行 2026 · 年度旅行纸卷</div>
+      <div class="ins-subtitle">在左侧手机框内直接滚动，或点击自动播放，体验 5 组主题城市与组间情绪/气候过渡页的真实阅读节奏。</div>
     </div>
 
     <div class="ins-block">
-      <div class="ins-block-label">00 · 四套自适应叙事版本（全 15 城真纸雕秒切）</div>
+      <div class="ins-block-label">01 · 叙事版本（全 15 城真纸雕即时切换）</div>
       <div class="mode-grid" id="modeSwitcher">
-        <button class="mode-btn active" data-mode="a">A · 四季折痕<small>15城全量 · 达人长卷</small></button>
-        <button class="mode-btn" data-mode="b">B · 纬度纵贯<small>6城经线 · -19℃→24℃</small></button>
-        <button class="mode-btn" data-mode="c">C · 出逃动机<small>8城切片 · 内心OS版</small></button>
-        <button class="mode-btn" data-mode="d">D · 一城深耕 ★<small>轻出行 · 全年仅去2城</small></button>
+        <button class="mode-btn active" data-mode="a">A · 四季五组<small>15城 · 4张组间过渡页</small></button>
+        <button class="mode-btn" data-mode="b">B · 纬度纵贯<small>6城 · 翻越秦岭过渡</small></button>
+        <button class="mode-btn" data-mode="c">C · 出逃动机<small>8城 · 2张心境转折</small></button>
+        <button class="mode-btn" data-mode="d">D · 一城深耕<small>2城 · 由慢入烈转折</small></button>
       </div>
     </div>
 
     <div class="ins-block">
-      <div class="ins-block-label">01 · 快速跳转与叙事慢放巡航</div>
+      <div class="ins-block-label">02 · 播放与阅读节奏（约 5.5 秒 / 城）</div>
       <div class="ins-btn-grid" id="jumpBtnGrid">
-        <button class="ins-btn primary" id="btnAutoPlay">▶ 自动叙事慢放全卷（变速呼吸）</button>
+        <button class="ins-btn primary" id="btnAutoPlay">▶ 自动播放全卷</button>
         <div class="speed-bar" style="grid-column:span 2;">
-          <button class="speed-pill" data-speed="1.6">0.6× 细品</button>
-          <button class="speed-pill active" data-speed="2.5">1.0× 娓娓</button>
-          <button class="speed-pill" data-speed="4.2">1.6× 轻览</button>
+          <button class="speed-pill" data-speed="3.5">0.75× 慢读</button>
+          <button class="speed-pill active" data-speed="4.6">1.0× 舒适</button>
+          <button class="speed-pill" data-speed="6.4">1.4× 轻快</button>
         </div>
-        <button class="ins-btn" id="btnReplayCity" style="grid-column:span 2;text-align:center;border-color:rgba(200,62,43,0.38);color:var(--stamp);font-weight:600;">▶ 慢放当前城完整叙事（图 → 名 → 金句 → 回忆）</button>
-        <button class="ins-btn" data-jump="workshop">幕一 · 3D 手办工坊</button>
-        <button class="ins-btn" data-jump="intro">序章 · 封面总账</button>
-        <div id="dynamicCityJumpBtns" class="city-jump-grid"></div>
-        <button class="ins-btn" data-jump="outro" style="grid-column:span 2;text-align:center;">尾页 · 自适应分享卡</button>
+        <button class="ins-btn" id="btnReplayCity" style="grid-column:span 2;text-align:center;border-color:rgba(200,62,43,0.34);color:var(--stamp);font-weight:600;">▶ 重播当前页叙事节奏</button>
       </div>
     </div>
 
     <div class="ins-block">
-      <div class="ins-block-label">02 · Ardot 三态分镜一键定格（当前城）</div>
+      <div class="ins-block-label">03 · 章节与过渡页直达</div>
       <div class="ins-btn-grid">
-        <button class="ins-btn" id="btnStateA" style="grid-column:span 2;">State A · 景象初展态 (local p = 0.08)</button>
-        <button class="ins-btn" id="btnStateB" style="grid-column:span 2;">State B · 叙事完整停留态 (local p = 0.66)</button>
-        <button class="ins-btn" id="btnStateC" style="grid-column:span 2;">State C · 双城 0.86 跨城衔接态 (local p = 0.86)</button>
+        <button class="ins-btn" data-jump="intro">序章 · 封面总账</button>
+        <button class="ins-btn" data-jump="outro">尾页 · 年度分享卡</button>
+        <div id="dynamicCityJumpBtns" class="city-jump-grid"></div>
       </div>
-    </div>
-
-    <div class="ins-block">
-      <div class="ins-block-label">03 · 实时遥测（叙事节拍 × 3D 骨骼状态）</div>
-      <div class="telemetry-grid">
-        <div class="tele-card"><div class="tele-k">CURRENT SCENE</div><div class="tele-v" id="teleScene">手办工坊</div></div>
-        <div class="tele-card"><div class="tele-k">LOCAL PROGRESS</div><div class="tele-v" id="teleLocalP">0.00</div></div>
-        <div class="tele-card"><div class="tele-k">NARRATIVE BEAT</div><div class="tele-v" id="teleBeat">—</div></div>
-        <div class="tele-card"><div class="tele-k">3D MASCOT</div><div class="tele-v" id="teleMascot">—</div></div>
-        <div class="tele-card"><div class="tele-k">VISIBLE LANDMARKS</div><div class="tele-v" id="teleVisible">≥1 ✅</div></div>
-        <div class="tele-card"><div class="tele-k">SCROLL Y</div><div class="tele-v" id="teleScrollY">0 px</div></div>
-      </div>
-    </div>
-
-    <div class="ins-block">
-      <div class="ins-block-label">04 · 构图与轨迹辅助开关</div>
-      <label class="toggle-row"><span>显示 38.2% 黄金分割与安全线</span><input type="checkbox" id="chkGuides" checked /></label>
-      <label class="toggle-row"><span>显示 S 形印泥朱轨迹线（移动轨迹1）</span><input type="checkbox" id="chkRibbon" checked /></label>
-      <label class="toggle-row"><span>显示前景跟随 3D 手办旅人 (L5.5)</span><input type="checkbox" id="chkTraveler" checked /></label>
-      <label class="toggle-row"><span>显示各城专属小玩意儿微动画</span><input type="checkbox" id="chkToys" checked /></label>
-      <label class="toggle-row"><span>显示图层景深边界框 (Debug)</span><input type="checkbox" id="chkDebugBounds" /></label>
-    </div>
-
-    <div class="ins-note">
-      <strong>v2 升级验证看点（已接入 Git 代码存档）：</strong><br>
-      ① <strong>幕一 连帽小旅伴 A</strong>：可戴帽或脱帽，支持 360° 拖拽旋转与 <span class="ws-count"></span> 种组合实时同步至长卷；<br>
-      ② <strong>15 城专属小玩意儿微动画</strong>：北京风筝、上海钟表咖啡、成都盖碗茶雾、长沙迷你烟花、厦门钢琴音符、哈尔滨飘雪等全部就绪；<br>
-      ③ 上海/深圳/广州 v2 构图返工规范已同步写入 <code>docs/decisions/2026-12-16-v2-upgrade-spec.md</code>。
     </div>
   </aside>
 </div>
@@ -1708,10 +1898,32 @@ function buildWorkshopControls() {
   });
 }
 
-const figurine3D = new window.HoodedCompanion(document.getElementById('wsAvatarPreview'));
-const stageCompanion = new window.HoodedCompanion(document.getElementById('stageTraveler'), {
-  mode: 'stage', width: 124, height: 162
-});
+const rawParams = location.search ? location.search.slice(1) : (location.hash ? location.hash.slice(1) : '');
+const qs = new URLSearchParams(rawParams);
+const ENABLE_MASCOT = qs.get('mascot') === '1';
+const DEBUG_MODE = qs.get('debug') === '1';
+
+if (DEBUG_MODE) {
+  document.body.classList.add('debug-mode');
+  document.getElementById('guideOverlay')?.classList.add('visible');
+}
+
+const workshopModal = document.getElementById('workshopModal');
+const introSceneEl = document.getElementById('introScene');
+if (!ENABLE_MASCOT) {
+  workshopModal.classList.add('hidden', 'hidden-instant');
+  document.getElementById('stageTraveler').style.display = 'none';
+  document.getElementById('btnReopenWorkshop').textContent = '重看一遍长卷';
+}
+
+const figurine3D = ENABLE_MASCOT
+  ? new window.HoodedCompanion(document.getElementById('wsAvatarPreview'))
+  : null;
+const stageCompanion = ENABLE_MASCOT
+  ? new window.HoodedCompanion(document.getElementById('stageTraveler'), {
+      mode: 'stage', width: 124, height: 162
+    })
+  : null;
 
 document.querySelectorAll('.ws-angle-btn').forEach(btn => {
   btn.onclick = () => {
@@ -1722,41 +1934,44 @@ document.querySelectorAll('.ws-angle-btn').forEach(btn => {
 });
 
 function getTravelerMarkup(walkPhase = 0) {
-  if (figurine3D && figurine3D.ready) {
+  if (ENABLE_MASCOT && figurine3D && figurine3D.ready) {
     const sprite = figurine3D.getSpriteHTML(walkPhase);
     if (sprite) return sprite;
   }
-  return '<span aria-label="3D手办正在初始化"></span>';
+  return '<div class="outro-seal-stamp"><span>折行<br>纸卷</span><small>\'26</small></div>';
 }
 
 function syncAllAvatars(walkPhase = 0) {
-  if (figurine3D && figurine3D.ready) {
-    figurine3D.build(avatarState);
-  } else {
-    document.getElementById('wsAvatarPreview').innerHTML = '<span style="display:grid;place-items:center;width:100%;height:100%;font-size:12px;color:#764f49">3D 角色渲染不可用</span>';
-  }
-  if (stageCompanion && stageCompanion.ready) {
-    stageCompanion.build(avatarState);
-  } else {
-    document.getElementById('stageTraveler').innerHTML = getTravelerMarkup(walkPhase);
+  if (ENABLE_MASCOT) {
+    if (figurine3D && figurine3D.ready) {
+      figurine3D.build(avatarState);
+    } else {
+      document.getElementById('wsAvatarPreview').innerHTML = '<span style="display:grid;place-items:center;width:100%;height:100%;font-size:12px;color:#764f49">3D 角色渲染不可用</span>';
+    }
+    if (stageCompanion && stageCompanion.ready) {
+      stageCompanion.build(avatarState);
+    } else {
+      document.getElementById('stageTraveler').innerHTML = getTravelerMarkup(walkPhase);
+    }
+    const pal = AVATAR_PALETTES[avatarState.palette].id.toUpperCase();
+    const code = `${avatarState.hood+1}${avatarState.hair+1}${avatarState.face+1}${avatarState.coat+1}${avatarState.boots+1}${avatarState.gear+1}`;
+    document.getElementById('wsComboTag').textContent = `${(figurine3D && figurine3D.ready) ? '3D VINYL · ' : '3D · '}${pal} #${code}`;
   }
   document.getElementById('outroAvatar').innerHTML = getTravelerMarkup(0);
-  const pal = AVATAR_PALETTES[avatarState.palette].id.toUpperCase();
-  const code = `${avatarState.hood+1}${avatarState.hair+1}${avatarState.face+1}${avatarState.coat+1}${avatarState.boots+1}${avatarState.gear+1}`;
-  document.getElementById('wsComboTag').textContent = `${(figurine3D && figurine3D.ready) ? '3D VINYL · ' : '3D · '}${pal} #${code}`;
 }
 
 let currentModeId = 'a';
 let activeCityList = [];
-let cityNodes = [];
+let activeSlots = [];
+let slotNodes = [];
 
 const W = 390, H = 844;
-const S = Math.round(2.05 * H);       // 1730px：给每座城充裕的「图→名→金句→回忆」娓娓道来行程
-const STEP = Math.round(0.84 * S);    // 1453px：城间保持 ~0.16S 无缝重叠过渡
-const INTRO_END = 760;
-const CITIES_START = 580;
+const S = Math.round(1.55 * H);       // 1308px：匹配真实阅读速度（约 5.5 秒 / 城）
+const STEP = Math.round(0.84 * S);    // 1099px：城间无缝衔接
+const INTRO_END = 660;
+const CITIES_START = 500;
 let OUTRO_START = CITIES_START + 2 * STEP + Math.round(0.86 * S);
-let TOTAL_SCROLL = OUTRO_START + 620;
+let TOTAL_SCROLL = OUTRO_START + 560;
 
 const scrollDriver = document.getElementById('scrollDriver');
 const scrollSpacer = document.getElementById('scrollSpacer');
@@ -1784,7 +1999,6 @@ function renderShareCardBody(cardType) {
       <div class="motive-item" style="border-left-color:#3F8B7F"><span><strong>想一个人静静</strong> · 杭州 06:10 断桥</span><span style="font-family:var(--font-mono);color:#3F8B7F;font-weight:700">1 城</span></div>
     </div>`;
   } else {
-    // Mode D：轻出行双城珍藏卡（0 灰色空格，两枚超大真纸雕邮票！）
     box.innerHTML = `<div class="collector-two-grid">
       <div class="collector-stamp" style="border-color:rgba(63,139,127,0.45)">
         <img src="assets/cities/hangzhou/l4_hero.png" alt="杭州断桥"/>
@@ -1800,14 +2014,119 @@ function renderShareCardBody(cardType) {
   }
 }
 
+/* 组间过渡页纯纸雕气候意象 SVG 构建器（严守无碰撞上/下半区视觉比例） */
+function renderTransitionArtSVG(tr) {
+  const f = tr.fromColor || '#3F8B7F';
+  const t = tr.toColor || '#D9832E';
+  if (tr.theme === 'warm-ember') {
+    return {
+      washBg: 'linear-gradient(180deg, rgba(226,236,233,0.88) 0%, rgba(251,232,208,0.82) 34%, var(--paper) 48%)',
+      backSVG: `<svg viewBox="0 0 390 326" width="390" height="326">
+        <defs><linearGradient id="gw_${tr.id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#D6E6E0"/><stop offset="100%" stop-color="#F7D5AE"/></linearGradient></defs>
+        <circle cx="294" cy="112" r="56" fill="#F29E56" opacity="0.28"/>
+        <circle cx="294" cy="112" r="38" fill="#E98038" opacity="0.45"/>
+        <path d="M-10,256 Q72,206 154,238 T320,214 T410,236 L410,330 L-10,330 Z" fill="url(#gw_${tr.id})" opacity="0.86" filter="url(#cottonPaperFilter)"/>
+        <path d="M-10,278 Q110,234 218,266 T410,252 L410,330 L-10,330 Z" fill="#EFD9C0" opacity="0.92"/>
+      </svg>`,
+      frontSVG: `<svg viewBox="0 0 390 326" width="390" height="326" style="overflow:visible">
+        <path d="M-10,302 Q96,262 204,290 T410,274 L410,390 L-10,390 Z" fill="#F7F1E3"/>
+        <g transform="translate(96,128) rotate(-7)">
+          <rect x="-18" y="-24" width="36" height="44" rx="14" fill="${t}" opacity="0.86" filter="url(#cottonPaperFilter)"/>
+          <ellipse cx="0" cy="-2" rx="10" ry="13" fill="#FFF4DA" opacity="0.58"/>
+          <rect x="-9" y="19" width="18" height="4" rx="2" fill="#8D4514"/>
+        </g>
+        <g transform="translate(262,158) rotate(5)">
+          <rect x="-13" y="-17" width="26" height="32" rx="10" fill="#E46B40" opacity="0.84"/>
+          <ellipse cx="0" cy="-2" rx="7" ry="9" fill="#FFF4DA" opacity="0.52"/>
+        </g>
+        <path d="M40,186 Q135,148 228,176 T364,150" fill="none" stroke="${f}" stroke-width="1.6" stroke-dasharray="5 5" opacity="0.45"/>
+        <circle cx="154" cy="96" r="3" fill="#F29E56" opacity="0.72"/>
+        <circle cx="216" cy="118" r="2.2" fill="#E06236" opacity="0.65"/>
+        <circle cx="322" cy="188" r="2.6" fill="#F29E56" opacity="0.65"/>
+      </svg>`
+    };
+  }
+  if (tr.theme === 'amber-leaf') {
+    return {
+      washBg: 'linear-gradient(180deg, rgba(249,233,214,0.88) 0%, rgba(244,225,196,0.78) 34%, var(--paper) 48%)',
+      backSVG: `<svg viewBox="0 0 390 326" width="390" height="326">
+        <circle cx="195" cy="170" r="64" fill="#DDA059" opacity="0.22"/>
+        <path d="M-10,248 Q112,198 224,234 T410,220 L410,330 L-10,330 Z" fill="#E9CBA8" opacity="0.86" filter="url(#cottonPaperFilter)"/>
+        <path d="M-10,274 Q94,242 204,268 T410,256 L410,330 L-10,330 Z" fill="#DFBC94" opacity="0.90"/>
+      </svg>`,
+      frontSVG: `<svg viewBox="0 0 390 326" width="390" height="326" style="overflow:visible">
+        <path d="M-10,302 Q130,270 250,294 T410,280 L410,390 L-10,390 Z" fill="#F7F1E3"/>
+        <g transform="translate(114,136) rotate(-18)">
+          <path d="M0,-22 C16,-14 22,4 12,18 C6,14 3,10 0,18 C-3,10 -6,14 -12,18 C-22,4 -16,-14 0,-22 Z" fill="#D98A36" opacity="0.90" filter="url(#cottonPaperFilter)"/>
+          <line x1="0" y1="14" x2="0" y2="28" stroke="#7A491A" stroke-width="1.5"/>
+        </g>
+        <g transform="translate(268,118) rotate(22) scale(0.84)">
+          <path d="M0,-22 C16,-14 22,4 12,18 C6,14 3,10 0,18 C-3,10 -6,14 -12,18 C-22,4 -16,-14 0,-22 Z" fill="#C45C36" opacity="0.86"/>
+          <line x1="0" y1="14" x2="0" y2="28" stroke="#7A321A" stroke-width="1.5"/>
+        </g>
+        <g transform="translate(198,196) rotate(10) scale(0.68)">
+          <path d="M0,-22 C16,-14 22,4 12,18 C6,14 3,10 0,18 C-3,10 -6,14 -12,18 C-22,4 -16,-14 0,-22 Z" fill="#E6AE52" opacity="0.92"/>
+        </g>
+        <path d="M36,158 C122,126 196,204 294,166" fill="none" stroke="${t}" stroke-width="1.5" stroke-dasharray="4 5" opacity="0.45"/>
+      </svg>`
+    };
+  }
+  if (tr.theme === 'coast-breeze') {
+    return {
+      washBg: 'linear-gradient(180deg, rgba(214,226,236,0.88) 0%, rgba(216,238,244,0.84) 34%, var(--paper) 48%)',
+      backSVG: `<svg viewBox="0 0 390 326" width="390" height="326">
+        <circle cx="290" cy="116" r="42" fill="#E88B68" opacity="0.54"/>
+        <circle cx="290" cy="116" r="58" fill="#E88B68" opacity="0.18"/>
+        <path d="M-10,224 Q84,176 174,212 T348,194 L410,206 L410,330 L-10,330 Z" fill="#BBD0DF" opacity="0.88" filter="url(#cottonPaperFilter)"/>
+        <path d="M-10,254 Q114,218 220,248 T410,236 L410,330 L-10,330 Z" fill="#89B9D4" opacity="0.88"/>
+      </svg>`,
+      frontSVG: `<svg viewBox="0 0 390 326" width="390" height="326" style="overflow:visible">
+        <path d="M-10,276 Q78,248 164,274 T340,260 T410,272 L410,390 L-10,390 Z" fill="#3D85AB" opacity="0.92" filter="url(#cottonPaperFilter)"/>
+        <path d="M-10,296 Q98,274 198,296 T410,286 L410,390 L-10,390 Z" fill="#F7F1E3"/>
+        <path d="M88,136 Q98,124 108,134 Q118,124 128,136" fill="none" stroke="#36556B" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M142,108 Q150,98 158,106 Q166,98 174,108" fill="none" stroke="#36556B" stroke-width="1.8" stroke-linecap="round" opacity="0.80"/>
+        <path d="M52,216 C140,192 246,222 342,188" fill="none" stroke="#FDFBF5" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+      </svg>`
+    };
+  }
+  // frost-to-sun（极寒冰雪 → 暖阳海风）
+  return {
+    washBg: 'linear-gradient(180deg, rgba(212,232,247,0.90) 0%, rgba(249,238,214,0.84) 34%, var(--paper) 48%)',
+    backSVG: `<svg viewBox="0 0 390 326" width="390" height="326">
+      <circle cx="298" cy="126" r="46" fill="#F1B35C" opacity="0.46"/>
+      <circle cx="298" cy="126" r="68" fill="#F1B35C" opacity="0.16"/>
+      <polygon points="-10,262 72,156 144,228 214,174 282,242 410,210 410,330 -10,330" fill="#BFE0F2" opacity="0.84" filter="url(#cottonPaperFilter)"/>
+      <path d="M-10,266 Q128,240 232,262 T410,242 L410,330 L-10,330 Z" fill="#6BB8AE" opacity="0.82"/>
+    </svg>`,
+    frontSVG: `<svg viewBox="0 0 390 326" width="390" height="326" style="overflow:visible">
+      <path d="M-10,294 Q102,268 206,292 T410,278 L410,390 L-10,390 Z" fill="#F7F1E3"/>
+      <g stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.92" transform="translate(88,128)">
+        <line x1="-16" y1="0" x2="16" y2="0"/><line x1="0" y1="-16" x2="0" y2="16"/>
+        <line x1="-11" y1="-11" x2="11" y2="11"/><line x1="-11" y1="11" x2="11" y2="-11"/>
+      </g>
+      <g stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.82" transform="translate(148,96) scale(0.72)">
+        <line x1="-16" y1="0" x2="16" y2="0"/><line x1="0" y1="-16" x2="0" y2="16"/>
+        <line x1="-11" y1="-11" x2="11" y2="11"/><line x1="-11" y1="11" x2="11" y2="-11"/>
+      </g>
+      <line x1="178" y1="154" x2="246" y2="154" stroke="#E08B3C" stroke-width="1.8" stroke-dasharray="5 5" opacity="0.58"/>
+      <polygon points="244,149 254,154 244,159" fill="#E08B3C" opacity="0.72"/>
+    </svg>`
+  };
+}
+
+function buildQuoteCharsHTML(text) {
+  const tokens = String(text || '').match(/[A-Za-z0-9.,%+:°-]+|\s+|./g) || [];
+  return tokens.map(tok =>
+    `<span class="q-ch">${tok.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</span>`
+  ).join('');
+}
+
 function applyNarrativeMode(modeId, resetScroll = true) {
   const mode = NARRATIVE_MODES[modeId] || NARRATIVE_MODES.a;
   currentModeId = mode.id;
 
-  // 同步模式切换按钮高亮
   document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === mode.id));
 
-  // 更新序章文案、封面纸片徽标与模式 B 动态纬度尺
   const cm = mode.cover;
   document.getElementById('ip3TopTag').textContent = cm.tag;
   document.getElementById('ip3Sub').textContent = cm.sub;
@@ -1828,9 +2147,8 @@ function applyNarrativeMode(modeId, resetScroll = true) {
     ? mode.latTicks.map((txt, idx) => `<div class="lat-tick" data-lat="${idx}">${txt}</div>`).join('')
     : '';
   latRailEl.classList.toggle('visible', hasLatRail);
-  document.getElementById('railProgress').style.display = hasLatRail ? 'none' : 'block';
+  document.getElementById('railProgress').style.display = (DEBUG_MODE && !hasLatRail) ? 'block' : 'none';
 
-  // 更新尾页文案与自适应分享卡
   document.getElementById('outroKicker').textContent = mode.outro.kicker;
   document.getElementById('outroTitle').textContent = mode.outro.title;
   document.getElementById('outroBadge').textContent = mode.outro.badge;
@@ -1842,39 +2160,92 @@ function applyNarrativeMode(modeId, resetScroll = true) {
   document.getElementById('outroNextDest').textContent = mode.outro.nextDest;
   renderShareCardBody(mode.outro.cardType);
 
-  function buildQuoteCharsHTML(text) {
-    const tokens = String(text || '').match(/[A-Za-z0-9.,%+:°-]+|\s+|./g) || [];
-    return tokens.map(tok =>
-      `<span class="q-ch">${tok.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</span>`
-    ).join('');
-  }
-
-  // 动态重建当前模式对应的全量多城长卷节点（深度 5-6 层 + 轻量 3-4 层均原生支持）
+  // 交错插入城组与「情绪 / 气候过渡页」形成完整时间轴槽位
   citiesMount.innerHTML = '';
   activeCityList = mode.citySeq.map(item => ({ ...ALL_15_CITIES[item.baseId], ...item }));
-  OUTRO_START = CITIES_START + (activeCityList.length - 1) * STEP + Math.round(0.86 * S);
-  TOTAL_SCROLL = OUTRO_START + 620;
+  const transList = Array.isArray(mode.transitions) ? mode.transitions : [];
+  activeSlots = [];
+  activeCityList.forEach((city, cIdx) => {
+    activeSlots.push({ type: 'city', id: city.id, citySeqIdx: cIdx, cfg: city });
+    transList.forEach(tr => {
+      if (tr.afterCityIdx === cIdx) {
+        activeSlots.push({ type: 'transition', id: tr.id, afterCitySeqIdx: cIdx, cfg: tr });
+      }
+    });
+  });
+
+  OUTRO_START = CITIES_START + Math.max(0, activeSlots.length - 1) * STEP + Math.round(0.86 * S);
+  TOTAL_SCROLL = OUTRO_START + 560;
   scrollSpacer.style.height = (TOTAL_SCROLL + H) + 'px';
 
-  cityNodes = activeCityList.map((c) => {
+  slotNodes = activeSlots.map((slot, sIdx) => {
+    if (slot.type === 'transition') {
+      const tr = slot.cfg;
+      const art = renderTransitionArtSVG(tr);
+      const sec = document.createElement('div');
+      sec.className = 'transition-scene';
+      sec.dataset.transition = tr.id;
+      sec.innerHTML = `
+        <div class="tr-wash" style="background:${art.washBg}"></div>
+        <div class="tr-art-stage">
+          <div class="tr-art-layer tr-art-back">${art.backSVG}</div>
+          <div class="tr-art-layer tr-art-front">${art.frontSVG}</div>
+        </div>
+        <div class="tr-copy">
+          <div class="tr-tag">${tr.tag}</div>
+          <div class="tr-shift-bar">
+            <span class="tr-shift-label" style="color:${tr.fromColor}">${tr.fromLabel}</span>
+            <div class="tr-shift-track">
+              <div class="tr-shift-line" style="background:linear-gradient(90deg, ${tr.fromColor}, ${tr.toColor})"></div>
+              <div class="tr-shift-dot" style="background:${tr.toColor}"></div>
+            </div>
+            <span class="tr-shift-label" style="color:${tr.toColor}">${tr.toLabel}</span>
+          </div>
+          <div class="tr-headline">${tr.headline}</div>
+          <div class="tr-sub">${tr.sub}</div>
+          <div class="tr-next-wrap">
+            <div class="tr-next-title">即将展开 · ${tr.nextGroupTitle}</div>
+            <div class="tr-next-pills">
+              ${tr.nextCities.map(name => `<span class="tr-city-pill"><i style="background:${tr.toColor}"></i>${name}</span>`).join('')}
+            </div>
+          </div>
+        </div>`;
+      citiesMount.appendChild(sec);
+      return {
+        type: 'transition',
+        slotIdx: sIdx,
+        afterCitySeqIdx: slot.afterCitySeqIdx,
+        cfg: tr,
+        root: sec,
+        wash: sec.querySelector('.tr-wash'),
+        artBack: sec.querySelector('.tr-art-back'),
+        artFront: sec.querySelector('.tr-art-front'),
+        tag: sec.querySelector('.tr-tag'),
+        shiftBar: sec.querySelector('.tr-shift-bar'),
+        shiftLine: sec.querySelector('.tr-shift-line'),
+        shiftDot: sec.querySelector('.tr-shift-dot'),
+        shiftTrack: sec.querySelector('.tr-shift-track'),
+        headline: sec.querySelector('.tr-headline'),
+        sub: sec.querySelector('.tr-sub'),
+        nextWrap: sec.querySelector('.tr-next-wrap'),
+        nextPills: Array.from(sec.querySelectorAll('.tr-city-pill'))
+      };
+    }
+
+    const c = slot.cfg;
     const sec = document.createElement('div');
     sec.className = 'city-scene';
     sec.dataset.city = c.id;
     const ra = c.assets || {};
 
-    const l1HTML = ra.l1
-      ? `<div class="city-layer layer-l1"><img class="pc-img pc-far" src="${ra.l1}" alt="${c.nameZh}远景"/></div>`
-      : '';
-    const l2HTML = ra.l2
-      ? `<div class="city-layer layer-l2"><img class="pc-img pc-mid" src="${ra.l2}" alt="${c.nameZh}中景左"/></div>`
-      : '';
-    const l3HTML = ra.l3
-      ? `<div class="city-layer layer-l3"><img class="pc-img pc-mid" src="${ra.l3}" alt="${c.nameZh}中景右"/></div>`
-      : '';
+    const l1HTML = ra.l1 ? `<div class="city-layer layer-l1"><img class="pc-img pc-far" src="${ra.l1}" alt="${c.nameZh}远景"/></div>` : '';
+    const l2HTML = ra.l2 ? `<div class="city-layer layer-l2"><img class="pc-img pc-mid" src="${ra.l2}" alt="${c.nameZh}中景左"/></div>` : '';
+    const l3HTML = ra.l3 ? `<div class="city-layer layer-l3"><img class="pc-img pc-mid" src="${ra.l3}" alt="${c.nameZh}中景右"/></div>` : '';
     const l4HTML = `<div class="city-layer layer-l4 ${c.heroClass || ''}"><img class="pc-img pc-hero" src="${ra.l4}" alt="${c.nameZh}主地标"/></div>`;
 
     const fgHTML = c.motion.fgSplit
-      ? `<div class="city-layer layer-l5-left"><img class="pc-img pc-fg-split" src="${ra.l5Left}" alt="${c.nameZh}前景左波"/></div>
+      ? `${ra.l5 ? `<div class="city-layer layer-l5-base"><img class="pc-img pc-fg-split" src="${ra.l5}" alt="${c.nameZh}前景整波"/></div>` : ''}
+         <div class="city-layer layer-l5-left"><img class="pc-img pc-fg-split" src="${ra.l5Left}" alt="${c.nameZh}前景左波"/></div>
          <div class="city-layer layer-l5-right"><img class="pc-img pc-fg-split" src="${ra.l5Right}" alt="${c.nameZh}前景右波"/></div>`
       : `<div class="city-layer layer-l5"><img class="pc-img pc-fg" src="${ra.l5}" alt="${c.nameZh}前景"/></div>`;
 
@@ -1926,6 +2297,9 @@ function applyNarrativeMode(modeId, resetScroll = true) {
       </div>`;
     citiesMount.appendChild(sec);
     return {
+      type: 'city',
+      slotIdx: sIdx,
+      citySeqIdx: slot.citySeqIdx,
       cfg: c,
       ra,
       root: sec,
@@ -1935,6 +2309,7 @@ function applyNarrativeMode(modeId, resetScroll = true) {
       l3: sec.querySelector('.layer-l3'),
       l4: sec.querySelector('.layer-l4'),
       l5: sec.querySelector('.layer-l5'),
+      l5Base: sec.querySelector('.layer-l5-base'),
       l5Left: sec.querySelector('.layer-l5-left'),
       l5Right: sec.querySelector('.layer-l5-right'),
       l6: sec.querySelector('.layer-l6'),
@@ -1956,14 +2331,23 @@ function applyNarrativeMode(modeId, resetScroll = true) {
     };
   });
 
-  // 重建右侧紧凑 3 列动态城市跳转按钮（直接落到 0.66 全文展开停留态，或按需触发重播）
+  // 重建右侧章节 + 组间过渡页直达胶囊
   const jumpBox = document.getElementById('dynamicCityJumpBtns');
   jumpBox.innerHTML = '';
-  activeCityList.forEach((c, i) => {
+  let trCounter = 0;
+  slotNodes.forEach((sn, sIdx) => {
     const b = document.createElement('button');
-    b.className = 'ins-btn';
-    b.textContent = `${String(i + 1).padStart(2, '0')} ${c.nameZh}`;
-    b.onclick = () => jumpToScroll(CITIES_START + i * STEP + 0.66 * S);
+    if (sn.type === 'transition') {
+      trCounter++;
+      b.className = 'ins-btn trans-pill';
+      b.textContent = `✦ ${sn.cfg.tag}`;
+      b.onclick = () => jumpToScroll(CITIES_START + sIdx * STEP + 0.62 * S);
+    } else {
+      const c = sn.cfg;
+      b.className = 'ins-btn';
+      b.textContent = `${String(sn.citySeqIdx + 1).padStart(2, '0')} ${c.nameZh}`;
+      b.onclick = () => jumpToScroll(CITIES_START + sIdx * STEP + 0.64 * S);
+    }
     jumpBox.appendChild(b);
   });
 
@@ -1975,13 +2359,11 @@ function applyNarrativeMode(modeId, resetScroll = true) {
   updateStage(currentScrollY, 0.016, true);
 }
 
-// 缓动工具
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const seg = (p, start, dur) => clamp((p - start) / dur, 0, 1);
 const easeExpoOut = t => t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
 const easeCubicOut = t => 1 - Math.pow(1 - t, 3);
 const easePower2In = t => t * t * t;
-// 轻过冲软着陆（<= 1.2% 缩放过冲）
 function easeSoftOvershoot(t, peak = 1.012) {
   if (t <= 0) return 0;
   if (t >= 1) return 1;
@@ -1990,18 +2372,17 @@ function easeSoftOvershoot(t, peak = 1.012) {
   return base + bump;
 }
 
-// 采样 S 形变速曲线（移动轨迹1）供旅人与红线头精准跟随
 const ribbonPath = document.getElementById('ribbonActive');
 const ribbonHead = document.getElementById('ribbonHead');
-const ribbonLen = ribbonPath.getTotalLength();
-ribbonPath.style.strokeDasharray = `${ribbonLen}`;
+const ribbonLen = ribbonPath ? ribbonPath.getTotalLength() : 1000;
+if (ribbonPath) ribbonPath.style.strokeDasharray = `${ribbonLen}`;
 
 let targetScrollY = 0;
 let currentScrollY = 0;
 let autoPlaying = false;
 let autoStopAtY = null;
-let cruiseSpeed = 2.5;
-let currentPaceMult = 0.85;
+let cruiseSpeed = 4.6;
+let currentPaceMult = 0.95;
 let stageClock = 0;
 let lastTickNow = 0;
 
@@ -2016,41 +2397,26 @@ scrollDriver.addEventListener('scroll', () => {
   targetScrollY = scrollDriver.scrollTop;
 }, { passive: true });
 
-function narrativeBeatLabel(p) {
-  if (p < 0.25) return '① 景象先展';
-  if (p < 0.35) return '② 城名落印';
-  if (p < 0.46) return '③ 金句娓娓';
-  if (p < 0.52) return '④ 关键刻度';
-  if (p < 0.65) return '⑤ 回忆串珠';
-  if (p < 0.74) return '⑥ 余韵停留';
-  return '⑦ 跨城过渡';
-}
-
 function updateStage(y, dt = 0.016, snapPose = false) {
   const globalP = clamp(y / TOTAL_SCROLL);
   document.getElementById('railFill').style.height = (globalP * 100).toFixed(1) + '%';
 
-  // 更新 S 形变速轨迹红线（头进尾收、无突变跳帧，始终保留可见旅途引导段）
-  const rawCityPos = (y - CITIES_START) / STEP;
-  const frac = ((rawCityPos % 1) + 1) % 1;
-  const headP = clamp(
-    0.16 + (
-      frac < 0.28 ? (frac / 0.28) * 0.38 :
-      frac < 0.74 ? 0.38 + ((frac - 0.28) / 0.46) * 0.16 :
-                    0.54 + ((frac - 0.74) / 0.26) * 0.30
-    )
-  );
-  const tailP = clamp((frac - 0.74) / 0.26 * 0.52, 0, 0.52);
-  const visibleLen = Math.max(ribbonLen * 0.18, (headP - tailP) * ribbonLen);
-  ribbonPath.style.strokeDasharray = `${visibleLen.toFixed(1)} ${ribbonLen.toFixed(1)}`;
-  ribbonPath.style.strokeDashoffset = `${(-tailP * ribbonLen).toFixed(1)}`;
-  const pt = ribbonPath.getPointAtLength(ribbonLen * headP);
-  ribbonHead.setAttribute('cx', pt.x.toFixed(1));
-  ribbonHead.setAttribute('cy', pt.y.toFixed(1));
-  ribbonHead.style.opacity = (y > 80 && y < OUTRO_START + 120) ? '1' : '0';
+  if (DEBUG_MODE && ribbonPath && ribbonHead) {
+    const rawPos = (y - CITIES_START) / STEP;
+    const frac = ((rawPos % 1) + 1) % 1;
+    const headP = clamp(0.16 + (frac < 0.28 ? (frac / 0.28) * 0.38 : frac < 0.74 ? 0.38 + ((frac - 0.28) / 0.46) * 0.16 : 0.54 + ((frac - 0.74) / 0.26) * 0.30));
+    const tailP = clamp((frac - 0.74) / 0.26 * 0.52, 0, 0.52);
+    const visibleLen = Math.max(ribbonLen * 0.18, (headP - tailP) * ribbonLen);
+    ribbonPath.style.strokeDasharray = `${visibleLen.toFixed(1)} ${ribbonLen.toFixed(1)}`;
+    ribbonPath.style.strokeDashoffset = `${(-tailP * ribbonLen).toFixed(1)}`;
+    const pt = ribbonPath.getPointAtLength(ribbonLen * headP);
+    ribbonHead.setAttribute('cx', pt.x.toFixed(1));
+    ribbonHead.setAttribute('cy', pt.y.toFixed(1));
+    ribbonHead.style.opacity = (y > 80 && y < OUTRO_START + 120) ? '1' : '0';
+  }
 
-  // 1) 序章退场（4 张真实纸雕缩略卡错峰扇形散开退场）
-  const introOut = seg(y, 120, INTRO_END - 120);
+  // 1) 序章退场
+  const introOut = seg(y, 100, INTRO_END - 100);
   const introEl = document.getElementById('introScene');
   introEl.style.transform = `translate3d(0, ${(-easePower2In(introOut) * H * 0.88).toFixed(1)}px, 0)`;
   introEl.style.opacity = (1 - clamp(introOut * 1.38)).toFixed(3);
@@ -2059,43 +2425,108 @@ function updateStage(y, dt = 0.016, snapPose = false) {
     ic.el.style.transform = `translate3d(${(t * ic.dx).toFixed(1)}px, ${(t * ic.dy).toFixed(1)}px, 0) rotate(${(ic.baseR + t * ic.dr).toFixed(1)}deg)`;
   });
 
-  // 2) 多城长卷逐层渲染：先展景象（0.00-0.28）→ 城名金句回忆依次娓娓展开（0.25-0.66）→ 余韵与跨城（0.66-0.96）
-  let activeCityIdx = -1;
+  // 2) 全卷槽位渲染（城市 + 组间情绪气候过渡页）
+  let activeSlot = null;
   let activeLocalP = 0;
-  let visibleLandmarkCount = 0;
+  let activeCitySeqIdx = 0;
 
-  cityNodes.forEach((cn, idx) => {
-    const t0 = CITIES_START + idx * STEP;
-    const p = (y - t0) / S; // local progress
-    const m = cn.cfg.motion;
+  slotNodes.forEach((sn, sIdx) => {
+    const t0 = CITIES_START + sIdx * STEP;
+    const p = (y - t0) / S;
 
     if (p > -0.02 && p < 0.98) {
-      cn.root.style.visibility = 'visible';
-      if (p >= 0 && p <= 0.88) { activeCityIdx = idx; activeLocalP = p; }
+      sn.root.style.visibility = 'visible';
+      if (p >= 0 && p <= 0.88) {
+        activeSlot = sn;
+        activeLocalP = p;
+        activeCitySeqIdx = sn.type === 'city' ? sn.citySeqIdx : sn.afterCitySeqIdx;
+      }
     } else {
-      cn.root.style.visibility = 'hidden';
+      sn.root.style.visibility = 'hidden';
       return;
     }
 
-    // 扩展停留区景深微漂移（0.28 -> 0.72 共 0.44 行程线性走完 −k × 28px）
-    const holdP = seg(p, 0.28, 0.44);
+    if (sn.type === 'transition') {
+      const holdP = seg(p, 0.24, 0.48);
+      const washIn = easeCubicOut(seg(p, 0.00, 0.22));
+      const washOut = easePower2In(seg(p, 0.74, 0.21));
+      const washOp = clamp(seg(p, 0.00, 0.14)) * (1 - washOut);
+      if (sn.wash) {
+        sn.wash.style.opacity = washOp.toFixed(3);
+        sn.wash.style.transform = `translate3d(0, ${((1 - washIn) * 44 - washOut * 140).toFixed(1)}px, 0)`;
+      }
+      if (sn.artBack) {
+        const bY = (1 - washIn) * 72 - holdP * 14 - washOut * 220;
+        sn.artBack.style.transform = `translate3d(0, ${bY.toFixed(1)}px, 0) scale(${(1.04 - 0.04 * washIn).toFixed(3)})`;
+        sn.artBack.style.opacity = (clamp(seg(p, 0.02, 0.16)) * (1 - washOut * 0.8)).toFixed(3);
+      }
+      if (sn.artFront) {
+        const fIn = easeExpoOut(seg(p, 0.04, 0.22));
+        const fY = (1 - fIn) * 96 - holdP * 28 - washOut * 280;
+        sn.artFront.style.transform = `translate3d(0, ${fY.toFixed(1)}px, 0)`;
+        sn.artFront.style.opacity = (clamp(seg(p, 0.04, 0.16)) * (1 - washOut)).toFixed(3);
+      }
+      if (sn.tag) {
+        const tagIn = easeCubicOut(seg(p, 0.18, 0.08));
+        const tagOut = easePower2In(seg(p, 0.73, 0.09));
+        sn.tag.style.opacity = (tagIn * (1 - tagOut)).toFixed(3);
+        sn.tag.style.transform = `translate3d(0, ${((1 - tagIn) * 14 - tagOut * 14).toFixed(1)}px, 0)`;
+      }
+      if (sn.shiftBar) {
+        const shIn = easeCubicOut(seg(p, 0.22, 0.08));
+        const shOut = easePower2In(seg(p, 0.74, 0.09));
+        sn.shiftBar.style.opacity = (shIn * (1 - shOut)).toFixed(3);
+        sn.shiftBar.style.transform = `translate3d(0, ${((1 - shIn) * 14 - shOut * 14).toFixed(1)}px, 0)`;
+        const lineP = easeExpoOut(seg(p, 0.24, 0.18));
+        if (sn.shiftLine) sn.shiftLine.style.transform = `scaleX(${lineP.toFixed(3)})`;
+        if (sn.shiftDot && sn.shiftTrack) {
+          const trackW = sn.shiftTrack.clientWidth || 120;
+          sn.shiftDot.style.transform = `translate3d(${(lineP * trackW).toFixed(1)}px, 0, 0)`;
+        }
+      }
+      if (sn.headline) {
+        const hIn = easeCubicOut(seg(p, 0.28, 0.12));
+        const hOut = easePower2In(seg(p, 0.75, 0.09));
+        sn.headline.style.opacity = (hIn * (1 - hOut)).toFixed(3);
+        sn.headline.style.transform = `translate3d(0, ${((1 - hIn) * 18 - hOut * 16).toFixed(1)}px, 0)`;
+      }
+      if (sn.sub) {
+        const subIn = easeCubicOut(seg(p, 0.37, 0.11));
+        const subOut = easePower2In(seg(p, 0.76, 0.09));
+        sn.sub.style.opacity = (subIn * (1 - subOut)).toFixed(3);
+        sn.sub.style.transform = `translate3d(0, ${((1 - subIn) * 14 - subOut * 14).toFixed(1)}px, 0)`;
+      }
+      if (sn.nextWrap) {
+        const nwIn = easeCubicOut(seg(p, 0.45, 0.09));
+        const nwOut = easePower2In(seg(p, 0.77, 0.09));
+        sn.nextWrap.style.opacity = (nwIn * (1 - nwOut)).toFixed(3);
+        sn.nextWrap.style.transform = `translate3d(0, ${((1 - nwIn) * 14 - nwOut * 14).toFixed(1)}px, 0)`;
+        sn.nextPills.forEach((pill, pi) => {
+          const pIn = easeCubicOut(seg(p, 0.47 + pi * 0.045, 0.08));
+          pill.style.opacity = pIn.toFixed(3);
+          pill.style.transform = `translate3d(0, ${((1 - pIn) * 10).toFixed(1)}px, 0)`;
+        });
+      }
+      return;
+    }
 
-    // --- L1 远层 ---
-    let l1Y = 999, l1Op = 0;
+    // --- 城市槽位渲染 ---
+    const cn = sn;
+    const m = cn.cfg.motion;
+    const holdP = seg(p, 0.24, 0.48);
+
     if (cn.l1) {
-      const l1In = easeCubicOut(seg(p, 0.00, 0.23));
+      const l1In = easeCubicOut(seg(p, 0.00, 0.20));
       const l1Out = easePower2In(seg(p, 0.76, 0.20));
-      l1Y = (1 - l1In) * (0.42 * H) - holdP * (0.45 * 28) - l1Out * (0.85 * H + 235);
+      const l1Y = (1 - l1In) * (0.42 * H) - holdP * (0.45 * 28) - l1Out * (0.85 * H + 235);
       const l1S = 1.08 - 0.08 * l1In;
-      l1Op = clamp(seg(p, 0.00, 0.10)) * (1 - l1Out * 0.6);
+      const l1Op = clamp(seg(p, 0.00, 0.10)) * (1 - l1Out * 0.6);
       cn.l1.style.transform = `translate3d(0, ${l1Y.toFixed(1)}px, 0) scale(${l1S.toFixed(3)})`;
       cn.l1.style.opacity = l1Op.toFixed(3);
     }
 
-    // --- L2 中景左 ---
-    let l2Visible = false;
     if (cn.l2) {
-      const l2In = seg(p, m.l2Delay, 0.22);
+      const l2In = seg(p, m.l2Delay, 0.20);
       const l2Ex = easeExpoOut(l2In);
       const l2Out = easePower2In(seg(p, 0.73, 0.21));
       const l2Arc = Math.sin(l2In * Math.PI) * (-m.arcX * W);
@@ -2105,12 +2536,10 @@ function updateStage(y, dt = 0.016, snapPose = false) {
       const l2S = 0.90 + 0.10 * l2Ex;
       cn.l2.style.transform = `translate3d(${l2X.toFixed(1)}px, ${l2Y.toFixed(1)}px, 0) rotate(${l2R.toFixed(2)}deg) scale(${l2S.toFixed(3)})`;
       cn.l2.style.opacity = (1 - seg(p, 0.85, 0.10)).toFixed(3);
-      l2Visible = l2Y > -420 && l2Y < 602;
     }
 
-    // --- L3 中景右 ---
     if (cn.l3) {
-      const l3In = seg(p, m.l3Delay, 0.22);
+      const l3In = seg(p, m.l3Delay, 0.20);
       const l3Ex = easeExpoOut(l3In);
       const l3Out = easePower2In(seg(p, 0.73, 0.21));
       const l3Arc = Math.sin(l3In * Math.PI) * (m.arcX * W);
@@ -2122,8 +2551,7 @@ function updateStage(y, dt = 0.016, snapPose = false) {
       cn.l3.style.opacity = (1 - seg(p, 0.85, 0.10)).toFixed(3);
     }
 
-    // --- L4 主锚点 C 位 ---
-    const l4In = seg(p, 0.06, 0.22);
+    const l4In = seg(p, 0.05, 0.19);
     const l4Ex = easeExpoOut(l4In);
     const l4Out = easePower2In(seg(p, 0.75, 0.21));
     const l4Y = (1 - l4Ex) * (0.80 * H) - holdP * (1.00 * 28) - l4Out * (0.98 * H + 304);
@@ -2132,11 +2560,7 @@ function updateStage(y, dt = 0.016, snapPose = false) {
     cn.l4.style.transform = `translate3d(0, ${l4Y.toFixed(1)}px, 0) rotate(${l4R.toFixed(2)}deg) scale(${l4S.toFixed(3)})`;
     cn.l4.style.opacity = '1';
 
-    const hasVisible = (l4Y > -474 && l4Y < 674) || l2Visible || (l1Op > 0.15 && l1Y > -340 && l1Y < 734);
-    if (hasVisible) visibleLandmarkCount++;
-
-    // --- L5 前景基底 ---
-    const l5In = easeCubicOut(seg(p, 0.08, 0.20));
+    const l5In = easeCubicOut(seg(p, 0.07, 0.17));
     const l5Out = easePower2In(seg(p, 0.72, 0.20));
     const l5YOut = -holdP * (1.20 * 28) - l5Out * (1.25 * H + 130);
     if (m.fgSplit && cn.l5Left && cn.l5Right) {
@@ -2144,29 +2568,35 @@ function updateStage(y, dt = 0.016, snapPose = false) {
       const rx = (1 - l5In) * (240);
       cn.l5Left.style.transform  = `translate3d(${lx.toFixed(1)}px, ${l5YOut.toFixed(1)}px, 0)`;
       cn.l5Right.style.transform = `translate3d(${rx.toFixed(1)}px, ${l5YOut.toFixed(1)}px, 0)`;
+      if (cn.l5Base) {
+        const merged = l5In >= 0.99;
+        cn.l5Base.style.transform = `translate3d(0, ${l5YOut.toFixed(1)}px, 0)`;
+        cn.l5Base.style.opacity = merged ? '1' : '0';
+        cn.l5Left.style.opacity = merged ? '0' : '1';
+        cn.l5Right.style.opacity = merged ? '0' : '1';
+      }
     } else if (cn.l5) {
       const l5Y = (1 - l5In) * (0.65 * H) + l5YOut;
       const l5S = 1.03 - 0.03 * l5In + l5Out * 0.04;
       cn.l5.style.transform = `translate3d(0, ${l5Y.toFixed(1)}px, 0) scale(${l5S.toFixed(3)})`;
     }
 
-    // --- L6 飞行元素 ---
     if (cn.l6) {
       if (cn.ra.l6Mode === 'cableway' && cn.cableCar && cn.cableLine) {
-        const cableOp = clamp(seg(p, 0.12, 0.10)) * (1 - seg(p, 0.74, 0.12));
+        const cableOp = clamp(seg(p, 0.10, 0.09)) * (1 - seg(p, 0.74, 0.12));
         cn.l6.style.transform = `translate3d(0, ${(-holdP * 14).toFixed(1)}px, 0)`;
         cn.l6.style.opacity = '1';
         cn.cableLine.style.opacity = cableOp.toFixed(3);
-        const carIn = easeCubicOut(seg(p, 0.14, 0.20));
+        const carIn = easeCubicOut(seg(p, 0.12, 0.18));
         const carHoldDrift = holdP * 0.12;
         const carOut = easePower2In(seg(p, 0.72, 0.20));
         const cableT = -0.18 + carIn * 0.88 + carHoldDrift + carOut * 0.44;
         const carX = cableT * 390 - 34;
         const carY = (106 + cableT * (-94)) - 14;
         cn.cableCar.style.transform = `translate3d(${carX.toFixed(1)}px, ${carY.toFixed(1)}px, 0)`;
-        cn.cableCar.style.opacity = (clamp(seg(p, 0.12, 0.08)) * (1 - seg(p, 0.86, 0.08))).toFixed(3);
+        cn.cableCar.style.opacity = (clamp(seg(p, 0.10, 0.08)) * (1 - seg(p, 0.86, 0.08))).toFixed(3);
       } else {
-        const l6In = easeCubicOut(seg(p, 0.15, 0.16));
+        const l6In = easeCubicOut(seg(p, 0.13, 0.15));
         const l6Out = easePower2In(seg(p, 0.72, 0.20));
         const dir = m.flyDir === 'rtl' ? 1 : -1;
         const gentleFloat = Math.sin(holdP * Math.PI) * -6;
@@ -2178,48 +2608,42 @@ function updateStage(y, dt = 0.016, snapPose = false) {
       }
     }
 
-    // --- L6.5 城市专属小玩意儿微动画 ---
     if (cn.l65Toy) {
-      const showToys = document.getElementById('chkToys')?.checked ?? true;
-      const toyOp = showToys ? clamp(seg(p, 0.18, 0.12)) * (1 - seg(p, 0.72, 0.12)) : 0;
+      const toyOp = clamp(seg(p, 0.16, 0.10)) * (1 - seg(p, 0.73, 0.10));
       cn.l65Toy.style.opacity = toyOp.toFixed(3);
       cn.l65Toy.style.transform = `translate3d(0, ${(-holdP * 18).toFixed(1)}px, 0)`;
     }
 
-    // --- 顶部坐标条 + L7 娓娓道来分步叙事展开 ---
-    const metaOp = clamp(seg(p, 0.20, 0.08)) * (1 - seg(p, 0.73, 0.08));
-    cn.meta.style.opacity = metaOp.toFixed(3);
+    cn.meta.style.opacity = (clamp(seg(p, 0.16, 0.08)) * (1 - seg(p, 0.74, 0.08))).toFixed(3);
 
-    // Beat 2a: 章节标签 (0.25 -> 0.32)
+    // 舒适阅读节拍揭示：图 (0.00-0.24) → 章节/城名/墨线 (0.22-0.35) → 逐字金句 (0.32-0.44) → 刻度 (0.43-0.50) → 回忆串珠 (0.49-0.62)
     if (cn.l7Chapter) {
-      const chIn = easeCubicOut(seg(p, 0.25, 0.07));
-      const chOut = easePower2In(seg(p, 0.73, 0.08));
+      const chIn = easeCubicOut(seg(p, 0.22, 0.06));
+      const chOut = easePower2In(seg(p, 0.74, 0.08));
       cn.l7Chapter.style.transform = `translate3d(0, ${((1 - chIn) * 14 - chOut * 12).toFixed(1)}px, 0)`;
       cn.l7Chapter.style.opacity = (chIn * (1 - chOut)).toFixed(3);
     }
 
-    // Beat 2b: 城市主名 + 停留时长 + 墨线拉开 (0.28 -> 0.39)
     if (cn.l7TitleRow) {
-      const tIn = easeCubicOut(seg(p, 0.28, 0.08));
-      const tOut = easePower2In(seg(p, 0.74, 0.08));
+      const tIn = easeCubicOut(seg(p, 0.25, 0.07));
+      const tOut = easePower2In(seg(p, 0.75, 0.08));
       cn.l7TitleRow.style.transform = `translate3d(0, ${((1 - tIn) * 18 - tOut * 14).toFixed(1)}px, 0)`;
       cn.l7TitleRow.style.opacity = (tIn * (1 - tOut)).toFixed(3);
       if (cn.l7Stay) {
-        const sIn = easeCubicOut(seg(p, 0.31, 0.07));
+        const sIn = easeCubicOut(seg(p, 0.28, 0.06));
         cn.l7Stay.style.opacity = sIn.toFixed(3);
         cn.l7Stay.style.transform = `translate3d(${((1 - sIn) * 10).toFixed(1)}px, 0, 0)`;
       }
       if (cn.l7Rule) {
-        const ruleScale = easeExpoOut(seg(p, 0.30, 0.09));
+        const ruleScale = easeExpoOut(seg(p, 0.27, 0.08));
         cn.l7Rule.style.transform = `scaleX(${ruleScale.toFixed(3)})`;
         cn.l7Rule.style.opacity = (ruleScale * (1 - tOut)).toFixed(3);
       }
     }
 
-    // Beat 2c: 城市记忆金句 · 逐字顺滑显现 (0.35 -> 0.47)
     if (cn.l7Persona) {
-      const qP = clamp(seg(p, 0.35, 0.12));
-      const qOut = easePower2In(seg(p, 0.75, 0.08));
+      const qP = clamp(seg(p, 0.32, 0.12));
+      const qOut = easePower2In(seg(p, 0.76, 0.08));
       cn.l7Persona.style.opacity = (qP > 0.002 ? (1 - qOut) : 0).toFixed(3);
       cn.l7Persona.style.transform = `translate3d(0, ${(-qOut * 14).toFixed(1)}px, 0)`;
       if (Math.abs(qP - cn._lastQuoteP) > 0.002) {
@@ -2242,28 +2666,25 @@ function updateStage(y, dt = 0.016, snapPose = false) {
       }
     }
 
-    // Beat 2d: 核心记忆数字刻度 (0.46 -> 0.54)
     if (cn.l7Metric) {
-      const mIn = easeCubicOut(seg(p, 0.46, 0.08));
-      const mOut = easePower2In(seg(p, 0.76, 0.08));
+      const mIn = easeCubicOut(seg(p, 0.43, 0.07));
+      const mOut = easePower2In(seg(p, 0.77, 0.08));
       cn.l7Metric.style.transform = `translate3d(0, ${((1 - mIn) * 14 - mOut * 14).toFixed(1)}px, 0)`;
       cn.l7Metric.style.opacity = (mIn * (1 - mOut)).toFixed(3);
       if (cn.l7MetricNum) {
-        const ms = 0.92 + 0.08 * mIn;
-        cn.l7MetricNum.style.transform = `scale(${ms.toFixed(3)})`;
+        cn.l7MetricNum.style.transform = `scale(${(0.92 + 0.08 * mIn).toFixed(3)})`;
       }
     }
 
-    // Beat 2e: 回忆要点一串串逐条展开 (0.52 + si * 0.065)
     if (cn.l7Thread) {
-      const thIn = easeCubicOut(seg(p, 0.53, 0.11));
-      const thOut = easePower2In(seg(p, 0.77, 0.08));
+      const thIn = easeCubicOut(seg(p, 0.50, 0.10));
+      const thOut = easePower2In(seg(p, 0.78, 0.08));
       cn.l7Thread.style.transform = `scaleY(${thIn.toFixed(3)})`;
       cn.l7Thread.style.opacity = (0.28 * thIn * (1 - thOut)).toFixed(3);
     }
     cn.l7Stories.forEach((item, si) => {
-      const stIn = easeCubicOut(seg(p, 0.52 + si * 0.065, 0.075));
-      const stOut = easePower2In(seg(p, 0.77 + si * 0.01, 0.08));
+      const stIn = easeCubicOut(seg(p, 0.49 + si * 0.06, 0.07));
+      const stOut = easePower2In(seg(p, 0.78 + si * 0.01, 0.08));
       item.style.transform = `translate3d(0, ${((1 - stIn) * 12 - stOut * 14).toFixed(1)}px, 0)`;
       item.style.opacity = (stIn * (1 - stOut)).toFixed(3);
       const bullet = cn.l7Bullets[si];
@@ -2274,62 +2695,63 @@ function updateStage(y, dt = 0.016, snapPose = false) {
     });
   });
 
-  // 3) L5.5 全局跟随 3D 骨骼绑定旅伴（含 15 城专属动作、前中后景穿插与透视衔接）
+  // 3) 可选 3D 小旅伴（仅 ?mascot=1 启用）
   const travelerEl = document.getElementById('stageTraveler');
-  const showTraveler = document.getElementById('chkTraveler').checked;
-  let mascotTeleLabel = '已隐藏';
-
-  if (showTraveler && window.MASCOT_CHOREOGRAPHY && activeCityList.length > 0) {
-    const res = window.MASCOT_CHOREOGRAPHY.evaluateTraveler({
-      y,
-      cities: activeCityList,
-      CITIES_START,
-      STEP,
-      S,
-      OUTRO_START,
-      clockSec: stageClock,
-      scrollRatio: globalP
-    });
-    if (res && res.visible) {
-      travelerEl.style.opacity = res.opacity.toFixed(3);
-      travelerEl.style.zIndex = String(res.zIndex);
-      travelerEl.style.transform = `translate3d(${(res.footX - 62).toFixed(1)}px, ${(res.footY - 132).toFixed(1)}px, 0) scale(${res.scale.toFixed(3)})`;
-      const cls = `l55-traveler ${res.shadowClass || 'depth-fg'}`;
-      if (travelerEl.className !== cls) travelerEl.className = cls;
-
-      if (stageCompanion && stageCompanion.ready) {
-        stageCompanion.setPoseTarget(res.pose, snapPose);
-        if (!snapPose) stageCompanion.stepPose(dt, 11);
-        stageCompanion.renderNow();
-      }
-      mascotTeleLabel = `${res.modeLabel} · z=${res.zIndex}`;
-    } else {
+  if (ENABLE_MASCOT && window.MASCOT_CHOREOGRAPHY && activeCityList.length > 0) {
+    // 仅在城市槽位区间评估（把当前过渡槽平滑映射到下一城起点或淡出）
+    const isTransSlot = activeSlot && activeSlot.type === 'transition';
+    if (isTransSlot) {
       travelerEl.style.opacity = '0';
-      mascotTeleLabel = '待启程 / 谢幕';
+    } else {
+      const cityCountPassed = activeSlot ? activeSlot.citySeqIdx : 0;
+      const curSlotP = activeSlot ? activeLocalP : 0;
+      const effY = CITIES_START + cityCountPassed * STEP + curSlotP * S;
+      const res = window.MASCOT_CHOREOGRAPHY.evaluateTraveler({
+        y: activeSlot ? effY : y,
+        cities: activeCityList,
+        CITIES_START, STEP, S,
+        OUTRO_START: CITIES_START + activeCityList.length * STEP,
+        clockSec: stageClock,
+        scrollRatio: globalP
+      });
+      if (res && res.visible) {
+        travelerEl.style.opacity = res.opacity.toFixed(3);
+        travelerEl.style.zIndex = String(res.zIndex);
+        travelerEl.style.transform = `translate3d(${(res.footX - 62).toFixed(1)}px, ${(res.footY - 132).toFixed(1)}px, 0) scale(${res.scale.toFixed(3)})`;
+        const cls = `l55-traveler ${res.shadowClass || 'depth-fg'}`;
+        if (travelerEl.className !== cls) travelerEl.className = cls;
+        if (stageCompanion && stageCompanion.ready) {
+          stageCompanion.setPoseTarget(res.pose, snapPose);
+          if (!snapPose) stageCompanion.stepPose(dt, 11);
+          stageCompanion.renderNow();
+        }
+      } else {
+        travelerEl.style.opacity = '0';
+      }
     }
-  } else {
-    travelerEl.style.opacity = '0';
   }
 
-  // 3.5) 跨城轨迹独白（Transition Whisper：匹配新跨城窗 pPrev ∈ [0.75, 1.00]，峰值落于 0.875 / State C 0.86）
+  // 3.5) 组内相邻城市跨城独白（紧接过渡页前后不重复弹出独白胶囊）
   const whisperEl = document.getElementById('transitionWhisper');
   const whisperTextEl = document.getElementById('whisperText');
   let whisperMsg = '';
   let whisperAlpha = 0;
 
-  if (activeCityList.length > 0) {
-    const w0 = Math.sin(clamp((y - (CITIES_START - 160)) / 320) * Math.PI);
-    if (w0 > 0.05) {
-      whisperMsg = activeCityList[0].whisperBefore;
+  if (slotNodes.length > 0) {
+    const w0 = Math.sin(clamp((y - (CITIES_START - 140)) / 280) * Math.PI);
+    if (w0 > 0.05 && slotNodes[0].type === 'city') {
+      whisperMsg = slotNodes[0].cfg.whisperBefore;
       whisperAlpha = clamp(w0 * 1.15);
     }
-    for (let i = 0; i < activeCityList.length - 1; i++) {
-      const pPrev = (y - (CITIES_START + i * STEP)) / S;
-      if (pPrev > 0.75 && pPrev < 1.00) {
-        const w = Math.sin(clamp((pPrev - 0.75) / 0.25) * Math.PI);
-        if (w > whisperAlpha) {
-          whisperMsg = activeCityList[i + 1].whisperBefore;
-          whisperAlpha = clamp(w * 1.25);
+    for (let i = 0; i < slotNodes.length - 1; i++) {
+      if (slotNodes[i].type === 'city' && slotNodes[i + 1].type === 'city') {
+        const pPrev = (y - (CITIES_START + i * STEP)) / S;
+        if (pPrev > 0.76 && pPrev < 1.00) {
+          const w = Math.sin(clamp((pPrev - 0.76) / 0.24) * Math.PI);
+          if (w > whisperAlpha) {
+            whisperMsg = slotNodes[i + 1].cfg.whisperBefore;
+            whisperAlpha = clamp(w * 1.25);
+          }
         }
       }
     }
@@ -2343,14 +2765,11 @@ function updateStage(y, dt = 0.016, snapPose = false) {
   }
 
   // 4) 尾页分享卡入场
-  const outroIn = easeCubicOut(seg(y, OUTRO_START - 80, 340));
+  const outroIn = easeCubicOut(seg(y, OUTRO_START - 80, 320));
   const outroEl = document.getElementById('outroScene');
   outroEl.style.transform = `translate3d(0, ${((1 - outroIn) * 90).toFixed(1)}px, 0)`;
   outroEl.style.opacity = outroIn.toFixed(3);
   outroEl.classList.toggle('interactive', outroIn > 0.85);
-  if (document.getElementById('chkRibbon').checked) {
-    document.getElementById('journeyRibbon').style.opacity = (1 - outroIn * 0.78).toFixed(3);
-  }
 
   // 4.5) 模式 B 动态纬度刻度尺高亮与显隐联动
   const modeTicks = NARRATIVE_MODES[currentModeId]?.latTicks;
@@ -2358,7 +2777,7 @@ function updateStage(y, dt = 0.016, snapPose = false) {
   if (Array.isArray(modeTicks) && modeTicks.length > 0) {
     const railOp = clamp((y - (CITIES_START - 120)) / 220) * (1 - clamp(outroIn * 2.2));
     latRailEl.style.opacity = railOp.toFixed(3);
-    const latIdx = clamp(activeCityIdx, 0, modeTicks.length - 1);
+    const latIdx = clamp(activeCitySeqIdx, 0, modeTicks.length - 1);
     document.querySelectorAll('#latRail .lat-tick').forEach(el => {
       el.classList.toggle('active', parseInt(el.dataset.lat, 10) === latIdx);
     });
@@ -2366,46 +2785,42 @@ function updateStage(y, dt = 0.016, snapPose = false) {
     latRailEl.style.opacity = '0';
   }
 
-  // 5) 更新调试遥测台
-  document.getElementById('teleScrollY').textContent = Math.round(y) + ' px';
-  document.getElementById('teleMascot').textContent = mascotTeleLabel;
+  // 5) 顶部右缘档案提示
   if (outroIn > 0.5) {
-    document.getElementById('teleScene').textContent = '尾页·分享卡';
-    document.getElementById('teleLocalP').textContent = outroIn.toFixed(2);
-    document.getElementById('teleBeat').textContent = '终章结语';
     document.getElementById('topRightMeta').textContent = `MODE ${currentModeId.toUpperCase()} · FINALE`;
-  } else if (activeCityIdx >= 0 && activeCityList[activeCityIdx]) {
-    const c = activeCityList[activeCityIdx];
-    document.getElementById('teleScene').textContent = `${c.index}·${c.nameZh}`;
-    document.getElementById('teleLocalP').textContent = activeLocalP.toFixed(2);
-    document.getElementById('teleBeat').textContent = narrativeBeatLabel(activeLocalP);
-    document.getElementById('topRightMeta').textContent = `${c.iata} · ${c.nameZh}`;
+  } else if (activeSlot) {
+    if (activeSlot.type === 'transition') {
+      document.getElementById('topRightMeta').textContent = activeSlot.cfg.tag;
+    } else {
+      const c = activeSlot.cfg;
+      document.getElementById('topRightMeta').textContent = `${c.iata} · ${c.nameZh}`;
+    }
   } else {
-    document.getElementById('teleScene').textContent = `序章·模式${currentModeId.toUpperCase()}`;
-    document.getElementById('teleLocalP').textContent = introOut.toFixed(2);
-    document.getElementById('teleBeat').textContent = '序章总账';
     document.getElementById('topRightMeta').textContent = NARRATIVE_MODES[currentModeId]?.topMeta || '折行 2026';
   }
-  const inCityZone = y >= CITIES_START + 80 && y <= OUTRO_START - 100;
-  document.getElementById('teleVisible').textContent = inCityZone
-    ? (visibleLandmarkCount >= 1 ? `${visibleLandmarkCount} 城同屏 ✅` : '0 ⚠ 断层')
-    : '非城段 —';
 }
 
-function getStoryPaceMultiplier(y) {
-  if (y < CITIES_START - 40) return 0.78;
-  if (y >= OUTRO_START - 60) return 0.85;
-  const idx = clamp(Math.floor((y - CITIES_START) / STEP), 0, Math.max(0, activeCityList.length - 1));
+function getSlotPaceMultiplier(y) {
+  if (y < CITIES_START - 40) return 0.95;
+  if (y >= OUTRO_START - 60) return 0.95;
+  const idx = clamp(Math.floor((y - CITIES_START) / STEP), 0, Math.max(0, slotNodes.length - 1));
+  const sn = slotNodes[idx];
   const p = (y - (CITIES_START + idx * STEP)) / S;
-  if (idx > 0 && p < 0.13) return 1.06; // 跨城后半程保持流畅移行
-  if (p < 0.25) return 0.90;  // 先看图入场
-  if (p < 0.65) return 0.45;  // 城名/金句/回忆串珠放慢娓娓道来
-  if (p < 0.74) return 0.36;  // 停留余韵
-  return 1.08;                // 跨城衔接流畅过渡
+  if (sn && sn.type === 'transition') {
+    if (p < 0.24) return 1.15;
+    if (p < 0.64) return 0.95;
+    if (p < 0.74) return 0.80;
+    return 1.15;
+  }
+  if (idx > 0 && slotNodes[idx - 1]?.type === 'city' && p < 0.13) return 1.10;
+  if (p < 0.24) return 1.10;
+  if (p < 0.62) return 0.68;
+  if (p < 0.74) return 0.50;
+  return 1.10;
 }
 
 function resetAutoButtons() {
-  document.getElementById('btnAutoPlay').textContent = '▶ 自动叙事慢放全卷（变速呼吸）';
+  document.getElementById('btnAutoPlay').textContent = '▶ 自动播放全卷';
 }
 
 function tick(now) {
@@ -2414,8 +2829,8 @@ function tick(now) {
   stageClock += realDt;
 
   if (autoPlaying) {
-    const targetMult = getStoryPaceMultiplier(currentScrollY);
-    currentPaceMult += (targetMult - currentPaceMult) * 0.06;
+    const targetMult = getSlotPaceMultiplier(currentScrollY);
+    currentPaceMult += (targetMult - currentPaceMult) * 0.12;
     const stepPx = cruiseSpeed * currentPaceMult * (realDt * 60);
     targetScrollY = Math.min(TOTAL_SCROLL, targetScrollY + stepPx);
     scrollDriver.scrollTop = targetScrollY;
@@ -2432,13 +2847,12 @@ function tick(now) {
       resetAutoButtons();
     }
   }
-  currentScrollY += (targetScrollY - currentScrollY) * 0.13;
+  currentScrollY += (targetScrollY - currentScrollY) * 0.14;
   if (Math.abs(targetScrollY - currentScrollY) < 0.1) currentScrollY = targetScrollY;
   updateStage(currentScrollY, realDt, false);
   requestAnimationFrame(tick);
 }
 
-// 巡航倍速切换
 document.querySelectorAll('.speed-pill').forEach(btn => {
   btn.onclick = () => {
     document.querySelectorAll('.speed-pill').forEach(b => b.classList.remove('active'));
@@ -2447,11 +2861,6 @@ document.querySelectorAll('.speed-pill').forEach(btn => {
   };
 });
 
-/* ============================================================================
- * 5. 交互绑定（工坊开关、调试台跳转、Ardot 三态分镜一键定格）
- * ============================================================================ */
-const workshopModal = document.getElementById('workshopModal');
-const introSceneEl = document.getElementById('introScene');
 function triggerIntroAnimation() {
   introSceneEl.classList.remove('intro-animate');
   void introSceneEl.offsetWidth;
@@ -2468,23 +2877,13 @@ function closeWorkshop(instant = false) {
   if (wasOpen && !instant) triggerIntroAnimation();
 }
 function openWorkshop() {
+  if (!ENABLE_MASCOT) return;
   autoPlaying = false;
   autoStopAtY = null;
   resetAutoButtons();
   workshopModal.classList.remove('hidden-instant');
   requestAnimationFrame(() => workshopModal.classList.remove('hidden'));
 }
-
-document.getElementById('btnEnterScroll').onclick = () => { closeWorkshop(); jumpToScroll(0); };
-document.getElementById('btnReopenWorkshop').onclick = openWorkshop;
-document.getElementById('btnBackTop').onclick = () => jumpToScroll(0);
-document.getElementById('wsRandBtn').onclick = () => {
-  for (const {key, options} of AVATAR_SLOTS) {
-    avatarState[key] = Math.floor(Math.random() * options.length);
-  }
-  buildWorkshopControls();
-  syncAllAvatars(0);
-};
 
 function jumpToScroll(y, instant = false) {
   closeWorkshop(instant);
@@ -2496,7 +2895,29 @@ function jumpToScroll(y, instant = false) {
   if (instant) currentScrollY = targetScrollY;
 }
 
-// 绑定四套自适应叙事模式切换
+function startAutoPlay(fromTop = false) {
+  closeWorkshop();
+  autoStopAtY = null;
+  if (fromTop || currentScrollY >= TOTAL_SCROLL - 20) jumpToScroll(0, true);
+  currentPaceMult = getSlotPaceMultiplier(currentScrollY);
+  autoPlaying = true;
+  document.getElementById('btnAutoPlay').textContent = '⏸ 暂停自动播放';
+}
+
+document.getElementById('btnEnterScroll').onclick = () => { closeWorkshop(); jumpToScroll(0); };
+document.getElementById('btnReopenWorkshop').onclick = () => {
+  if (ENABLE_MASCOT) openWorkshop();
+  else startAutoPlay(true);
+};
+document.getElementById('btnBackTop').onclick = () => { triggerIntroAnimation(); jumpToScroll(0); };
+document.getElementById('wsRandBtn').onclick = () => {
+  for (const {key, options} of AVATAR_SLOTS) {
+    avatarState[key] = Math.floor(Math.random() * options.length);
+  }
+  buildWorkshopControls();
+  syncAllAvatars(0);
+};
+
 document.querySelectorAll('.mode-btn').forEach(btn => {
   btn.onclick = () => {
     closeWorkshop();
@@ -2513,58 +2934,30 @@ document.querySelectorAll('[data-jump]').forEach(btn => {
   };
 });
 
-// Ardot 三态分镜定格按钮 & 单城慢放预览
-function getCurrentFocusCity() {
-  const idx = Math.round((currentScrollY - CITIES_START - 0.48 * S) / STEP);
-  return clamp(idx, 0, Math.max(0, activeCityList.length - 1));
+function getCurrentFocusSlotIdx() {
+  const idx = Math.round((currentScrollY - CITIES_START - 0.45 * S) / STEP);
+  return clamp(idx, 0, Math.max(0, slotNodes.length - 1));
 }
-document.getElementById('btnStateA').onclick = () => {
-  const i = getCurrentFocusCity();
-  jumpToScroll(CITIES_START + i * STEP + 0.08 * S, true);
-};
-document.getElementById('btnStateB').onclick = () => {
-  const i = getCurrentFocusCity();
-  jumpToScroll(CITIES_START + i * STEP + 0.66 * S, true);
-};
-document.getElementById('btnStateC').onclick = () => {
-  const i = Math.min(getCurrentFocusCity(), Math.max(0, activeCityList.length - 2));
-  jumpToScroll(CITIES_START + i * STEP + 0.86 * S, true);
-};
 document.getElementById('btnReplayCity').onclick = () => {
-  const i = getCurrentFocusCity();
-  jumpToScroll(CITIES_START + i * STEP + 0.04 * S, true);
-  autoStopAtY = CITIES_START + i * STEP + 0.68 * S;
-  currentPaceMult = 0.85;
+  const i = getCurrentFocusSlotIdx();
+  jumpToScroll(CITIES_START + i * STEP + 0.02 * S, true);
+  autoStopAtY = CITIES_START + i * STEP + 0.66 * S;
+  currentPaceMult = 1.0;
   autoPlaying = true;
-  document.getElementById('btnAutoPlay').textContent = '⏸ 暂停慢放叙事';
+  document.getElementById('btnAutoPlay').textContent = '⏸ 暂停播放当前页';
 };
 
 document.getElementById('btnAutoPlay').onclick = () => {
-  closeWorkshop();
-  autoStopAtY = null;
-  if (currentScrollY >= TOTAL_SCROLL - 20) jumpToScroll(0, true);
-  autoPlaying = !autoPlaying;
-  document.getElementById('btnAutoPlay').textContent = autoPlaying
-    ? '⏸ 暂停自动叙事慢放'
-    : '▶ 自动叙事慢放全卷（变速呼吸）';
+  if (autoPlaying) {
+    autoPlaying = false;
+    autoStopAtY = null;
+    resetAutoButtons();
+  } else {
+    startAutoPlay(false);
+  }
 };
 
-// 辅助线与调试边界框开关
-const stageEl = document.getElementById('stage');
-const chkDebugBounds = document.getElementById('chkDebugBounds');
-chkDebugBounds.onchange = () => stageEl.classList.toggle('debug-bounds', chkDebugBounds.checked);
-
-const guideOverlay = document.getElementById('guideOverlay');
-const chkGuides = document.getElementById('chkGuides');
-chkGuides.onchange = () => guideOverlay.classList.toggle('visible', chkGuides.checked);
-guideOverlay.classList.toggle('visible', chkGuides.checked);
-
-document.getElementById('chkRibbon').onchange = (e) => {
-  document.getElementById('journeyRibbon').style.opacity = e.target.checked ? '1' : '0';
-};
-
-// 暴露 QA 与叙事/3D 旅伴调校接口
-window.__MASCOT_DEBUG = {
+window.__PREVIEW_DEBUG = {
   snapAt(y, clockSecVal = 1.2) {
     stageClock = clockSecVal;
     targetScrollY = clamp(y, 0, TOTAL_SCROLL);
@@ -2573,46 +2966,45 @@ window.__MASCOT_DEBUG = {
     updateStage(currentScrollY, 0.016, true);
     return this.getState();
   },
-  jumpCity(idOrIdx, p = 0.66, clockSecVal = 1.2) {
+  jumpSlot(idOrIdx, p = 0.64, clockSecVal = 1.2) {
     closeWorkshop(true);
     let idx = typeof idOrIdx === 'number'
-      ? clamp(idOrIdx, 0, Math.max(0, activeCityList.length - 1))
-      : activeCityList.findIndex(c => c.id === idOrIdx);
+      ? clamp(idOrIdx, 0, Math.max(0, slotNodes.length - 1))
+      : slotNodes.findIndex(s => s.cfg.id === idOrIdx);
     if (idx < 0) idx = 0;
     const y = CITIES_START + idx * STEP + p * S;
     return this.snapAt(y, clockSecVal);
   },
+  jumpCity(idOrIdx, p = 0.64, clockSecVal = 1.2) {
+    return this.jumpSlot(idOrIdx, p, clockSecVal);
+  },
   getState() {
-    const tr = document.getElementById('stageTraveler');
+    const idx = clamp(Math.floor((currentScrollY - CITIES_START) / STEP), 0, Math.max(0, slotNodes.length - 1));
+    const curSlot = currentScrollY >= CITIES_START ? slotNodes[idx] : null;
     return {
       y: currentScrollY,
       S, STEP, CITIES_START, OUTRO_START, TOTAL_SCROLL,
-      beat: document.getElementById('teleBeat').textContent,
-      mascot: document.getElementById('teleMascot').textContent,
-      scene: document.getElementById('teleScene').textContent,
-      localP: document.getElementById('teleLocalP').textContent,
-      travelerZ: tr.style.zIndex,
-      travelerTransform: tr.style.transform,
+      slotCount: slotNodes.length,
+      cityCount: activeCityList.length,
+      slotType: curSlot ? curSlot.type : 'intro',
+      slotId: curSlot ? curSlot.cfg.id : 'intro',
+      localP: curSlot ? Number(((currentScrollY - (CITIES_START + idx * STEP)) / S).toFixed(3)) : 0,
+      topRightMeta: document.getElementById('topRightMeta').textContent,
+      enableMascot: ENABLE_MASCOT,
+      debugMode: DEBUG_MODE,
       stageReady: !!(stageCompanion && stageCompanion.ready),
-      paceMult: getStoryPaceMultiplier(currentScrollY)
+      paceMult: getSlotPaceMultiplier(currentScrollY)
     };
   }
 };
+window.__MASCOT_DEBUG = window.__PREVIEW_DEBUG;
 
 // 初始化
-buildWorkshopControls();
+if (ENABLE_MASCOT) buildWorkshopControls();
 syncAllAvatars(0);
-
-// 支持 URL query 或 hash 直达任意模式与任意城市：#mode=a&view=shanghai&p=0.66&guides=0
-const rawParams = location.search ? location.search.slice(1) : (location.hash ? location.hash.slice(1) : '');
-const qs = new URLSearchParams(rawParams);
 applyNarrativeMode(qs.get('mode') || 'a', true);
 
-if (qs.get('guides') === '0') {
-  chkGuides.checked = false;
-  guideOverlay.classList.remove('visible');
-}
-const initP = qs.has('p') ? clamp(parseFloat(qs.get('p')) || 0.66, 0, 1) : 0.66;
+const initP = qs.has('p') ? clamp(parseFloat(qs.get('p')) || 0.64, 0, 1) : 0.64;
 const initView = qs.get('view');
 if (initView === 'intro') {
   jumpToScroll(0, true);
@@ -2620,15 +3012,19 @@ if (initView === 'intro') {
   jumpToScroll(TOTAL_SCROLL, true);
 } else if (initView && /^overlap(\d*)$/.test(initView)) {
   const oi = parseInt(initView.replace('overlap', '') || '0', 10);
-  jumpToScroll(CITIES_START + clamp(oi, 0, Math.max(0, activeCityList.length - 2)) * STEP + 0.86 * S, true);
+  jumpToScroll(CITIES_START + clamp(oi, 0, Math.max(0, slotNodes.length - 2)) * STEP + 0.86 * S, true);
 } else if (initView && /^city(\d+)$/.test(initView)) {
   const ci = parseInt(initView.replace('city', ''), 10);
-  jumpToScroll(CITIES_START + clamp(ci, 0, Math.max(0, activeCityList.length - 1)) * STEP + initP * S, true);
+  const foundSlot = slotNodes.findIndex(s => s.type === 'city' && s.citySeqIdx === ci);
+  jumpToScroll(CITIES_START + Math.max(0, foundSlot) * STEP + initP * S, true);
 } else if (initView) {
-  const foundIdx = activeCityList.findIndex(c => c.id === initView);
+  const foundIdx = slotNodes.findIndex(s => s.cfg.id === initView);
   if (foundIdx >= 0) {
-    jumpToScroll(CITIES_START + foundIdx * STEP + initP * S, true);
+    const targetP = (slotNodes[foundIdx].type === 'transition' && !qs.has('p')) ? 0.62 : initP;
+    jumpToScroll(CITIES_START + foundIdx * STEP + targetP * S, true);
   }
+} else if (!ENABLE_MASCOT) {
+  triggerIntroAnimation();
 }
 updateStage(currentScrollY, 0.016, true);
 

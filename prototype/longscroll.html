@@ -117,10 +117,13 @@
   .city-scene[data-city="chongqing"] .layer-l4 { left: 68px; top: 148px; width: 256px; height: 330px; }
   .city-scene[data-city="chongqing"] .layer-l6 { left: 0; top: 108px; width: 390px; height: 180px; }
 
-  .city-scene[data-city="hangzhou"] .layer-l2 { left: 4px; top: 210px; width: 162px; height: 232px; }
-  .city-scene[data-city="hangzhou"] .layer-l3 { left: 224px; top: 196px; width: 162px; height: 248px; }
+  .city-scene[data-city="hangzhou"] .layer-l2 { left: -4px; top: 210px; width: 170px; height: 232px; }
+  .city-scene[data-city="hangzhou"] .layer-l3 { left: 224px; top: 196px; width: 170px; height: 248px; }
   .city-scene[data-city="hangzhou"] .layer-l4 { left: 44px; top: 178px; width: 302px; height: 288px; }
-  .city-scene[data-city="hangzhou"] .layer-l6 { left: 28px; top: 126px; width: 320px; height: 110px; }
+  .city-scene[data-city="hangzhou"] .layer-l5-base,
+  .city-scene[data-city="hangzhou"] .layer-l5-left,
+  .city-scene[data-city="hangzhou"] .layer-l5-right { top: 392px; height: 168px; }
+  .city-scene[data-city="hangzhou"] .layer-l6 { left: 16px; top: 126px; width: 320px; height: 110px; }
 
   .city-scene[data-city="wuhan"] .layer-l6 { left: 20px; top: 112px; width: 350px; height: 150px; }
   .city-scene[data-city="kunming"] .layer-l6 { left: 16px; top: 108px; width: 358px; height: 152px; }
@@ -537,7 +540,7 @@
    * ========================================================================== */
 
   var W = 390, H = 844, GOLD_Y = 322;
-  var S = Math.round(1.90 * H);
+  var S = Math.round(1.55 * H);
   var STEP = Math.round(0.84 * S);
   var INTRO_LEN = 1.20 * H;
   var SLOTS_START = INTRO_LEN;
@@ -1008,12 +1011,12 @@
     var lines = Array.prototype.slice.call(scene.querySelectorAll('.l7-line'));
     var k, tt, ex, xv;
 
-    /* ---- L1 远层：先展图（0.000->0.23） / 延长停留 0.28->0.72 / 0.76 退场 ---- */
+    /* ---- L1 远层：先展图（0.000->0.20） / 阅读停留 0.24->0.72 / 0.76 退场 ---- */
     if (l1) {
       gsap.set(l1, { y: 0.42 * H, scale: 1.08, opacity: 0, force3D: true });
-      tl.to(l1, { y: 0, scale: 1.0, duration: 0.23 * S, ease: E.enterFar }, at(0.000));
-      tl.to(l1, { opacity: 1, duration: 0.23 * S * 0.35, ease: 'power1.out' }, at(0.000));
-      tl.to(l1, { y: -0.45 * 28, duration: 0.44 * S, ease: 'none' }, at(0.28));
+      tl.to(l1, { y: 0, scale: 1.0, duration: 0.20 * S, ease: E.enterFar }, at(0.000));
+      tl.to(l1, { opacity: 1, duration: 0.20 * S * 0.35, ease: 'power1.out' }, at(0.000));
+      tl.to(l1, { y: -0.45 * 28, duration: 0.48 * S, ease: 'none' }, at(0.24));
       tl.to(l1, { y: -(0.8 * H + 235), duration: 0.20 * S, ease: E.exitEase }, at(0.76));
       tl.to(l1, { opacity: 0, duration: 0.20 * S * 0.30, ease: 'none' }, at(0.76 + 0.20 * 0.70));
     }
@@ -1026,7 +1029,7 @@
     mids.forEach(function (o) {
       var el = o.el;
       if (!el) return;
-      var D = 0.22 * S;
+      var D = 0.20 * S;
       var startX = o.side * 0.55 * W;
       var arcDelta = o.side * (m.arcX || 0.10) * W;
       gsap.set(el, { x: startX, y: 0.55 * H, rotate: o.rot, scale: 0.90, opacity: 1, force3D: true });
@@ -1039,7 +1042,7 @@
       }
       tl.to(el, { y: 0, scale: 1, duration: D, ease: E.enterMain }, at(o.delay));
       tl.to(el, { rotate: 0, duration: D * 0.68, ease: 'power2.out' }, at(o.delay));
-      tl.to(el, { y: -o.drift * 28, duration: 0.44 * S, ease: 'none' }, at(0.28));
+      tl.to(el, { y: -o.drift * 28, duration: 0.48 * S, ease: 'none' }, at(0.24));
       tl.to(el, { y: -(1.25 * H + o.h), x: o.side * 0.04 * W, rotate: o.side * 2, duration: 0.21 * S, ease: E.exitEase }, at(0.73));
       tl.to(el, { opacity: 0, duration: 0.21 * S * 0.20, ease: 'none' }, at(0.73 + 0.21 * 0.80));
     });
@@ -1048,32 +1051,32 @@
     if (l4) {
       var peak = m.overshoot || 1.008;
       gsap.set(l4, { y: 0.80 * H, scale: 0.88, rotate: m.l4Rot || 0, opacity: 1, force3D: true });
-      tl.to(l4, { y: 0, duration: 0.22 * S, ease: E.enterMain }, at(0.06));
-      tl.to(l4, { scale: peak, duration: 0.22 * S, ease: E.enterMain }, at(0.06));
-      tl.to(l4, { scale: 1, duration: 0.05 * S, ease: 'power1.inOut' }, at(0.28));
-      tl.to(l4, { rotate: 0, duration: 0.22 * S * 0.55, ease: 'power2.out' }, at(0.06));
-      tl.to(l4, { y: -1.00 * 28, duration: 0.44 * S, ease: 'none' }, at(0.28));
+      tl.to(l4, { y: 0, duration: 0.19 * S, ease: E.enterMain }, at(0.05));
+      tl.to(l4, { scale: peak, duration: 0.19 * S, ease: E.enterMain }, at(0.05));
+      tl.to(l4, { scale: 1, duration: 0.045 * S, ease: 'power1.inOut' }, at(0.24));
+      tl.to(l4, { rotate: 0, duration: 0.19 * S * 0.55, ease: 'power2.out' }, at(0.05));
+      tl.to(l4, { y: -1.00 * 28, duration: 0.48 * S, ease: 'none' }, at(0.24));
       tl.to(l4, { y: -(1.25 * H + 304), scale: 1.02, rotate: 1, duration: 0.21 * S, ease: E.exitEase }, at(0.75));
     }
 
-    /* ---- L5 前景基底（杭州/厦门/三亚左右水平对推；其余正底后发先至） ---- */
+    /* ---- L5 前景基底 ---- */
     if (m.fgSplit && l5L && l5R) {
-      var D5 = 0.20 * S;
+      var D5 = 0.17 * S;
       gsap.set(l5L, { x: -0.62 * W, y: 0, scale: 1.03, opacity: 1, force3D: true });
       gsap.set(l5R, { x: 0.62 * W, y: 0, scale: 1.03, opacity: 1, force3D: true });
-      tl.to([l5L, l5R], { x: 0, scale: 1.0, duration: D5, ease: E.enterFg }, at(0.08));
-      tl.to([l5L, l5R], { y: -1.20 * 28, duration: 0.44 * S, ease: 'none' }, at(0.28));
+      tl.to([l5L, l5R], { x: 0, scale: 1.0, duration: D5, ease: E.enterFg }, at(0.07));
+      tl.to([l5L, l5R], { y: -1.20 * 28, duration: 0.48 * S, ease: 'none' }, at(0.24));
       tl.to([l5L, l5R], { y: -(1.25 * H + 154), scale: 1.04, duration: 0.20 * S, ease: E.exitEase }, at(0.72));
       if (l5B) {
         gsap.set(l5B, { opacity: 0, force3D: true });
-        tl.set(l5B, { opacity: 1 }, at(0.26));
-        tl.to(l5B, { y: -1.20 * 28, duration: 0.44 * S, ease: 'none' }, at(0.28));
+        tl.set(l5B, { opacity: 1 }, at(0.22));
+        tl.to(l5B, { y: -1.20 * 28, duration: 0.48 * S, ease: 'none' }, at(0.24));
         tl.to(l5B, { y: -(1.25 * H + 154), scale: 1.04, duration: 0.20 * S, ease: E.exitEase }, at(0.72));
       }
     } else if (l5) {
       gsap.set(l5, { y: 0.65 * H, scale: 1.03, opacity: 1, force3D: true });
-      tl.to(l5, { y: 0, scale: 1.0, duration: 0.20 * S, ease: E.enterFg }, at(0.08));
-      tl.to(l5, { y: -1.20 * 28, duration: 0.44 * S, ease: 'none' }, at(0.28));
+      tl.to(l5, { y: 0, scale: 1.0, duration: 0.17 * S, ease: E.enterFg }, at(0.07));
+      tl.to(l5, { y: -1.20 * 28, duration: 0.48 * S, ease: 'none' }, at(0.24));
       tl.to(l5, { y: -(1.25 * H + 140), scale: 1.04, duration: 0.20 * S, ease: E.exitEase }, at(0.72));
     }
 
@@ -1085,61 +1088,61 @@
         if (lineEl && car) {
           gsap.set(lineEl, { opacity: 0 });
           gsap.set(car, { x: -0.18 * 390 - 34, y: (106 + (-0.18) * (-94)) - 14, opacity: 0, force3D: true });
-          tl.to(lineEl, { opacity: 0.85, duration: 0.10 * S, ease: 'power1.out' }, at(0.12));
-          tl.to(car, { opacity: 1, duration: 0.08 * S, ease: 'power1.out' }, at(0.12));
-          tl.to(car, { x: 0.70 * 390 - 34, y: (106 - 0.70 * 94) - 14, duration: 0.20 * S, ease: 'power2.out' }, at(0.14));
-          tl.to(car, { x: 0.82 * 390 - 34, y: (106 - 0.82 * 94) - 14, duration: 0.38 * S, ease: 'none' }, at(0.34));
+          tl.to(lineEl, { opacity: 0.85, duration: 0.09 * S, ease: 'power1.out' }, at(0.10));
+          tl.to(car, { opacity: 1, duration: 0.08 * S, ease: 'power1.out' }, at(0.10));
+          tl.to(car, { x: 0.70 * 390 - 34, y: (106 - 0.70 * 94) - 14, duration: 0.18 * S, ease: 'power2.out' }, at(0.12));
+          tl.to(car, { x: 0.82 * 390 - 34, y: (106 - 0.82 * 94) - 14, duration: 0.42 * S, ease: 'none' }, at(0.30));
           tl.to(car, { x: 1.24 * 390 - 34, y: (106 - 1.24 * 94) - 14, duration: 0.20 * S, ease: 'power2.in' }, at(0.72));
           tl.to(lineEl, { opacity: 0, duration: 0.12 * S, ease: 'power1.in' }, at(0.74));
           tl.to(car, { opacity: 0, duration: 0.08 * S, ease: 'power1.in' }, at(0.86));
         }
       } else {
         var dir = (m.flyDir === 'rtl') ? 1 : -1;
-        var D6 = 0.16 * S;
+        var D6 = 0.15 * S;
         gsap.set(l6, { x: dir * 1.15 * W, y: 0.30 * H, rotate: dir * 8, scale: 0.70, opacity: 0, force3D: true });
-        tl.to(l6, { x: 0, rotate: 0, scale: 1.0, duration: D6, ease: E.flyOut }, at(0.15));
-        tl.to(l6, { opacity: 1, duration: D6 * 0.45, ease: 'power1.out' }, at(0.15));
+        tl.to(l6, { x: 0, rotate: 0, scale: 1.0, duration: D6, ease: E.flyOut }, at(0.13));
+        tl.to(l6, { opacity: 1, duration: D6 * 0.45, ease: 'power1.out' }, at(0.13));
         var s6 = 8;
         for (k = 1; k <= s6; k++) {
           tt = k / s6;
           ex = 1 - Math.pow(1 - tt, 2);
           xv = (1 - ex) * 0.30 * H - Math.sin(ex * Math.PI) * 0.18 * H;
-          tl.to(l6, { y: xv, duration: D6 / s6, ease: 'none' }, at(0.15) + (k - 1) * (D6 / s6));
+          tl.to(l6, { y: xv, duration: D6 / s6, ease: 'none' }, at(0.13) + (k - 1) * (D6 / s6));
         }
-        tl.to(l6, { y: -1.30 * 28, duration: 0.44 * S, ease: 'none' }, at(0.28));
+        tl.to(l6, { y: -1.30 * 28, duration: 0.48 * S, ease: 'none' }, at(0.24));
         tl.to(l6, { y: -(1.25 * H + 304), duration: 0.20 * S, ease: E.exitEase }, at(0.72));
         tl.to(l6, { opacity: 0, duration: 0.20 * S * 0.25, ease: 'none' }, at(0.72 + 0.20 * 0.75));
       }
     }
 
-    /* ---- 顶部档案条 + L7 娓娓道来分步揭晓（图→章节→城名→墨线→金句→指标→回忆点1→回忆点2） ---- */
+    /* ---- 顶部档案条 + L7 舒适阅读节拍揭示（0.22 -> 0.62） ---- */
     if (meta) {
       gsap.set(meta, { opacity: 0 });
-      tl.to(meta, { opacity: 1, duration: 0.08 * S, ease: 'power1.out' }, at(0.20));
-      tl.to(meta, { opacity: 0, duration: 0.08 * S, ease: 'power1.in' }, at(0.73));
+      tl.to(meta, { opacity: 1, duration: 0.08 * S, ease: 'power1.out' }, at(0.16));
+      tl.to(meta, { opacity: 0, duration: 0.08 * S, ease: 'power1.in' }, at(0.74));
     }
     var ruleEl = L('.city-title-rule');
     if (ruleEl) {
       gsap.set(ruleEl, { scaleX: 0, opacity: 0 });
-      tl.to(ruleEl, { scaleX: 1, opacity: 1, duration: 0.09 * S, ease: E.enterMain }, at(0.30));
-      tl.to(ruleEl, { opacity: 0, duration: 0.08 * S, ease: E.exitEase }, at(0.74));
+      tl.to(ruleEl, { scaleX: 1, opacity: 1, duration: 0.08 * S, ease: E.enterMain }, at(0.27));
+      tl.to(ruleEl, { opacity: 0, duration: 0.08 * S, ease: E.exitEase }, at(0.75));
     }
     var threadEl = L('.story-thread');
     if (threadEl) {
       gsap.set(threadEl, { scaleY: 0, opacity: 0 });
-      tl.to(threadEl, { scaleY: 1, opacity: 0.28, duration: 0.11 * S, ease: E.textIn }, at(0.53));
-      tl.to(threadEl, { opacity: 0, duration: 0.08 * S, ease: E.exitEase }, at(0.77));
+      tl.to(threadEl, { scaleY: 1, opacity: 0.28, duration: 0.10 * S, ease: E.textIn }, at(0.50));
+      tl.to(threadEl, { opacity: 0, duration: 0.08 * S, ease: E.exitEase }, at(0.78));
     }
-    var beatStarts = [0.25, 0.28, 0.35, 0.45, 0.52, 0.585, 0.65];
+    var beatStarts = [0.22, 0.25, 0.32, 0.43, 0.49, 0.55, 0.61];
     lines.forEach(function (line, i) {
       var beatIdx = parseInt(line.getAttribute('data-beat'), 10);
       if (isNaN(beatIdx)) beatIdx = i;
-      var tIn = beatStarts[Math.min(beatIdx, beatStarts.length - 1)] || (0.25 + beatIdx * 0.065);
-      var durIn = beatIdx === 2 ? 0.105 * S : 0.085 * S;
-      var tOut = 0.73 + Math.min(beatIdx, 5) * 0.01;
-      gsap.set(line, { y: 18, opacity: 0 });
+      var tIn = beatStarts[Math.min(beatIdx, beatStarts.length - 1)] || (0.22 + beatIdx * 0.06);
+      var durIn = beatIdx === 2 ? 0.10 * S : 0.075 * S;
+      var tOut = 0.74 + Math.min(beatIdx, 5) * 0.01;
+      gsap.set(line, { y: 16, opacity: 0 });
       tl.to(line, { y: 0, opacity: 1, duration: durIn, ease: E.textIn }, at(tIn));
-      tl.to(line, { y: -14, opacity: 0, duration: 0.085 * S, ease: E.exitEase }, at(tOut));
+      tl.to(line, { y: -14, opacity: 0, duration: 0.08 * S, ease: E.exitEase }, at(tOut));
     });
   }
 
@@ -1334,7 +1337,7 @@
       if (slotGeometry[i].id === id) { g = slotGeometry[i]; break; }
     }
     if (!g) return false;
-    if (p === undefined || isNaN(p)) p = 0.66;
+    if (p === undefined || isNaN(p)) p = 0.64;
     jumpToY(g.T0 + p * S, true);
     return true;
   }
@@ -1430,7 +1433,7 @@
 
     if (!REDUCED) {
       if (q.get('y')) jumpToY(parseFloat(q.get('y')), true);
-      else if (q.get('city')) jumpToCity(q.get('city'), parseFloat(q.get('p') || '0.66'));
+      else if (q.get('city')) jumpToCity(q.get('city'), parseFloat(q.get('p') || '0.64'));
       else if (q.has('outro')) jumpToY(outroStart + parseFloat(q.get('outro') || '0') * outroLen, true);
     }
   }
