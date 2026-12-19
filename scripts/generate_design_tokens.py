@@ -26,7 +26,7 @@ PROTOTYPE = os.path.join(ROOT, "prototype", "longscroll.html")
 LANDMARKS = os.path.join(ROOT, "docs", "research", "city-landmarks.json")
 ASSETS_DIR = os.path.join(ROOT, "prototype", "assets", "cities")
 
-GENERATED_AT = "2026-12-16"
+GENERATED_AT = "2026-12-17"
 
 # ---------------------------------------------------------------- HSL helpers
 
@@ -112,6 +112,142 @@ def extract_cities_from_prototype():
     return json.loads(res.stdout)
 
 
+# --------------------------------------- 长卷层位 CSS 级联提取（v4+P0-2 权威口径）
+
+_LAYER_RE = r"l\d+(?:-base|-left|-right)?"
+_CITY_LAYER_RE = re.compile(
+    r'^\.city-scene\[data-city="([a-z]+)"\] \.layer-(' + _LAYER_RE + r')(?:\s+\.pc-(fg|mid))?$')
+_PLAIN_LAYER_RE = re.compile(r'^\.layer-(' + _LAYER_RE + r')(?:\.(hero-tall|hero-solo))?$')
+
+
+def _px(value, fallback=None):
+    m = re.match(r"^(-?\d+(?:\.\d+)?)px$", value or "")
+    return float(m.group(1)) if m else fallback
+
+
+def extract_layer_css():
+    """从 longscroll.html <style> 按文档顺序提取 .layer-* 规则（后写生效）。
+
+    返回 (defaults, l4_variants, city_layers, city_pose)：
+      defaults    {layer: {prop: val}}                 非 scope 的 .layer-lN 规则
+      l4_variants {"hero-tall"/"hero-solo": {prop: val}}
+      city_layers {city: {layer: {prop: val}}}         逐城覆盖（含 z-index）
+      city_pose   {city: {"l5ObjectPosition"/"l2Mirror"/...}}
+    """
+    with open(PROTOTYPE, encoding="utf-8") as f:
+        html = f.read()
+    css = html.split("<style>", 1)[1].split("</style>", 1)[0]
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)  # 去注释，避免注释文本混入 selector 组
+    defaults, l4_variants = {}, {}
+    city_layers, city_pose = {}, {}
+    for sel_group, body in re.findall(r"([^{}]+)\{([^{}]*)\}", css):
+        decls = {}
+        for d in body.split(";"):
+            if ":" in d:
+                prop, val = d.split(":", 1)
+                if prop.strip():
+                    decls[prop.strip()] = val.strip()
+        for sel in sel_group.split(","):
+            sel = sel.strip()
+            m = _CITY_LAYER_RE.match(sel)
+            if m:
+                cid, layer, child = m.group(1), m.group(2), m.group(3)
+                if child:
+                    pose = city_pose.setdefault(cid, {})
+                    if "object-position" in decls:
+                        pose[layer + "ObjectPosition"] = decls["object-position"]
+                    if decls.get("transform") == "scaleX(-1)":
+                        pose[layer + "Mirror"] = True
+                else:
+                    city_layers.setdefault(cid, {}).setdefault(layer, {}).update(decls)
+                continue
+            m = _PLAIN_LAYER_RE.match(sel)
+            if m:
+                layer, variant = m.group(1), m.group(2)
+                target = l4_variants.setdefault(variant, {}) if variant else defaults.setdefault(layer, {})
+                target.update(decls)
+    return defaults, l4_variants, city_layers, city_pose
+
+
+def _norm_box(box):
+    return [int(v) if float(v).is_integer() else v for v in box]
+
+
+def compose_box(decls, fallback):
+    """按 left/top/width/height 合成 [x, y, w, h]；缺省属性落兜底值。"""
+    return _norm_box([
+        _px(decls.get("left"), fallback[0]),
+        _px(decls.get("top"), fallback[1]),
+        _px(decls.get("width"), fallback[2]),
+        _px(decls.get("height"), fallback[3]),
+    ])
+
+
+def compose_city_overrides(css_defaults, css_l4_variants, css_city, css_pose, hero_by_city):
+    """与默认档位逐层求差，得到各城生效覆盖（仅保留与默认不同的项）。
+
+    返回 (defaults_out, overrides_out)：
+      defaults_out  {layer: {ardotName, z, box}} + l4Variants + l5SplitDefaults
+      overrides_out {city: {layer: [x,y,w,h] | l5Split | pose | zOverrides}}
+    """
+    defaults_out = {}
+    for layer in ("l1", "l2", "l3", "l4", "l5", "l6", "l7"):
+        meta = LAYER_DEFAULTS[layer]
+        fb = meta["box"]
+        d = css_defaults.get(layer, {})
+        defaults_out[layer] = {
+            "ardotName": meta["ardotName"],
+            "z": int(_px(d.get("z-index"), meta["z"])),
+            "box": compose_box(d, fb),
+        }
+    l4_variants_out = {}
+    for name, fb in LAYER_DEFAULTS["l4"]["variants"].items():
+        l4_variants_out[name] = compose_box(css_l4_variants.get(name, {}), fb)
+    split_defaults = {}
+    for cls, key in (("l5-base", "base"), ("l5-left", "left"), ("l5-right", "right")):
+        fb = LAYER_DEFAULTS["l5"]["variants"][key]
+        d = css_defaults.get(cls, {})
+        split_defaults[key] = {
+            "z": int(_px(d.get("z-index"), LAYER_DEFAULTS["l5"]["variantZ"][key])),
+            "box": compose_box(d, fb),
+        }
+    defaults_out["l4Variants"] = l4_variants_out
+    defaults_out["l5SplitDefaults"] = split_defaults
+
+    class_z = {k: v["z"] for k, v in defaults_out.items() if isinstance(v, dict) and "z" in v}
+    overrides_out = {}
+    for cid, rules in css_city.items():
+        eff = {}
+        hero_class = hero_by_city.get(cid, "")
+        for layer in ("l1", "l2", "l3", "l4", "l5", "l6"):
+            ov = rules.get(layer)
+            if ov is None:
+                continue
+            if layer == "l4":
+                fb = defaults_out["l4Variants"].get(hero_class, defaults_out["l4"]["box"])
+            else:
+                fb = defaults_out[layer]["box"]
+            box = compose_box(ov, fb)
+            if box != list(fb):
+                eff[layer] = box
+            z_decl = ov.get("z-index")
+            if z_decl is not None and int(float(z_decl)) != class_z.get(layer):
+                eff.setdefault("zOverrides", {})[layer] = int(float(z_decl))
+        for cls, key in (("l5-base", "base"), ("l5-left", "left"), ("l5-right", "right")):
+            ov = rules.get(cls)
+            if ov is None:
+                continue
+            box = compose_box(ov, split_defaults[key]["box"])
+            if box != list(split_defaults[key]["box"]):
+                eff.setdefault("l5Split", {})[key] = box
+        pose = css_pose.get(cid)
+        if pose:
+            eff["pose"] = pose
+        if eff:
+            overrides_out[cid] = eff
+    return defaults_out, overrides_out
+
+
 # --------------------------------------------- 长卷定稿几何（owner 评审版）
 # 标准层位（longscroll.html / index.html 同源 .layer-* 类）与逐城覆盖。
 LAYER_DEFAULTS = {
@@ -123,25 +259,18 @@ LAYER_DEFAULTS = {
     "l4":  {"ardotName": "city/{id}/l4-hero-anchor",    "z": 30, "box": [54, 150, 282, 326],
             "variants": {"hero-tall": [45, 118, 300, 356], "hero-solo": [48, 136, 294, 336]}},
     "l5":  {"ardotName": "city/{id}/l5-foreground-base", "z": 40, "box": [0, 422, 390, 140],
-            "variants": {"base": [0, 410, 390, 154], "splitL": [0, 410, 390, 154], "splitR": [0, 410, 390, 154]},
-            "variantZ": {"base": 39, "splitL": 40, "splitR": 41}},
+            "variants": {"base": [0, 410, 390, 154], "left": [0, 410, 390, 154], "right": [0, 410, 390, 154]},
+            "variantZ": {"base": 39, "left": 40, "right": 41}},
     "l55": {"ardotName": "avatar/paper-traveler",       "z": 42, "box": None, "note": "宽 78–86px，高 104–114px，立于 L5 上沿安全位"},
     "l6":  {"ardotName": "city/{id}/l6-flying-motif",   "z": 45, "box": [0, 120, 390, 220]},
     "l7":  {"ardotName": "city/{id}/l7-story-copy",     "z": 55, "box": [24, 566, 342, 206]},
 }
 
-LAYER_OVERRIDES = {
-    "beijing":   {"l2": [2, 230, 156, 214], "l3": [204, 274, 184, 170], "l4": [50, 152, 290, 320], "l6": [205, 112, 156, 96]},
-    "chongqing": {"l2": [-6, 224, 172, 230], "l3": [224, 198, 164, 254], "l4": [68, 148, 256, 330], "l6": [0, 108, 390, 180]},
-    "hangzhou":  {"l2": [4, 210, 162, 232], "l3": [224, 196, 162, 248], "l4": [44, 178, 302, 288], "l6": [28, 126, 320, 110]},
-    "wuhan":     {"l6": [20, 112, 350, 150]},
-    "kunming":   {"l6": [16, 108, 358, 152]},
-    "shanghai":  {"l2": [-10, 300, 256, 150], "l3": [222, 178, 175, 282]},
-    "shenzhen":  {"l2": [-24, 296, 262, 166], "l2Z": 33, "l3": [238, 250, 176, 224]},
-    "guangzhou": {"l2": [-16, 300, 240, 160], "l3": [184, 240, 206, 182], "l3Z": 34, "l4": [45, 104, 300, 372]},
-    "nanjing":   {"l3": [242, 228, 152, 232]},
-    "xiamen":    {"l5VariantsTop": 376, "l5VariantsHeight": 192},
-}
+# v4+P0-2 起：逐城层位覆盖改为从 longscroll.html <style> 按 CSS 级联 live 提取
+# （见 extract_layer_css / compose_city_overrides），不再手工维护 LAYER_OVERRIDES 常量——
+# v2 时代手抄的上海/广州/深圳覆盖与 l2Z=33 / l3Z=34 特例已因 v3/v4/P0-2 返工全面过期。
+# 手抄清单只保留 LAYER_DEFAULTS（命名模板 + 兜底盒位，与原型默认规则一致）。
+
 
 # 投影预设（owner 评审版原型实值；dx 恒 0，光源统一左上 45°、影朝右下）
 SHADOW_PRESETS = [
@@ -234,7 +363,7 @@ GLOBAL_FLOATS_MISC = [
     {"token": "layer/l1-opacity",      "value": 0.94, "note": "远层整体透明度（空气透视）"},
     {"token": "ribbon/base-opacity",   "value": 0.16, "note": "S 线已走过残段"},
     {"token": "ribbon/live-opacity",   "value": 0.62, "note": "S 线当前活跃段"},
-    {"token": "layer/l5-fade-72",      "value": 72,   "note": "前景底边渐隐 mask 起点（% 高度）"},
+    {"token": "layer/l5-fade-px",      "value": 40,   "note": "前景底边渐隐固定带宽（px，mask 自 calc(100% - 40px) 起步、末 12px 0.45→0）；v2 旧值「72% 起渐隐」百分比写法在前景盒变高后会渐隐实体，v3 起废弃（原型 .pc-fg 注释同源）"},
 ]
 
 GLOBAL_STRINGS = [
@@ -251,6 +380,27 @@ def build():
     proto = extract_cities_from_prototype()
     proto_cities = proto["cities"]
     slots = proto["slots"]
+
+    # ---- 层位几何：live 提取 + 生效覆盖合成（v4+P0-2 基线断言，原型再动层位时在此失败提醒同步刷新）
+    css_defaults, css_l4_variants, css_city, css_pose = extract_layer_css()
+    hero_by_city = {cid: (pc.get("heroClass") or "") for cid, pc in proto_cities.items()}
+    defaults_eff, overrides_eff = compose_city_overrides(
+        css_defaults, css_l4_variants, css_city, css_pose, hero_by_city)
+    layer_defaults_out = dict(defaults_eff)
+    for _k in ("l0", "l05", "l55"):
+        layer_defaults_out[_k] = LAYER_DEFAULTS[_k]
+
+    assert overrides_eff.get("shanghai", {}).get("l5") == [0, 382, 390, 170], "上海 l5 ≠ P0-2 值"
+    assert overrides_eff.get("shanghai", {}).get("l2") == [-70, 345, 300, 143], "上海 l2 ≠ P0-2 值"
+    assert overrides_eff.get("shanghai", {}).get("l3") == [170, 312, 225, 150], "上海 l3 ≠ P0-2 值"
+    assert overrides_eff["shanghai"].get("pose", {}).get("l5ObjectPosition") == "left bottom"
+    assert overrides_eff["shenzhen"].get("pose", {}).get("l2Mirror") and overrides_eff["shenzhen"].get("pose", {}).get("l3Mirror"), "深圳 v4 镜像缺失"
+    assert overrides_eff.get("harbin", {}).get("l5") == [0, 347, 390, 220], "哈尔滨 v3 l5 缺失"
+    assert overrides_eff.get("guangzhou", {}).get("l2") == [-70, 359, 360, 157], "广州 v4 骑楼带缺失"
+    in_use_count = sum(
+        1 for c in proto_cities.values()
+        for k in ("l1", "l2", "l3", "l4", "l5", "l5Left", "l5Right", "l6") if c["assets"].get(k))
+    assert in_use_count == 82, in_use_count
 
     lm_cities = {c["id"]: c for c in landmarks["cities"]}
     scroll_slots = [s for s in slots if s["type"] == "city"]
@@ -294,7 +444,7 @@ def build():
         pc = proto_cities[cid]
         pal = lm["palette"]
         ladder = derive_ladder(pal["primary"])
-        overrides = LAYER_OVERRIDES.get(cid, {})
+        overrides = overrides_eff.get(cid, {})
         hero_class = pc.get("heroClass", "") or "default"
         fg_split = bool(pc["motion"].get("fgSplit"))
         l6_id = pc["assets"].get("l6")
@@ -406,7 +556,7 @@ def build():
         "purpose": "Ardot 画布合稿前置：apply_variables 直接落地 + Web 原型/矢量重绘共用同一套数值",
         "sourcesOfTruth": {
             "palette": "docs/research/city-landmarks.json（唯一数据源，15 城 palette/paperTexture/landmarks）",
-            "geometryAndShadows": "prototype/longscroll.html（owner 评审版：全局 CSS 变量、层位框、投影、逐城覆盖）",
+            "geometryAndShadows": "prototype/longscroll.html（owner 评审版 v4+P0-2 基线：全局 CSS 变量、层位框按 CSS 级联 live 提取、投影、逐城覆盖、素材映射）",
             "motion": "docs/motion-spec-v1.md（S=1.40H / STEP=0.82S / 0.12S 重叠，本 JSON 数值与其 100% 同源）",
             "adjacency": "docs/research/city-landmarks-atlas.md §0.3（Δhue≥25° 校准结论沿用并按长卷实序复验）",
         },
@@ -447,10 +597,24 @@ def build():
         "layerProfile": {
             "viewport": [390, 844],
             "goldLineY": 322,
-            "defaults": LAYER_DEFAULTS,
-            "cityOverrides": LAYER_OVERRIDES,
-            "lightCityRule": "tier=light 的 5 城（wuhan/kunming/xiamen/harbin/sanya）无 l2/l3，l4 用 hero-solo 档位",
-            "v2AssetRule": "shanghai(l1/l2/l3)、guangzhou(l2/l3/l4)、shenzhen(l2/l3/l4/l5) 已切 _v2 素材，层位覆盖随 v2 重标定（见 cityOverrides）",
+            "defaults": layer_defaults_out,
+            "cityOverrides": overrides_eff,
+            "lightCityRule": "tier=light 5 城中：wuhan/sanya 无 l2/l3（素材本无，l4 hero-solo/hero-tall 档单独撑画面）；kunming/harbin 自 v3 构图返工起已补齐 l2/l3（hero-solo 档保留），不再适用「light 无中景」旧口径",
+            "assetBaseline": {
+                "label": "v4+P0-2",
+                "date": GENERATED_AT,
+                "inUsePng": in_use_count,
+                "countByCity": {cid: sum(1 for k in ("l1", "l2", "l3", "l4", "l5", "l5Left", "l5Right", "l6") if proto_cities[cid]["assets"].get(k)) for cid in scroll_order},
+                "manifestSource": "prototype/longscroll.html CITIES.assets 全集（权威口径，82 张含 hangzhou/sanya l5_fg 整版衬底）；prototype/cities-data.js（index.html 四模式引擎）为其 80 张子集",
+                "versionedAssets": {
+                    "shanghai": "l1_far_v5 / l2_mid_left_v2 / l3_mid_right_v3（v3 起右侧为武康大楼）/ l4_hero / l5_fg",
+                    "guangzhou": "l2_mid_left_v2 / l4_hero_v2（l3 回归 v1 骑楼）",
+                    "shenzhen": "l2_mid_left_v4（春茧镜像）/ l3_mid_right_v3（海滨栈道镜像）/ l4_hero_v3（春笋）/ l5_fg_v3（大桥派生前景）",
+                    "xiamen": "l5_fg_v2 + v2 左右拆分",
+                    "harbin/kunming": "v3 起新增 l2_mid_left / l3_mid_right 中景层",
+                },
+            },
+            "layerCascadeNote": "层位框自 v4+P0-2 起由脚本从 longscroll.html <style> 按 CSS 级联顺序 live 提取（同 selector 后写规则生效），defaults=非 scope 规则、cityOverrides=与城内默认档位求差后的生效值；v2 时代手抄特例 深圳 l2Z=33 / 广州 l3Z=34 已被 v3/v4 返工取消，全部层回默认 z（l2=20、l3=21），split 前景仍为 base 39 / left 40 / right 41",
         },
         "applyVariablesPayload": payload,
         "variableCounts": dict(var_counts, total=sum(var_counts.values())),
@@ -488,12 +652,25 @@ def build():
                 "// 建议按 global → cities 1–8 → cities 9–15 分 3 批提交便于回滚定位。\n"
             ),
         },
+        "baseline": {
+            "label": "v4+P0-2",
+            "date": GENERATED_AT,
+            "prototypeCommit": "main @ 3bde200（四城 v4 修订）+ 工作区未提交改动：P0-2 上海层位修复（longscroll.html +11 / index.html 上海 hunk，补丁存档 prototype/qa/p0-2-shanghai-seam.patch）",
+            "inUsePng": in_use_count,
+            "manifestNote": "在用 PNG 权威口径 = longscroll.html CITIES.assets 全集；cities-data.js 为其 80 张子集（差集 = hangzhou/l5_fg.png、sanya/l5_fg.png 整版衬底，仅长卷分片前景构建引用）",
+        },
         "consistency": {
             "paletteMatch": "15/15 城 paper.hero 与 accent 与 city-landmarks.json 逐字节一致（脚本校验）",
-            "prototypeUiColors": "ui.accent/ui.ink 取 owner 评审原型实值；wuhan 的 ui.accent(#D47B8E) 比 palette.primary(#E39AA9) 深 1 档——原型为可读性有意压深，纸层仍以 palette.primary 为准",
-            "assetManifestCheck": "见 cities[].assets[].exists；缺失清单见 generationReport.missingAssets",
-            "geometryMaster": "city-design-principles.md §1.1 表为 v1 参考值；本 JSON 层位框以 owner 评审原型实值为准（如 l1 顶 118 vs 文档 110、城市名 34px vs 文档 36px），差异属 v2 迭代非冲突",
+            "prototypeUiColors": "ui.accent/ui.ink 取 owner 评审长卷（longscroll.html）实值；wuhan ui.accent(#D47B8E) 比 palette.primary(#E39AA9) 深 1 档（可读性有意压深，纸层仍以 palette.primary 为准）；kunming/harbin 的 cities-data.js color（#5F716B / #4E8FB6）与长卷+landmarks（#6F7B76 / #6BAED3）不一致——变量集以长卷/landmarks 为准，cities-data.js 仅影响 index.html 页面文字色，待 owner 顺手对齐",
+            "assetManifestCheck": "见 cities[].assets[].exists；缺失清单见 generationReport.missingAssets（v4+P0-2 基线 82/82 在盘）",
+            "geometryMaster": "city-design-principles.md §1.1 表为 v1 参考值；本 JSON 层位框以 owner 评审原型实值为准（v4+P0-2 起由脚本 live 提取），差异属迭代非冲突",
             "shadowMaster": "投影数值以原型实值（本 JSON shadowPresets）为准；style-conversion-research §2.1 与 principles §2.2 的 v1 参考值（如 Hero 0 7 16 @0.17）归档不用，同一画布不得混用两套",
+            "specAlignment": {
+                "designSpecOrder": "⚠ design-spec-v1.md §2.1 仍是 v1 叙事稿旧序（北京开场 + 3 间奏「轨迹/之最/遗憾」）；owner 评审版原型 A_SLOTS（= 本 JSON assemblyOrder）为杭州开场 + 2 间奏「那一天/敦煌」。组装以本 JSON 卷序为准；design-spec §2.1 属文档滞后，待 owner 拍板后另行对齐（本任务不改）",
+                "citiesDataOrder": "cities-data.js Mode A citySeq（index.html 四模式引擎用）为第三种顺序（北京→杭州→武汉…），长卷组装不使用",
+                "motionSpec": "motion-spec-v1.md 黄金线 y=322 / S=1182 / STEP=969 / 0.12S 重叠与 0.34/0.30/0.28 时长档与本 JSON 一致；仅其 §4 Frame B 注释 z 链末位写「50」，L7 实际 z=55（原型 .layer-l7 与本 JSON 一致），属文档笔误待顺手更正（本任务不改 motion-spec）",
+                "cityLandmarks": "palette/tier/order 均一致；landmarks[].order 为数据源编号，仅按 id 映射取数，不当槽序用",
+            },
         },
         "generationReport": {"missingAssets": missing_assets},
     }

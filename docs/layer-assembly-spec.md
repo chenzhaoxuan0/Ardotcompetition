@@ -1,9 +1,10 @@
-# 图层级联规范（`layer-assembly-spec` v1.0）
+# 图层级联规范（`layer-assembly-spec` v1.1）
 
-> **状态**：✅ 合稿前置定稿（2026-12-16，画布组装与 Web 原型 100% 共用同一套 z 序 / 锚框 / 时序）
-> **数值唯一源**：[design-tokens.json](design-tokens.json) 的 `layerProfile` / `cities[].assets` / `cities[].motion` / `assemblyOrder`（本文是解释与清单，**冲突时以 JSON 为准**）
+> **状态**：✅ 合稿前置定稿 · **基线 = v4+P0-2（2026-12-17，main @ `3bde200` 四城 v4 修订 + 工作区未提交 P0-2 上海层位修复，补丁存档 `prototype/qa/p0-2-shanghai-seam.patch`）**；画布组装与 Web 原型 100% 共用同一套 z 序 / 锚框 / 时序
+> **数值唯一源**：[design-tokens.json](design-tokens.json) 的 `baseline` / `layerProfile` / `cities[].assets` / `cities[].motion` / `assemblyOrder`（本文是解释与清单，**冲突时以 JSON 为准**；层位框自 v4+P0-2 起由脚本从 `longscroll.html` CSS 级联 live 提取，同 selector 后写规则生效）
 > **边界**：本文只做规范，不操作 Ardot 画布（客户端未开）；不生图；不改素材与原型代码
 > **上游依据**：[motion-spec-v1.md](motion-spec-v1.md)（S=1.40H / STEP=0.82S / 0.12S 重叠）、[city-design-principles.md](city-design-principles.md) §1（9 层栈与黄金线）、[asset-production-guide.md](asset-production-guide.md) §2.2/§6.4（素材规格与置入路径）、[design-worker-playbook.md](design-worker-playbook.md) §0（12 工具）、[style-conversion-research.md](research/style-conversion-research.md)（html_to_ardot 管线与小样门禁）
+> **v1.0 → v1.1 变更摘要**：素材 76→82 张（上海 v5/v3、深圳 v4/v3 套件、广州 l3 回归 v1、哈尔滨/昆明补中景、厦门 l5 v2 族）；上海 P0-2 层位修复写入；深圳 l2 z33 / 广州 l3 z34 特例废除（回默认 20/21）；前景渐隐由「72% 起」改「固定 40px」（token `layer/l5-fade-px`）；split 前景的整版衬底（z39）为正式层（p=0.30 起淡入补中缝），不是回退件
 
 ---
 
@@ -17,7 +18,7 @@ S0 环境自检（playbook）→ 建变量集 ApplyVariables(ZHEXING2026, 3 批)
   → 每 3 城跑一次 §5 合稿自检清单 → Page 3/5 规范页 → 最终 CaptureLayout 清零
 ```
 
-- 位图素材走 `upload_images`（**单次 ≤20 张**，76 张分 4 批）独立置入语义命名 Frame；
+- 位图素材走 `upload_images`（**单次 ≤20 张**，82 张分 5 批，§2.2 有批次表）独立置入语义命名 Frame；
 - 矢量地标/纹样（如需）走 `register_assets` → `html_to_ardot`，先跑 style-conversion-research §4 的 2 个小样（祈年殿 + 洪崖洞）验证保留度；
 - 全程素材文件只读（Append-Only 铁律），画布内禁止「顺手优化」PNG。
 
@@ -35,38 +36,41 @@ S0 环境自检（playbook）→ 建变量集 ApplyVariables(ZHEXING2026, 3 批)
 | L2 | `city/{id}/l2-mid-left` | 20 | (6, 214, 158, 228) | 中景左，`paper/mid`，与 L4 水平咬合 10–20%W，`PaperShadow/Mid` |
 | L3 | `city/{id}/l3-mid-right` | 21 | (226, 210, 158, 232) | 中景右，与 L2 高低/形态错落，`PaperShadow/Mid` |
 | L4 | `city/{id}/l4-hero-anchor` | 30 | default (54,150,282,326)｜`hero-tall` (45,118,300,356)｜`hero-solo` (48,136,294,336) | 主锚点，`paper/hero`，**视觉重心锚定 y=322px（38.2% 黄金线）**，`PaperShadow/Hero`（可叠 `HeroContact` 双层影） |
-| L5 | `city/{id}/l5-foreground-base` | 40 | (0, 422, 390, 140)｜split: base z39 / left z40 / right z41，(0, 410, 390, 154) | 前景基底，`paper/deep` 系，压 L4 下缘 10–18%，`PaperShadow/Foreground`，底边 72% 起渐隐 |
+| L5 | `city/{id}/l5-foreground-base` | 40 | (0, 422, 390, 140)｜split: base z39 / left z40 / right z41，(0, 410, 390, 154) | 前景基底，`paper/deep` 系，压 L4 下缘 10–18%，`PaperShadow/Foreground`，底边**固定 40px 渐隐带**（mask 自 `calc(100% − 40px)` 起步、末 12px 0.45→0；token `layer/l5-fade-px`=40）。split 城市另建整版衬底帧（z39，装 `l5_fg*.png` 整版，p=0.30 起淡入补双片中缝透纸，§2.2） |
 | L5.5 | `avatar/paper-traveler` | 42 | 宽 78–86px × 高 104–114px，立于 L5 上沿安全位 | 2.5 头身纸偶，1.5px 暖白切纸边 + 独立落影，不遮 L4 视觉中心 |
-| L6 | `city/{id}/l6-flying-motif` | 45 | (0, 120, 390, 220) | 0–1 个飞行符号（白鸽/索道轿厢/柳叶/红嘴鸥/樱瓣/雪粒），`PaperShadow/Flying`（轿厢用 CableCar） |
+| L6 | `city/{id}/l6-flying-motif` | 45 | (0, 120, 390, 220) | 0–1 个飞行符号（白鸽/索道轿厢/柳叶/红嘴鸥/樱瓣），`PaperShadow/Flying`（轿厢用 CableCar） |
 | L7 | `city/{id}/l7-story-copy` | 55 | (24, 566, 342, 206) | 原生文本 4 行层级（字号见 Token `fs/*`，顶边严禁上越 566px） |
 
 配套浮层：城市档案坐标条 z52（top 66px）、跨城独白胶囊 z62（top 498px）、品牌条 z70。纸厚边规则：左上 1px 内高光（主色提亮 28% @70%）+ 右下 1px 暗边（压暗 18%），几何偏移裁切条实现。
 
-### 1.2 档位规则
+### 1.2 档位规则与逐城生效值
 
-- **`heroClass` 档位**（15 城实测，见 §2.2 表）：`default` ×7 ｜ `hero-tall` ×4（上海/广州/深圳/三亚，竖向高塔）｜ `hero-solo` ×4（武汉/昆明/厦门/哈尔滨）。**light 档 5 城无 L2/L3 层**（素材本来就没有，三亚虽是 light 也走 hero-tall 加大档），主锚点单独撑住画面。
-- **逐城锚框覆盖**（owner 评审原型实值，v2 素材已随新长宽比重标定）：
+- **`heroClass` 档位**（15 城实测，见 §2.2 表）：`default` ×7（北京/杭州/重庆/成都/西安/南京/长沙）｜ `hero-tall` ×4（上海/广州/深圳/三亚，竖向高塔）｜ `hero-solo` ×4（武汉/昆明/厦门/哈尔滨）。**无 L2/L3 层的只有武汉、三亚两城**（素材本就没有；昆明、哈尔滨自 v3 构图返工起已补齐中景，仍走 hero-solo 档；三亚虽走 hero-tall 加大档但无中景），主锚点单独撑住画面。
+- **逐城锚框覆盖**（v4+P0-2 生效值 = 原型 CSS 级联合成结果，与 JSON `layerProfile.cityOverrides` 逐字节一致；格式 (x, y, w, h)）：
 
-| 城 | 覆盖 |
+| 城 | 生效覆盖 |
 | --- | --- |
 | 北京 | L2 (2,230,156,214) · L3 (204,274,184,170) · L4 (50,152,290,320) · L6 (205,112,156,96) |
 | 重庆 | L2 (−6,224,172,230) · L3 (224,198,164,254) · L4 (68,148,256,330) · L6 (0,108,390,180) |
-| 杭州 | L2 (4,210,162,232) · L3 (224,196,162,248) · L4 (44,178,302,288) · L6 (28,126,320,110) |
-| 上海 v2 | L2 (−10,300,256,150) · L3 (222,178,175,282) |
-| 广州 v2 | L2 (−16,300,240,160) · L3 (184,240,206,182) z=34 · L4 (45,104,300,372) |
-| 深圳 v2 | L2 (−24,296,262,166) **z=33** · L3 (238,250,176,224) |
+| 杭州 | L2 (4,210,162,232) · L3 (224,196,162,248) · L4 (44,178,302,288) · L6 (28,126,320,110)；L5 split 用默认档 (0,410,390,154) |
+| 上海 | **L1 (0,206,390,330)** · L2 (−70,345,300,143) · L3 (170,312,225,150) · L4 (45,154,300,336) · L5 (0,382,390,170)；**L5 位姿 `object-position: left bottom`**（P0-2：灯柱横移避开明珠下球体；石栏压基座 15.9%） |
+| 广州 | L2 (−70,359,360,157) · L3 (212,262,173,235) · L4 (45,154,300,356) · L5 (0,334,390,230)；L5 位姿 `left bottom` |
+| 深圳 | L2 (−80,323,250,130) **水平镜像** · L3 (150,399,242,60) **水平镜像** · L4 (45,154,300,356) · L5 (0,358,390,190)；L5 位姿 `right bottom` |
 | 南京 | L3 (242,228,152,232) |
-| 武汉 | L6 (20,112,350,150) |
-| 昆明 | L6 (16,108,358,152) |
-| 厦门 | L5 三变体 top=376、h=192 |
+| 武汉 | L6 (20,112,350,150)；L4 用 hero-solo 默认档 |
+| 昆明 | L2 (−42,236,158,240) · L3 (140,269,250,210) · L4 (48,174,294,336) · L5 (0,378,390,164) · L6 (16,108,358,152) |
+| 厦门 | L2 (−8,231,109,240) · L3 (266,233,124,240) · L4 (48,180,294,336)；L5 三变体 (0,386,390,147) |
+| 哈尔滨 | L2 (−118,335,300,143) · L3 (250,256,188,233) · L4 (48,174,294,336) · L5 (0,347,390,220)；L5 位姿 `right bottom` |
+| 三亚 | L4 (45,154,300,356)；L5 三变体 (0,380,390,173) |
 
-- **层序特例**：深圳 L2 抬到 z33、广州 L3 抬到 z34（v2 素材的景深咬合需要），组装脚本按 JSON `layerProfile.cityOverrides` 的 `l2Z/l3Z` 字段处理，不要「修正」回默认值。
+  成都/西安/长沙/杭州外其余未列层 = 用 §1.1 默认档。**位姿（pose）组装必读**：深圳 L2/L3 置入时水平翻转（`scaleX(-1)`，春茧/海滨栈道按 v4 朝向镜像）；上海/广州/哈尔滨前景按上表 object-position 对位（框内裁切锚点），不得按默认 `center bottom` 想当然。
+- **层序**：**全卷无 z 特例**。v2 时代的「深圳 L2=33、广州 L3=34」已被 v3/v4 构图返工取消（深圳 L2 回 z20、广州 L3 回 z21，与默认链一致）；唯一多层 z 结构是 split 前景 base 39 / left 40 / right 41。组装时按 §1.1 默认链放置即可，不要再手抬 z。
 
 ---
 
 ## 2. 上卷顺序与素材 → 图层映射
 
-### 2.1 上卷顺序（Mode A，owner 评审定稿）
+### 2.1 上卷顺序（Mode A，以 owner 评审版原型 A_SLOTS 为组装基准）
 
 ```text
 01 杭州 → 02 北京 → 03 重庆 → [间奏·那一天] → 04 上海 → 05 成都 → 06 西安 → 07 广州
@@ -75,29 +79,33 @@ S0 环境自检（playbook）→ 建变量集 ApplyVariables(ZHEXING2026, 3 批)
 
 完整槽表（含 2 次间奏）= JSON `assemblyOrder.scrollSlots`。**不得重排**：相邻主色防撞结论（Token 集 §7）以本顺序为前提。`city-landmarks.json cities[].order` 是数据源编号，仅通过 id 映射取数，禁止当槽序用。
 
-### 2.2 素材 → 图层映射（76 张，全部校验存在）
+> ⚠ **顺序口径待 owner 拍板**：`design-spec-v1.md` §2.1 仍记录 v1 叙事稿旧序（北京开场 + 3 间奏「轨迹/之最/遗憾」），与 owner 评审版原型（本表：杭州开场 + 2 间奏「那一天/敦煌」）不一致；`cities-data.js` Mode A citySeq（index.html 四模式引擎）另有第三种顺序。**画布组装一律按本表**；文档层面谁迁就谁由 owner 定夺后另行对齐（详见 JSON `consistency.specAlignment` 与变更记录 docs/decisions/2026-12-17-tokens-v4-refresh.md）。
+
+### 2.2 素材 → 图层映射（82 张在用 PNG，磁盘 82/82 校验存在）
+
+权威口径 = `longscroll.html` CITIES.assets 全集（JSON `cities[].assets` 含 `exists` 校验位）；`cities-data.js`（index.html 四模式引擎）为其中 80 张的子集，差集 = 杭州/三亚的 `l5_fg.png` 整版衬底（仅长卷构建引用）。**加粗 = v2/v3/v4/v5 版本件或拆分变体**：
 
 | 槽 | 城 | heroClass | 素材文件（`prototype/assets/cities/{id}/` 下） |
 | --- | --- | --- | --- |
-| 01 | 杭州 | default | l1_far / l2_mid_left / l3_mid_right / l4_hero / l5_fg / **l5_fg_left / l5_fg_right** / l6_fly（8） |
+| 01 | 杭州 | default | l1_far / l2_mid_left / l3_mid_right / l4_hero / **l5_fg（整版衬底）** / **l5_fg_left / l5_fg_right** / l6_fly（8） |
 | 02 | 北京 | default | l1_far / l2_mid_left / l3_mid_right / l4_hero / l5_fg / l6_fly（6） |
-| 03 | 重庆 | default | l1_far / l2_mid_left / l3_mid_right / l4_hero / l5_fg / l6_fly（6） |
-| 04 | 上海 | hero-tall | **l1_far_v2 / l2_mid_left_v2 / l3_mid_right_v2** / l4_hero / l5_fg（5） |
+| 03 | 重庆 | default | l1_far / l2_mid_left / l3_mid_right / l4_hero / l5_fg / l6_fly（索道轿厢）（6） |
+| 04 | 上海 | hero-tall | **l1_far_v5** / **l2_mid_left_v2** / **l3_mid_right_v3**（v3 起右侧为武康大楼）/ l4_hero / l5_fg（5） |
 | 05 | 成都 | default | l1_far / l2_mid_left / l3_mid_right / l4_hero / l5_fg（5） |
 | 06 | 西安 | default | l1_far / l2_mid_left / l3_mid_right / l4_hero / l5_fg（5） |
-| 07 | 广州 | hero-tall | l1_far / **l2_mid_left_v2 / l3_mid_right_v2 / l4_hero_v2** / l5_fg（5） |
+| 07 | 广州 | hero-tall | l1_far / **l2_mid_left_v2** / **l3_mid_right（v1 回归，v2 件已不在用）** / **l4_hero_v2** / l5_fg（5） |
 | 08 | 南京 | default | l1_far / l2_mid_left / l3_mid_right / l4_hero / l5_fg（5） |
 | 09 | 长沙 | default | l1_far / l2_mid_left / l3_mid_right / l4_hero / l5_fg（5） |
-| 10 | 深圳 | hero-tall | l1_far / **l2_mid_left_v2 / l3_mid_right_v2 / l4_hero_v2 / l5_fg_v2**（5） |
-| 11 | 武汉 | hero-solo | l1_far / l4_hero / l5_fg / l6_fly（4） |
-| 12 | 昆明 | hero-solo | l1_far / l4_hero / l5_fg / l6_fly（4） |
-| 13 | 厦门 | hero-solo | l1_far / l4_hero / l5_fg / **l5_fg_left / l5_fg_right**（5） |
-| 14 | 哈尔滨 | hero-solo | l1_far / l4_hero / l5_fg（3） |
-| 15 | 三亚 | hero-tall | l1_far / l4_hero / l5_fg / **l5_fg_left / l5_fg_right**（5） |
+| 10 | 深圳 | hero-tall | l1_far / **l2_mid_left_v4**（春茧，镜像置入）/ **l3_mid_right_v3**（海滨栈道，镜像置入）/ **l4_hero_v3**（春笋）/ **l5_fg_v3**（大桥派生）（5） |
+| 11 | 武汉 | hero-solo | l1_far / l4_hero / l5_fg / l6_fly（樱瓣）（4） |
+| 12 | 昆明 | hero-solo | l1_far / **l2_mid_left / l3_mid_right（v3 新增中景）** / l4_hero / l5_fg / l6_fly（红嘴鸥）（6） |
+| 13 | 厦门 | hero-solo | l1_far / l2_mid_left / l3_mid_right / l4_hero / **l5_fg_v2 / l5_fg_v2_left / l5_fg_v2_right**（7） |
+| 14 | 哈尔滨 | hero-solo | l1_far / **l2_mid_left / l3_mid_right（v3 新增中景）** / l4_hero / l5_fg（5） |
+| 15 | 三亚 | hero-tall | l1_far / l4_hero / **l5_fg（整版衬底）** / **l5_fg_left / l5_fg_right**（5） |
 
-加粗 = v2 重构版或左右拆分变体。split 城市（杭州/厦门/三亚）L5 用 left+right 两片（入场水平对推），`l5_fg.png` 整版仅作回退展示。文件路径逐张登记在 JSON `cities[].assets`（含 `exists` 校验位）。
-
-**上传分批**（`upload_images` ≤20 张/次）：①槽 01–03 共 20 张 ②槽 04–08 共 25 张→拆 2 批（20+5）③槽 09–15 共 31 张→拆 2 批（20+11）；或按城组包（每城 3–8 张一次）更利于命名核对。
+- **split 前景三层语义（杭州/厦门/三亚）**：left+right 两片 z40/41 入场水平对推；**z39 的 base 帧装 `l5_fg*.png` 整版**，两片合拢后于 p=0.30 淡入，补双片 alpha 叠加的中缝透纸——是正式结构层，**不是**「整版仅作回退展示」（v1.0 旧口径作废）。画布组装时三个帧都要建。
+- **不在用但必须保留的版本件**（Append-Only 铁律）：上海 l1_far/v2/v3/v4、l3_mid_right/v2；深圳 l2 v1–v3、l3 v1–v2、l4 v1–v2 与 v3b、l5 v1–v2；广州 l2 v1、l3 v2、l4 v1/v3；厦门 l5 v1 族——全部留在盘上作为回退对比，严禁清理或覆盖。
+- **上传分批**（`upload_images` ≤20 张/次，82 张 = 5 批）：①槽 01–03 共 20 ②槽 04–09 共 30 → 20+10 ③槽 10–15 共 32 → 20+12；或按城组包（每城 4–8 张一次）更利于命名核对。
 
 ---
 
@@ -122,7 +130,7 @@ S0 环境自检（playbook）→ 建变量集 ApplyVariables(ZHEXING2026, 3 批)
 | L6 飞行 | +0.180 | 上抛弧线掠过（dx ∓1.15W） | ±8°→0° | 0.70→1.00 | 0.16 | 随 L4 滑出 | 1.30 |
 | L7 文字 | 0.200 起 | 每行 (0,+22px) 逐行上浮淡入，行距 +0.030，行长 0.110 | 0° | 1.00 | — | 0.66–0.78（提前半步） | 1.00 |
 
-四阶段节奏、`L7` 提前淡出与「上半屏送旧城 / 下半屏迎新城」语义见 motion-spec-v1 §2.1；退场统一 ease-in（`cubic-bezier(0.55,0,1,1)`），入场主缓动 `cubic-bezier(0.16,1,0.30,1)`。合成层纪律：滚动期只动 transform / opacity / stroke-dashoffset，投影全部静态预置。
+四阶段节奏、`L7` 提前淡出与「上半屏送旧城 / 下半屏迎新城」语义见 motion-spec-v1 §2.1；退场统一 ease-in（`cubic-bezier(0.55,0,1,1)`），入场主缓动 `cubic-bezier(0.16,1,0.30,1)`。合成层纪律：滚动期只动 transform / opacity / stroke-dashoffset，投影全部静态预置。split 城市整版衬底（z39）随左右两片同轨，p=0.30 起淡入。
 
 ### 3.3 逐城性格覆盖（仅 4 个旋钮，其余锁死）
 
@@ -139,12 +147,12 @@ S0 环境自检（playbook）→ 建变量集 ApplyVariables(ZHEXING2026, 3 批)
 | 长沙 | 0.025 | 0.050 | ∓4° | −1.5° | 0.13 | 1.016 | — | ltr |
 | 深圳 | 0.020 | 0.040 | **0°（极速直上）** | 0° | 0.05 | 1.006 | — | ltr |
 | 武汉 | 0.040 | 0.060 | 0°（无中景） | −1° | 0.10 | 1.010 | — | rtl 樱瓣 |
-| 昆明 | 0.040 | 0.060 | 0°（无中景） | 0° | 0.10 | 1.010 | — | ltr 红嘴鸥 |
-| 厦门 | 0.040 | 0.060 | 0°（无中景） | −1° | 0.10 | 1.010 | ✅ | ltr |
-| 哈尔滨 | 0.050 | 0.050 | 0°（无中景） | 0° | 0.06 | 1.004 | — | rtl |
+| 昆明 | 0.040 | 0.060 | 0°（v3 前无中景，现旋钮保持 0°） | 0° | 0.10 | 1.010 | — | ltr 红嘴鸥 |
+| 厦门 | 0.040 | 0.060 | 0°（无中景旋钮启用） | −1° | 0.10 | 1.010 | ✅ | ltr |
+| 哈尔滨 | 0.050 | 0.050 | 0°（v3 前无中景，现旋钮保持 0°） | 0° | 0.06 | 1.004 | — | rtl |
 | 三亚 | 0.050 | 0.050 | 0°（无中景） | 0° | 0.06 | 1.004 | ✅ | ltr |
 
-数据源：JSON `cities[].motion`（= owner 评审原型逐城旋钮实值）。**Ardot 分镜板（Page 5 Frame A–D）的数值必须与本表逐项一致**；Web 端如再调参，先改 JSON 再重生成两侧。
+数据源：JSON `cities[].motion`（= owner 评审原型逐城旋钮实值）。昆明/哈尔滨/厦门虽已有中景素材，其 l2Rot/l3Rot 旋钮仍为 0°（同步直上），与原型一致，组装时不要「顺手加旋转」。**Ardot 分镜板（Page 5 Frame A–D）的数值必须与本表逐项一致**；Web 端如再调参，先改 JSON 再重生成两侧。
 
 ---
 
@@ -184,26 +192,26 @@ S0 环境自检（playbook）→ 建变量集 ApplyVariables(ZHEXING2026, 3 批)
 每 3 城跑一次，交付前全卷清零。**剪纸长卷的「重叠」多为有意咬合**，判据如下：
 
 ### 5.1 重叠（overlap）
-- [ ] 有意咬合白名单核对：L2/L3 ↔ L4 水平重叠 10–20%W；L5 压 L4 下缘 10–18%；L5.5 立于 L5 上沿；split L5 两片中缝对接 ≤2px 缝隙。此四类报重叠属预期，忽略；
+- [ ] 有意咬合白名单核对：L2/L3 ↔ L4 水平重叠 10–20%W；L5 压 L4 下缘 10–18%（上海 P0-2 实测 15.6%–16.8% 全相位达标）；L5.5 立于 L5 上沿；split L5 两片中缝对接 ≤2px 缝隙（z39 衬底淡入后中缝透纸 = 0）。此四类报重叠属预期，忽略；
 - [ ] 白名单之外的任何两几何体重叠 = 问题（尤其 L7 文本区 566–780px 内不得有任何纸层侵入；L6 不得压 L4 视觉中心 322px±60px 圆域）；
 - [ ] 双城相邻槽（无间奏隔开）锚点不共占黄金线（0.12S 重叠窗口内上一城 L4 已上移 ≥25% 离心区）。
 
 ### 5.2 裁剪（clip）
 - [ ] L2/L3/L4 宝顶、飞檐尖角、台基完整无截断（素材四边本就留空边，画布裁剪必是锚框错）；
-- [ ] L1 底边渐隐 mask 起点不高于 80% 高度；L5 渐隐不早于 72%；
-- [ ] split 城市 L5 两片重叠区不露白缝（背衬完整）。
+- [ ] L1 底边渐隐 mask 起点不高于 80% 高度；L5 渐隐 = 固定 40px 带（不早于 `calc(100% − 40px)`，不吞实体前景）；
+- [ ] split 城市 L5 两片重叠区不露白缝（z39 整版衬底在位）。
 
 ### 5.3 溢出（overflow）
-- [ ] 所有纸层不出 390×844 视口（L2 允许刻意出血到 x<0 的仅上海/广州/深圳 v2 三处，值见 §1.2 覆盖表，负 x 属预期）；
+- [ ] 所有纸层不出 390×844 视口（L2 刻意左出血白名单 = **7 处**：重庆 −6 / 厦门 −8 / 昆明 −42 / 上海 −70 / 广州 −70 / 深圳 −80 / 哈尔滨 −118，负 x 属预期；右出白名单 = 深圳 L3（150+242=392，右出 2px 属预期）；
 - [ ] L7 文本区高 ≤206px（4 行层级装得下，字号按 `fs/*` 档）；城市大名 34px 单行不折行；
 - [ ] 单城活跃动画元素 ≤25 个（分镜板标注核对）。
 
 ### 5.4 层序（z-order）
-- [ ] 逐城回读 z 链 = §1.1 总表 + §1.2 特例（深圳 L2=33、广州 L3=34、split L5 39/40/41）；无同 z 冲突、无倒挂（远层不得盖中景）；
+- [ ] 逐城回读 z 链 = §1.1 总表（**无 l2Z/l3Z 特例**：全卷 L2=20、L3=21；v2 时代深圳 33 / 广州 34 已废）；split 前景 = base 39 / left 40 / right 41；无同 z 冲突、无倒挂（远层不得盖中景）；
 - [ ] 全卷层：L0/L0.5 全程贯通无断层（15 城连接处轨迹线连续）；L0.5 在所有纸层之下、L0 纸纹之上。
 
 ### 5.5 变量与命名（合稿后终检）
-- [ ] `FetchVariables()` 回读 `ZHEXING2026` 计数 = 251；
+- [ ] `FetchVariables()` 回读 `ZHEXING2026` 计数 = **251**（含 `zx/global/layer/l5-fade-px`=40；v1.0 的 `l5-fade-72` 已更名废弃）；
 - [ ] 全画布裸色值 = 0 处（全部 COLOR 走变量、投影走 `PaperShadow/*`）；
 - [ ] 无裸名节点（`Frame 12` 类 = 0）；
 - [ ] 每城截图缩至 50%：1 秒认出地标 + 留白 ≥40% + 相邻两城主色不同族（防撞表见 Token 集 §7）；
@@ -213,6 +221,7 @@ S0 环境自检（playbook）→ 建变量集 ApplyVariables(ZHEXING2026, 3 批)
 
 ## 6. 与 Web 原型的同源约定
 
-- 本规范所有数值（z 序、锚框、时序、素材映射）与 `prototype/longscroll.html` / `prototype/index.html` 一字不差；任何一侧先改动，**以 JSON 为中介同步**：改原型 → 重跑 `python scripts/generate_design_tokens.py` 重新提取 → 再按 JSON 改画布（或反向）。禁止两侧各改各的；
+- 本规范所有数值（z 序、锚框、时序、素材映射）与 `prototype/longscroll.html` / `prototype/index.html` 一字不差；任何一侧先改动，**以 JSON 为中介同步**：改原型 → 重跑 `python scripts/generate_design_tokens.py`（层位框已改为 CSS 级联 live 提取，v4+P0-2 基线断言内置于脚本，原型再动上海 P0-2 等层位时脚本会显式失败提醒）→ 再按 JSON 改画布（或反向）。禁止两侧各改各的；
+- 基线标注：本规范与 JSON 的 `baseline` 字段 = **v4+P0-2（2026-12-17，main @ 3bde200 + 工作区未提交 P0-2 上海层位修复）**；若后续原型再演进（v5/P1 项），必须重跑脚本并刷新本文档头部基线行，禁止「规范落后于素材」再发生；
 - 纸厚边、投影在 Web 端是 CSS `drop-shadow` / 几何裁切条，在画布端是 `PaperShadow/*` 预设，视觉基准 = 本文档 §1.1 数值；
 - `prefers-reduced-motion` 时 Web 切全展开静态落位态；画布分镜板 Frame B（p=0.48 落位态）即该静态态的基准帧。

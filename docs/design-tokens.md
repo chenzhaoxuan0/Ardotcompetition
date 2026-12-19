@@ -18,7 +18,7 @@
 | 投影 | 9 个 `PaperShadow/*` 预设（走 `ApplyStyles`，不占变量数） |
 | 层级映射 | 10 层（L0–L7 含 L0.5/L5.5）z 序、锚框、透明度、投影引用 → JSON `layerProfile`，细则见 [layer-assembly-spec.md](layer-assembly-spec.md) |
 | 相邻主色防撞 | 沿 owner 评审版 Mode A 长卷顺序复验：15 对全过（其中北京→重庆 Δhue 24°，按 atlas「明度差显著」条款通过，ΔL=10pp，见 §7） |
-| 素材映射 | 76 张已映射 PNG 逐张校验存在，0 缺失 |
+| 素材映射 | **82 张**在用 PNG 逐张校验存在，0 缺失（基线 v4+P0-2，2026-12-17；口径 = longscroll.html CITIES.assets 全集） |
 
 ---
 
@@ -68,7 +68,7 @@ zx/<scope>/<group>/<name>
 3. `deep` = 同色相，`L = heroL − 11pp`（夹在 20%–44%）；`mid` = 同色相降饱和 8%，`L = heroL + 13pp`（夹在 54%–80%）；`far` = **色相向冷灰漂移 8°**（沿色相环最短路径靠近 210° 冷轴）、降饱和 20%，`L = heroL + 32pp`（夹在 76%–88%）；
 4. 单调性修复：保证 `deep < hero < mid < far` 且相邻 ΔL ≥ 4pp。
 
-> **落地对象说明**：76 张位图素材本身已按同一 5 阶生成，Token 的直接消费者是 ① 矢量重绘层（`html_to_ardot` 导入的 SVG 填色）、② 全局矢量层（L0.5 轨迹线 / L5.5 纸偶 / 画布标注）、③ Page 3 Token 变量表、④ 合稿后的裸色值校验基准。
+> **落地对象说明**：82 张在用位图素材本身已按同一 5 阶生成（基线 v4+P0-2），Token 的直接消费者是 ① 矢量重绘层（`html_to_ardot` 导入的 SVG 填色）、② 全局矢量层（L0.5 轨迹线 / L5.5 纸偶 / 画布标注）、③ Page 3 Token 变量表、④ 合稿后的裸色值校验基准。
 
 ### 2.3 文字层级
 
@@ -193,7 +193,7 @@ zx/<scope>/<group>/<name>
 
 层透明度：L1 整层 **0.94**（空气透视，`layer/l1-opacity`）+ 底边渐隐 mask；其余纸层 1.0；ribbon 残段 0.16 / 活跃段 0.62；纸纹 0.05。每层投影引用 §2.7 预设；L4 视觉重心锚定 `space/gold-y = 322px`。
 
-锚框默认值（390×844 视口）：L1 `(0,118,390,220)` / L2 `(6,214,158,228)` / L3 `(226,210,158,232)` / L4 `(54,150,282,326)`，档位变体 `hero-tall (45,118,300,356)`、`hero-solo (48,136,294,336)` / L5 `(0,422,390,140)` / L6 `(0,120,390,220)` / L7 `(24,566,342,206)`。**逐城覆盖 10 城**（含上海/深圳/广州 v2 素材重标定）完整表见 [layer-assembly-spec.md](layer-assembly-spec.md) §2 与 JSON `layerProfile.cityOverrides`。
+锚框默认值（390×844 视口）：L1 `(0,118,390,220)` / L2 `(6,214,158,228)` / L3 `(226,210,158,232)` / L4 `(54,150,282,326)`，档位变体 `hero-tall (45,118,300,356)`、`hero-solo (48,136,294,336)` / L5 `(0,422,390,140)` / L6 `(0,120,390,220)` / L7 `(24,566,342,206)`。**逐城生效覆盖 12 城**（v4+P0-2 基线：三城 v2/v3/v4/v5 素材重标定 + 七城 v3/v4 构图返工 + 上海 P0-2 层位修复；全卷无 z 特例）完整表见 [layer-assembly-spec.md](layer-assembly-spec.md) §1.2 与 JSON `layerProfile.cityOverrides`（脚本自原型 CSS 级联 live 提取）。
 
 ---
 
@@ -287,5 +287,5 @@ const vars = require('./docs/design-tokens.json').applyVariablesPayload;
 1. **palette 一致**：15 城 `paper/hero`、`paper/accent` 与 `city-landmarks.json` 逐字节一致（脚本校验，0 偏差）；
 2. **几何与投影以原型实值为准**：`city-design-principles.md` §1.1 的锚框表（如 L1 顶 110、城市名 36px）为 v1 参考值；owner 评审原型已迭代（L1 顶 118、城市名 34px、投影五档实测值）。本 Token 集取原型实值，差异属 v2 迭代非冲突；
 3. **wuhan 的 ui 色**：原型 `ui.accent #D47B8E` 比 `palette.primary #E39AA9` 深一档——为小屏可读性有意压深，**纸层色仍以 palette.primary 为准**，ui 色只用于章节眉标圆点等 4% 以下小面积；
-4. **素材映射**：76 张已映射 PNG（含 v2 与 split 变体）逐张校验存在，0 缺失；素材文件本身永不修改（Append-Only）；
+4. **素材映射**：**82 张**在用 PNG（基线 v4+P0-2，含 v2–v5 版本件、split 变体与杭州/三亚整版衬底）逐张校验存在，0 缺失；素材文件本身永不修改（Append-Only），被推翻的旧版本件保留在盘作为回退对比；
 5. **上卷顺序**：`city-landmarks.json cities[].order` 是数据源编号，**上卷顺序以本集 `assemblyOrder.scrollSlots`（Mode A，含 2 次间奏）为准**，两者仅通过 id 映射，不得混用。

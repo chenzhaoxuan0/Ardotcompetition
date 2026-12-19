@@ -1,11 +1,11 @@
 {
  "schemaVersion": "1.0.0",
- "generatedAt": "2026-12-16",
+ "generatedAt": "2026-12-17",
  "title": "折行 2026 · 年度旅行纸卷 设计 Token 变量集",
  "purpose": "Ardot 画布合稿前置：apply_variables 直接落地 + Web 原型/矢量重绘共用同一套数值",
  "sourcesOfTruth": {
   "palette": "docs/research/city-landmarks.json（唯一数据源，15 城 palette/paperTexture/landmarks）",
-  "geometryAndShadows": "prototype/longscroll.html（owner 评审版：全局 CSS 变量、层位框、投影、逐城覆盖）",
+  "geometryAndShadows": "prototype/longscroll.html（owner 评审版 v4+P0-2 基线：全局 CSS 变量、层位框按 CSS 级联 live 提取、投影、逐城覆盖、素材映射）",
   "motion": "docs/motion-spec-v1.md（S=1.40H / STEP=0.82S / 0.12S 重叠，本 JSON 数值与其 100% 同源）",
   "adjacency": "docs/research/city-landmarks-atlas.md §0.3（Δhue≥25° 校准结论沿用并按长卷实序复验）"
  },
@@ -527,9 +527,9 @@
     "note": "S 线当前活跃段"
    },
    {
-    "token": "layer/l5-fade-72",
-    "value": 72,
-    "note": "前景底边渐隐 mask 起点（% 高度）"
+    "token": "layer/l5-fade-px",
+    "value": 40,
+    "note": "前景底边渐隐固定带宽（px，mask 自 calc(100% - 40px) 起步、末 12px 0.45→0）；v2 旧值「72% 起渐隐」百分比写法在前景盒变高后会渐隐实体，v3 起废弃（原型 .pc-fg 注释同源）"
    }
   ],
   "paperEdgeSpec": {
@@ -628,26 +628,6 @@
   ],
   "goldLineY": 322,
   "defaults": {
-   "l0": {
-    "ardotName": "global/paper-base-and-grain",
-    "z": 0,
-    "box": [
-     0,
-     0,
-     390,
-     844
-    ]
-   },
-   "l05": {
-    "ardotName": "global/journey-curve-ribbon",
-    "z": 5,
-    "box": [
-     0,
-     0,
-     390,
-     844
-    ]
-   },
    "l1": {
     "ardotName": "city/{id}/l1-far-backdrop",
     "z": 10,
@@ -686,21 +666,7 @@
      150,
      282,
      326
-    ],
-    "variants": {
-     "hero-tall": [
-      45,
-      118,
-      300,
-      356
-     ],
-     "hero-solo": [
-      48,
-      136,
-      294,
-      336
-     ]
-    }
+    ]
    },
    "l5": {
     "ardotName": "city/{id}/l5-foreground-base",
@@ -710,38 +676,7 @@
      422,
      390,
      140
-    ],
-    "variants": {
-     "base": [
-      0,
-      410,
-      390,
-      154
-     ],
-     "splitL": [
-      0,
-      410,
-      390,
-      154
-     ],
-     "splitR": [
-      0,
-      410,
-      390,
-      154
-     ]
-    },
-    "variantZ": {
-     "base": 39,
-     "splitL": 40,
-     "splitR": 41
-    }
-   },
-   "l55": {
-    "ardotName": "avatar/paper-traveler",
-    "z": 42,
-    "box": null,
-    "note": "宽 78–86px，高 104–114px，立于 L5 上沿安全位"
+    ]
    },
    "l6": {
     "ardotName": "city/{id}/l6-flying-motif",
@@ -762,6 +697,75 @@
      342,
      206
     ]
+   },
+   "l4Variants": {
+    "hero-tall": [
+     45,
+     118,
+     300,
+     356
+    ],
+    "hero-solo": [
+     48,
+     136,
+     294,
+     336
+    ]
+   },
+   "l5SplitDefaults": {
+    "base": {
+     "z": 39,
+     "box": [
+      0,
+      410,
+      390,
+      154
+     ]
+    },
+    "left": {
+     "z": 40,
+     "box": [
+      0,
+      410,
+      390,
+      154
+     ]
+    },
+    "right": {
+     "z": 41,
+     "box": [
+      0,
+      410,
+      390,
+      154
+     ]
+    }
+   },
+   "l0": {
+    "ardotName": "global/paper-base-and-grain",
+    "z": 0,
+    "box": [
+     0,
+     0,
+     390,
+     844
+    ]
+   },
+   "l05": {
+    "ardotName": "global/journey-curve-ribbon",
+    "z": 5,
+    "box": [
+     0,
+     0,
+     390,
+     844
+    ]
+   },
+   "l55": {
+    "ardotName": "avatar/paper-traveler",
+    "z": 42,
+    "box": null,
+    "note": "宽 78–86px，高 104–114px，立于 L5 上沿安全位"
    }
   },
   "cityOverrides": {
@@ -852,6 +856,30 @@
     ]
    },
    "kunming": {
+    "l2": [
+     -42,
+     236,
+     158,
+     240
+    ],
+    "l3": [
+     140,
+     269,
+     250,
+     210
+    ],
+    "l4": [
+     48,
+     174,
+     294,
+     336
+    ],
+    "l5": [
+     0,
+     378,
+     390,
+     164
+    ],
     "l6": [
      16,
      108,
@@ -860,54 +888,99 @@
     ]
    },
    "shanghai": {
+    "l1": [
+     0,
+     206,
+     390,
+     330
+    ],
     "l2": [
-     -10,
+     -70,
+     345,
      300,
-     256,
-     150
+     143
     ],
     "l3": [
-     222,
-     178,
-     175,
-     282
-    ]
+     170,
+     312,
+     225,
+     150
+    ],
+    "l4": [
+     45,
+     154,
+     300,
+     336
+    ],
+    "l5": [
+     0,
+     382,
+     390,
+     170
+    ],
+    "pose": {
+     "l5ObjectPosition": "left bottom"
+    }
    },
    "shenzhen": {
     "l2": [
-     -24,
-     296,
-     262,
-     166
-    ],
-    "l2Z": 33,
-    "l3": [
-     238,
+     -80,
+     323,
      250,
-     176,
-     224
-    ]
+     130
+    ],
+    "l3": [
+     150,
+     399,
+     242,
+     60
+    ],
+    "l4": [
+     45,
+     154,
+     300,
+     356
+    ],
+    "l5": [
+     0,
+     358,
+     390,
+     190
+    ],
+    "pose": {
+     "l5ObjectPosition": "right bottom",
+     "l2Mirror": true,
+     "l3Mirror": true
+    }
    },
    "guangzhou": {
     "l2": [
-     -16,
-     300,
-     240,
-     160
+     -70,
+     359,
+     360,
+     157
     ],
     "l3": [
-     184,
-     240,
-     206,
-     182
+     212,
+     262,
+     173,
+     235
     ],
-    "l3Z": 34,
     "l4": [
      45,
-     104,
+     154,
      300,
-     372
-    ]
+     356
+    ],
+    "l5": [
+     0,
+     334,
+     390,
+     230
+    ],
+    "pose": {
+     "l5ObjectPosition": "left bottom"
+    }
    },
    "nanjing": {
     "l3": [
@@ -918,12 +991,135 @@
     ]
    },
    "xiamen": {
-    "l5VariantsTop": 376,
-    "l5VariantsHeight": 192
+    "l2": [
+     -8,
+     231,
+     109,
+     240
+    ],
+    "l3": [
+     266,
+     233,
+     124,
+     240
+    ],
+    "l4": [
+     48,
+     180,
+     294,
+     336
+    ],
+    "l5Split": {
+     "base": [
+      0,
+      386,
+      390,
+      147
+     ],
+     "left": [
+      0,
+      386,
+      390,
+      147
+     ],
+     "right": [
+      0,
+      386,
+      390,
+      147
+     ]
+    }
+   },
+   "sanya": {
+    "l4": [
+     45,
+     154,
+     300,
+     356
+    ],
+    "l5Split": {
+     "base": [
+      0,
+      380,
+      390,
+      173
+     ],
+     "left": [
+      0,
+      380,
+      390,
+      173
+     ],
+     "right": [
+      0,
+      380,
+      390,
+      173
+     ]
+    }
+   },
+   "harbin": {
+    "l2": [
+     -118,
+     335,
+     300,
+     143
+    ],
+    "l3": [
+     250,
+     256,
+     188,
+     233
+    ],
+    "l4": [
+     48,
+     174,
+     294,
+     336
+    ],
+    "l5": [
+     0,
+     347,
+     390,
+     220
+    ],
+    "pose": {
+     "l5ObjectPosition": "right bottom"
+    }
    }
   },
-  "lightCityRule": "tier=light 的 5 城（wuhan/kunming/xiamen/harbin/sanya）无 l2/l3，l4 用 hero-solo 档位",
-  "v2AssetRule": "shanghai(l1/l2/l3)、guangzhou(l2/l3/l4)、shenzhen(l2/l3/l4/l5) 已切 _v2 素材，层位覆盖随 v2 重标定（见 cityOverrides）"
+  "lightCityRule": "tier=light 5 城中：wuhan/sanya 无 l2/l3（素材本无，l4 hero-solo/hero-tall 档单独撑画面）；kunming/harbin 自 v3 构图返工起已补齐 l2/l3（hero-solo 档保留），不再适用「light 无中景」旧口径",
+  "assetBaseline": {
+   "label": "v4+P0-2",
+   "date": "2026-12-17",
+   "inUsePng": 82,
+   "countByCity": {
+    "hangzhou": 8,
+    "beijing": 6,
+    "chongqing": 6,
+    "shanghai": 5,
+    "chengdu": 5,
+    "xian": 5,
+    "guangzhou": 5,
+    "nanjing": 5,
+    "changsha": 5,
+    "shenzhen": 5,
+    "wuhan": 4,
+    "kunming": 6,
+    "xiamen": 7,
+    "harbin": 5,
+    "sanya": 5
+   },
+   "manifestSource": "prototype/longscroll.html CITIES.assets 全集（权威口径，82 张含 hangzhou/sanya l5_fg 整版衬底）；prototype/cities-data.js（index.html 四模式引擎）为其 80 张子集",
+   "versionedAssets": {
+    "shanghai": "l1_far_v5 / l2_mid_left_v2 / l3_mid_right_v3（v3 起右侧为武康大楼）/ l4_hero / l5_fg",
+    "guangzhou": "l2_mid_left_v2 / l4_hero_v2（l3 回归 v1 骑楼）",
+    "shenzhen": "l2_mid_left_v4（春茧镜像）/ l3_mid_right_v3（海滨栈道镜像）/ l4_hero_v3（春笋）/ l5_fg_v3（大桥派生前景）",
+    "xiamen": "l5_fg_v2 + v2 左右拆分",
+    "harbin/kunming": "v3 起新增 l2_mid_left / l3_mid_right 中景层"
+   }
+  },
+  "layerCascadeNote": "层位框自 v4+P0-2 起由脚本从 longscroll.html <style> 按 CSS 级联顺序 live 提取（同 selector 后写规则生效），defaults=非 scope 规则、cityOverrides=与城内默认档位求差后的生效值；v2 时代手抄特例 深圳 l2Z=33 / 广州 l3Z=34 已被 v3/v4 返工取消，全部层回默认 z（l2=20、l3=21），split 前景仍为 base 39 / left 40 / right 41"
  },
  "applyVariablesPayload": {
   "zx/global/paper/base": "#F7F1E3",
@@ -940,7 +1136,7 @@
   "zx/global/layer/l1-opacity": 0.94,
   "zx/global/ribbon/base-opacity": 0.16,
   "zx/global/ribbon/live-opacity": 0.62,
-  "zx/global/layer/l5-fade-72": 72,
+  "zx/global/layer/l5-fade-px": 40,
   "zx/global/space/page-margin": 24,
   "zx/global/space/l7-top": 566,
   "zx/global/space/l7-width": 342,
@@ -1620,7 +1816,7 @@
    },
    "assets": {
     "l1": {
-     "file": "assets/cities/shanghai/l1_far_v2.png",
+     "file": "assets/cities/shanghai/l1_far_v5.png",
      "exists": true
     },
     "l2": {
@@ -1628,7 +1824,7 @@
      "exists": true
     },
     "l3": {
-     "file": "assets/cities/shanghai/l3_mid_right_v2.png",
+     "file": "assets/cities/shanghai/l3_mid_right_v3.png",
      "exists": true
     },
     "l4": {
@@ -1641,18 +1837,39 @@
     }
    },
    "layerOverrides": {
+    "l1": [
+     0,
+     206,
+     390,
+     330
+    ],
     "l2": [
-     -10,
+     -70,
+     345,
      300,
-     256,
-     150
+     143
     ],
     "l3": [
-     222,
-     178,
-     175,
-     282
-    ]
+     170,
+     312,
+     225,
+     150
+    ],
+    "l4": [
+     45,
+     154,
+     300,
+     336
+    ],
+    "l5": [
+     0,
+     382,
+     390,
+     170
+    ],
+    "pose": {
+     "l5ObjectPosition": "left bottom"
+    }
    },
    "landmarkTiers": {
     "东方明珠": "hero",
@@ -1923,7 +2140,7 @@
      "exists": true
     },
     "l3": {
-     "file": "assets/cities/guangzhou/l3_mid_right_v2.png",
+     "file": "assets/cities/guangzhou/l3_mid_right.png",
      "exists": true
     },
     "l4": {
@@ -1937,24 +2154,32 @@
    },
    "layerOverrides": {
     "l2": [
-     -16,
-     300,
-     240,
-     160
+     -70,
+     359,
+     360,
+     157
     ],
     "l3": [
-     184,
-     240,
-     206,
-     182
+     212,
+     262,
+     173,
+     235
     ],
-    "l3Z": 34,
     "l4": [
      45,
-     104,
+     154,
      300,
-     372
-    ]
+     356
+    ],
+    "l5": [
+     0,
+     334,
+     390,
+     230
+    ],
+    "pose": {
+     "l5ObjectPosition": "left bottom"
+    }
    },
    "landmarkTiers": {
     "广州塔「小蛮腰」": "hero",
@@ -2228,36 +2453,52 @@
      "exists": true
     },
     "l2": {
-     "file": "assets/cities/shenzhen/l2_mid_left_v2.png",
+     "file": "assets/cities/shenzhen/l2_mid_left_v4.png",
      "exists": true
     },
     "l3": {
-     "file": "assets/cities/shenzhen/l3_mid_right_v2.png",
+     "file": "assets/cities/shenzhen/l3_mid_right_v3.png",
      "exists": true
     },
     "l4": {
-     "file": "assets/cities/shenzhen/l4_hero_v2.png",
+     "file": "assets/cities/shenzhen/l4_hero_v3.png",
      "exists": true
     },
     "l5": {
-     "file": "assets/cities/shenzhen/l5_fg_v2.png",
+     "file": "assets/cities/shenzhen/l5_fg_v3.png",
      "exists": true
     }
    },
    "layerOverrides": {
     "l2": [
-     -24,
-     296,
-     262,
-     166
-    ],
-    "l2Z": 33,
-    "l3": [
-     238,
+     -80,
+     323,
      250,
-     176,
-     224
-    ]
+     130
+    ],
+    "l3": [
+     150,
+     399,
+     242,
+     60
+    ],
+    "l4": [
+     45,
+     154,
+     300,
+     356
+    ],
+    "l5": [
+     0,
+     358,
+     390,
+     190
+    ],
+    "pose": {
+     "l5ObjectPosition": "right bottom",
+     "l2Mirror": true,
+     "l3Mirror": true
+    }
    },
    "landmarkTiers": {
     "平安金融中心": "hero",
@@ -2430,6 +2671,14 @@
      "file": "assets/cities/kunming/l1_far.png",
      "exists": true
     },
+    "l2": {
+     "file": "assets/cities/kunming/l2_mid_left.png",
+     "exists": true
+    },
+    "l3": {
+     "file": "assets/cities/kunming/l3_mid_right.png",
+     "exists": true
+    },
     "l4": {
      "file": "assets/cities/kunming/l4_hero.png",
      "exists": true
@@ -2444,6 +2693,30 @@
     }
    },
    "layerOverrides": {
+    "l2": [
+     -42,
+     236,
+     158,
+     240
+    ],
+    "l3": [
+     140,
+     269,
+     250,
+     210
+    ],
+    "l4": [
+     48,
+     174,
+     294,
+     336
+    ],
+    "l5": [
+     0,
+     378,
+     390,
+     164
+    ],
     "l6": [
      16,
      108,
@@ -2525,26 +2798,70 @@
      "file": "assets/cities/xiamen/l1_far.png",
      "exists": true
     },
+    "l2": {
+     "file": "assets/cities/xiamen/l2_mid_left.png",
+     "exists": true
+    },
+    "l3": {
+     "file": "assets/cities/xiamen/l3_mid_right.png",
+     "exists": true
+    },
     "l4": {
      "file": "assets/cities/xiamen/l4_hero.png",
      "exists": true
     },
     "l5": {
-     "file": "assets/cities/xiamen/l5_fg.png",
+     "file": "assets/cities/xiamen/l5_fg_v2.png",
      "exists": true
     },
     "l5Left": {
-     "file": "assets/cities/xiamen/l5_fg_left.png",
+     "file": "assets/cities/xiamen/l5_fg_v2_left.png",
      "exists": true
     },
     "l5Right": {
-     "file": "assets/cities/xiamen/l5_fg_right.png",
+     "file": "assets/cities/xiamen/l5_fg_v2_right.png",
      "exists": true
     }
    },
    "layerOverrides": {
-    "l5VariantsTop": 376,
-    "l5VariantsHeight": 192
+    "l2": [
+     -8,
+     231,
+     109,
+     240
+    ],
+    "l3": [
+     266,
+     233,
+     124,
+     240
+    ],
+    "l4": [
+     48,
+     180,
+     294,
+     336
+    ],
+    "l5Split": {
+     "base": [
+      0,
+      386,
+      390,
+      147
+     ],
+     "left": [
+      0,
+      386,
+      390,
+      147
+     ],
+     "right": [
+      0,
+      386,
+      390,
+      147
+     ]
+    }
    },
    "landmarkTiers": {
     "鼓浪屿·日光岩": "hero",
@@ -2620,6 +2937,14 @@
      "file": "assets/cities/harbin/l1_far.png",
      "exists": true
     },
+    "l2": {
+     "file": "assets/cities/harbin/l2_mid_left.png",
+     "exists": true
+    },
+    "l3": {
+     "file": "assets/cities/harbin/l3_mid_right.png",
+     "exists": true
+    },
     "l4": {
      "file": "assets/cities/harbin/l4_hero.png",
      "exists": true
@@ -2629,7 +2954,35 @@
      "exists": true
     }
    },
-   "layerOverrides": {},
+   "layerOverrides": {
+    "l2": [
+     -118,
+     335,
+     300,
+     143
+    ],
+    "l3": [
+     250,
+     256,
+     188,
+     233
+    ],
+    "l4": [
+     48,
+     174,
+     294,
+     336
+    ],
+    "l5": [
+     0,
+     347,
+     390,
+     220
+    ],
+    "pose": {
+     "l5ObjectPosition": "right bottom"
+    }
+   },
    "landmarkTiers": {
     "圣·索菲亚大教堂": "hero",
     "中央大街": "midground",
@@ -2721,7 +3074,34 @@
      "exists": true
     }
    },
-   "layerOverrides": {},
+   "layerOverrides": {
+    "l4": [
+     45,
+     154,
+     300,
+     356
+    ],
+    "l5Split": {
+     "base": [
+      0,
+      380,
+      390,
+      173
+     ],
+     "left": [
+      0,
+      380,
+      390,
+      173
+     ],
+     "right": [
+      0,
+      380,
+      390,
+      173
+     ]
+    }
+   },
    "landmarkTiers": {
     "南山海上观音": "hero",
     "亚龙湾·椰林海岸": "midground",
@@ -2982,12 +3362,25 @@
   "node": "const t = require('./docs/design-tokens.json');\nconst p = t.applyVariablesPayload;\nconsole.log(p['zx/global/accent/stamp'], p['zx/chongqing/paper/accent']);\n",
   "ardot": "ApplyVariables({ variables: { \"ZHEXING2026\": { modes: [\"Light\"], variables: <applyVariablesPayload> } } })\n// COLOR 值若实机要求 {r,g,b,a} 对象格式，先用 readExample 的 hex→rgba helper 转换；\n// 变量总数 200+，一次 ApplyVariables 为 1 个 operation（playbook §0 上限 500 ops），\n// 建议按 global → cities 1–8 → cities 9–15 分 3 批提交便于回滚定位。\n"
  },
+ "baseline": {
+  "label": "v4+P0-2",
+  "date": "2026-12-17",
+  "prototypeCommit": "main @ 3bde200（四城 v4 修订）+ 工作区未提交改动：P0-2 上海层位修复（longscroll.html +11 / index.html 上海 hunk，补丁存档 prototype/qa/p0-2-shanghai-seam.patch）",
+  "inUsePng": 82,
+  "manifestNote": "在用 PNG 权威口径 = longscroll.html CITIES.assets 全集；cities-data.js 为其 80 张子集（差集 = hangzhou/l5_fg.png、sanya/l5_fg.png 整版衬底，仅长卷分片前景构建引用）"
+ },
  "consistency": {
   "paletteMatch": "15/15 城 paper.hero 与 accent 与 city-landmarks.json 逐字节一致（脚本校验）",
-  "prototypeUiColors": "ui.accent/ui.ink 取 owner 评审原型实值；wuhan 的 ui.accent(#D47B8E) 比 palette.primary(#E39AA9) 深 1 档——原型为可读性有意压深，纸层仍以 palette.primary 为准",
-  "assetManifestCheck": "见 cities[].assets[].exists；缺失清单见 generationReport.missingAssets",
-  "geometryMaster": "city-design-principles.md §1.1 表为 v1 参考值；本 JSON 层位框以 owner 评审原型实值为准（如 l1 顶 118 vs 文档 110、城市名 34px vs 文档 36px），差异属 v2 迭代非冲突",
-  "shadowMaster": "投影数值以原型实值（本 JSON shadowPresets）为准；style-conversion-research §2.1 与 principles §2.2 的 v1 参考值（如 Hero 0 7 16 @0.17）归档不用，同一画布不得混用两套"
+  "prototypeUiColors": "ui.accent/ui.ink 取 owner 评审长卷（longscroll.html）实值；wuhan ui.accent(#D47B8E) 比 palette.primary(#E39AA9) 深 1 档（可读性有意压深，纸层仍以 palette.primary 为准）；kunming/harbin 的 cities-data.js color（#5F716B / #4E8FB6）与长卷+landmarks（#6F7B76 / #6BAED3）不一致——变量集以长卷/landmarks 为准，cities-data.js 仅影响 index.html 页面文字色，待 owner 顺手对齐",
+  "assetManifestCheck": "见 cities[].assets[].exists；缺失清单见 generationReport.missingAssets（v4+P0-2 基线 82/82 在盘）",
+  "geometryMaster": "city-design-principles.md §1.1 表为 v1 参考值；本 JSON 层位框以 owner 评审原型实值为准（v4+P0-2 起由脚本 live 提取），差异属迭代非冲突",
+  "shadowMaster": "投影数值以原型实值（本 JSON shadowPresets）为准；style-conversion-research §2.1 与 principles §2.2 的 v1 参考值（如 Hero 0 7 16 @0.17）归档不用，同一画布不得混用两套",
+  "specAlignment": {
+   "designSpecOrder": "⚠ design-spec-v1.md §2.1 仍是 v1 叙事稿旧序（北京开场 + 3 间奏「轨迹/之最/遗憾」）；owner 评审版原型 A_SLOTS（= 本 JSON assemblyOrder）为杭州开场 + 2 间奏「那一天/敦煌」。组装以本 JSON 卷序为准；design-spec §2.1 属文档滞后，待 owner 拍板后另行对齐（本任务不改）",
+   "citiesDataOrder": "cities-data.js Mode A citySeq（index.html 四模式引擎用）为第三种顺序（北京→杭州→武汉…），长卷组装不使用",
+   "motionSpec": "motion-spec-v1.md 黄金线 y=322 / S=1182 / STEP=969 / 0.12S 重叠与 0.34/0.30/0.28 时长档与本 JSON 一致；仅其 §4 Frame B 注释 z 链末位写「50」，L7 实际 z=55（原型 .layer-l7 与本 JSON 一致），属文档笔误待顺手更正（本任务不改 motion-spec）",
+   "cityLandmarks": "palette/tier/order 均一致；landmarks[].order 为数据源编号，仅按 id 映射取数，不当槽序用"
+  }
  },
  "generationReport": {
   "missingAssets": []
