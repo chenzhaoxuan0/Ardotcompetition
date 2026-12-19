@@ -1,0 +1,87 @@
+# ============================================================================
+# 补丁名称：P0-2 上海长卷 l4/l5 竖向割裂修复（仅上海段层位 CSS）
+# 生成日期：2026-12-17
+# 基线 commit：3bde200（feat(prototype): 四城 v4 修订——上海右侧武康大楼、广州骑楼带放大、
+#              哈尔滨纪念塔放大出血、深圳改还原版春笋 + 春茧/海滨栈道）
+# 适用范围：prototype/index.html、prototype/longscroll.html
+# 改动行数：+23 / -0（共 2 个 hunk）
+#   - prototype/index.html      +12 / -0（1 hunk，@@ -729,6 +729,18 @@）
+#   - prototype/longscroll.html +11 / -0（1 hunk，@@ -193,6 +193,17 @@）
+#   两页新增的是同一段「上海 P0-2 层位修复」注释 + 4 条 shanghai 覆盖规则
+#   （index.html 多 1 个前导空行以贴合原排版；规则追加在 v4 段之后，靠后写生效）：
+#     .layer-l5        top 422→382，height 140→170；.pc-fg object-position: left bottom
+#     .layer-l2        left -70 / top 345 / width 300 / height 143
+#     .layer-l3        left 170 / top 312 / width 225 / height 150 / z-index 21
+# 不改动：任何 PNG 素材、cities-data.js、其余 14 城层位、动效参数
+#
+# 与 rudderfish 分支 163287a 的差异（为何取本次）：
+#   163287a（chenzhaoxuan0/rudderfish，基于 64108f1，未并入主检出）在 zx-tokens.css 里给上海的
+#   层位是 l5 top 338 / height 224（上移 84px）、l2 top 320（下移）、l3 top 228（下移），
+#   其坐标基于 v3 之前的旧素材/旧盒位（l1_far_v2、l3_mid_right_v2、l4 234×278），
+#   与主检出 v4（武康大楼 l3、l4 300×336）不是同一套坐标系。
+#   按该分支文件临时副本挂主检出素材实测（390×844）：停留态 l4 底 446.0 / 石栏顶 394.6，
+#   压住 51.4px = 18.5%（略超 v3 口径 10%–18%），且放大的灯柱正好挡在东方明珠下球体正中，
+#   外滩横带几乎被石栏吞没。
+#   本次补丁按主检出 v4 坐标重新标定：停留态 l4 底 474.6 / 石栏顶 421.2，
+#   压住 53.4px = 15.9%（落在 10%–18%），object-position: left bottom 让灯柱横移至
+#   x≈30 / x≈240，避开下球体（x≈171–219）；跨相位 p=0.30–0.65 压住 15.6%–16.8%；
+#   入场态 p=0.15 竖缝消除（l4 底 588.4 vs 石栏顶 585.6，压住 2.8px）。
+#   两相对比：163287a 数值超口径且灯柱穿球、基于旧坐标不可直接套用；本次在 v4 基线上
+#   可直接 git apply 且实测达标，故取本次。
+#
+# 不包含（属于另一 agent 未提交的连帽小旅伴改动，严禁被本补丁带入）：
+#   index.html 的 .ws-preview-stage height clamp、.ws-hood-switch / .ws-3d-hint 样式、
+#   ws-count / 戴帽脱帽按钮 / choosePart / HOOD_OFF 等 JS 与 HTML 改动，
+#   prototype/hooded-companion.js、scripts/export_hooded_companion.py、TODO.md 及 docs 改动。
+#
+# 用法（在仓库根目录）：
+#   预检：git apply --check prototype/qa/p0-2-shanghai-seam.patch
+#   应用：git apply prototype/qa/p0-2-shanghai-seam.patch
+#   回滚：删除两文件中「上海 P0-2 层位修复」注释 + 4 条规则（index.html 连同其前导空行），
+#         或对未混入其他改动的工作区执行 git apply -R prototype/qa/p0-2-shanghai-seam.patch
+# 关联文档：docs/decisions/2026-12-17-p0-2-shanghai-seam-fix.md、
+#           docs/decisions/2026-12-17-p0-2-patch-extraction.md
+# ============================================================================
+diff --git a/prototype/index.html b/prototype/index.html
+--- a/prototype/index.html
++++ b/prototype/index.html
+@@ -729,6 +729,18 @@
+ 
+   /* 广州：岭南骑楼带放大 1.8 倍（200→360 宽），左端出血，底边藏进珠江浪 */
+   .city-scene[data-city="guangzhou"] .layer-l2 { left: -70px; top: 359px; width: 360px; height: 157px; }
++
++  /* ====== 上海 P0-2 层位修复（2026-12-17，素材台账审计）：只改层位 CSS，不动任何 PNG ======
++   * 问题：停留态 p≈0.48 时外滩石栏顶 y≈451 仅压住东方明珠基座 25px（7.6%，低于 v3 口径 10%–18%）；
++   *       入场态 p=0.15 时基座底边 y≈591 与石栏顶 y≈616 之间露出 ~25px 纸色竖缝，城市群似悬空。
++   * 改法：l5 前景 top 422→382 且高度 140→170（等比放大 1.21×，石栏顶升至 y≈421，压住基座 53px≈15.9%；
++   *       同时把 object-position 改为 left bottom，灯柱横移避开东方明珠下球体，不再出现灯柱穿球）；
++   *       l2 外滩横带 top 372→345、l3 武康大楼 top 337→312，随前景同步上移补位、底边仍藏在江堤实墙线之后。
++   * 回滚：删除本段即回到 v4 层位。 */
++  .city-scene[data-city="shanghai"] .layer-l5 { top: 382px; height: 170px; }
++  .city-scene[data-city="shanghai"] .layer-l5 .pc-fg { object-position: left bottom; }
++  .city-scene[data-city="shanghai"] .layer-l2 { left: -70px; top: 345px; width: 300px; height: 143px; }
++  .city-scene[data-city="shanghai"] .layer-l3 { left: 170px; top: 312px; width: 225px; height: 150px; z-index: 21; }
+ 
+   /* 序章卡片微纸雕预览 */
+   .intro-mini-art {
+diff --git a/prototype/longscroll.html b/prototype/longscroll.html
+--- a/prototype/longscroll.html
++++ b/prototype/longscroll.html
+@@ -193,6 +193,17 @@
+   /* 广州：岭南骑楼带放大 1.8 倍 */
+   .city-scene[data-city="guangzhou"] .layer-l2 { left: -70px; top: 359px; width: 360px; height: 157px; }
+ 
++  /* ====== 上海 P0-2 层位修复（2026-12-17，素材台账审计）：只改层位 CSS，不动任何 PNG ======
++   * 问题：停留态 p≈0.48 时外滩石栏顶 y≈451 仅压住东方明珠基座 25px（7.6%，低于 v3 口径 10%–18%）；
++   *       入场态 p=0.15 时基座底边 y≈591 与石栏顶 y≈616 之间露出 ~25px 纸色竖缝，城市群似悬空。
++   * 改法：l5 前景 top 422→382 且高度 140→170（等比放大 1.21×，石栏顶升至 y≈421，压住基座 53px≈15.9%；
++   *       同时把 object-position 改为 left bottom，灯柱横移避开东方明珠下球体，不再出现灯柱穿球）；
++   *       l2 外滩横带 top 372→345、l3 武康大楼 top 337→312，随前景同步上移补位、底边仍藏在江堤实墙线之后。
++   * 回滚：删除本段即回到 v4 层位。 */
++  .city-scene[data-city="shanghai"] .layer-l5 { top: 382px; height: 170px; }
++  .city-scene[data-city="shanghai"] .layer-l5 .pc-fg { object-position: left bottom; }
++  .city-scene[data-city="shanghai"] .layer-l2 { left: -70px; top: 345px; width: 300px; height: 143px; }
++  .city-scene[data-city="shanghai"] .layer-l3 { left: 170px; top: 312px; width: 225px; height: 150px; z-index: 21; }
+ 
+   .pc-img { width: 100%; height: 100%; display: block; user-select: none; pointer-events: none; }
+   .pc-far {
