@@ -11,12 +11,13 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def read_companion():
+def read_companion(hood):
     with sync_playwright() as pw:
         browser = pw.chromium.launch(channel='chrome', args=['--enable-unsafe-swiftshader'])
         page = browser.new_page()
         page.goto((ROOT / 'prototype/index.html').as_uri())
-        return page.evaluate('''() => {
+        return page.evaluate('''hood => {
+          figurine3D.build({...HoodedCompanionDefaults,hood});
           const encode = attr => {
             const bytes = new Uint8Array(attr.array.buffer);
             let s = '';
@@ -35,7 +36,7 @@ def read_companion():
             return node;
           }
           return visit(figurine3D.root);
-        }''')
+        }''', hood)
 
 
 def pack(root):
@@ -99,8 +100,11 @@ def pack(root):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output', type=Path)
-    output = parser.parse_args().output
-    model = pack(read_companion())
+    parser.add_argument('--hood', type=int, choices=[0, 4], default=0,
+                        help='0 exports the approved worn hood; 4 exports the hood-off hairstyle')
+    args = parser.parse_args()
+    output = args.output
+    model = pack(read_companion(args.hood))
     output.parent.mkdir(parents=True, exist_ok=True)
     with output.open('xb') as stream:
         stream.write(model)
