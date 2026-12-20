@@ -150,22 +150,22 @@
       glow: 'rgba(42,140,114,0.15)', surface: 'light', accent: '#2A8C72', outerBg: '#D3E4DF'
     },
 
-    /* 4 套转折页深色矿染画册主题（高反差章节分隔） */
+    /* 4 套转折页黑金高奢暗调画布（60% 巨字竖滑 + 主题意象升起） */
     'tr_warm-ember': {
-      id: 'tr_warm-ember', top: '#281A16', mid: '#38221A', bottom: '#211512',
-      glow: 'rgba(217,131,46,0.24)', surface: 'dark', accent: '#EE9E52', outerBg: '#241916'
+      id: 'tr_warm-ember', top: '#0D0A09', mid: '#18110E', bottom: '#090707',
+      glow: 'rgba(226,158,72,0.22)', surface: 'dark', accent: '#E5BF78', outerBg: '#120E0C'
     },
     'tr_amber-leaf': {
-      id: 'tr_amber-leaf', top: '#261F15', mid: '#362A1B', bottom: '#1E1811',
-      glow: 'rgba(222,175,98,0.22)', surface: 'dark', accent: '#E6BE78', outerBg: '#231D15'
+      id: 'tr_amber-leaf', top: '#0E0C09', mid: '#19140E', bottom: '#090806',
+      glow: 'rgba(222,182,102,0.20)', surface: 'dark', accent: '#E6C27D', outerBg: '#13100C'
     },
     'tr_coast-breeze': {
-      id: 'tr_coast-breeze', top: '#152533', mid: '#1E3548', bottom: '#12202B',
-      glow: 'rgba(104,180,214,0.22)', surface: 'dark', accent: '#8ECAE6', outerBg: '#182632'
+      id: 'tr_coast-breeze', top: '#090E14', mid: '#101B26', bottom: '#070B10',
+      glow: 'rgba(116,184,218,0.20)', surface: 'dark', accent: '#C8D8E6', outerBg: '#0D141C'
     },
     'tr_frost-to-sun': {
-      id: 'tr_frost-to-sun', top: '#162836', mid: '#1A3739', bottom: '#122927',
-      glow: 'rgba(122,202,226,0.22)', surface: 'dark', accent: '#A5D8F3', outerBg: '#172830'
+      id: 'tr_frost-to-sun', top: '#0A0F14', mid: '#111E22', bottom: '#080D0F',
+      glow: 'rgba(164,212,232,0.20)', surface: 'dark', accent: '#D8C794', outerBg: '#0E1518'
     },
 
     /* 间奏页主题（longscroll.html） */

@@ -30,15 +30,6 @@ window.CITY_TOYS = {
         <line class="toy-clock-m" x1="0" y1="0" x2="9" y2="0" stroke="#C83E2B" stroke-width="1.4" stroke-linecap="round"/>
         <circle cx="0" cy="0" r="2" fill="#C83E2B"/>
       </g>
-      <!-- 街角手冲咖啡杯 + 袅袅热气（v4：移到武康大楼街角，原先被旅伴挡住） -->
-      <!-- 旧位 translate(324, 336) 回滚即可 -->
-      <g transform="translate(257, 341)">
-        <path class="toy-steam s1" d="M-4,-12 Q-9,-22 -3,-32" fill="none" stroke="#F7F1E3" stroke-width="1.8" stroke-linecap="round"/>
-        <path class="toy-steam s2" d="M4,-14 Q9,-25 3,-36" fill="none" stroke="#F7F1E3" stroke-width="1.6" stroke-linecap="round"/>
-        <rect x="-11" y="-8" width="22" height="17" rx="4" fill="#F7F1E3" stroke="#234A6E" stroke-width="1.5"/>
-        <path d="M11,-4 C17,-4 17,5 11,5" fill="none" stroke="#234A6E" stroke-width="1.5"/>
-        <rect x="-11" y="-1" width="22" height="5" fill="#C99D6B" opacity="0.85"/>
-      </g>
     </svg>`,
 
   hangzhou: () => `
@@ -68,14 +59,6 @@ window.CITY_TOYS = {
 
   chengdu: () => `
     <svg viewBox="0 0 390 420" width="100%" height="100%">
-      <!-- 青瓷盖碗茶 + 悠闲热气 -->
-      <g transform="translate(64, 344)">
-        <path class="toy-steam s1" d="M-5,-14 Q-12,-28 -4,-42" fill="none" stroke="#F7F1E3" stroke-width="2" stroke-linecap="round"/>
-        <path class="toy-steam s2" d="M4,-16 Q11,-30 3,-44" fill="none" stroke="#F7F1E3" stroke-width="1.8" stroke-linecap="round"/>
-        <path d="M-16,-6 L16,-6 Q12,10 0,10 Q-12,10 -16,-6 Z" fill="#E6EFEA" stroke="#3F7A68" stroke-width="1.5"/>
-        <path d="M-14,-8 Q0,-15 14,-8 Z" fill="#F7F1E3" stroke="#3F7A68" stroke-width="1.3"/>
-        <rect x="-18" y="9" width="36" height="4" rx="2" fill="#8C4915"/>
-      </g>
       <!-- 右上飘落绿竹叶 -->
       <g class="toy-leaf-fall lf1" transform="translate(308, 42)">
         <path d="M0,0 Q12,-5 22,3 Q10,8 0,0 Z" fill="#4E8B57"/>
@@ -103,15 +86,6 @@ window.CITY_TOYS = {
 
   guangzhou: () => `
     <svg viewBox="0 0 390 420" width="100%" height="100%">
-      <!-- 广式竹编早茶小蒸笼 + 袅袅热气（v3：随五羊放大，移到旅人右侧的珠江浪面上） -->
-      <g transform="translate(356, 394)">
-        <path class="toy-steam s1" d="M-6,-14 Q-12,-28 -5,-40" fill="none" stroke="#F7F1E3" stroke-width="2" stroke-linecap="round"/>
-        <path class="toy-steam s2" d="M5,-16 Q11,-30 4,-42" fill="none" stroke="#F7F1E3" stroke-width="1.8" stroke-linecap="round"/>
-        <rect x="-17" y="-8" width="34" height="16" rx="3" fill="#DEB887" stroke="#8C5A2B" stroke-width="1.4"/>
-        <line x1="-17" y1="0" x2="17" y2="0" stroke="#8C5A2B" stroke-width="1.2"/>
-        <circle cx="-6" cy="-10" r="4.5" fill="#FDFBF5"/>
-        <circle cx="5" cy="-10" r="4.5" fill="#FDFBF5"/>
-      </g>
       <!-- 珠江塔尖柔光星芒（v3：小蛮腰下沉后贴回塔尖） -->
       <g class="toy-twinkle" style="transform-origin:195px 70px">
         <path d="M195,60 L197,68 L205,70 L197,72 L195,80 L193,72 L185,70 L193,68 Z" fill="#FFE082"/>

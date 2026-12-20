@@ -964,12 +964,13 @@
     font-weight: 700;
   }
 
-  /* ====== 组间情绪与气候转折页（Transition Scene · 深色矿染画册 × 双城真实纸雕拱门对景） ====== */
+  /* ====== 组间转折页（v12 · 黑金画布 × 60% 屏宽单字竖滑 × 黑金主题意象升起） ====== */
   .transition-scene {
     position: absolute;
     inset: 0;
     pointer-events: none;
     z-index: 36;
+    overflow: hidden;
   }
   .tr-wash {
     position: absolute;
@@ -979,280 +980,77 @@
   .tr-frame-inner {
     position: absolute;
     inset: 14px;
-    border: 1px solid rgba(223, 190, 130, 0.22);
-    border-radius: 20px;
+    border: 1px solid rgba(223, 190, 130, 0.16);
+    border-radius: 22px;
     pointer-events: none;
     z-index: 2;
   }
-  .tr-frame-inner::before, .tr-frame-inner::after {
-    content: "";
+  .tr-giant-viewport {
     position: absolute;
-    left: 20px; right: 20px;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(223,190,130,0.42), transparent);
-  }
-  .tr-frame-inner::before { top: 44px; }
-  .tr-frame-inner::after { bottom: 32px; }
-  .tr-watermark-num {
-    position: absolute;
-    right: 24px;
-    top: 66px;
-    font-family: var(--font-serif);
-    font-size: 148px;
-    font-weight: 700;
-    line-height: 0.85;
-    color: rgba(247, 241, 227, 0.055);
-    letter-spacing: -0.04em;
+    inset: 0;
+    z-index: 5;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
     pointer-events: none;
-    z-index: 1;
-    will-change: transform, opacity;
   }
-  .tr-art-stage {
+  .tr-giant-track {
     position: absolute;
-    left: 0; right: 0;
-    top: 94px;
-    height: 294px;
-    z-index: 4;
+    left: 0;
+    right: 0;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    will-change: transform;
   }
-  .tr-art-layer {
-    position: absolute;
-    inset: 0;
-    will-change: transform, opacity;
-  }
-  .tr-horizon-svg {
-    position: absolute;
-    inset: 0;
+  .tr-giant-glyph {
     width: 100%;
-    height: 100%;
-    pointer-events: none;
-  }
-  .tr-arch-pair {
-    position: absolute;
-    inset: 0;
+    height: 232px;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 22px;
-    padding: 18px 24px 12px;
+    font-family: var(--font-serif);
+    font-size: 224px;
+    font-weight: 700;
+    line-height: 1;
+    background: linear-gradient(180deg, #FFF7E3 0%, #E6C37E 54%, #9E712F 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 12px 32px rgba(223, 180, 96, 0.22));
+    transform-origin: center center;
+    will-change: transform, opacity;
+    user-select: none;
   }
-  .tr-arch-card {
-    position: relative;
-    width: 144px;
-    height: 214px;
-    border-radius: 76px 76px 12px 12px;
-    overflow: hidden;
-    border: 1px solid rgba(247, 241, 227, 0.24);
-    box-shadow: 0 18px 34px rgba(0, 0, 0, 0.36);
+  .tr-giant-sep {
+    width: 100%;
+    height: 96px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     will-change: transform, opacity;
   }
-  .tr-arch-card.is-from {
-    transform: translateY(10px) scale(0.95);
-    opacity: 0.88;
+  .tr-giant-sep::before {
+    content: "";
+    width: 16px;
+    height: 16px;
+    background: linear-gradient(135deg, #F8E5B8, #C98D3E);
+    transform: rotate(45deg);
+    box-shadow: 0 0 22px rgba(223, 180, 96, 0.55);
   }
-  .tr-arch-card.is-to {
-    transform: translateY(-6px) scale(1.02);
-    border-color: rgba(223, 190, 130, 0.62);
-    box-shadow: 0 22px 42px rgba(0, 0, 0, 0.46), 0 0 0 1px rgba(223,190,130,0.18);
-  }
-  .tr-arch-card .tr-arch-glow {
+  .tr-climax-stage {
     position: absolute;
     inset: 0;
-    opacity: 0.88;
-  }
-  .tr-arch-card img.tr-arch-l1 {
-    position: absolute;
-    left: 0; right: 0; bottom: 26px;
-    width: 100%; height: 105px;
-    object-fit: cover;
-    opacity: 0.45;
-  }
-  .tr-arch-card img.tr-arch-l4 {
-    position: absolute;
-    left: 8px; right: 8px; bottom: 28px;
-    width: calc(100% - 16px);
-    height: 152px;
-    object-fit: contain;
-    object-position: center bottom;
-    filter: drop-shadow(0 8px 14px rgba(0,0,0,0.34));
-  }
-  .tr-arch-card img.tr-arch-l5 {
-    position: absolute;
-    left: -2px; right: -2px; bottom: 18px;
-    width: calc(100% + 4px);
-    height: 62px;
-    object-fit: cover;
-    object-position: center bottom;
-  }
-  .tr-arch-label {
-    position: absolute;
-    left: 0; right: 0; bottom: 0;
-    padding: 18px 8px 9px;
-    text-align: center;
-    background: linear-gradient(to top, rgba(10,8,8,0.88) 0%, rgba(10,8,8,0.0) 100%);
-    color: #FAF3E6;
-    display: flex;
-    flex-direction: column;
-    gap: 1px;
-  }
-  .tr-arch-label b {
-    font-family: var(--font-serif);
-    font-size: 13.5px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-  }
-  .tr-arch-label span {
-    font-family: var(--font-num);
-    font-size: 8.5px;
-    letter-spacing: 0.14em;
-    color: rgba(247,241,227,0.68);
-  }
-  .tr-bridge-chip {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
     z-index: 6;
-    padding: 5px 10px;
-    border-radius: 99px;
-    background: rgba(18, 15, 14, 0.90);
-    border: 1px solid rgba(223, 190, 130, 0.56);
-    color: #F4DCA8;
-    font-family: var(--font-num);
-    font-size: 9.5px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    white-space: nowrap;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.42);
+    pointer-events: none;
+    will-change: opacity;
   }
-  .tr-copy {
-    position: absolute;
-    left: 28px;
-    right: 28px;
-    top: 406px;
-    z-index: 56;
-  }
-  .tr-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-family: var(--font-num);
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    color: var(--tr-accent, #DFBE82);
-    will-change: transform, opacity;
-  }
-  .tr-tag::before {
-    content: "";
-    width: 18px;
-    height: 1px;
-    background: currentColor;
-    flex-shrink: 0;
-  }
-  .tr-shift-bar {
-    margin-top: 15px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    will-change: transform, opacity;
-  }
-  .tr-shift-label {
-    font-family: var(--font-num);
-    font-variant-numeric: tabular-nums;
-    font-size: 10.5px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    white-space: nowrap;
-    color: rgba(247, 241, 227, 0.90);
-  }
-  .tr-shift-track {
-    position: relative;
-    flex: 1;
-    height: 12px;
-    display: flex;
-    align-items: center;
-  }
-  .tr-shift-line {
+  .tr-climax-svg {
     width: 100%;
-    height: 1.5px;
-    border-radius: 2px;
-    transform-origin: left center;
-    will-change: transform, opacity;
-  }
-  .tr-shift-dot {
-    position: absolute;
-    left: 0;
-    top: 50%;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    margin-top: -4px;
-    margin-left: -4px;
-    border: 1.5px solid #1C1614;
-    box-shadow: 0 0 0 3px rgba(255,255,255,0.16), 0 2px 6px rgba(0,0,0,0.4);
-    will-change: transform;
-  }
-  .tr-headline {
-    margin-top: 20px;
-    font-family: var(--font-serif);
-    font-size: 25px;
-    font-weight: 700;
-    line-height: 1.38;
-    color: #FAF4E8;
-    letter-spacing: 0.02em;
-    text-wrap: balance;
-    will-change: transform, opacity;
-  }
-  .tr-sub {
-    margin-top: 12px;
-    font-size: 12.75px;
-    line-height: 1.72;
-    color: rgba(247, 241, 227, 0.68);
-    max-width: 326px;
-    text-wrap: pretty;
-    line-break: strict;
-    will-change: transform, opacity;
-  }
-  .tr-next-wrap {
-    margin-top: 24px;
-    padding-top: 14px;
-    border-top: 1px solid rgba(247, 241, 227, 0.14);
-    will-change: transform, opacity;
-  }
-  .tr-next-title {
-    font-family: var(--font-num);
-    font-size: 9.5px;
-    letter-spacing: 0.14em;
-    color: rgba(247, 241, 227, 0.52);
-    margin-bottom: 10px;
-  }
-  .tr-next-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .tr-city-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 6px 12px;
-    border-radius: 99px;
-    background: rgba(247, 241, 227, 0.08);
-    border: 1px solid rgba(247, 241, 227, 0.18);
-    font-family: var(--font-serif);
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    color: #FAF4E8;
-    backdrop-filter: blur(4px);
-    will-change: transform, opacity;
-  }
-  .tr-city-pill i {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    display: inline-block;
-    box-shadow: 0 0 0 2px rgba(255,255,255,0.16);
+    height: 100%;
+    display: block;
+    overflow: visible;
   }
 
   /* 尾页无吉祥物时的朱红纸印签章 */
@@ -1458,59 +1256,67 @@
     filter: url(#cottonPaperFilter) drop-shadow(0 5px 10px rgba(28,25,22,0.16));
   }
 
-  /* L7 城市文案信息区（24px 网格 + 出版级报头 Masthead + 悬挂缩进有序回忆 + 6 套一城一格字体性格） */
+  /* L7 城市极简重点信息区（v12：删除 01/02/03，聚焦城名 / 特殊事件数字 / 到访次数天数 / 历史文化展示句） */
   .layer-l7 {
     position: absolute;
     left: 24px;
-    top: 560px;
+    top: 564px;
     width: 342px;
     z-index: 55;
   }
-  .l7-eyebrow, .city-name-group, .l7-metric, .l7-persona, .l7-story-item {
+  .l7-eyebrow, .city-name-group, .l7-metric, .l7-persona {
     will-change: transform, opacity;
   }
   .l7-eyebrow {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
-    margin-bottom: 4px;
+    margin-bottom: 10px;
   }
   .city-en-tag {
     font-family: var(--font-num);
     font-size: 9.5px;
     font-weight: 600;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.16em;
     color: var(--ink-3);
     text-transform: uppercase;
   }
-  .city-stay-tag {
-    font-family: var(--font-sans);
-    font-size: 10.5px;
-    font-weight: 400;
-    letter-spacing: 0.02em;
-    color: var(--ink-3);
+  .city-stay-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--font-num);
+    font-variant-numeric: tabular-nums;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: var(--city-ink, var(--ink));
+    padding: 3px 10px;
+    border-radius: 99px;
+    background: color-mix(in srgb, var(--city-ink, var(--stamp)) 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--city-ink, var(--stamp)) 28%, transparent);
     white-space: nowrap;
   }
   .city-title-wrap {
-    padding-bottom: 2px;
+    padding-bottom: 4px;
   }
   .city-masthead {
     display: flex;
-    align-items: baseline;
+    align-items: flex-end;
     justify-content: space-between;
     gap: 10px;
   }
   .city-name-group {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
+    gap: 8px;
     min-width: 0;
   }
   .city-name-zh {
     font-family: var(--font-serif);
-    font-size: 38px;
+    font-size: 44px;
     font-weight: 700;
-    line-height: 1.06;
+    line-height: 1.04;
     letter-spacing: 0.08em;
     color: var(--city-ink, var(--ink));
     white-space: nowrap;
@@ -1519,10 +1325,10 @@
     display: none;
     align-items: center;
     justify-content: center;
-    width: 17px;
-    height: 17px;
+    width: 19px;
+    height: 19px;
     font-family: var(--font-serif);
-    font-size: 9.5px;
+    font-size: 10px;
     font-weight: 700;
     line-height: 1;
     color: var(--city-ink, var(--stamp));
@@ -1535,12 +1341,18 @@
     text-align: right;
     white-space: nowrap;
     flex-shrink: 0;
-    transform-origin: right baseline;
+    transform-origin: right bottom;
     font-variant-numeric: tabular-nums;
+  }
+  .metric-val-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: flex-end;
+    gap: 3px;
   }
   .metric-val {
     font-family: var(--font-num);
-    font-size: 26px;
+    font-size: 32px;
     font-weight: 700;
     line-height: 1;
     letter-spacing: -0.025em;
@@ -1548,27 +1360,35 @@
   }
   .metric-unit {
     font-family: var(--font-sans);
-    font-size: 11px;
+    font-size: 11.5px;
     font-weight: 500;
     color: var(--ink-2);
-    margin-left: 3px;
     letter-spacing: 0.02em;
+  }
+  .metric-tag {
+    margin-top: 3px;
+    font-family: var(--font-sans);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--ink-3);
   }
   .city-title-rule {
     position: relative;
     height: 1.5px;
-    margin-top: 8px;
+    margin-top: 12px;
     background: var(--line);
     transform-origin: left center;
     will-change: transform, opacity;
   }
   .city-persona {
-    margin-top: 10px;
-    font-family: var(--font-sans);
-    font-size: 14.5px;
+    margin-top: 16px;
+    font-family: var(--font-serif);
+    font-size: 18px;
     font-weight: 500;
     color: var(--ink);
-    line-height: 1.52;
+    line-height: 1.66;
+    letter-spacing: 0.02em;
     text-wrap: pretty;
     line-break: strict;
   }
@@ -1576,44 +1396,6 @@
     display: inline-block;
     white-space: pre;
     will-change: transform, opacity;
-  }
-  .city-story-list {
-    margin-top: 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-  }
-  .city-story-item {
-    display: grid;
-    grid-template-columns: 20px 1fr;
-    column-gap: 6px;
-    align-items: start;
-  }
-  .story-idx {
-    font-family: var(--font-num);
-    font-variant-numeric: tabular-nums;
-    font-size: 10px;
-    font-weight: 600;
-    line-height: 1.56;
-    padding-top: 1.5px;
-    letter-spacing: 0.04em;
-    color: var(--city-ink, var(--ink-3));
-    opacity: 0.72;
-  }
-  .story-body {
-    font-family: var(--font-sans);
-    font-size: 11.75px;
-    line-height: 1.56;
-    color: var(--ink-2);
-    text-wrap: pretty;
-    line-break: strict;
-  }
-  .story-lead {
-    font-weight: 500;
-    color: var(--ink);
-  }
-  .story-sep {
-    color: var(--ink-3);
   }
 
   /* ---- 6 套一城一格字体性格（与各城纸雕肌理和地理气质严密咬合） ---- */
@@ -3258,71 +3040,123 @@ function renderShareCardBody(cardType) {
   }
 }
 
-/* 组间转折页：深色矿染艺术纸画板 + 超大压印数字 + 双城真实纸雕拱门对景 + 瑞士制图学遥测轨 */
-function renderTransitionSceneHTML(tr) {
-  const fromCity = ALL_15_CITIES[tr.fromCityId] || null;
-  const toCity = ALL_15_CITIES[tr.toCityId] || null;
-  const f = tr.fromColor || (fromCity ? fromCity.color : '#5CA89B');
-  const t = tr.toColor || (toCity ? toCity.color : '#EE9E52');
-  const trTheme = window.ThemeEngine.getTransitionTheme(tr.theme);
-  const washBg = `radial-gradient(ellipse 90% 56% at 50% 34%, ${trTheme.glow} 0%, transparent 74%), linear-gradient(180deg, ${trTheme.top} 0%, ${trTheme.mid} 48%, ${trTheme.bottom} 100%)`;
-
-  function buildArch(city, roleClass) {
-    if (!city) return '';
-    const ra = city.assets || {};
-    const cCol = city.color || '#C83E2B';
-    const glowBg = `linear-gradient(170deg, ${cCol}AA 0%, #1C1614 82%)`;
-    return `<div class="tr-arch-card ${roleClass}">
-      <div class="tr-arch-glow" style="background:${glowBg}"></div>
-      ${ra.l1 ? `<img class="tr-arch-l1" src="${ra.l1}" alt=""/>` : ''}
-      ${ra.l4 ? `<img class="tr-arch-l4" src="${ra.l4}" alt="${escapeHTML(city.nameZh)}"/>` : ''}
-      ${ra.l5 ? `<img class="tr-arch-l5" src="${ra.l5}" alt=""/>` : ''}
-      <div class="tr-arch-label"><b>${escapeHTML(city.nameZh)}</b><span>${escapeHTML(city.iata)}</span></div>
-    </div>`;
+/* ====== v12 转折页：黑金画布 + 60% 屏宽单字竖滑阅读 + 黑金主题意象升起收尾 ====== */
+function buildClimaxSVG(climaxType, uid) {
+  if (climaxType === 'fireworks') {
+    function makeBurst(cx, cy, rOuter, count, strokeCol, cls, coreCol) {
+      let lines = '';
+      for (let i = 0; i < count; i++) {
+        const ang = (i / count) * Math.PI * 2;
+        const innerR = i % 2 === 0 ? rOuter * 0.22 : rOuter * 0.36;
+        const len = i % 2 === 0 ? rOuter : rOuter * 0.72;
+        const x1 = cx + Math.cos(ang) * innerR;
+        const y1 = cy + Math.sin(ang) * innerR;
+        const x2 = cx + Math.cos(ang) * len;
+        const y2 = cy + Math.sin(ang) * len;
+        lines += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${strokeCol}" stroke-width="${i % 2 === 0 ? 1.8 : 1.1}" stroke-linecap="round"/>`;
+        if (i % 2 === 0) {
+          lines += `<circle cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="2.2" fill="#FFF3CF"/>`;
+        }
+      }
+      return `<g class="${cls}" style="transform-origin:${cx}px ${cy}px;opacity:0">${lines}<circle cx="${cx}" cy="${cy}" r="10" fill="${coreCol}" opacity="0.55"/><circle cx="${cx}" cy="${cy}" r="4.2" fill="#FFF7DE"/></g>`;
+    }
+    return `<svg class="tr-climax-svg" viewBox="0 0 390 844" aria-hidden="true">
+      <defs>
+        <radialGradient id="fwGlow_${uid}" cx="50%" cy="42%" r="55%">
+          <stop offset="0%" stop-color="#F2BA5E" stop-opacity="0.34"/>
+          <stop offset="100%" stop-color="#F2BA5E" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="fwTrail_${uid}" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0%" stop-color="#E5B968" stop-opacity="0"/>
+          <stop offset="100%" stop-color="#FFF2CC" stop-opacity="0.95"/>
+        </linearGradient>
+      </defs>
+      <rect class="cx-ambient" x="0" y="0" width="390" height="844" fill="url(#fwGlow_${uid})" opacity="0"/>
+      <line class="cx-rocket-1" x1="195" y1="844" x2="195" y2="740" stroke="url(#fwTrail_${uid})" stroke-width="2.4" stroke-linecap="round" opacity="0"/>
+      <line class="cx-rocket-2" x1="98" y1="844" x2="98" y2="760" stroke="url(#fwTrail_${uid})" stroke-width="1.8" stroke-linecap="round" opacity="0"/>
+      <line class="cx-rocket-3" x1="296" y1="844" x2="296" y2="755" stroke="url(#fwTrail_${uid})" stroke-width="1.9" stroke-linecap="round" opacity="0"/>
+      ${makeBurst(195, 290, 128, 24, '#F1CB7F', 'cx-burst-1', '#E88A3E')}
+      ${makeBurst(98, 412, 86, 18, '#E6A856', 'cx-burst-2', '#C83E2B')}
+      ${makeBurst(296, 376, 94, 20, '#F5D89B', 'cx-burst-3', '#DF9548')}
+    </svg>`;
   }
+  if (climaxType === 'autumn-leaves') {
+    return `<svg class="tr-climax-svg" viewBox="0 0 390 844" aria-hidden="true">
+      <defs>
+        <linearGradient id="lfGold_${uid}" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFF2CE"/><stop offset="55%" stop-color="#DEB365"/><stop offset="100%" stop-color="#9A6826"/>
+        </linearGradient>
+      </defs>
+      <path class="cx-ribbon-1" d="M-30,780 C90,620 260,520 420,210" fill="none" stroke="url(#lfGold_${uid})" stroke-width="1.5" opacity="0"/>
+      <path class="cx-ribbon-2" d="M-20,820 C120,660 220,440 410,130" fill="none" stroke="rgba(222,179,101,0.45)" stroke-width="1" stroke-dasharray="5 6" opacity="0"/>
+      <g class="cx-leaf-1" style="transform-origin:0 0;opacity:0">
+        <path d="M0,-32 C26,-20 34,8 18,26 C8,20 4,14 0,24 C-4,14 -8,20 -18,26 C-34,8 -26,-20 0,-32 Z" fill="url(#lfGold_${uid})"/>
+        <line x1="0" y1="20" x2="0" y2="42" stroke="#9A6826" stroke-width="1.8"/>
+      </g>
+      <g class="cx-leaf-2" style="transform-origin:0 0;opacity:0">
+        <path d="M0,-24 C18,-15 24,6 12,19 C6,15 3,10 0,18 C-3,10 -6,15 -12,19 C-24,6 -18,-15 0,-24 Z" fill="url(#lfGold_${uid})" opacity="0.88"/>
+      </g>
+      <g class="cx-leaf-3" style="transform-origin:0 0;opacity:0">
+        <path d="M0,-20 C14,-12 20,5 10,16 C5,12 2,8 0,14 C-2,8 -5,12 -10,16 C-20,5 -14,-12 0,-20 Z" fill="#F2D18C" opacity="0.82"/>
+      </g>
+    </svg>`;
+  }
+  if (climaxType === 'ocean-tide') {
+    return `<svg class="tr-climax-svg" viewBox="0 0 390 844" aria-hidden="true">
+      <defs>
+        <radialGradient id="ocMoon_${uid}" cx="45%" cy="38%" r="55%">
+          <stop offset="0%" stop-color="#FFF7E2"/><stop offset="65%" stop-color="#E5BF78"/><stop offset="100%" stop-color="#B8833A" stop-opacity="0.1"/>
+        </radialGradient>
+      </defs>
+      <circle class="cx-moon" cx="195" cy="360" r="88" fill="url(#ocMoon_${uid})" opacity="0"/>
+      <path class="cx-wave-1" d="M-20,620 Q95,560 195,606 T410,590 L410,900 L-20,900 Z" fill="#183044" stroke="rgba(229,191,120,0.62)" stroke-width="1.6" opacity="0"/>
+      <path class="cx-wave-2" d="M-20,690 Q110,636 218,684 T410,664 L410,900 L-20,900 Z" fill="#102232" stroke="rgba(229,191,120,0.42)" stroke-width="1.3" opacity="0"/>
+      <path class="cx-wave-3" d="M-20,760 Q98,718 206,756 T410,742 L410,900 L-20,900 Z" fill="#0A1622" stroke="rgba(229,191,120,0.32)" stroke-width="1.1" opacity="0"/>
+    </svg>`;
+  }
+  // snow-to-sun
+  let rays = '';
+  for (let i = 0; i < 16; i++) {
+    const ang = (i / 16) * Math.PI * 2;
+    rays += `<line x1="${(195 + Math.cos(ang) * 96).toFixed(1)}" y1="${(410 + Math.sin(ang) * 96).toFixed(1)}" x2="${(195 + Math.cos(ang) * (i % 2 === 0 ? 158 : 128)).toFixed(1)}" y2="${(410 + Math.sin(ang) * (i % 2 === 0 ? 158 : 128)).toFixed(1)}" stroke="#E6C27D" stroke-width="${i % 2 === 0 ? 1.5 : 0.9}" opacity="0.65"/>`;
+  }
+  return `<svg class="tr-climax-svg" viewBox="0 0 390 844" aria-hidden="true">
+    <defs>
+      <radialGradient id="ssSun_${uid}" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#FFF7DF"/><stop offset="60%" stop-color="#E5BC6F"/><stop offset="100%" stop-color="#C87A2B" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <g class="cx-sun-group" style="transform-origin:195px 410px;opacity:0">
+      <circle cx="195" cy="410" r="142" fill="url(#ssSun_${uid})" opacity="0.45"/>
+      <circle cx="195" cy="410" r="78" fill="#F2D08B" opacity="0.92"/>
+      ${rays}
+    </g>
+    <g class="cx-snow-group" stroke="#E8F4FA" stroke-width="1.6" stroke-linecap="round" opacity="0">
+      <g transform="translate(86,210)"><line x1="-10" y1="0" x2="10" y2="0"/><line x1="0" y1="-10" x2="0" y2="10"/><line x1="-7" y1="-7" x2="7" y2="7"/><line x1="-7" y1="7" x2="7" y2="-7"/></g>
+      <g transform="translate(302,190) scale(1.2)"><line x1="-10" y1="0" x2="10" y2="0"/><line x1="0" y1="-10" x2="0" y2="10"/><line x1="-7" y1="-7" x2="7" y2="7"/><line x1="-7" y1="7" x2="7" y2="-7"/></g>
+      <g transform="translate(152,144) scale(0.8)"><line x1="-10" y1="0" x2="10" y2="0"/><line x1="0" y1="-10" x2="0" y2="10"/><line x1="-7" y1="-7" x2="7" y2="7"/><line x1="-7" y1="7" x2="7" y2="-7"/></g>
+      <g transform="translate(248,266) scale(0.9)"><line x1="-10" y1="0" x2="10" y2="0"/><line x1="0" y1="-10" x2="0" y2="10"/><line x1="-7" y1="-7" x2="7" y2="7"/><line x1="-7" y1="7" x2="7" y2="-7"/></g>
+    </g>
+  </svg>`;
+}
 
-  const nextPillsHTML = (tr.nextCities || []).map(name => {
-    const matched = Object.values(ALL_15_CITIES).find(c => c.nameZh === name);
-    const dotCol = matched ? matched.color : t;
-    return `<span class="tr-city-pill"><i style="background:${dotCol}"></i>${escapeHTML(name)}</span>`;
+function renderTransitionSceneHTML(tr) {
+  const trTheme = window.ThemeEngine.getTransitionTheme(tr.theme);
+  const washBg = `radial-gradient(ellipse 92% 54% at 50% 48%, ${trTheme.glow} 0%, transparent 72%), linear-gradient(180deg, ${trTheme.top} 0%, ${trTheme.mid} 50%, ${trTheme.bottom} 100%)`;
+  const cleanText = String(tr.headline || '').replace(/<[^>]+>/g, '').replace(/[。！!.]+$/g, '').trim();
+  const glyphsHTML = Array.from(cleanText).map(ch => {
+    if (/[，,、；;：:]/.test(ch)) return `<div class="tr-giant-sep" aria-hidden="true"></div>`;
+    if (/\s/.test(ch)) return '';
+    return `<div class="tr-giant-glyph">${escapeHTML(ch)}</div>`;
   }).join('');
 
   return `
     <div class="tr-wash" style="background:${washBg}"></div>
     <div class="tr-frame-inner"></div>
-    <div class="tr-watermark-num">${escapeHTML(tr.chapterNum || '01')}</div>
-    <div class="tr-art-stage">
-      <svg class="tr-horizon-svg" viewBox="0 0 390 294" aria-hidden="true">
-        <path d="M 38 228 Q 195 28 352 228" fill="none" stroke="rgba(223,190,130,0.20)" stroke-width="1" stroke-dasharray="4 5"/>
-        <path d="M -10 264 Q 108 218 218 250 T 400 236 L 400 294 L -10 294 Z" fill="rgba(255,245,225,0.045)"/>
-        <path d="M -10 280 Q 134 252 268 276 T 400 266 L 400 294 L -10 294 Z" fill="rgba(0,0,0,0.18)"/>
-      </svg>
-      <div class="tr-art-layer tr-art-back"></div>
-      <div class="tr-art-layer tr-art-front">
-        <div class="tr-arch-pair">
-          ${buildArch(fromCity, 'is-from')}
-          ${buildArch(toCity, 'is-to')}
-        </div>
-        <div class="tr-bridge-chip">${escapeHTML(tr.metricShift || (tr.fromLabel + ' → ' + tr.toLabel))}</div>
-      </div>
+    <div class="tr-giant-viewport">
+      <div class="tr-giant-track">${glyphsHTML}</div>
     </div>
-    <div class="tr-copy" style="--tr-accent:${trTheme.accent}">
-      <div class="tr-tag">${escapeHTML(tr.tag)}</div>
-      <div class="tr-shift-bar">
-        <span class="tr-shift-label" style="color:${f}">${escapeHTML(tr.fromLabel)}</span>
-        <div class="tr-shift-track">
-          <div class="tr-shift-line" style="background:linear-gradient(90deg, ${f}, ${t})"></div>
-          <div class="tr-shift-dot" style="background:${t}"></div>
-        </div>
-        <span class="tr-shift-label" style="color:${t}">${escapeHTML(tr.toLabel)}</span>
-      </div>
-      <div class="tr-headline">${tr.headline}</div>
-      <div class="tr-sub">${escapeHTML(tr.sub)}</div>
-      <div class="tr-next-wrap">
-        <div class="tr-next-title">即将展开 · ${escapeHTML(tr.nextGroupTitle)}</div>
-        <div class="tr-next-pills">${nextPillsHTML}</div>
-      </div>
-    </div>`;
+    <div class="tr-climax-stage">${buildClimaxSVG(tr.climax || 'fireworks', tr.id)}</div>`;
 }
 
 function getPosterOptions() {
@@ -3552,7 +3386,15 @@ function applyNarrativeMode(modeId, resetScroll = true) {
   TOTAL_SCROLL = OUTRO_START + 560;
   scrollSpacer.style.height = (TOTAL_SCROLL + H) + 'px';
 
+  const TR_S = 2800;
+  const TR_STEP = 2520;
+  let cursorY = CITIES_START;
   slotNodes = activeSlots.map((slot, sIdx) => {
+    const slotS = slot.type === 'transition' ? TR_S : S;
+    const slotStep = slot.type === 'transition' ? TR_STEP : STEP;
+    const t0 = cursorY;
+    cursorY += slotStep;
+
     if (slot.type === 'transition') {
       const tr = slot.cfg;
       const sec = document.createElement('div');
@@ -3560,26 +3402,41 @@ function applyNarrativeMode(modeId, resetScroll = true) {
       sec.dataset.transition = tr.id;
       sec.innerHTML = renderTransitionSceneHTML(tr);
       citiesMount.appendChild(sec);
+      const track = sec.querySelector('.tr-giant-track');
+      const items = Array.from(track.children).map(el => ({
+        el,
+        h: el.classList.contains('tr-giant-sep') ? 96 : 232
+      }));
+      let acc = 0;
+      items.forEach(it => {
+        it.centerY = acc + it.h / 2;
+        acc += it.h;
+      });
       return {
         type: 'transition',
         slotIdx: sIdx,
+        t0,
+        slotS,
+        slotStep,
         afterCitySeqIdx: slot.afterCitySeqIdx,
         cfg: tr,
         root: sec,
         wash: sec.querySelector('.tr-wash'),
         frameInner: sec.querySelector('.tr-frame-inner'),
-        watermark: sec.querySelector('.tr-watermark-num'),
-        artBack: sec.querySelector('.tr-art-back'),
-        artFront: sec.querySelector('.tr-art-front'),
-        tag: sec.querySelector('.tr-tag'),
-        shiftBar: sec.querySelector('.tr-shift-bar'),
-        shiftLine: sec.querySelector('.tr-shift-line'),
-        shiftDot: sec.querySelector('.tr-shift-dot'),
-        shiftTrack: sec.querySelector('.tr-shift-track'),
-        headline: sec.querySelector('.tr-headline'),
-        sub: sec.querySelector('.tr-sub'),
-        nextWrap: sec.querySelector('.tr-next-wrap'),
-        nextPills: Array.from(sec.querySelectorAll('.tr-city-pill'))
+        giantTrack: track,
+        giantItems: items,
+        giantTotalH: acc,
+        climaxStage: sec.querySelector('.tr-climax-stage'),
+        climaxType: tr.climax || 'fireworks',
+        cxAmbient: sec.querySelector('.cx-ambient'),
+        cxRockets: [sec.querySelector('.cx-rocket-1'), sec.querySelector('.cx-rocket-2'), sec.querySelector('.cx-rocket-3')],
+        cxBursts: [sec.querySelector('.cx-burst-1'), sec.querySelector('.cx-burst-2'), sec.querySelector('.cx-burst-3')],
+        cxRibbons: [sec.querySelector('.cx-ribbon-1'), sec.querySelector('.cx-ribbon-2')],
+        cxLeaves: [sec.querySelector('.cx-leaf-1'), sec.querySelector('.cx-leaf-2'), sec.querySelector('.cx-leaf-3')],
+        cxMoon: sec.querySelector('.cx-moon'),
+        cxWaves: [sec.querySelector('.cx-wave-1'), sec.querySelector('.cx-wave-2'), sec.querySelector('.cx-wave-3')],
+        cxSun: sec.querySelector('.cx-sun-group'),
+        cxSnow: sec.querySelector('.cx-snow-group')
       };
     }
 
@@ -3617,7 +3474,6 @@ function applyNarrativeMode(modeId, resetScroll = true) {
     const toyMaker = window.CITY_TOYS && window.CITY_TOYS[c.id];
     const l65ToyHTML = toyMaker ? `<div class="city-layer layer-l65-toy">${toyMaker()}</div>` : '';
 
-    const memories = [c.metricNote, ...(c.stories || [])].filter(Boolean);
     const enLabel = `${c.iata}${c.enName ? ' · ' + c.enName : ''}`;
     sec.innerHTML = `
       <div class="city-meta-bar">
@@ -3634,7 +3490,7 @@ function applyNarrativeMode(modeId, resetScroll = true) {
       <div class="layer-l7">
         <div class="l7-eyebrow">
           <span class="city-en-tag">${enLabel}</span>
-          <span class="city-stay-tag">${c.stay}</span>
+          <span class="city-stay-pill">${escapeHTML(c.stay)}</span>
         </div>
         <div class="city-title-wrap">
           <div class="l7-title-row city-masthead">
@@ -3642,19 +3498,22 @@ function applyNarrativeMode(modeId, resetScroll = true) {
               <div class="city-name-zh">${c.nameZh}</div>
               ${c.seal ? `<span class="city-seal" aria-hidden="true">${c.seal}</span>` : ''}
             </div>
-            <div class="l7-metric city-metric-block">${formatMetricHTML(c.metric, c.metricNote)}</div>
+            <div class="l7-metric city-metric-block">
+              <div class="metric-val-row">${formatMetricHTML(c.metric, c.metricNote || c.metricTag)}</div>
+              ${c.metricTag ? `<div class="metric-tag">${escapeHTML(c.metricTag)}</div>` : ''}
+            </div>
           </div>
           <div class="city-title-rule"></div>
         </div>
         <div class="l7-persona city-persona">${buildQuoteCharsHTML(c.persona)}</div>
-        <div class="city-story-list">
-          ${memories.map((txt, mi) => `<div class="l7-story-item city-story-item"><span class="story-idx">${String(mi + 1).padStart(2, '0')}</span><span class="story-body">${formatMemoryItemHTML(txt)}</span></div>`).join('')}
-        </div>
       </div>`;
     citiesMount.appendChild(sec);
     return {
       type: 'city',
       slotIdx: sIdx,
+      t0,
+      slotS,
+      slotStep,
       citySeqIdx: slot.citySeqIdx,
       cfg: c,
       ra,
@@ -3678,27 +3537,33 @@ function applyNarrativeMode(modeId, resetScroll = true) {
       l7Metric: sec.querySelector('.l7-metric'),
       l7Persona: sec.querySelector('.l7-persona'),
       l7Chars: Array.from(sec.querySelectorAll('.q-ch')),
-      l7Stories: Array.from(sec.querySelectorAll('.l7-story-item')),
+      l7Stories: [],
       _lastQuoteP: -1
     };
   });
 
-  // 重建右侧章节 + 组间过渡页直达胶囊
+  // 按实际可变槽位总长度重算尾页起点与滚动总长
+  OUTRO_START = cursorY + Math.round(0.24 * S);
+  TOTAL_SCROLL = OUTRO_START + 560;
+  scrollSpacer.style.height = (TOTAL_SCROLL + H) + 'px';
+
+  // 重建右侧章节 + 组间转折直达胶囊
   const jumpBox = document.getElementById('dynamicCityJumpBtns');
   jumpBox.innerHTML = '';
   let trCounter = 0;
-  slotNodes.forEach((sn, sIdx) => {
+  slotNodes.forEach((sn) => {
     const b = document.createElement('button');
     if (sn.type === 'transition') {
       trCounter++;
+      const shortTxt = String(sn.cfg.headline || '').replace(/<[^>]+>/g, '').slice(0, 6);
       b.className = 'ins-btn trans-pill';
-      b.textContent = `✦ ${sn.cfg.tag}`;
-      b.onclick = () => jumpToScroll(CITIES_START + sIdx * STEP + 0.62 * S);
+      b.textContent = `✦ 转折 ${String(trCounter).padStart(2, '0')} · ${shortTxt}…`;
+      b.onclick = () => jumpToScroll(sn.t0 + 0.28 * sn.slotS);
     } else {
       const c = sn.cfg;
       b.className = 'ins-btn';
       b.textContent = `${String(sn.citySeqIdx + 1).padStart(2, '0')} ${c.nameZh}`;
-      b.onclick = () => jumpToScroll(CITIES_START + sIdx * STEP + 0.64 * S);
+      b.onclick = () => jumpToScroll(sn.t0 + 0.64 * sn.slotS);
     }
     jumpBox.appendChild(b);
   });
@@ -3783,13 +3648,14 @@ function updateStage(y, dt = 0.016, snapPose = false) {
   let activeLocalP = 0;
   let activeCitySeqIdx = 0;
 
-  slotNodes.forEach((sn, sIdx) => {
-    const t0 = CITIES_START + sIdx * STEP;
-    const p = (y - t0) / S;
+  slotNodes.forEach((sn) => {
+    const t0 = sn.t0;
+    const slotS = sn.slotS;
+    const p = (y - t0) / slotS;
 
-    if (p > -0.02 && p < 0.98) {
+    if (p > -0.02 && p < 1.02) {
       sn.root.style.visibility = 'visible';
-      if (p >= 0 && p <= 0.88) {
+      if (p >= 0 && p <= 0.94) {
         activeSlot = sn;
         activeLocalP = p;
         activeCitySeqIdx = sn.type === 'city' ? sn.citySeqIdx : sn.afterCitySeqIdx;
@@ -3800,72 +3666,105 @@ function updateStage(y, dt = 0.016, snapPose = false) {
     }
 
     if (sn.type === 'transition') {
-      const holdP = seg(p, 0.24, 0.48);
-      const washIn = easeCubicOut(seg(p, 0.00, 0.22));
-      const washOut = easePower2In(seg(p, 0.74, 0.21));
-      const washOp = clamp(seg(p, 0.00, 0.14)) * (1 - washOut);
-      if (sn.wash) {
-        sn.wash.style.opacity = washOp.toFixed(3);
-        sn.wash.style.transform = `translate3d(0, ${((1 - washIn) * 32 - washOut * 110).toFixed(1)}px, 0)`;
-      }
-      if (sn.frameInner) {
-        sn.frameInner.style.opacity = washOp.toFixed(3);
-      }
-      if (sn.watermark) {
-        sn.watermark.style.opacity = (clamp(seg(p, 0.04, 0.16)) * (1 - washOut)).toFixed(3);
-        sn.watermark.style.transform = `translate3d(0, ${((1 - washIn) * 40 - holdP * 22).toFixed(1)}px, 0)`;
-      }
-      if (sn.artBack) {
-        const bY = (1 - washIn) * 44 - holdP * 10 - washOut * 140;
-        sn.artBack.style.transform = `translate3d(0, ${bY.toFixed(1)}px, 0) scale(${(1.03 - 0.03 * washIn).toFixed(3)})`;
-        sn.artBack.style.opacity = (clamp(seg(p, 0.02, 0.16)) * (1 - washOut * 0.8)).toFixed(3);
-      }
-      if (sn.artFront) {
-        const fIn = easeExpoOut(seg(p, 0.04, 0.22));
-        const fY = (1 - fIn) * 48 - holdP * 4 - washOut * 140;
-        sn.artFront.style.transform = `translate3d(0, ${fY.toFixed(1)}px, 0)`;
-        sn.artFront.style.opacity = (clamp(seg(p, 0.04, 0.16)) * (1 - washOut)).toFixed(3);
-      }
-      if (sn.tag) {
-        const tagIn = easeCubicOut(seg(p, 0.18, 0.08));
-        const tagOut = easePower2In(seg(p, 0.73, 0.09));
-        sn.tag.style.opacity = (tagIn * (1 - tagOut)).toFixed(3);
-        sn.tag.style.transform = `translate3d(0, ${((1 - tagIn) * 14 - tagOut * 14).toFixed(1)}px, 0)`;
-      }
-      if (sn.shiftBar) {
-        const shIn = easeCubicOut(seg(p, 0.22, 0.08));
-        const shOut = easePower2In(seg(p, 0.74, 0.09));
-        sn.shiftBar.style.opacity = (shIn * (1 - shOut)).toFixed(3);
-        sn.shiftBar.style.transform = `translate3d(0, ${((1 - shIn) * 14 - shOut * 14).toFixed(1)}px, 0)`;
-        const lineP = easeExpoOut(seg(p, 0.24, 0.18));
-        if (sn.shiftLine) sn.shiftLine.style.transform = `scaleX(${lineP.toFixed(3)})`;
-        if (sn.shiftDot && sn.shiftTrack) {
-          const trackW = sn.shiftTrack.clientWidth || 120;
-          sn.shiftDot.style.transform = `translate3d(${(lineP * trackW).toFixed(1)}px, 0, 0)`;
+      const washIn = easeCubicOut(seg(p, 0.00, 0.08));
+      const washOut = easePower2In(seg(p, 0.90, 0.10));
+      const washOp = clamp(washIn) * (1 - washOut);
+      if (sn.wash) sn.wash.style.opacity = washOp.toFixed(3);
+      if (sn.frameInner) sn.frameInner.style.opacity = washOp.toFixed(3);
+
+      // 60% 屏宽单字竖向阅读列（p: 0.02 -> 0.72 自下而上匀速滑过屏幕正中）
+      if (sn.giantTrack && sn.giantItems.length > 0) {
+        const scrollP = seg(p, 0.02, 0.70);
+        const startY = H * 0.56;
+        const endY = -(sn.giantTotalH - H * 0.42);
+        const trackY = startY + (endY - startY) * scrollP;
+        const textFade = clamp(seg(p, 0.02, 0.05)) * (1 - seg(p, 0.67, 0.08));
+        sn.giantTrack.style.transform = `translate3d(0, ${trackY.toFixed(1)}px, 0)`;
+        sn.giantTrack.style.opacity = textFade.toFixed(3);
+
+        const viewCenter = H * 0.5;
+        for (let gi = 0; gi < sn.giantItems.length; gi++) {
+          const it = sn.giantItems[gi];
+          const screenCenter = trackY + it.centerY;
+          const dist = Math.abs(screenCenter - viewCenter) / 260;
+          const focus = clamp(1 - dist * 0.92, 0.08, 1);
+          const sc = 0.88 + focus * 0.12;
+          it.el.style.opacity = focus.toFixed(3);
+          it.el.style.transform = `scale(${sc.toFixed(3)})`;
         }
       }
-      if (sn.headline) {
-        const hIn = easeCubicOut(seg(p, 0.28, 0.12));
-        const hOut = easePower2In(seg(p, 0.75, 0.09));
-        sn.headline.style.opacity = (hIn * (1 - hOut)).toFixed(3);
-        sn.headline.style.transform = `translate3d(0, ${((1 - hIn) * 18 - hOut * 16).toFixed(1)}px, 0)`;
-      }
-      if (sn.sub) {
-        const subIn = easeCubicOut(seg(p, 0.37, 0.11));
-        const subOut = easePower2In(seg(p, 0.76, 0.09));
-        sn.sub.style.opacity = (subIn * (1 - subOut)).toFixed(3);
-        sn.sub.style.transform = `translate3d(0, ${((1 - subIn) * 14 - subOut * 14).toFixed(1)}px, 0)`;
-      }
-      if (sn.nextWrap) {
-        const nwIn = easeCubicOut(seg(p, 0.45, 0.09));
-        const nwOut = easePower2In(seg(p, 0.77, 0.09));
-        sn.nextWrap.style.opacity = (nwIn * (1 - nwOut)).toFixed(3);
-        sn.nextWrap.style.transform = `translate3d(0, ${((1 - nwIn) * 14 - nwOut * 14).toFixed(1)}px, 0)`;
-        sn.nextPills.forEach((pill, pi) => {
-          const pIn = easeCubicOut(seg(p, 0.47 + pi * 0.045, 0.08));
-          pill.style.opacity = pIn.toFixed(3);
-          pill.style.transform = `translate3d(0, ${((1 - pIn) * 10).toFixed(1)}px, 0)`;
-        });
+
+      // 黑金收尾意象升起动画（p: 0.64 -> 0.96，无缝衔接下一组城市）
+      if (sn.climaxStage) {
+        const cxOp = clamp(seg(p, 0.64, 0.06)) * (1 - seg(p, 0.92, 0.08));
+        sn.climaxStage.style.opacity = cxOp.toFixed(3);
+        const cType = sn.climaxType;
+
+        if (cType === 'fireworks') {
+          const ambP = Math.sin(clamp(seg(p, 0.70, 0.24)) * Math.PI);
+          if (sn.cxAmbient) sn.cxAmbient.setAttribute('opacity', ambP.toFixed(3));
+          const rTiming = [[0.64, 0.12, 550], [0.68, 0.11, 420], [0.71, 0.11, 460]];
+          sn.cxRockets.forEach((rk, ri) => {
+            if (!rk) return;
+            const [st, dur, dist] = rTiming[ri];
+            const rp = easeCubicOut(seg(p, st, dur));
+            const rFade = rp > 0.01 && rp < 0.99 ? Math.sin(rp * Math.PI) : 0;
+            rk.style.transform = `translate3d(0, ${(-rp * dist).toFixed(1)}px, 0)`;
+            rk.setAttribute('opacity', rFade.toFixed(3));
+          });
+          const bTiming = [[0.73, 0.18], [0.77, 0.17], [0.80, 0.16]];
+          sn.cxBursts.forEach((bs, bi) => {
+            if (!bs) return;
+            const [st, dur] = bTiming[bi];
+            const bp = easeExpoOut(seg(p, st, dur));
+            const bFade = clamp(seg(p, st, 0.04)) * (1 - seg(p, st + dur * 0.72, dur * 0.40));
+            const sc = 0.18 + bp * 0.96;
+            bs.style.opacity = bFade.toFixed(3);
+            bs.style.transform = `translate3d(0, ${(-bp * 18).toFixed(1)}px, 0) scale(${sc.toFixed(3)})`;
+          });
+        } else if (cType === 'autumn-leaves') {
+          const rp = easeCubicOut(seg(p, 0.66, 0.26));
+          sn.cxRibbons.forEach(rb => { if (rb) rb.setAttribute('opacity', (rp * (1 - seg(p, 0.90, 0.08))).toFixed(3)); });
+          const lfCfg = [
+            { x0: 40, x1: 260, y0: 760, y1: 220, rot0: -40, rot1: 140, d: 0.00 },
+            { x0: 120, x1: 320, y0: 820, y1: 310, rot0: 30, rot1: -110, d: 0.04 },
+            { x0: 210, x1: 90, y0: 810, y1: 260, rot0: -20, rot1: 180, d: 0.07 }
+          ];
+          sn.cxLeaves.forEach((lf, li) => {
+            if (!lf) return;
+            const cfg = lfCfg[li];
+            const lp = easeCubicOut(seg(p, 0.66 + cfg.d, 0.24));
+            const lx = cfg.x0 + (cfg.x1 - cfg.x0) * lp;
+            const ly = cfg.y0 + (cfg.y1 - cfg.y0) * lp;
+            const lr = cfg.rot0 + (cfg.rot1 - cfg.rot0) * lp;
+            lf.style.transform = `translate3d(${lx.toFixed(1)}px, ${ly.toFixed(1)}px, 0) rotate(${lr.toFixed(1)}deg)`;
+            lf.style.opacity = (clamp(seg(p, 0.66 + cfg.d, 0.06)) * (1 - seg(p, 0.90, 0.08))).toFixed(3);
+          });
+        } else if (cType === 'ocean-tide') {
+          const mp = easeExpoOut(seg(p, 0.67, 0.22));
+          if (sn.cxMoon) {
+            sn.cxMoon.style.transform = `translate3d(0, ${((1 - mp) * 160).toFixed(1)}px, 0)`;
+            sn.cxMoon.setAttribute('opacity', (mp * 0.95).toFixed(3));
+          }
+          sn.cxWaves.forEach((wv, wi) => {
+            if (!wv) return;
+            const wp = easeExpoOut(seg(p, 0.65 + wi * 0.03, 0.20));
+            wv.style.transform = `translate3d(0, ${((1 - wp) * 240 - wi * 12).toFixed(1)}px, 0)`;
+            wv.setAttribute('opacity', (wp * 0.95).toFixed(3));
+          });
+        } else {
+          // snow-to-sun
+          const sp = easeCubicOut(seg(p, 0.65, 0.22));
+          if (sn.cxSnow) {
+            sn.cxSnow.style.transform = `translate3d(0, ${(sp * 110).toFixed(1)}px, 0)`;
+            sn.cxSnow.setAttribute('opacity', (clamp(seg(p, 0.65, 0.06)) * (1 - seg(p, 0.80, 0.12))).toFixed(3));
+          }
+          const sunP = easeExpoOut(seg(p, 0.70, 0.22));
+          if (sn.cxSun) {
+            sn.cxSun.style.opacity = sunP.toFixed(3);
+            sn.cxSun.style.transform = `translate3d(0, ${((1 - sunP) * 180).toFixed(1)}px, 0) scale(${(0.76 + sunP * 0.28).toFixed(3)})`;
+          }
+        }
       }
       return;
     }
@@ -4072,38 +3971,9 @@ function updateStage(y, dt = 0.016, snapPose = false) {
     }
   }
 
-  // 3.5) 组内相邻城市跨城独白（紧接过渡页前后不重复弹出独白胶囊）
+  // 3.5) 极简成片模式：移除跨城冗余独白胶囊，保持画面纯粹
   const whisperEl = document.getElementById('transitionWhisper');
-  const whisperTextEl = document.getElementById('whisperText');
-  let whisperMsg = '';
-  let whisperAlpha = 0;
-
-  if (slotNodes.length > 0) {
-    const w0 = Math.sin(clamp((y - (CITIES_START - 140)) / 280) * Math.PI);
-    if (w0 > 0.05 && slotNodes[0].type === 'city') {
-      whisperMsg = slotNodes[0].cfg.whisperBefore;
-      whisperAlpha = clamp(w0 * 1.15);
-    }
-    for (let i = 0; i < slotNodes.length - 1; i++) {
-      if (slotNodes[i].type === 'city' && slotNodes[i + 1].type === 'city') {
-        const pPrev = (y - (CITIES_START + i * STEP)) / S;
-        if (pPrev > 0.76 && pPrev < 1.00) {
-          const w = Math.sin(clamp((pPrev - 0.76) / 0.24) * Math.PI);
-          if (w > whisperAlpha) {
-            whisperMsg = slotNodes[i + 1].cfg.whisperBefore;
-            whisperAlpha = clamp(w * 1.25);
-          }
-        }
-      }
-    }
-  }
-  if (whisperAlpha > 0.02 && whisperMsg) {
-    whisperTextEl.textContent = whisperMsg;
-    whisperEl.style.opacity = whisperAlpha.toFixed(3);
-    whisperEl.style.transform = `translate3d(0, ${((1 - whisperAlpha) * 14).toFixed(1)}px, 0)`;
-  } else {
-    whisperEl.style.opacity = '0';
-  }
+  if (whisperEl) whisperEl.style.opacity = '0';
 
   // 4) 尾页超级纪念卡入场
   const outroIn = easeCubicOut(seg(y, OUTRO_START - 80, 320));
@@ -4135,12 +4005,13 @@ function updateStage(y, dt = 0.016, snapPose = false) {
         const tIntro = clamp((y - (CITIES_START - 220)) / 240);
         activeTheme = window.ThemeEngine.blendThemes(window.ThemeEngine.getTheme('intro'), getSlotTheme(slotNodes[0]), tIntro);
       } else {
-        const fIdx = clamp(Math.floor((y - CITIES_START) / STEP), 0, slotNodes.length - 1);
-        const curT = getSlotTheme(slotNodes[fIdx]);
-        const localP = (y - (CITIES_START + fIdx * STEP)) / S;
-        if (localP > 0.72 && fIdx < slotNodes.length - 1) {
+        const curSn = slotNodes.find(s => y >= s.t0 && y < s.t0 + s.slotStep) || slotNodes[slotNodes.length - 1];
+        const fIdx = curSn ? curSn.slotIdx : 0;
+        const curT = getSlotTheme(curSn);
+        const localP = curSn ? (y - curSn.t0) / curSn.slotS : 0;
+        if (localP > 0.80 && fIdx < slotNodes.length - 1) {
           const nextT = getSlotTheme(slotNodes[fIdx + 1]);
-          activeTheme = window.ThemeEngine.blendThemes(curT, nextT, clamp((localP - 0.72) / 0.24));
+          activeTheme = window.ThemeEngine.blendThemes(curT, nextT, clamp((localP - 0.80) / 0.18));
         } else {
           activeTheme = curT;
         }
@@ -4163,12 +4034,12 @@ function updateStage(y, dt = 0.016, snapPose = false) {
     latRailEl.style.opacity = '0';
   }
 
-  // 5) 顶部右缘档案提示
+  // 5) 顶部右缘档案提示（转折页留白去噪）
   if (outroIn > 0.5) {
     document.getElementById('topRightMeta').textContent = `MODE ${currentModeId.toUpperCase()} · FINALE`;
   } else if (activeSlot) {
     if (activeSlot.type === 'transition') {
-      document.getElementById('topRightMeta').textContent = activeSlot.cfg.tag;
+      document.getElementById('topRightMeta').textContent = '';
     } else {
       const c = activeSlot.cfg;
       document.getElementById('topRightMeta').textContent = c.chapter || `${c.iata} · ${c.nameZh}`;
@@ -4178,19 +4049,23 @@ function updateStage(y, dt = 0.016, snapPose = false) {
   }
 }
 
+function findSlotAtY(y) {
+  for (let i = slotNodes.length - 1; i >= 0; i--) {
+    if (y >= slotNodes[i].t0) return slotNodes[i];
+  }
+  return slotNodes[0] || null;
+}
+
 function getSlotPaceMultiplier(y) {
   if (y < CITIES_START - 40) return 0.95;
   if (y >= OUTRO_START - 60) return 0.95;
-  const idx = clamp(Math.floor((y - CITIES_START) / STEP), 0, Math.max(0, slotNodes.length - 1));
-  const sn = slotNodes[idx];
-  const p = (y - (CITIES_START + idx * STEP)) / S;
-  if (sn && sn.type === 'transition') {
-    if (p < 0.24) return 1.15;
-    if (p < 0.64) return 0.95;
-    if (p < 0.74) return 0.80;
-    return 1.15;
+  const sn = findSlotAtY(y);
+  if (!sn) return 0.95;
+  const p = (y - sn.t0) / sn.slotS;
+  if (sn.type === 'transition') {
+    if (p < 0.72) return 1.55;
+    return 1.05;
   }
-  if (idx > 0 && slotNodes[idx - 1]?.type === 'city' && p < 0.13) return 1.10;
   if (p < 0.24) return 1.10;
   if (p < 0.62) return 0.68;
   if (p < 0.74) return 0.50;
@@ -4347,13 +4222,15 @@ document.querySelectorAll('[data-jump]').forEach(btn => {
 });
 
 function getCurrentFocusSlotIdx() {
-  const idx = Math.round((currentScrollY - CITIES_START - 0.45 * S) / STEP);
-  return clamp(idx, 0, Math.max(0, slotNodes.length - 1));
+  const sn = findSlotAtY(currentScrollY);
+  return sn ? sn.slotIdx : 0;
 }
 document.getElementById('btnReplayCity').onclick = () => {
   const i = getCurrentFocusSlotIdx();
-  jumpToScroll(CITIES_START + i * STEP + 0.02 * S, true);
-  autoStopAtY = CITIES_START + i * STEP + 0.66 * S;
+  const sn = slotNodes[i];
+  if (!sn) return;
+  jumpToScroll(sn.t0 + 0.02 * sn.slotS, true);
+  autoStopAtY = sn.t0 + (sn.type === 'transition' ? 0.86 : 0.66) * sn.slotS;
   currentPaceMult = 1.0;
   autoPlaying = true;
   document.getElementById('btnAutoPlay').textContent = '⏸ 暂停播放当前页';
@@ -4391,15 +4268,15 @@ window.__PREVIEW_DEBUG = {
       ? clamp(idOrIdx, 0, Math.max(0, slotNodes.length - 1))
       : slotNodes.findIndex(s => s.cfg.id === idOrIdx);
     if (idx < 0) idx = 0;
-    const y = CITIES_START + idx * STEP + p * S;
+    const sn = slotNodes[idx];
+    const y = sn ? (sn.t0 + p * sn.slotS) : 0;
     return this.snapAt(y, clockSecVal);
   },
   jumpCity(idOrIdx, p = 0.64, clockSecVal = 1.2) {
     return this.jumpSlot(idOrIdx, p, clockSecVal);
   },
   getState() {
-    const idx = clamp(Math.floor((currentScrollY - CITIES_START) / STEP), 0, Math.max(0, slotNodes.length - 1));
-    const curSlot = currentScrollY >= CITIES_START ? slotNodes[idx] : null;
+    const curSlot = currentScrollY >= CITIES_START ? findSlotAtY(currentScrollY) : null;
     const tier = window.FinalePoster ? window.FinalePoster.getAchievementTier(activeCityList.length) : null;
     return {
       y: currentScrollY,
@@ -4408,7 +4285,7 @@ window.__PREVIEW_DEBUG = {
       cityCount: activeCityList.length,
       slotType: curSlot ? curSlot.type : 'intro',
       slotId: curSlot ? curSlot.cfg.id : 'intro',
-      localP: curSlot ? Number(((currentScrollY - (CITIES_START + idx * STEP)) / S).toFixed(3)) : 0,
+      localP: curSlot ? Number(((currentScrollY - curSlot.t0) / curSlot.slotS).toFixed(3)) : 0,
       topRightMeta: document.getElementById('topRightMeta').textContent,
       bgMid: phoneScreenEl.style.getPropertyValue('--bg-mid'),
       surface: phoneScreenEl.getAttribute('data-surface'),
@@ -4444,19 +4321,20 @@ if (initView === 'landing') {
   jumpToScroll(TOTAL_SCROLL, true);
 } else if (initView && /^overlap(\d*)$/.test(initView)) {
   dismissLanding(true);
-  const oi = parseInt(initView.replace('overlap', '') || '0', 10);
-  jumpToScroll(CITIES_START + clamp(oi, 0, Math.max(0, slotNodes.length - 2)) * STEP + 0.86 * S, true);
+  const oi = clamp(parseInt(initView.replace('overlap', '') || '0', 10), 0, Math.max(0, slotNodes.length - 2));
+  const osn = slotNodes[oi];
+  jumpToScroll(osn ? osn.t0 + 0.86 * osn.slotS : 0, true);
 } else if (initView && /^city(\d+)$/.test(initView)) {
   dismissLanding(true);
   const ci = parseInt(initView.replace('city', ''), 10);
-  const foundSlot = slotNodes.findIndex(s => s.type === 'city' && s.citySeqIdx === ci);
-  jumpToScroll(CITIES_START + Math.max(0, foundSlot) * STEP + initP * S, true);
+  const foundSlot = slotNodes.find(s => s.type === 'city' && s.citySeqIdx === ci);
+  jumpToScroll(foundSlot ? foundSlot.t0 + initP * foundSlot.slotS : 0, true);
 } else if (initView) {
   dismissLanding(true);
-  const foundIdx = slotNodes.findIndex(s => s.cfg.id === initView);
-  if (foundIdx >= 0) {
-    const targetP = (slotNodes[foundIdx].type === 'transition' && !qs.has('p')) ? 0.62 : initP;
-    jumpToScroll(CITIES_START + foundIdx * STEP + targetP * S, true);
+  const found = slotNodes.find(s => s.cfg.id === initView);
+  if (found) {
+    const targetP = (found.type === 'transition' && !qs.has('p')) ? 0.28 : initP;
+    jumpToScroll(found.t0 + targetP * found.slotS, true);
   }
 } else if (skipLanding || ENABLE_MASCOT) {
   dismissLanding(true);
