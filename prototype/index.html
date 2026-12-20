@@ -3081,7 +3081,9 @@ function buildClimaxSVG(climaxType, uid) {
       const hw = 18 + (i % 3) * 14 + i * 3;
       shimmers += `<line class="cx-shimmer" x1="${195 - hw}" y1="${sy}" x2="${195 + hw}" y2="${sy}" stroke="url(#ocShim_${uid})" stroke-width="${(1.4 + (i % 2) * 0.6).toFixed(1)}" stroke-linecap="round" opacity="${(0.65 - i * 0.05).toFixed(2)}"/>`;
     }
-    return `<svg class="tr-climax-svg" viewBox="0 0 390 844" aria-hidden="true">
+    // 海面整体（波光 + 五道浪）钉在画布底边：首道浪尖固定在 y=636，恰好落在竖排文字正下方（不再压住末行字）
+    // 纵向压至 85% 让五道浪全部留在屏内；SVG 取 xMidYMax 让浪与底边对齐，桌面评审壳（370×824）与真机观感一致
+    return `<svg class="tr-climax-svg" viewBox="0 0 390 844" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
       <defs>
         <radialGradient id="ocMoonGlow_${uid}" cx="50%" cy="50%" r="50%">
           <stop offset="0%" stop-color="#FFF9E8" stop-opacity="0.92"/>
@@ -3109,12 +3111,14 @@ function buildClimaxSVG(climaxType, uid) {
         <circle cx="195" cy="156" r="68" fill="none" stroke="rgba(248,224,168,0.34)" stroke-width="1"/>
         <circle cx="195" cy="156" r="46" fill="#FBE8BE" opacity="0.92"/>
       </g>
-      <g class="cx-shimmers" opacity="0">${shimmers}</g>
-      <path class="cx-wave-1" d="M-40,564 Q60,516 170,554 T380,536 T440,558 L440,920 L-40,920 Z" fill="url(#ocWaveA_${uid})" stroke="rgba(232,196,126,0.34)" stroke-width="1.2" opacity="0"/>
-      <path class="cx-wave-2" d="M-40,618 Q95,564 218,610 T430,588 L430,920 L-40,920 Z" fill="url(#ocWaveA_${uid})" stroke="rgba(238,204,138,0.52)" stroke-width="1.4" opacity="0"/>
-      <path class="cx-wave-3" d="M-40,672 Q82,624 198,668 T430,642 L430,920 L-40,920 Z" fill="url(#ocWaveB_${uid})" stroke="rgba(232,196,126,0.62)" stroke-width="1.5" opacity="0"/>
-      <path class="cx-wave-4" d="M-40,726 Q116,680 236,722 T430,700 L430,920 L-40,920 Z" fill="url(#ocWaveB_${uid})" stroke="rgba(223,190,130,0.44)" stroke-width="1.2" opacity="0"/>
-      <path class="cx-wave-5" d="M-40,776 Q104,740 218,774 T430,756 L430,920 L-40,920 Z" fill="url(#ocWaveC_${uid})" stroke="rgba(223,190,130,0.30)" stroke-width="1.0" opacity="0"/>
+      <g class="cx-sea" transform="translate(0 636) scale(1 0.85) translate(0 -537)">
+        <g class="cx-shimmers" opacity="0">${shimmers}</g>
+        <path class="cx-wave-1" d="M-40,564 Q60,516 170,554 T380,536 T440,558 L440,920 L-40,920 Z" fill="url(#ocWaveA_${uid})" stroke="rgba(232,196,126,0.34)" stroke-width="1.2" opacity="0"/>
+        <path class="cx-wave-2" d="M-40,618 Q95,564 218,610 T430,588 L430,920 L-40,920 Z" fill="url(#ocWaveA_${uid})" stroke="rgba(238,204,138,0.52)" stroke-width="1.4" opacity="0"/>
+        <path class="cx-wave-3" d="M-40,672 Q82,624 198,668 T430,642 L430,920 L-40,920 Z" fill="url(#ocWaveB_${uid})" stroke="rgba(232,196,126,0.62)" stroke-width="1.5" opacity="0"/>
+        <path class="cx-wave-4" d="M-40,726 Q116,680 236,722 T430,700 L430,920 L-40,920 Z" fill="url(#ocWaveB_${uid})" stroke="rgba(223,190,130,0.44)" stroke-width="1.2" opacity="0"/>
+        <path class="cx-wave-5" d="M-40,776 Q104,740 218,774 T430,756 L430,920 L-40,920 Z" fill="url(#ocWaveC_${uid})" stroke="rgba(223,190,130,0.30)" stroke-width="1.0" opacity="0"/>
+      </g>
     </svg>`;
   }
 
@@ -3136,14 +3140,19 @@ function buildClimaxSVG(climaxType, uid) {
     }
     return `<g transform="translate(${x},${y}) scale(${s})" stroke="#DCEEF8" stroke-width="1.15" stroke-linecap="round">${arms}<circle cx="0" cy="0" r="2.2" fill="#FFFFFF" stroke="none"/></g>`;
   }
+  // 暖阳圆心钉在画布底边（y=844）：只露出上半轮、光芒呈半圆向上放射，不再顶到竖排末行字
+  // SVG 取 xMidYMax 让圆心始终贴住屏幕底边，桌面评审壳（370×824）与真机同样是「露一半」
+  const sunCy = 844;
   let rays = '';
   for (let i = 0; i < 32; i++) {
+    // 正水平的两条长光芒会与屏幕底边重合、只剩 1px 亮边，故略去；其余朝下的光芒自然被画布裁掉
+    if (i % 16 === 0) continue;
     const ang = (i / 32) * Math.PI * 2;
     const inner = i % 2 === 0 ? 74 : 84;
     const outer = i % 4 === 0 ? 186 : (i % 2 === 0 ? 148 : 118);
-    rays += `<line x1="${(195 + Math.cos(ang) * inner).toFixed(1)}" y1="${(704 + Math.sin(ang) * inner).toFixed(1)}" x2="${(195 + Math.cos(ang) * outer).toFixed(1)}" y2="${(704 + Math.sin(ang) * outer).toFixed(1)}" stroke="${i % 4 === 0 ? '#FFF0C6' : '#E6BE72'}" stroke-width="${i % 4 === 0 ? 1.8 : 0.95}" stroke-linecap="round" opacity="${i % 4 === 0 ? 0.88 : 0.54}"/>`;
+    rays += `<line x1="${(195 + Math.cos(ang) * inner).toFixed(1)}" y1="${(sunCy + Math.sin(ang) * inner).toFixed(1)}" x2="${(195 + Math.cos(ang) * outer).toFixed(1)}" y2="${(sunCy + Math.sin(ang) * outer).toFixed(1)}" stroke="${i % 4 === 0 ? '#FFF0C6' : '#E6BE72'}" stroke-width="${i % 4 === 0 ? 1.8 : 0.95}" stroke-linecap="round" opacity="${i % 4 === 0 ? 0.88 : 0.54}"/>`;
   }
-  return `<svg class="tr-climax-svg" viewBox="0 0 390 844" aria-hidden="true">
+  return `<svg class="tr-climax-svg" viewBox="0 0 390 844" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
     <defs>
       <radialGradient id="ssSunGlow_${uid}" cx="50%" cy="50%" r="50%">
         <stop offset="0%" stop-color="#FFF9E6" stop-opacity="0.92"/>
@@ -3160,12 +3169,12 @@ function buildClimaxSVG(climaxType, uid) {
       ${snowflake(48, 316, 0.86)}
       ${snowflake(342, 294, 0.92)}
     </g>
-    <g class="cx-sun-group" style="transform-origin:195px 704px;opacity:0">
-      <circle cx="195" cy="704" r="240" fill="url(#ssSunGlow_${uid})"/>
-      <circle cx="195" cy="704" r="108" fill="none" stroke="rgba(248,218,150,0.28)" stroke-width="0.9" stroke-dasharray="4 6"/>
-      <circle cx="195" cy="704" r="88" fill="none" stroke="rgba(248,224,166,0.46)" stroke-width="1.2"/>
+    <g class="cx-sun-group" style="transform-origin:195px ${sunCy}px;opacity:0">
+      <circle cx="195" cy="${sunCy}" r="240" fill="url(#ssSunGlow_${uid})"/>
+      <circle cx="195" cy="${sunCy}" r="108" fill="none" stroke="rgba(248,218,150,0.28)" stroke-width="0.9" stroke-dasharray="4 6"/>
+      <circle cx="195" cy="${sunCy}" r="88" fill="none" stroke="rgba(248,224,166,0.46)" stroke-width="1.2"/>
       ${rays}
-      <circle cx="195" cy="704" r="64" fill="#FBE1A0" opacity="0.94"/>
+      <circle cx="195" cy="${sunCy}" r="64" fill="#FBE1A0" opacity="0.94"/>
     </g>
   </svg>`;
 }
