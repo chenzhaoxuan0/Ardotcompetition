@@ -1,0 +1,205 @@
+{
+ "video": "mode-a-autoplay-1x-1080x2338-60fps.mp4",
+ "fps": 60,
+ "frames": 6659,
+ "width": 1080,
+ "height": 2338,
+ "source": "prototype/index.html?mode=a&autoplay=1&speed=1&hold=3000",
+ "hold_ms": 3000,
+ "tail_ms": 5000,
+ "autoplay_start_frame": 180,
+ "autoplay_end_frame": 6359,
+ "chapters": [
+  {
+   "frame": 0,
+   "kind": "cover",
+   "id": "cover",
+   "label": "封面 · 黑金典藏 Landing",
+   "t": 0.0
+  },
+  {
+   "frame": 376,
+   "kind": "slot",
+   "id": "intro",
+   "label": "序章 · 2026 你把 12 个月 折进了 15 座城",
+   "t": 6.267
+  },
+  {
+   "frame": 500,
+   "kind": "slot",
+   "id": "beijing",
+   "label": "01 北京｜第一组 · 早春启程",
+   "t": 8.333
+  },
+  {
+   "frame": 822,
+   "kind": "slot",
+   "id": "hangzhou",
+   "label": "02 杭州｜第一组 · 早春启程",
+   "t": 13.7
+  },
+  {
+   "frame": 1145,
+   "kind": "slot",
+   "id": "wuhan",
+   "label": "03 武汉｜第一组 · 早春启程",
+   "t": 19.083
+  },
+  {
+   "frame": 1467,
+   "kind": "slot",
+   "id": "t_a1_spring_summer",
+   "label": "转折 01｜把微凉的春风收好，一头扎进滚烫的夏夜。",
+   "t": 24.45
+  },
+  {
+   "frame": 1646,
+   "kind": "slot",
+   "id": "chongqing",
+   "label": "04 重庆｜第二组 · 盛夏烟火",
+   "t": 27.433
+  },
+  {
+   "frame": 1968,
+   "kind": "slot",
+   "id": "changsha",
+   "label": "05 长沙｜第二组 · 盛夏烟火",
+   "t": 32.8
+  },
+  {
+   "frame": 2290,
+   "kind": "slot",
+   "id": "chengdu",
+   "label": "06 成都｜第二组 · 盛夏烟火",
+   "t": 38.167
+  },
+  {
+   "frame": 2613,
+   "kind": "slot",
+   "id": "t_a2_summer_autumn",
+   "label": "转折 02｜把夏夜的沸腾调小一格，去梧桐下走慢一点。",
+   "t": 43.55
+  },
+  {
+   "frame": 2791,
+   "kind": "slot",
+   "id": "shanghai",
+   "label": "07 上海｜第三组 · 金秋漫步",
+   "t": 46.517
+  },
+  {
+   "frame": 3114,
+   "kind": "slot",
+   "id": "nanjing",
+   "label": "08 南京｜第三组 · 金秋漫步",
+   "t": 51.9
+  },
+  {
+   "frame": 3436,
+   "kind": "slot",
+   "id": "xian",
+   "label": "09 西安｜第三组 · 金秋漫步",
+   "t": 57.267
+  },
+  {
+   "frame": 3759,
+   "kind": "slot",
+   "id": "t_a3_autumn_coast",
+   "label": "转折 03｜告别北方转凉的城墙，向南钻进暖海的风。",
+   "t": 62.65
+  },
+  {
+   "frame": 3937,
+   "kind": "slot",
+   "id": "shenzhen",
+   "label": "10 深圳｜第四组 · 暖海微风",
+   "t": 65.617
+  },
+  {
+   "frame": 4260,
+   "kind": "slot",
+   "id": "guangzhou",
+   "label": "11 广州｜第四组 · 暖海微风",
+   "t": 71.0
+  },
+  {
+   "frame": 4582,
+   "kind": "slot",
+   "id": "xiamen",
+   "label": "12 厦门｜第四组 · 暖海微风",
+   "t": 76.367
+  },
+  {
+   "frame": 4905,
+   "kind": "slot",
+   "id": "t_a4_frost_to_sun",
+   "label": "转折 04｜在最后的日子里，把真雪与暖海一起走完。",
+   "t": 81.75
+  },
+  {
+   "frame": 5083,
+   "kind": "slot",
+   "id": "kunming",
+   "label": "13 昆明｜第五组 · 冰与海终章",
+   "t": 84.717
+  },
+  {
+   "frame": 5405,
+   "kind": "slot",
+   "id": "harbin",
+   "label": "14 哈尔滨｜第五组 · 冰与海终章",
+   "t": 90.083
+  },
+  {
+   "frame": 5728,
+   "kind": "slot",
+   "id": "sanya",
+   "label": "15 三亚｜第五组 · 冰与海终章",
+   "t": 95.467
+  },
+  {
+   "frame": 6171,
+   "kind": "slot",
+   "id": "outro",
+   "label": "尾页 · 记得这一年",
+   "t": 102.85
+  }
+ ],
+ "health": {
+  "missing_or_broken": [],
+  "blank_frames": [],
+  "outro_static_from": 6172,
+  "longest_still": {
+   "from": 6167,
+   "frames": 492,
+   "secs": 8.2
+  },
+  "suspicious_still_runs": [],
+  "mean_abs_frame_diff": 2.711,
+  "ok": true
+ },
+ "ffprobe": {
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+   {
+    "codec_name": "h264",
+    "profile": "High",
+    "width": 1080,
+    "height": 2338,
+    "pix_fmt": "yuv420p",
+    "level": 51,
+    "r_frame_rate": "60/1",
+    "nb_read_frames": "6659",
+    "side_data_list": [
+     {}
+    ]
+   }
+  ],
+  "format": {
+   "duration": "110.983333",
+   "size": "87958131",
+   "bit_rate": "6340276"
+  }
+ }
+}

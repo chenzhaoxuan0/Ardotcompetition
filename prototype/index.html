@@ -3628,10 +3628,16 @@ let targetScrollY = 0;
 let currentScrollY = 0;
 let autoPlaying = false;
 let autoStopAtY = null;
-let cruiseSpeed = 4.6;
+/* 「1.0× 舒适」= 每帧 4.6px；面板倍速胶囊与 ?autoplay=1&speed=N 都以此为基准 */
+const BASE_CRUISE_SPEED = 4.6;
+let cruiseSpeed = BASE_CRUISE_SPEED;
 let currentPaceMult = 0.95;
 let stageClock = 0;
 let lastTickNow = 0;
+
+/* 自动播放停留队列（封面 / 尾页停留后自动起播）与录屏用确定性手动时钟 */
+let autoQueue = null;        // { hold: 秒, clock: 秒, then: fn }；非空 = 停留倒计时中
+let manualClockMs = null;    // null = 跟随真实 rAF；数值 = 手动时钟（毫秒），由 __PREVIEW_DEBUG.clock 逐帧推进
 
 const introCards = [
   { el: document.getElementById('ip1'), dx: -110, dy: -160, dr: -18, baseR: -6 },
@@ -3639,9 +3645,10 @@ const introCards = [
   { el: document.getElementById('ip3'), dx: 0,    dy: -210, dr: -3,  baseR: 0 }
 ];
 
-scrollDriver.addEventListener('scroll', () => {
-  targetScrollY = scrollDriver.scrollTop;
-}, { passive: true });
+/* 浏览器把 scrollTop 取整回写：真实播放时每帧的 scroll 事件都会走这里，
+   手动时钟则在每步 advance() 末尾显式调用一次，使快进 / 逐帧截图 / 真实播放三者轨迹一致 */
+function syncTargetFromScroll() { targetScrollY = scrollDriver.scrollTop; }
+scrollDriver.addEventListener('scroll', syncTargetFromScroll, { passive: true });
 
 function updateStage(y, dt = 0.016, snapPose = false) {
   const globalP = clamp(y / TOTAL_SCROLL);
@@ -4178,10 +4185,19 @@ function resetAutoButtons() {
   document.getElementById('btnAutoPlay').textContent = '▶ 自动播放全卷';
 }
 
-function tick(now) {
-  const realDt = lastTickNow ? clamp((now - lastTickNow) / 1000, 0.001, 0.05) : 0.016;
-  lastTickNow = now;
+/* 每帧推进一拍：真实 rAF（手动滚动 / 面板自动播放）与录屏手动时钟共用这一份逻辑 */
+function simulate(realDt) {
   stageClock += realDt;
+
+  // 封面 / 尾页停留倒计时：真实时钟与手动时钟走同一条路径，录屏时长才可精确复现
+  if (autoQueue) {
+    autoQueue.clock += realDt;
+    if (autoQueue.clock >= autoQueue.hold) {
+      const fire = autoQueue.then;
+      autoQueue = null;
+      fire();
+    }
+  }
 
   if (autoPlaying) {
     const targetMult = getSlotPaceMultiplier(currentScrollY);
@@ -4200,20 +4216,75 @@ function tick(now) {
       autoPlaying = false;
       autoStopAtY = null;
       resetAutoButtons();
+      if (autoLoop) {
+        queueAutoStart(autoTailHoldSec, () => {
+          jumpToScroll(0, true);
+          queueAutoStart(autoHoldSec, () => startAutoPlay(true));
+        });
+      }
     }
   }
   currentScrollY += (targetScrollY - currentScrollY) * 0.14;
   if (Math.abs(targetScrollY - currentScrollY) < 0.1) currentScrollY = targetScrollY;
   updateStage(currentScrollY, realDt, false);
+}
+
+/* ---- 确定性手动时钟（社媒录屏专用）----
+ * 页面里的小玩意儿 / Landing 浮动是 CSS 无限循环动画，顶栏与品牌色点是 CSS transition，
+ * 它们平时跟随浏览器真实时间；手动时钟下统一 pause 后按虚拟时刻 seek，
+ * 录屏才不会出现「滚动 1 倍速、CSS 动画数倍速」的错拍。 */
+const cssClockAnims = new WeakMap();   // Animation -> { age }，age = 已播放的虚拟毫秒
+let cssClockKeys = new WeakMap();      // Element -> Map(transitionProperty -> { anim, age, dur })
+function syncCssClock(dtMs) {
+  document.getAnimations().forEach(anim => {
+    if (!anim.effect) return;
+    const isTransition = typeof anim.transitionProperty === 'string';
+    let rec = cssClockAnims.get(anim);
+    if (!rec) {
+      let age = 0;
+      if (isTransition) {
+        const tgt = anim.effect.target;
+        let kmap = cssClockKeys.get(tgt);
+        if (!kmap) { kmap = new Map(); cssClockKeys.set(tgt, kmap); }
+        const prev = kmap.get(anim.transitionProperty);
+        // 同一属性的 transition 被连续改值（主题逐帧插值）时只记「已走一帧」：
+        // 等价于真实播放中的 retarget 追随，不会卡在起始色上
+        if (prev && prev.anim !== anim && prev.age < prev.dur) age = dtMs;
+        const dur = Number(anim.effect.getTiming().duration) || 0;
+        kmap.set(anim.transitionProperty, { anim, age, dur });
+      }
+      try { anim.pause(); } catch (e) { /* 已被取消的动画忽略 */ }
+      rec = { age };
+      cssClockAnims.set(anim, rec);
+    } else {
+      rec.age += dtMs;
+    }
+    anim.currentTime = rec.age;
+    if (isTransition) {
+      const kmap = cssClockKeys.get(anim.effect.target);
+      const ent = kmap && kmap.get(anim.transitionProperty);
+      if (ent && ent.anim === anim) ent.age = rec.age;
+    }
+  });
+}
+
+function tick(now) {
+  if (manualClockMs === null) {
+    const realDt = lastTickNow ? clamp((now - lastTickNow) / 1000, 0.001, 0.05) : 0.016;
+    lastTickNow = now;
+    simulate(realDt);
+  }
   requestAnimationFrame(tick);
 }
 
+function setCruiseSpeed(pxPerFrame) {
+  cruiseSpeed = pxPerFrame;
+  document.querySelectorAll('.speed-pill').forEach(b => {
+    b.classList.toggle('active', Math.abs(parseFloat(b.dataset.speed) - pxPerFrame) < 0.06);
+  });
+}
 document.querySelectorAll('.speed-pill').forEach(btn => {
-  btn.onclick = () => {
-    document.querySelectorAll('.speed-pill').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    cruiseSpeed = parseFloat(btn.dataset.speed);
-  };
+  btn.onclick = () => setCruiseSpeed(parseFloat(btn.dataset.speed));
 });
 
 function triggerIntroAnimation() {
@@ -4243,6 +4314,7 @@ function openWorkshop() {
 function jumpToScroll(y, instant = false) {
   closeWorkshop(instant);
   autoPlaying = false;
+  autoQueue = null;   // 用户 / 代码主动定位即取消待播的停留倒计时
   autoStopAtY = null;
   resetAutoButtons();
   targetScrollY = clamp(y, 0, TOTAL_SCROLL);
@@ -4252,11 +4324,27 @@ function jumpToScroll(y, instant = false) {
 
 function startAutoPlay(fromTop = false) {
   closeWorkshop();
+  autoQueue = null;
   autoStopAtY = null;
   if (fromTop || currentScrollY >= TOTAL_SCROLL - 20) jumpToScroll(0, true);
   currentPaceMult = getSlotPaceMultiplier(currentScrollY);
   autoPlaying = true;
   document.getElementById('btnAutoPlay').textContent = '⏸ 暂停自动播放';
+}
+
+/* 自动播放通用控制：评审面板按钮、URL 自动播放（?autoplay=1）与录屏共用 */
+function queueAutoStart(holdSec, then) { autoQueue = { hold: holdSec, clock: 0, then }; }
+function cancelAutoStart() { autoQueue = null; }
+function pauseAutoPlay() {
+  cancelAutoStart();
+  autoPlaying = false;
+  autoStopAtY = null;
+  resetAutoButtons();
+}
+function isAutoActive() { return autoPlaying || autoQueue !== null; }
+function toggleAutoPlayback() {
+  if (isAutoActive()) pauseAutoPlay();
+  else startAutoPlay(false);
 }
 
 document.getElementById('btnEnterScroll').onclick = () => { closeWorkshop(); dismissLanding(false); };
@@ -4266,7 +4354,12 @@ document.getElementById('btnReopenWorkshop').onclick = () => {
   else startAutoPlay(false);
 };
 document.getElementById('btnBackTop').onclick = () => { showLanding(false); };
-document.getElementById('btnStartReport').onclick = () => { dismissLanding(false); };
+document.getElementById('btnStartReport').onclick = () => {
+  cancelAutoStart();
+  dismissLanding(false);
+  // URL 自动播放下，点击开启 = 直接进序章并继续自动播放；用户已滑动接管过则保持手动阅读
+  if (AUTOPLAY_MODE && !autoUserTookOver) startAutoPlay(false);
+};
 document.getElementById('btnStartReport').addEventListener('wheel', (e) => {
   scrollDriver.scrollTop += e.deltaY;
 }, { passive: true });
@@ -4400,8 +4493,51 @@ window.__PREVIEW_DEBUG = {
       enableMascot: ENABLE_MASCOT,
       debugMode: DEBUG_MODE,
       stageReady: !!(stageCompanion && stageCompanion.ready),
-      paceMult: getSlotPaceMultiplier(currentScrollY)
+      paceMult: getSlotPaceMultiplier(currentScrollY),
+      autoPlaying,
+      autoQueued: autoQueue !== null,
+      autoQueueLeftSec: autoQueue ? Number((autoQueue.hold - autoQueue.clock).toFixed(3)) : 0,
+      cruiseSpeed,
+      manualClockMs
     };
+  },
+  clock: {
+    /* 录屏专用：冻结真实 rAF，由外部按固定步长推进虚拟时间（scripts/record_mode_a_autoplay.py）。
+       每步等价于一台理想 60Hz 设备上的一帧，CSS 动画 / transition 同步 seek。 */
+    enable() {
+      if (manualClockMs === null) {
+        manualClockMs = 0;
+        syncCssClock(0);
+        // 封面停留倒计时在页面加载后已按真实时间走过一小段（加载 / 解码耗时不定）：
+        // 仅在首次启用时归零，从手动时钟 0 起重新计满，起播帧才可精确复现
+        if (autoQueue) autoQueue.clock = 0;
+      }
+      return manualClockMs;
+    },
+    advance(dtMs = 1000 / 60) {
+      this.enable();
+      manualClockMs += dtMs;
+      simulate(dtMs / 1000);
+      syncTargetFromScroll();   // 等价于真实帧里浏览器派发的 scroll 事件
+      syncCssClock(dtMs);
+      return manualClockMs;
+    },
+    run(ms, stepMs = 1000 / 60) {
+      const n = Math.round(ms / stepMs);
+      for (let i = 0; i < n; i++) this.advance(stepMs);
+      return manualClockMs;
+    },
+    release() {
+      manualClockMs = null;
+      lastTickNow = 0;
+      cssClockKeys = new WeakMap();
+      document.getAnimations().forEach(anim => {
+        cssClockAnims.delete(anim);
+        if (anim.playState === 'paused') anim.play();
+      });
+      return null;
+    },
+    time() { return manualClockMs; }
   }
 };
 window.__MASCOT_DEBUG = window.__PREVIEW_DEBUG;
@@ -4441,6 +4577,56 @@ if (initView === 'landing') {
   showLanding(true);
 }
 updateStage(currentScrollY, 0.016, true);
+
+/* ====== URL 自动播放：?autoplay=1[&speed=1][&hold=2400][&loop=1&tailhold=2600] ======
+   加载后先在封面停留 hold 毫秒，再按 speed 倍速（1 = 「1.0× 舒适」）从封面自动播完整卷；
+   手机端（评审面板隐藏时）同样可用。轻点屏幕 = 播放 / 暂停；滚轮或触摸滑动 = 交接给手动阅读。 */
+const AUTOPLAY_MODE = qs.get('autoplay') === '1';
+let autoHoldSec = 2.4;
+let autoTailHoldSec = 2.6;
+let autoLoop = false;
+let autoUserTookOver = false;
+
+if (AUTOPLAY_MODE) {
+  const sp = parseFloat(qs.get('speed'));
+  if (sp > 0) setCruiseSpeed(BASE_CRUISE_SPEED * sp);
+  autoLoop = qs.get('loop') === '1';
+  const readMs = (key, fallback) => {
+    const v = parseFloat(qs.get(key));
+    return Number.isFinite(v) ? clamp(v, 0, 120000) : fallback;
+  };
+  autoHoldSec = readMs('hold', 2400) / 1000;
+  autoTailHoldSec = readMs('tailhold', 2600) / 1000;
+
+  const userTakeover = () => {
+    autoUserTookOver = true;
+    pauseAutoPlay();
+  };
+  let tapDown = null;
+  let tapScrolled = false;
+  phoneScreenEl.addEventListener('wheel', userTakeover, { passive: true });
+  phoneScreenEl.addEventListener('pointerdown', (e) => {
+    tapDown = e.isPrimary ? e : null;
+    tapScrolled = false;
+  }, { passive: true });
+  phoneScreenEl.addEventListener('touchmove', () => {
+    tapScrolled = true;
+    userTakeover();
+  }, { passive: true });
+  phoneScreenEl.addEventListener('pointermove', (e) => {
+    if (tapDown && Math.hypot(e.clientX - tapDown.clientX, e.clientY - tapDown.clientY) > 12) userTakeover();
+  }, { passive: true });
+  phoneScreenEl.addEventListener('pointercancel', () => { tapDown = null; }, { passive: true });
+  phoneScreenEl.addEventListener('pointerup', (e) => {
+    const wasTap = !!tapDown && !tapScrolled;
+    tapDown = null;
+    if (!wasTap) return;
+    if (e.target.closest && e.target.closest('button, a')) return;   // 按钮走自身逻辑
+    toggleAutoPlayback();
+  }, { passive: true });
+
+  queueAutoStart(autoHoldSec, () => startAutoPlay(true));
+}
 
 requestAnimationFrame(tick);
 </script>

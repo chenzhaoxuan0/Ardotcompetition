@@ -46,4 +46,5 @@
 | 叙事故事板 | [docs/narrative-storyboard-v1.md](docs/narrative-storyboard-v1.md) | 四套自适应叙事（Mode A 15城 / B 6城纬度 / C 8城动机 / D 2城深耕） |
 | 素材生产 SOP | [docs/asset-production-guide.md](docs/asset-production-guide.md) | 锁死画风 Prompt DNA、色度键选色、自动抠图脚本与全 15 城台账 |
 | 交互原型 | [prototype/index.html](prototype/index.html) + [prototype/cities-data.js](prototype/cities-data.js) | 全 15 城四版本可交互移动端原型（纯本地离线 `file:///` 可运行） |
+| 自动播放 / 录屏 | [prototype/index.html](prototype/index.html) `?autoplay=1&speed=1` + [scripts/record_mode_a_autoplay.py](scripts/record_mode_a_autoplay.py) | URL 自动播放（手机可用，轻点播放暂停、滑动接管）与确定性 60fps 录屏（`__PREVIEW_DEBUG.clock`）；成片与章节表在 `prototype/social/mode-a-autoplay-1x-*`；见 [决策记录](docs/decisions/2026-12-20-autoplay-url-and-mode-a-1x-recording.md) |
 | 任务清单 | [TODO.md](TODO.md) & [PLAN.md](PLAN.md) | 当前阶段里程碑与交接进度 |
