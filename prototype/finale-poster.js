@@ -177,7 +177,7 @@
     var l1Img = ra.l1 ? '<img class="fc-arch-l1" src="' + esc(ra.l1) + '" alt=""/>' : '';
     var l4Img = ra.l4 ? '<img class="fc-arch-l4" src="' + esc(ra.l4) + '" alt="' + esc(city.nameZh) + '"/>' : '';
     var l5Img = ra.l5 ? '<img class="fc-arch-l5" src="' + esc(ra.l5) + '" alt=""/>' : '';
-    var quoteText = (city.persona || (city.copy && city.copy.persona) || '把这一年最好的一阵风，折进了这座城。');
+    var quoteText = String(city.persona || (city.copy && city.copy.persona) || '把这一年最好的一阵风折进了这座城').replace(/\n+/g, ' ').trim();
     var shortQuote = quoteText.length > 26 ? quoteText.slice(0, 25) + '…' : quoteText;
 
     /* 自适应足迹邮票星图 */
@@ -586,7 +586,8 @@
 
     ctx.fillStyle = 'rgba(251,246,235,0.90)';
     ctx.font = '400 28px "Source Han Sans SC", "Microsoft YaHei", sans-serif';
-    var qLines = wrapChineseText(ctx, '「' + (city.persona || '把这一年最好的一阵风折进这座城') + '」', aw - 108, 2);
+    var cleanPersona = String(city.persona || '把这一年最好的一阵风折进这座城').replace(/\n+/g, ' ').trim();
+    var qLines = wrapChineseText(ctx, '「' + cleanPersona + '」', aw - 108, 2);
     qLines.forEach(function (ln, idx) {
       ctx.fillText(ln, ax + 54, ay + ah - 42 + idx * 34);
     });
@@ -732,8 +733,9 @@
     var visited = opts.visitedCities || [];
     var city = findSelectedCity(visited, opts.selectedCityId);
     var tier = getAchievementTier(visited.length);
+    var cleanCaptionPersona = String(city && city.persona ? city.persona : '把一年的风折进这一页').replace(/\n+/g, ' ').trim();
     return '我的 2026 折行年度旅行成就：「' + tier.title + '」（点亮 ' + visited.length + ' 座城）\n' +
-      '我选的 2026 年度城市是【' + (city ? city.nameZh : '杭州') + '】——「' + (city && city.persona ? city.persona : '把一年的风折进这一页') + '」\n' +
+      '我选的 2026 年度城市是【' + (city ? city.nameZh : '杭州') + '】——「' + cleanCaptionPersona + '」\n' +
       ((opts.modeMeta && opts.modeMeta.totalNum) ? opts.modeMeta.totalNum + ' · ' : '') + '#折行2026 #年度旅行纸卷';
   }
 

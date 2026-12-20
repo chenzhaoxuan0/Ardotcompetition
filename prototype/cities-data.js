@@ -235,7 +235,7 @@ window.NARRATIVE_MODES = {
       fg: 'assets/cities/beijing/l5_fg.png'
     },
     cover: { tag: '15 CITIES', sub: '林川的 15 城立体剪纸档案', badge: '15 城', img: 'assets/cities/beijing/l4_hero.png', bg: '#A8382B' },
-    introTitle: '2026，你把 12 个月<br>折进了 15 座城。',
+    introTitle: '<span class="intro-year-line">2026</span><br>你把 12 个月<br>折进了 15 座城',
     introLead: '不用地球仪，也不用成绩单。按春夏秋冬四道折痕往下滑，让今年走过的 15 座地标一张张从纸里立起来。',
     introBigNum: '23,860 <span style="font-size:15px;font-weight:500;">km</span>',
     introBigUnit: '全年总步数 684,200 步 · 约等于把南京明城墙来回走 13 圈',
@@ -263,78 +263,78 @@ window.NARRATIVE_MODES = {
     citySeq: [
       {
         baseId: 'beijing', index: '01', total: '15', chapter: '第一组 · 早春启程',
-        stay: '到访 2 次 · 5 天 4 晚', persona: '六百年中轴线上，红墙黄瓦接住京华的每一道斜阳。',
-        metric: '18,420', metricTag: '日均步数'
+        stay: '到访 2 次 · 5 天 4 晚', persona: '六百年中轴线上\n红墙黄瓦接住京华的每一道斜阳',
+        metric: '18,420 步/日'
       },
       {
         baseId: 'hangzhou', index: '02', total: '15', chapter: '第一组 · 早春启程',
-        stay: '到访 2 次 · 4 天 3 晚', persona: '一半山水一半诗，断桥残雪与西湖烟雨长驻江南。',
-        metric: '14.8 km', metricTag: '环西湖骑行'
+        stay: '到访 2 次 · 4 天 3 晚', persona: '一半山水一半诗\n断桥残雪与西湖烟雨长驻江南',
+        metric: '14.8 km'
       },
       {
         baseId: 'wuhan', index: '03', total: '15', chapter: '第一组 · 早春启程',
-        stay: '到访 1 次 · 2 天 1 晚', persona: '大江大湖汇荆楚，黄鹤楼前吹过一城春樱与江涛。',
-        metric: '48 h', metricTag: '周末快闪'
+        stay: '到访 1 次 · 2 天 1 晚', persona: '大江大湖汇荆楚\n黄鹤楼前吹过一城春樱与江涛',
+        metric: '48 h'
       },
       {
         baseId: 'chongqing', index: '04', total: '15', chapter: '第二组 · 盛夏烟火',
-        stay: '到访 2 次 · 5 天 4 晚', persona: '两江交汇起巴渝，千阶山城把吊脚楼叠进了云雾里。',
-        metric: '31,420', metricTag: '单日暴走峰值'
+        stay: '到访 2 次 · 5 天 4 晚', persona: '两江交汇起巴渝\n千阶山城把吊脚楼叠进云雾里',
+        metric: '31,420 步'
       },
       {
         baseId: 'changsha', index: '05', total: '15', chapter: '第二组 · 盛夏烟火',
-        stay: '到访 1 次 · 3 天 3 晚', persona: '岳麓书院承千年文脉，橘子洲头江风吹亮星城夜色。',
-        metric: '01:20', metricTag: '最晚宵夜时刻'
+        stay: '到访 1 次 · 3 天 3 晚', persona: '岳麓书院承千年文脉\n橘子洲头江风吹亮星城夜色',
+        metric: '01:20'
       },
       {
         baseId: 'chengdu', index: '06', total: '15', chapter: '第二组 · 盛夏烟火',
-        stay: '到访 1 次 · 5 天 4 晚', persona: '锦官城里竹影重重，三千年巴蜀烟火慢在盖碗茶香中。',
-        metric: '6 碗茶', metricTag: '人民公园慢饮'
+        stay: '到访 1 次 · 5 天 4 晚', persona: '锦官城里竹影重重\n三千年巴蜀烟火慢在盖碗茶香中',
+        metric: '6 碗茶'
       },
       {
         baseId: 'shanghai', index: '07', total: '15', chapter: '第三组 · 金秋漫步',
-        stay: '到访 1 次 · 4 天 3 晚', persona: '万国钟声与浦江潮信之间，海派风华绵延百年。',
-        metric: '18,400', metricTag: '武康路步数'
+        stay: '到访 1 次 · 4 天 3 晚', persona: '万国钟声与浦江潮信之间\n海派风华绵延百年',
+        metric: '18,400 步'
       },
       {
         baseId: 'nanjing', index: '08', total: '15', chapter: '第三组 · 金秋漫步',
-        stay: '到访 1 次 · 3 天 2 晚', persona: '六朝金粉沉淀成紫金松涛，明城墙下淌着秦淮月色。',
-        metric: '392 级', metricTag: '中山陵石阶'
+        stay: '到访 1 次 · 3 天 2 晚', persona: '六朝金粉沉淀成紫金松涛\n明城墙下淌着秦淮月色',
+        metric: '392 级'
       },
       {
         baseId: 'xian', index: '09', total: '15', chapter: '第三组 · 金秋漫步',
-        stay: '到访 1 次 · 4 天 3 晚', persona: '十三朝古都的风，至今仍在六百年青砖城墙上回响。',
-        metric: '13.7 km', metricTag: '明城墙环骑'
+        stay: '到访 1 次 · 4 天 3 晚', persona: '十三朝古都的风\n至今仍在六百年青砖城墙上回响',
+        metric: '13.7 km'
       },
       {
         baseId: 'shenzhen', index: '10', total: '15', chapter: '第四组 · 暖海微风',
-        stay: '到访 1 次 · 2 天 2 晚', persona: '南海潮涌四十年，山海湾畔立起最年轻的天际线。',
-        metric: '45 min', metricTag: '深圳湾听海'
+        stay: '到访 1 次 · 2 天 2 晚', persona: '南海潮涌四十年\n山海湾畔立起最年轻的天际线',
+        metric: '45 min'
       },
       {
         baseId: 'guangzhou', index: '11', total: '15', chapter: '第四组 · 暖海微风',
-        stay: '到访 1 次 · 3 天 2 晚', persona: '千年商都临珠水，骑楼花影与一盅两件藏尽岭南温情。',
-        metric: '9 家老店', metricTag: '岭南寻味'
+        stay: '到访 1 次 · 3 天 2 晚', persona: '千年商都临珠水\n骑楼花影与一盅两件藏尽岭南',
+        metric: '9 家老店'
       },
       {
         baseId: 'xiamen', index: '12', total: '15', chapter: '第四组 · 暖海微风',
-        stay: '到访 1 次 · 2 天 1 晚', persona: '红砖古厝听涛声，鼓浪屿的琴韵伴着鹭岛海风轻扬。',
-        metric: '19:08', metricTag: '日光岩日落'
+        stay: '到访 1 次 · 2 天 1 晚', persona: '红砖古厝听涛声\n鼓浪屿的琴韵伴着鹭岛海风',
+        metric: '19:08'
       },
       {
         baseId: 'kunming', index: '13', total: '15', chapter: '第五组 · 冰与海终章',
-        stay: '到访 1 次 · 2 天 1 晚', persona: '云贵高原四季如春，滇池碧波年年迎候万里红嘴鸥。',
-        metric: '20℃', metricTag: '暖冬晴温'
+        stay: '到访 1 次 · 2 天 1 晚', persona: '云贵高原四季如春\n滇池碧波年年迎候万里红嘴鸥',
+        metric: '20℃'
       },
       {
         baseId: 'harbin', index: '14', total: '15', chapter: '第五组 · 冰与海终章',
-        stay: '到访 1 次 · 2 天 2 晚', persona: '松花江畔冰雕玉砌，洋葱穹顶下藏着北国百年浪漫。',
-        metric: '-19℃', metricTag: '极寒刻度'
+        stay: '到访 1 次 · 2 天 2 晚', persona: '松花江畔冰雕玉砌\n洋葱穹顶下藏着北国百年浪漫',
+        metric: '-19℃'
       },
       {
         baseId: 'sanya', index: '15', total: '15', chapter: '第五组 · 冰与海终章',
-        stay: '到访 1 次 · 2 天 1 晚', persona: '天涯海角逐碧浪，北纬十八度的椰风把冬日吹成盛夏。',
-        metric: '+43℃', metricTag: '跨海温差'
+        stay: '到访 1 次 · 2 天 1 晚', persona: '天涯海角逐碧浪\n北纬十八度椰风把冬日吹成盛夏',
+        metric: '+43℃'
       }
     ],
     outro: {
@@ -368,7 +368,7 @@ window.NARRATIVE_MODES = {
       fg: 'assets/cities/harbin/l5_fg.png'
     },
     cover: { tag: '27.5° SPAN', sub: '从 -19℃ 到 24℃ 的南北经纬纸卷', badge: '43℃', img: 'assets/cities/harbin/l4_hero.png', bg: '#234A6E' },
-    introTitle: '2026，你用脚步<br>量过 27.5° 纬度。',
+    introTitle: '<span class="intro-year-line">2026</span><br>你用脚步<br>量过 27.5° 纬度',
     introLead: '打破日历，按真实地理纬度自北向南展开——往下滑，从北纬 45.8° 的冰城暴雪一路滑到 18.3° 的翡翠海浪。',
     introBigNum: '43℃ <span style="font-size:15px;font-weight:500;">极致温差跨度</span>',
     introBigUnit: '最北哈尔滨 45.8°N (-19℃) → 最南三亚 18.3°N (24℃)',
@@ -384,38 +384,38 @@ window.NARRATIVE_MODES = {
     citySeq: [
       {
         baseId: 'harbin', index: '45.8°N', total: '极北', chapter: '北纬 45.80°',
-        stay: '到访 1 次 · 2 天 2 晚', persona: '松花江畔冰雕玉砌，洋葱穹顶下藏着北国百年浪漫。',
-        metric: '-19℃', metricTag: '极北极寒刻度'
+        stay: '到访 1 次 · 2 天 2 晚', persona: '松花江畔冰雕玉砌\n洋葱穹顶下藏着北国百年浪漫',
+        metric: '-19℃'
       },
       {
         baseId: 'beijing', index: '39.9°N', total: '华北', chapter: '北纬 39.90°',
-        stay: '到访 2 次 · 5 天 4 晚', persona: '六百年中轴线上，红墙黄瓦接住京华的每一道斜阳。',
-        metric: '1,058 km', metricTag: '南下跨度'
+        stay: '到访 2 次 · 5 天 4 晚', persona: '六百年中轴线上\n红墙黄瓦接住京华的每一道斜阳',
+        metric: '1,058 km'
       },
       {
         baseId: 'xian', index: '34.3°N', total: '关中', chapter: '北纬 34.34°',
-        stay: '到访 1 次 · 4 天 3 晚', persona: '十三朝古都的风，至今仍在六百年青砖城墙上回响。',
-        metric: '13.7 km', metricTag: '明城墙环骑'
+        stay: '到访 1 次 · 4 天 3 晚', persona: '十三朝古都的风\n至今仍在六百年青砖城墙上回响',
+        metric: '13.7 km'
       },
       {
         baseId: 'chongqing', index: '29.6°N', total: '巴渝', chapter: '北纬 29.56°',
-        stay: '到访 2 次 · 5 天 4 晚', persona: '两江交汇起巴渝，千阶山城把吊脚楼叠进了云雾里。',
-        metric: '31,420', metricTag: '单日暴走峰值'
+        stay: '到访 2 次 · 5 天 4 晚', persona: '两江交汇起巴渝\n千阶山城把吊脚楼叠进云雾里',
+        metric: '31,420 步'
       },
       {
         baseId: 'kunming', index: '25.0°N', total: '云贵', chapter: '北纬 25.04°',
-        stay: '到访 1 次 · 2 天 1 晚', persona: '云贵高原四季如春，滇池碧波年年迎候万里红嘴鸥。',
-        metric: '1,891 m', metricTag: '最高城市海拔'
+        stay: '到访 1 次 · 2 天 1 晚', persona: '云贵高原四季如春\n滇池碧波年年迎候万里红嘴鸥',
+        metric: '1,891 m'
       },
       {
         baseId: 'sanya', index: '18.3°N', total: '极南', chapter: '北纬 18.25°',
-        stay: '到访 1 次 · 2 天 1 晚', persona: '天涯海角逐碧浪，北纬十八度的椰风把冬日吹成盛夏。',
-        metric: '+43℃', metricTag: '南北温差跨度'
+        stay: '到访 1 次 · 2 天 1 晚', persona: '天涯海角逐碧浪\n北纬十八度椰风把冬日吹成盛夏',
+        metric: '+43℃'
       }
     ],
     outro: {
       kicker: 'MODE B · 6 城南北纵贯档案',
-      title: '你的脚步，是一把量中国的尺',
+      title: '你的脚步<br>是一把量中国的尺',
       badge: '2026 地理跨度称号',
       personaName: '跨度丈量者',
       personaProof: '纵跨 27.5° 纬度 · 经历 43℃ 极致体感温差',
@@ -444,7 +444,7 @@ window.NARRATIVE_MODES = {
       fg: 'assets/cities/chongqing/l5_fg.png'
     },
     cover: { tag: '3 MOTIVES', sub: '为 3 种真实念头买过的 8 城车票', badge: '8 城', img: 'assets/cities/chongqing/l4_hero.png', bg: '#B84A24' },
-    introTitle: '2026，你为 3 种<br>念头买过车票。',
+    introTitle: '<span class="intro-year-line">2026</span><br>你为 3 种念头<br>买过车票',
     introLead: '不按日历，也不按地图。我们把今年 8 座城市的机票和车票，按你下单那一刻最真实的念头重新理了一遍。',
     introBigNum: '3 种 <span style="font-size:15px;font-weight:500;">高频出逃动机</span>',
     introBigUnit: '出差顺手偷一天（3城）· 想被烟火吞没（4城）· 想一个人静静（1城）',
@@ -464,48 +464,48 @@ window.NARRATIVE_MODES = {
     citySeq: [
       {
         baseId: 'beijing', index: '01', total: '08', chapter: '切片 ①',
-        stay: '到访 2 次 · 5 天 4 晚', persona: '六百年中轴线上，红墙黄瓦接住京华的每一道斜阳。',
-        metric: '18,420', metricTag: '日均步数'
+        stay: '到访 2 次 · 5 天 4 晚', persona: '六百年中轴线上\n红墙黄瓦接住京华的每一道斜阳',
+        metric: '18,420 步/日'
       },
       {
         baseId: 'shanghai', index: '02', total: '08', chapter: '切片 ①',
-        stay: '到访 1 次 · 4 天 3 晚', persona: '万国钟声与浦江潮信之间，海派风华绵延百年。',
-        metric: '18,400', metricTag: '武康路步数'
+        stay: '到访 1 次 · 4 天 3 晚', persona: '万国钟声与浦江潮信之间\n海派风华绵延百年',
+        metric: '18,400 步'
       },
       {
         baseId: 'shenzhen', index: '03', total: '08', chapter: '切片 ①',
-        stay: '到访 1 次 · 2 天 2 晚', persona: '南海潮涌四十年，山海湾畔立起最年轻的天际线。',
-        metric: '45 min', metricTag: '深圳湾听海'
+        stay: '到访 1 次 · 2 天 2 晚', persona: '南海潮涌四十年\n山海湾畔立起最年轻的天际线',
+        metric: '45 min'
       },
       {
         baseId: 'chongqing', index: '04', total: '08', chapter: '切片 ②',
-        stay: '到访 2 次 · 5 天 4 晚', persona: '两江交汇起巴渝，千阶山城把吊脚楼叠进了云雾里。',
-        metric: '31,420', metricTag: '单日暴走峰值'
+        stay: '到访 2 次 · 5 天 4 晚', persona: '两江交汇起巴渝\n千阶山城把吊脚楼叠进云雾里',
+        metric: '31,420 步'
       },
       {
         baseId: 'changsha', index: '05', total: '08', chapter: '切片 ②',
-        stay: '到访 1 次 · 3 天 3 晚', persona: '岳麓书院承千年文脉，橘子洲头江风吹亮星城夜色。',
-        metric: '01:20', metricTag: '最晚宵夜时刻'
+        stay: '到访 1 次 · 3 天 3 晚', persona: '岳麓书院承千年文脉\n橘子洲头江风吹亮星城夜色',
+        metric: '01:20'
       },
       {
         baseId: 'chengdu', index: '06', total: '08', chapter: '切片 ②',
-        stay: '到访 1 次 · 5 天 4 晚', persona: '锦官城里竹影重重，三千年巴蜀烟火慢在盖碗茶香中。',
-        metric: '6 碗茶', metricTag: '人民公园慢饮'
+        stay: '到访 1 次 · 5 天 4 晚', persona: '锦官城里竹影重重\n三千年巴蜀烟火慢在盖碗茶香中',
+        metric: '6 碗茶'
       },
       {
         baseId: 'guangzhou', index: '07', total: '08', chapter: '切片 ②',
-        stay: '到访 1 次 · 3 天 2 晚', persona: '千年商都临珠水，骑楼花影与一盅两件藏尽岭南温情。',
-        metric: '9 家老店', metricTag: '岭南寻味'
+        stay: '到访 1 次 · 3 天 2 晚', persona: '千年商都临珠水\n骑楼花影与一盅两件藏尽岭南',
+        metric: '9 家老店'
       },
       {
         baseId: 'hangzhou', index: '08', total: '08', chapter: '切片 ③',
-        stay: '到访 2 次 · 4 天 3 晚', persona: '一半山水一半诗，断桥残雪与西湖烟雨长驻江南。',
-        metric: '06:10', metricTag: '独享断桥晨雾'
+        stay: '到访 2 次 · 4 天 3 晚', persona: '一半山水一半诗\n断桥残雪与西湖烟雨长驻江南',
+        metric: '06:10'
       }
     ],
     outro: {
       kicker: 'MODE C · 出逃动机结语',
-      title: '每一次买票，都是你在照顾自己',
+      title: '每一次买票<br>都是你在照顾自己',
       badge: '2026 出逃人格切片',
       personaName: '精准出逃选手',
       personaProof: '3 城出差偷闲 · 4 城烟火治愈 · 1 城清晨独处',
@@ -534,7 +534,7 @@ window.NARRATIVE_MODES = {
       fg: 'assets/cities/hangzhou/l5_fg.png'
     },
     cover: { tag: '2 CITIES', sub: '去得少，但每一程都很深', badge: '2 城', img: 'assets/cities/hangzhou/l4_hero.png', bg: '#3F8B7F' },
-    introTitle: '2026，你只去了<br>2 座城。',
+    introTitle: '<span class="intro-year-line">2026</span><br>你只去了<br>2 座城',
     introLead: '去得少，不代表这一年很轻。有的人走过 20 个地方，也没记住一场 06:10 的晨雾和一碗凌晨小面。',
     introBigNum: '2 座城 <span style="font-size:15px;font-weight:500;">· 3 次出发</span>',
     introBigUnit: '9 天在路上 · 7 晚异乡好眠 · 留白多，但每一程都很深',
@@ -550,18 +550,18 @@ window.NARRATIVE_MODES = {
     citySeq: [
       {
         baseId: 'hangzhou', index: '01', total: '02', chapter: '双城深耕',
-        stay: '到访 2 次 · 4 天 3 晚', persona: '一半山水一半诗，断桥残雪与西湖烟雨长驻江南。',
-        metric: '14.8 km', metricTag: '环西湖骑行'
+        stay: '到访 2 次 · 4 天 3 晚', persona: '一半山水一半诗\n断桥残雪与西湖烟雨长驻江南',
+        metric: '14.8 km'
       },
       {
         baseId: 'chongqing', index: '02', total: '02', chapter: '双城深耕',
-        stay: '到访 1 次 · 5 天 4 晚', persona: '两江交汇起巴渝，千阶山城把吊脚楼叠进了云雾里。',
-        metric: '31,420', metricTag: '单日暴走峰值'
+        stay: '到访 1 次 · 5 天 4 晚', persona: '两江交汇起巴渝\n千阶山城把吊脚楼叠进云雾里',
+        metric: '31,420 步'
       }
     ],
     outro: {
       kicker: 'MODE D · 少城人群专属珍藏卡',
-      title: '不必去满 15 城，记住 2 城就够了',
+      title: '不必去满 15 城<br>记住 2 城就够了',
       badge: '2026 慢行珍藏',
       personaName: '深耕记忆的慢行者',
       personaProof: '全年 2 城 · 3 次出发 · 每一程都记得很清楚',
@@ -590,7 +590,7 @@ window.NARRATIVE_MODES = {
       fg: 'assets/cities/hangzhou/l5_fg.png'
     },
     cover: { tag: '1 CITY', sub: '一整年只偏爱一座城', badge: '1 城', img: 'assets/cities/hangzhou/l4_hero.png', bg: '#3F8B7F' },
-    introTitle: '2026，你只去了<br>1 座城。',
+    introTitle: '<span class="intro-year-line">2026</span><br>你只去了<br>1 座城',
     introLead: '不必用城市数量丈量丰盈。这一年你把两场最完整的晴天与晨雾，全都留给了同一片湖。',
     introBigNum: '1 座城 <span style="font-size:15px;font-weight:500;">· 重返 2 次</span>',
     introBigUnit: '共 4 天 3 晚 · 14.8 公里环湖骑行 · 真正认识了一座城的晨与昏',
@@ -601,13 +601,13 @@ window.NARRATIVE_MODES = {
     citySeq: [
       {
         baseId: 'hangzhou', index: '01', total: '01', chapter: '一城深境',
-        stay: '到访 2 次 · 4 天 3 晚', persona: '一半山水一半诗，断桥残雪与西湖烟雨长驻江南。',
-        metric: '06:10', metricTag: '独享断桥晨雾'
+        stay: '到访 2 次 · 4 天 3 晚', persona: '一半山水一半诗\n断桥残雪与西湖烟雨长驻江南',
+        metric: '06:10'
       }
     ],
     outro: {
       kicker: 'MODE E · 独城珍藏结语',
-      title: '一座城，也装得下一整年',
+      title: '一座城<br>也装得下一整年',
       badge: '2026 独城珍藏',
       personaName: '一城深境的独行者',
       personaProof: '全年 1 城 · 重返 2 次 · 记住每一寸晨雾与晚风',
