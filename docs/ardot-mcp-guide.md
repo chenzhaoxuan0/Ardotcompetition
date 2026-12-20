@@ -50,6 +50,18 @@ export_nodes         upload_images       html_to_ardot      fetch_guidelines
 
 ---
 
+## 0.6 2026-12-20 复检：版本漂移与 ZCode 挂载坑
+
+> 记录：[docs/decisions/2026-12-20-ardot-mcp-link-check-and-zcode-mount-fix.md](decisions/2026-12-20-ardot-mcp-link-check-and-zcode-mount-fix.md)
+
+**① 版本已变。** 客户端 2.35.8 → **2.37.9**（2026-12-17 更新），MCP server `2.2.0-be219dbb` → **`3.0.0-4ce4c8ef`**，协议 `2025-06-18`。工具仍是 12 个，但 **`html_to_ardot` 已下线，换成 `import_to_ardot`**：必填 `format`（`html` 或 `pagx`）和 `pageId`，HTML 用 `htmlUrl`；长任务返回 `status: pending` 加 `taskId`，带原参数重调一次取结果。§0.5 的工具表以本节为准。
+
+**② ZCode 不读项目根的 `.mcp.json`**，只读 `~/.zcode/cli/config.json` 的 `mcp.servers`（工作区级是 `<repo>/.zcode/config.json`）。这个文件是严格 schema：server 条目里出现任何非标准键（例如 `_note`），**整条被丢弃**，日志里只留一条 warning（`config.mcp_server.skipped` / `Unrecognized key`）。说明文字写进文档，不要写进配置。
+
+**③ 怎么判断真的挂上了。** 新会话的工具表里有 `mcp__ardot-local__*`；或 health 的 `connections.mcpServers` ≥ 1；或 `~/.zcode/cli/log/zcode-<日期>.jsonl` 里有 `"event":"mcp.server.connected"` 且 `mcpServerName` 为 `ardot-local`。2026-12-20 之前 ZCode 从未挂上过，此前的 Ardot 作业都是脚本直连 JSON-RPC 做的（`submission/paper-scroll-annual-report/scripts/ardot_audit.py` 的 `rpc()`）。
+
+---
+
 ## 1. 两种接入方式对比（选哪个）
 
 | 维度 | 云端 MCP（Remote） | 本地 MCP（Desktop） |
