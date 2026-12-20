@@ -944,7 +944,7 @@
     flex-direction: row;
     align-items: center;
     justify-content: center;
-    gap: 42px;
+    gap: 16px;
     padding: 86px 32px 74px;
     pointer-events: none;
     will-change: opacity;
@@ -953,19 +953,19 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 9px;
+    gap: 2px;
   }
   .tr-vert-col.is-col-2 {
-    margin-top: 34px;
+    margin-top: 20px;
   }
   .tr-vert-divider {
     position: relative;
     width: 1px;
-    height: 148px;
+    height: 112px;
     background: linear-gradient(180deg, transparent 0%, rgba(223, 190, 130, 0.42) 22%, rgba(223, 190, 130, 0.42) 78%, transparent 100%);
     flex-shrink: 0;
     align-self: center;
-    margin-top: 16px;
+    margin-top: 10px;
   }
   .tr-vert-divider::before,
   .tr-vert-divider::after {
@@ -983,13 +983,13 @@
   .tr-vert-divider::after { bottom: -5px; }
   .tr-vchar {
     position: relative;
-    width: 40px;
-    height: 40px;
+    width: 34px;
+    height: 32px;
     display: flex;
     align-items: center;
     justify-content: center;
     font-family: var(--font-serif);
-    font-size: 30px;
+    font-size: 27px;
     font-weight: 700;
     line-height: 1;
     color: rgba(236, 206, 148, 0.56);
@@ -1560,7 +1560,7 @@
     filter: drop-shadow(0 14px 22px rgba(28,25,22,0.34));
   }
 
-  /* ====== 华丽黑金漆器典藏 Landing 首页 ====== */
+  /* ====== 华丽黑金漆器典藏 Landing 首页（支持直接滑动与点击双开启） ====== */
   .landing-screen {
     position: absolute;
     inset: 0;
@@ -1574,15 +1574,11 @@
     justify-content: space-between;
     padding: 28px 24px 30px;
     overflow: hidden;
-    transition: transform 0.78s cubic-bezier(0.16, 1, 0.30, 1), opacity 0.56s ease;
-  }
-  .landing-screen.is-dismissed {
-    transform: translate3d(0, -104%, 0) scale(0.985);
-    opacity: 0;
     pointer-events: none;
+    will-change: transform, opacity;
   }
-  .landing-screen.hidden-instant {
-    display: none;
+  .landing-screen.is-gone .btn-landing-start {
+    pointer-events: none;
   }
   .landing-screen::before {
     content: "";
@@ -1809,6 +1805,7 @@
     font-weight: 700;
     letter-spacing: 0.08em;
     cursor: pointer;
+    pointer-events: auto;
     box-shadow:
       0 14px 32px rgba(176, 48, 32, 0.42),
       inset 0 1px 0 rgba(255, 236, 198, 0.36);
@@ -1839,22 +1836,15 @@
   .outro-top-row {
     display: flex;
     justify-content: space-between;
-    align-items: flex-end;
+    align-items: center;
     gap: 8px;
     padding: 0 4px;
   }
-  .outro-kicker {
-    font-family: var(--font-num);
-    font-size: 9.5px;
-    font-weight: 600;
-    color: var(--theme-accent, #DFBE82);
-    letter-spacing: 0.14em;
-  }
   .outro-heading {
     font-family: var(--font-serif);
-    font-size: 18px;
+    font-size: 20px;
     font-weight: 700;
-    margin-top: 2px;
+    margin-top: 0;
     line-height: 1.24;
     color: var(--chrome-ink);
     white-space: normal;
@@ -2580,8 +2570,7 @@
       <div class="outro-scene" id="outroScene">
         <div class="outro-top-row">
           <div>
-            <div class="outro-kicker" id="outroKicker">FINALE · 2026 超级纪念志</div>
-            <div class="outro-heading" id="outroTitle">有人替你记得这一年</div>
+            <div class="outro-heading" id="outroTitle">记得这一年</div>
           </div>
           <div class="outro-theme-toggle" role="group" aria-label="纪念海报版式">
             <button type="button" class="outro-theme-btn active" data-poster-theme="dark">黑金</button>
@@ -2900,8 +2889,9 @@ const posterModalEl = document.getElementById('posterModal');
 const W = 390, H = 844;
 const S = Math.round(1.55 * H);       // 1308px：匹配真实阅读速度（约 5.5 秒 / 城）
 const STEP = Math.round(0.84 * S);    // 1099px：城间无缝衔接
-const INTRO_END = 660;
-const CITIES_START = 500;
+const LANDING_END = 760;
+const INTRO_END = LANDING_END + 660;
+const CITIES_START = LANDING_END + 500;
 let OUTRO_START = CITIES_START + 2 * STEP + Math.round(0.86 * S);
 let TOTAL_SCROLL = OUTRO_START + 560;
 
@@ -3300,28 +3290,20 @@ function closePosterModal() {
 }
 
 function showLanding(instant = false) {
-  landingVisible = true;
   autoPlaying = false;
   autoStopAtY = null;
   resetAutoButtons();
-  if (instant) {
-    landingScreenEl.classList.remove('hidden-instant', 'is-dismissed');
-  } else {
-    landingScreenEl.classList.remove('hidden-instant');
-    requestAnimationFrame(() => landingScreenEl.classList.remove('is-dismissed'));
-  }
-  window.ThemeEngine.applyThemeToRoot(phoneScreenEl, window.ThemeEngine.getTheme('landing'), workspaceEl);
+  jumpToScroll(0, instant);
+  if (instant) updateStage(0, 0.016, true);
 }
 
 function dismissLanding(instant = false) {
-  landingVisible = false;
+  jumpToScroll(LANDING_END, instant);
   if (instant) {
-    landingScreenEl.classList.add('is-dismissed', 'hidden-instant');
+    updateStage(LANDING_END, 0.016, true);
   } else {
-    landingScreenEl.classList.add('is-dismissed');
     triggerIntroAnimation();
   }
-  updateStage(currentScrollY, 0.016, true);
 }
 
 function escapeHTML(str) {
@@ -3389,7 +3371,6 @@ function applyNarrativeMode(modeId, resetScroll = true) {
   latRailEl.classList.toggle('visible', hasLatRail);
   document.getElementById('railProgress').style.display = (DEBUG_MODE && !hasLatRail) ? 'block' : 'none';
 
-  document.getElementById('outroKicker').textContent = mode.outro.kicker;
   document.getElementById('outroTitle').innerHTML = mode.outro.title;
   selectedAnnualCityId = mode.defaultAnnualCity || (mode.citySeq[0] && mode.citySeq[0].baseId) || null;
 
@@ -3671,15 +3652,35 @@ function updateStage(y, dt = 0.016, snapPose = false) {
     ribbonHead.style.opacity = (y > 80 && y < OUTRO_START + 120) ? '1' : '0';
   }
 
-  // 1) 序章退场
-  const introOut = seg(y, 100, INTRO_END - 100);
+  // 0) Landing 首页连续上滑离场（点击或直接滚轮均可无缝滑入序章）
+  const landOut = seg(y, 0, LANDING_END);
+  landingVisible = landOut < 0.92;
+  if (landingScreenEl) {
+    const landCurve = landOut * 0.55 + easeCubicOut(landOut) * 0.45;
+    landingScreenEl.style.transform = `translate3d(0, ${(-landCurve * H * 1.04).toFixed(1)}px, 0) scale(${(1 - landOut * 0.03).toFixed(3)})`;
+    landingScreenEl.style.opacity = (1 - seg(landOut, 0.55, 0.42)).toFixed(3);
+    landingScreenEl.style.visibility = landOut >= 0.995 ? 'hidden' : 'visible';
+    landingScreenEl.classList.toggle('is-gone', landOut >= 0.35);
+  }
+
+  // 1) 序章无缝浮现（0 -> LANDING_END）与退场（LANDING_END + 100 -> INTRO_END）
   const introEl = document.getElementById('introScene');
-  introEl.style.transform = `translate3d(0, ${(-easePower2In(introOut) * H * 0.88).toFixed(1)}px, 0)`;
-  introEl.style.opacity = (1 - clamp(introOut * 1.38)).toFixed(3);
-  introCards.forEach((ic, idx) => {
-    const t = easeCubicOut(seg(introOut, idx * 0.05, 0.72));
-    ic.el.style.transform = `translate3d(${(t * ic.dx).toFixed(1)}px, ${(t * ic.dy).toFixed(1)}px, 0) rotate(${(ic.baseR + t * ic.dr).toFixed(1)}deg)`;
-  });
+  if (y <= LANDING_END) {
+    const introIn = easeCubicOut(seg(y, LANDING_END * 0.16, LANDING_END * 0.78));
+    introEl.style.transform = `translate3d(0, ${((1 - introIn) * 38).toFixed(1)}px, 0) scale(${(0.965 + 0.035 * introIn).toFixed(3)})`;
+    introEl.style.opacity = introIn.toFixed(3);
+    introCards.forEach((ic) => {
+      ic.el.style.transform = `translate3d(0, 0, 0) rotate(${ic.baseR.toFixed(1)}deg)`;
+    });
+  } else {
+    const introOut = seg(y, LANDING_END + 100, INTRO_END - (LANDING_END + 100));
+    introEl.style.transform = `translate3d(0, ${(-easePower2In(introOut) * H * 0.88).toFixed(1)}px, 0)`;
+    introEl.style.opacity = (1 - clamp(introOut * 1.38)).toFixed(3);
+    introCards.forEach((ic, idx) => {
+      const t = easeCubicOut(seg(introOut, idx * 0.05, 0.72));
+      ic.el.style.transform = `translate3d(${(t * ic.dx).toFixed(1)}px, ${(t * ic.dy).toFixed(1)}px, 0) rotate(${(ic.baseR + t * ic.dr).toFixed(1)}deg)`;
+    });
+  }
 
   // 2) 全卷槽位渲染（城市 + 组间情绪气候过渡页）
   let activeSlot = null;
@@ -4076,8 +4077,9 @@ function updateStage(y, dt = 0.016, snapPose = false) {
   // 4.2) 动态背景主题连续色彩插值（Landing -> 序章 -> 各城 -> 深色转折 -> 尾页）
   if (window.ThemeEngine) {
     let activeTheme = window.ThemeEngine.getTheme('intro');
-    if (landingVisible) {
-      activeTheme = window.ThemeEngine.getTheme('landing');
+    if (y < LANDING_END) {
+      const tLand = clamp(seg(y, LANDING_END * 0.20, LANDING_END * 0.72));
+      activeTheme = window.ThemeEngine.blendThemes(window.ThemeEngine.getTheme('landing'), window.ThemeEngine.getTheme('intro'), tLand);
     } else {
       const pickedCity = activeCityList.find(c => c.id === selectedAnnualCityId) || activeCityList[0];
       const outroTheme = window.ThemeEngine.getOutroTheme(pickedCity ? pickedCity.color : '#C83E2B', posterTheme);
@@ -4125,9 +4127,9 @@ function updateStage(y, dt = 0.016, snapPose = false) {
     latRailEl.style.opacity = '0';
   }
 
-  // 5) 顶部右缘档案提示（转折页留白去噪）
+  // 5) 顶部右缘档案提示（尾页与转折页留白去噪，不显示 MODE X · FINALE）
   if (outroIn > 0.5) {
-    document.getElementById('topRightMeta').textContent = `MODE ${currentModeId.toUpperCase()} · FINALE`;
+    document.getElementById('topRightMeta').textContent = '';
   } else if (activeSlot) {
     if (activeSlot.type === 'transition') {
       document.getElementById('topRightMeta').textContent = '';
@@ -4248,14 +4250,17 @@ function startAutoPlay(fromTop = false) {
   document.getElementById('btnAutoPlay').textContent = '⏸ 暂停自动播放';
 }
 
-document.getElementById('btnEnterScroll').onclick = () => { closeWorkshop(); dismissLanding(false); jumpToScroll(0); };
+document.getElementById('btnEnterScroll').onclick = () => { closeWorkshop(); dismissLanding(false); };
 document.getElementById('btnReopenWorkshop').onclick = () => {
   dismissLanding(true);
   if (ENABLE_MASCOT) openWorkshop();
-  else startAutoPlay(true);
+  else startAutoPlay(false);
 };
-document.getElementById('btnBackTop').onclick = () => { jumpToScroll(0, true); showLanding(false); };
-document.getElementById('btnStartReport').onclick = () => { dismissLanding(false); jumpToScroll(0, true); };
+document.getElementById('btnBackTop').onclick = () => { showLanding(false); };
+document.getElementById('btnStartReport').onclick = () => { dismissLanding(false); };
+document.getElementById('btnStartReport').addEventListener('wheel', (e) => {
+  scrollDriver.scrollTop += e.deltaY;
+}, { passive: true });
 document.getElementById('btnOpenPoster').onclick = () => openPosterModal();
 document.getElementById('btnClosePoster').onclick = () => closePosterModal();
 document.getElementById('btnModalToggleTheme').onclick = () => setPosterTheme(posterTheme === 'dark' ? 'light' : 'dark');
@@ -4296,18 +4301,17 @@ document.getElementById('wsRandBtn').onclick = () => {
 document.querySelectorAll('.mode-btn').forEach(btn => {
   btn.onclick = () => {
     closeWorkshop();
-    dismissLanding(true);
     applyNarrativeMode(btn.dataset.mode, true);
+    dismissLanding(true);
   };
 });
 
 document.querySelectorAll('[data-jump]').forEach(btn => {
   btn.onclick = () => {
     const k = btn.dataset.jump;
-    if (k === 'landing') { jumpToScroll(0, true); return showLanding(false); }
+    if (k === 'landing') return showLanding(false);
     if (k === 'workshop') return openWorkshop();
-    dismissLanding(true);
-    if (k === 'intro') { triggerIntroAnimation(); return jumpToScroll(0); }
+    if (k === 'intro') { triggerIntroAnimation(); return jumpToScroll(LANDING_END); }
     if (k === 'outro')  return jumpToScroll(TOTAL_SCROLL);
   };
 });
@@ -4371,7 +4375,7 @@ window.__PREVIEW_DEBUG = {
     const tier = window.FinalePoster ? window.FinalePoster.getAchievementTier(activeCityList.length) : null;
     return {
       y: currentScrollY,
-      S, STEP, CITIES_START, OUTRO_START, TOTAL_SCROLL,
+      S, STEP, LANDING_END, CITIES_START, OUTRO_START, TOTAL_SCROLL,
       slotCount: slotNodes.length,
       cityCount: activeCityList.length,
       slotType: curSlot ? curSlot.type : 'intro',
@@ -4402,29 +4406,23 @@ const initP = qs.has('p') ? clamp(parseFloat(qs.get('p')) || 0.64, 0, 1) : 0.64;
 const initView = qs.get('view');
 const skipLanding = qs.get('skipLanding') === '1';
 if (initView === 'landing') {
-  jumpToScroll(0, true);
   showLanding(true);
 } else if (initView === 'intro') {
   dismissLanding(true);
-  jumpToScroll(0, true);
 } else if (initView === 'outro') {
-  dismissLanding(true);
   jumpToScroll(TOTAL_SCROLL, true);
 } else if (initView && /^overlap(\d*)$/.test(initView)) {
-  dismissLanding(true);
   const oi = clamp(parseInt(initView.replace('overlap', '') || '0', 10), 0, Math.max(0, slotNodes.length - 2));
   const osn = slotNodes[oi];
-  jumpToScroll(osn ? osn.t0 + 0.86 * osn.slotS : 0, true);
+  jumpToScroll(osn ? osn.t0 + 0.86 * osn.slotS : LANDING_END, true);
 } else if (initView && /^city(\d+)$/.test(initView)) {
-  dismissLanding(true);
   const ci = parseInt(initView.replace('city', ''), 10);
   const foundSlot = slotNodes.find(s => s.type === 'city' && s.citySeqIdx === ci);
-  jumpToScroll(foundSlot ? foundSlot.t0 + initP * foundSlot.slotS : 0, true);
+  jumpToScroll(foundSlot ? foundSlot.t0 + initP * foundSlot.slotS : LANDING_END, true);
 } else if (initView) {
-  dismissLanding(true);
   const found = slotNodes.find(s => s.cfg.id === initView);
   if (found) {
-    const targetP = (found.type === 'transition' && !qs.has('p')) ? 0.28 : initP;
+    const targetP = (found.type === 'transition' && !qs.has('p')) ? 0.56 : initP;
     jumpToScroll(found.t0 + targetP * found.slotS, true);
   }
 } else if (skipLanding || ENABLE_MASCOT) {

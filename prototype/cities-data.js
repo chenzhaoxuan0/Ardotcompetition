@@ -339,7 +339,7 @@ window.NARRATIVE_MODES = {
     ],
     outro: {
       kicker: 'MODE A · 四季折痕全量结语',
-      title: '有人替你记得这一年',
+      title: '记得这一年',
       badge: '2026 年度旅人称号',
       personaName: '临门起飞型 P 人',
       personaProof: '平均提前 2.4 天订票 · 6 次 24h 内说走就走',

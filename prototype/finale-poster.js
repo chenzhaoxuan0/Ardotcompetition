@@ -224,7 +224,7 @@
       '<div class="fc-frame-inner"></div>' +
       '<div class="fc-head">' +
         '<div class="fc-head-left">' +
-          '<div class="fc-tier-pill">' + esc(tier.tierCode) + ' · ' + esc(tier.badge) + '</div>' +
+          '<div class="fc-tier-pill">' + esc(tier.badge) + '</div>' +
           '<div class="fc-tier-title">' + esc(tier.title) + '</div>' +
         '</div>' +
         '<div class="fc-crest">' + crestSVG + '</div>' +
@@ -495,7 +495,7 @@
     ctx.textAlign = 'left';
     ctx.fillStyle = gold;
     ctx.font = '700 24px "Source Han Sans SC", "Microsoft YaHei", sans-serif';
-    ctx.fillText(tier.tierCode + '  ·  ' + tier.badge, 102, 224);
+    ctx.fillText(tier.badge, 102, 224);
 
     ctx.fillStyle = ink;
     ctx.font = '700 66px "Source Han Serif SC", "Songti SC", Georgia, serif';
