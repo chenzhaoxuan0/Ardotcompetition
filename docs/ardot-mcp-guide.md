@@ -58,7 +58,11 @@ export_nodes         upload_images       html_to_ardot      fetch_guidelines
 
 **② ZCode 不读项目根的 `.mcp.json`**，只读 `~/.zcode/cli/config.json` 的 `mcp.servers`（工作区级是 `<repo>/.zcode/config.json`）。这个文件是严格 schema：server 条目里出现任何非标准键（例如 `_note`），**整条被丢弃**，日志里只留一条 warning（`config.mcp_server.skipped` / `Unrecognized key`）。说明文字写进文档，不要写进配置。
 
-**③ 怎么判断真的挂上了。** 新会话的工具表里有 `mcp__ardot-local__*`；或 health 的 `connections.mcpServers` ≥ 1；或 `~/.zcode/cli/log/zcode-<日期>.jsonl` 里有 `"event":"mcp.server.connected"` 且 `mcpServerName` 为 `ardot-local`。2026-12-20 之前 ZCode 从未挂上过，此前的 Ardot 作业都是脚本直连 JSON-RPC 做的（`submission/paper-scroll-annual-report/scripts/ardot_audit.py` 的 `rpc()`）。
+**③ 怎么判断真的挂上了。** 新会话的工具表里有 `mcp__ardot-local__*`；~~或 health 的 `connections.mcpServers` ≥ 1~~（**实测无效**，见 ④）；或 `~/.zcode/cli/log/zcode-<日期>.jsonl` 里有 `"event":"mcp.server.connected"` 且 `mcpServerName` 为 `ardot-local`。2026-12-20 之前 ZCode 从未挂上过，此前的 Ardot 作业都是脚本直连 JSON-RPC 做的（`submission/paper-scroll-annual-report/scripts/ardot_audit.py` 的 `rpc()`）。
+
+**④ 2026-12-20 22:03 新会话验证：ZCode 原生挂载通过。** 12 个 `mcp__ardot-local__*` 出现在工具表并完成原生调用（文件信息 / 5 页寻址 / 251 变量 / 截图回图全部与基线一致），日志首次出现 `mcp.server.connected`（`ardot-local`）。同时定下三条实测口径：health 的 `connections.mcpServers` 对 ZCode 恒为 0（无状态 HTTP，按请求建连、用完即断，**不能当挂载判据**）；server 3.0.0 的 `capture_screenshot` 必须给 `screenShotDir`（不传直接报错，尽管 schema 标成可选）；统计原生调用量看 `tool.call.started` / `tool.call.completed`（`mcp.tool.call` 只记失败）。详见同一记录第九节。
+
+**⑤ 云端 `ardot-remote` 已在 ZCode 用户级配置补齐**（`type: http`，`https://ardot.tencent.com/mcp`），待 Owner 在 **Settings → MCP** 点「打开授权」完成浏览器 OAuth；步骤、失败处理与限流边界见同一记录第十节。ZCode 不在 Ardot 客户端「MCP 设置」的 agent 列表里，只能手写配置。
 
 ---
 
@@ -205,6 +209,8 @@ export_nodes         upload_images       html_to_ardot      fetch_guidelines
 
 > ⚠️ **对现有 `.mcp.json` 的修正意见（待 owner 拍板，本次未改文件）**
 > 现在的配置带 `"headers": {"Authorization": "Bearer <...>"}`。Ardot 官方文档全篇没有 Bearer token 方案，云端一律走 OAuth。建议：
+>
+> **2026-12-20 22:16 复核（ZCode）**：`.mcp.json` 的 `ardot-remote` 现只剩 `_note` / `type` / `url` 三键，Bearer 头已不在；云端端点实测返回 `401` + OAuth `resource_metadata`（支持动态客户端注册与 PKCE），「一律走 OAuth」得到实证。**ZCode 专用写法**：ZCode 不读 `.mcp.json`，要在 `~/.zcode/cli/config.json` 的 `mcp.servers` 里加 `"ardot-remote": { "type": "http", "url": "https://ardot.tencent.com/mcp" }`（严格 schema，不带任何注释键）；新开会话后在 **Settings → MCP** 点「打开授权」完成浏览器授权，没有单独的信任步骤。已按此配置，见 §0.6 ⑤。
 > - 改用本地端点 `http://127.0.0.1:50501/api/v1/mcp`（去掉 headers），或
 > - 保留云端地址但**删掉 headers**，让 agent 走 OAuth 流程。
 > 保留 Bearer 头很可能导致一直 401 / 或授权头与 OAuth 冲突。

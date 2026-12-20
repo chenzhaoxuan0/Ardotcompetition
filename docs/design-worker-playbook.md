@@ -61,6 +61,7 @@ CreateNewPage({ name: "改造版_v1", select: true })
 1. **必须显式 `output(...)`**，否则 operation 跑了但什么都不返回（默认静默）。
 2. **变量必须 `const` / `let` 声明**，裸赋值 `x = Insert(...)` 报错。
 3. **写错一个标识符 = 整段解析失败、一个操作都不执行**（实测：`Undeclared identifier` 会让整次调用白跑）。所以别在一段脚本里塞没验证过的新写法。
+4. **（2026-12-20 补）不能给对象成员赋值**：`out[key] = {...}` 实测报 `Parse error at line N, column C: Unexpected token '='`（列号精确指向那个 `=`），同样是整段一个操作都不执行。收集结果改用数组 `push`，计数用 `let n = 0; n += 1`。`submission/paper-scroll-annual-report/scripts/ardot_audit.py` 文件头记有完整清单：不能调用自定义函数、没有 `while`、不能递归，数组方法只有 `push` / `pop` / `indexOf` / `filter` / `map` / `reduce` / `join`。
 
 **脚本能力**：`for` / `if` / 三元 / 箭头函数 / 模板串 / 展开 `...` / `map` `filter` `find` `reduce` 都能用；上限 **500 个 operation、100 个 `output()`**、50000 步循环。
 
@@ -228,14 +229,14 @@ CreateNewPage({ name: "改造版_v1", select: true })
 > **赛道标注（营销·年度旅行报告）｜【本赛道不适用（对原稿）】**：Before 存档是 UI 改造「看着原稿改」的做法。本项目执行 Worker **不得对原稿截图，也不得查看原稿截图**（原稿视觉隔离）；「改造前」一侧由 owner 用官方样本页或自行截图保留，供 Phase 4–5 的前后对照图使用。本节的工具用法（一次 ≤10 个节点、节点必须可见、给 `screenShotDir`）在 S9 对自己新建的长卷页照常适用。
 
 **调用要点**
-- 它是个**顶层工具**（不是 operation），参数：`{ nodeIds: ["..."], screenShotDir: "<绝对路径>" }`；不传 `screenShotDir` 走默认目录。
+- 它是个**顶层工具**（不是 operation），参数：`{ nodeIds: ["..."], screenShotDir: "<已存在的绝对目录>" }`。**server 3.0.0 起 `screenShotDir` 事实必填**：不传会返回 `capture_screenshot: screenShotDir is required`（`tools/list` 的 schema 里它仍标成可选，别被误导）。目录建议放系统临时目录，不要放进仓库素材区。
 - **一次把需要的节点全传进去**（服务端建议单次 ≤10 个），返回落地文件路径，例如 `Saved 1 screenshot(s): 2:7 → ...png`。
 - 节点必须在画布可见范围内，否则截空。
 
 **常见失败与恢复**
 - 截出空白 → 目标节点在可视范围外，用 `batch_read` 拿坐标后让 owner 滚动，或先 `LocateAvailableSpace` 确保位置。
 - 图片太大 → 分区块截。
-- 返回的是一串 base64 而不是路径 → 说明没给 `screenShotDir`，补上绝对路径更省事。
+- 报 `capture_screenshot: screenShotDir is required` → 没给 `screenShotDir`，补上绝对路径。（2.2.0 时代不传会走默认目录并回一串 base64，server 3.0.0 起直接报错。）
 
 **验收标准**：有一份和原稿对应的 Before 截图存档，后面每一步都能与之对照。
 
