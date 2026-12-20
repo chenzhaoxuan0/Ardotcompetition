@@ -56,14 +56,21 @@ ApplyStyles({ styles: { "卡片阴影": { type: "EFFECT", effects: [...] } } })
 CreateNewPage({ name: "改造版_v1", select: true })
 ```
 
-**三条脚本语法硬规矩**（违反直接整段失败，不是部分失败）：
+**五条脚本语法硬规矩**（违反直接整段失败，不是部分失败）：
 
 1. **必须显式 `output(...)`**，否则 operation 跑了但什么都不返回（默认静默）。
 2. **变量必须 `const` / `let` 声明**，裸赋值 `x = Insert(...)` 报错。
 3. **写错一个标识符 = 整段解析失败、一个操作都不执行**（实测：`Undeclared identifier` 会让整次调用白跑）。所以别在一段脚本里塞没验证过的新写法。
 4. **（2026-12-20 补）不能给对象成员赋值**：`out[key] = {...}` 实测报 `Parse error at line N, column C: Unexpected token '='`（列号精确指向那个 `=`），同样是整段一个操作都不执行。收集结果改用数组 `push`，计数用 `let n = 0; n += 1`。`submission/paper-scroll-annual-report/scripts/ardot_audit.py` 文件头记有完整清单：不能调用自定义函数、没有 `while`、不能递归，数组方法只有 `push` / `pop` / `indexOf` / `filter` / `map` / `reduce` / `join`。
+5. **（2026-12-21 补）循环只认 `for (... of ...)`**：经典 `for (let i = 0; i < n; i++)` 报 `Only 'for (... of ...)' loops are supported`；要下标就写 `for (const i of [0, 1, 2])`。**不支持正则字面量**（`/\n/g` 报 `Unexpected character '\'`），换行替换用 `String(s).split("\n").join("|")`。
 
-**脚本能力**：`for` / `if` / 三元 / 箭头函数 / 模板串 / 展开 `...` / `map` `filter` `find` `reduce` 都能用；上限 **500 个 operation、100 个 `output()`**、50000 步循环。
+**脚本能力**：`for…of` / `if` / 三元 / 箭头函数 / 模板串 / 展开 `...` / `map` `filter` `find` `reduce` 都能用；上限 **500 个 operation、100 个 `output()`**、50000 步循环。
+
+**文本宽度（2026-12-21 实测，很重要）**：Ardot 的实际字宽**比用字体文件（PIL）量的宽**，按字体文件算出的固定盒宽会在 Ardot 里折行。单行标签的做法：先 `U(id, {textAutoResize: "WIDTH_AND_HEIGHT"})`（`Insert` 同样接受该属性），回读 `width / height` 就是真实字宽，再按原边缘回位——右对齐的 `x = 右缘 − width`。需要多行换行的标题不要用。
+
+**`Insert` 的两个进阶写法（2026-12-21 实测可用）**：① `I(parent, {type: "frame", svg: "<svg …>…</svg>", x, y, width, height, name})` 把 SVG 解析成带矢量子节点的 frame（circle / ellipse / line / polygon / path / `stroke-dasharray` / `fill-opacity` 均正常）；② `fills: [{type: "IMAGE", scaleMode: "FILL", imageHash: "<同文件已有的哈希>"}]` 直接复用文件里已有的图片（哈希从同类节点的 `Read` 结果里取）。
+
+**结果转存的两种格式**：`Read` 的树超过阈值会转存到 `%TEMP%\.ardot\reads\*.jsonl`（首行 `_meta`，其后每个请求节点一行，超出读取深度的 `children` 是 id 字符串）；其他查询结果转存为整文件 JSON。被转存时 `output()` 只回 `{offloaded: true, summary: "… written to: <路径>"}`，脚本要按路径自己读。
 
 ---
 
@@ -444,6 +451,7 @@ fills: [{ type: "SOLID", color: "#2664EB" }]
 - 先扫范围（在 `batch_read` 里）：`const s = ScanExportableResources("2:1")` → `{ image: [...], svg: [...] }`；再 `export_nodes` 导出。
 - `export_nodes` 是**顶层工具**，参数 `{ nodeIds, outputDir, format, scale }`。**`format` 是大小写敏感的小写枚举**：`png` / `jpeg` / `webp` / `svg` / `pdf` / `pptx` / `pagx` / `html`。传 `"PNG"` 直接报 `format: Invalid input`。
 - `scale` 默认 2（SVG / PDF / PPTX / HTML 忽略此项）。
+- **（2026-12-21 补）批量自查可以走导出而不是截图**：`export_nodes` 每批 ≤ 5 个节点，PNG 落盘后用 Read 逐张看；`capture_screenshot` 每个修复批只允许 ≤ 2 次，留给收尾确认。长任务可能返回 `status: pending` + `taskId`，带 `taskId` 原样再调一次取结果。
 - **PDF 模式可把多个 Frame 合并成一个文件** —— 前后对照、Keynote 提案都靠这个。
 - 导出的图是社媒素材（BONUS ②）和 design.md 附录的来源。
 
