@@ -1,0 +1,21 @@
+{
+  "note": "折行 2026 虚拟主角林川的账本。km 与 steps 没有分城明细，所以这两项验不了。",
+  "totals": { "days": 48, "nights": 36, "visits": 18, "km": 23860, "steps": 684200 },
+  "cities": [
+    { "id": "beijing",    "name": "北京",   "visits": 2, "days": 5, "nights": 4 },
+    { "id": "hangzhou",   "name": "杭州",   "visits": 2, "days": 4, "nights": 3 },
+    { "id": "wuhan",      "name": "武汉",   "visits": 1, "days": 2, "nights": 1 },
+    { "id": "chongqing",  "name": "重庆",   "visits": 2, "days": 5, "nights": 4 },
+    { "id": "changsha",   "name": "长沙",   "visits": 1, "days": 3, "nights": 3 },
+    { "id": "chengdu",    "name": "成都",   "visits": 1, "days": 5, "nights": 4 },
+    { "id": "shanghai",   "name": "上海",   "visits": 1, "days": 4, "nights": 3 },
+    { "id": "nanjing",    "name": "南京",   "visits": 1, "days": 3, "nights": 2 },
+    { "id": "xian",       "name": "西安",   "visits": 1, "days": 4, "nights": 3 },
+    { "id": "shenzhen",   "name": "深圳",   "visits": 1, "days": 2, "nights": 2 },
+    { "id": "guangzhou",  "name": "广州",   "visits": 1, "days": 3, "nights": 2 },
+    { "id": "xiamen",     "name": "厦门",   "visits": 1, "days": 2, "nights": 1 },
+    { "id": "kunming",    "name": "昆明",   "visits": 1, "days": 2, "nights": 1 },
+    { "id": "harbin",     "name": "哈尔滨", "visits": 1, "days": 2, "nights": 2 },
+    { "id": "sanya",      "name": "三亚",   "visits": 1, "days": 2, "nights": 1 }
+  ]
+}

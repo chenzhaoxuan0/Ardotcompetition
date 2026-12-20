@@ -51,7 +51,7 @@
 
 ## 加分项
 
-见 [docs/bonus.md](docs/bonus.md)：① 提交 design.md / 设计 Skill；② 社媒传播数据加分。
+见 [docs/bonus.md](docs/bonus.md)：① 提交 design.md / 设计 Skill（成品：[submission/design.md](submission/design.md) 与 `submission/paper-scroll-annual-report.zip`，见[交付记录](docs/decisions/2026-12-20-bonus01-design-skill-and-design-md.md)）；② 社媒传播数据加分。
 
 ## 相关链接
 

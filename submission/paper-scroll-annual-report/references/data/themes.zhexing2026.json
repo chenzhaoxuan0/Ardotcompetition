@@ -1,0 +1,212 @@
+[
+ {
+  "id": "landing",
+  "top": "#181210",
+  "mid": "#241714",
+  "bottom": "#140F0E",
+  "accent": "#DFBE82",
+  "surface": "dark",
+  "glow": "rgba(218,176,108,0.22)"
+ },
+ {
+  "id": "intro",
+  "top": "#F2DFC8",
+  "mid": "#F8EFE2",
+  "bottom": "#F2E5D3",
+  "accent": "#A8382B",
+  "surface": "light",
+  "glow": "rgba(168,56,43,0.13)",
+  "break": true,
+  "note": "序章沿用首城北京的强调色，不做相邻色相检查"
+ },
+ {
+  "id": "beijing",
+  "top": "#F3DDD3",
+  "mid": "#FAF0E9",
+  "bottom": "#F5E7DD",
+  "accent": "#A8382B",
+  "surface": "light",
+  "glow": "rgba(168,56,43,0.14)"
+ },
+ {
+  "id": "hangzhou",
+  "top": "#D8EBE5",
+  "mid": "#EBF5F2",
+  "bottom": "#E3F0EC",
+  "accent": "#3F8B7F",
+  "surface": "light",
+  "glow": "rgba(63,139,127,0.14)"
+ },
+ {
+  "id": "wuhan",
+  "top": "#F6DFE5",
+  "mid": "#FCF1F4",
+  "bottom": "#F8E8EC",
+  "accent": "#D47B8E",
+  "surface": "light",
+  "glow": "rgba(212,123,142,0.16)"
+ },
+ {
+  "id": "tr_warm-ember",
+  "top": "#0D0A09",
+  "mid": "#18110E",
+  "bottom": "#090707",
+  "accent": "#E5BF78",
+  "surface": "dark",
+  "glow": "rgba(226,158,72,0.22)",
+  "break": true,
+  "note": "四季转折页（黑金漆器）"
+ },
+ {
+  "id": "chongqing",
+  "top": "#F7E1C6",
+  "mid": "#FBF2E6",
+  "bottom": "#F6E9D7",
+  "accent": "#D9832E",
+  "surface": "light",
+  "glow": "rgba(217,131,46,0.15)"
+ },
+ {
+  "id": "changsha",
+  "top": "#F6DDD5",
+  "mid": "#FBF0EB",
+  "bottom": "#F6E5DD",
+  "accent": "#B8392E",
+  "surface": "light",
+  "glow": "rgba(184,57,46,0.14)"
+ },
+ {
+  "id": "chengdu",
+  "top": "#F6DDD7",
+  "mid": "#FBF0ED",
+  "bottom": "#F6E6E1",
+  "accent": "#C63A2F",
+  "surface": "light",
+  "glow": "rgba(198,58,47,0.14)"
+ },
+ {
+  "id": "tr_amber-leaf",
+  "top": "#0E0C09",
+  "mid": "#19140E",
+  "bottom": "#090806",
+  "accent": "#E6C27D",
+  "surface": "dark",
+  "glow": "rgba(222,182,102,0.20)",
+  "break": true,
+  "note": "四季转折页（黑金漆器）"
+ },
+ {
+  "id": "shanghai",
+  "top": "#DBE7F2",
+  "mid": "#EDF3F8",
+  "bottom": "#E5EEF6",
+  "accent": "#234A6E",
+  "surface": "light",
+  "glow": "rgba(35,74,110,0.14)"
+ },
+ {
+  "id": "nanjing",
+  "top": "#DDECE0",
+  "mid": "#EEF5EF",
+  "bottom": "#E6EFE7",
+  "accent": "#4F7F52",
+  "surface": "light",
+  "glow": "rgba(79,127,82,0.14)"
+ },
+ {
+  "id": "xian",
+  "top": "#DDE4EA",
+  "mid": "#EEF2F5",
+  "bottom": "#E6EBF0",
+  "accent": "#465B6B",
+  "surface": "light",
+  "glow": "rgba(70,91,107,0.13)"
+ },
+ {
+  "id": "tr_coast-breeze",
+  "top": "#090E14",
+  "mid": "#101B26",
+  "bottom": "#070B10",
+  "accent": "#C8D8E6",
+  "surface": "dark",
+  "glow": "rgba(116,184,218,0.20)",
+  "break": true,
+  "note": "四季转折页（黑金漆器）"
+ },
+ {
+  "id": "shenzhen",
+  "top": "#D6E9F4",
+  "mid": "#EAF4F9",
+  "bottom": "#E1EFF7",
+  "accent": "#2378A0",
+  "surface": "light",
+  "glow": "rgba(35,120,160,0.14)"
+ },
+ {
+  "id": "guangzhou",
+  "top": "#F7DED6",
+  "mid": "#FCF0EC",
+  "bottom": "#F7E6DF",
+  "accent": "#C63C2F",
+  "surface": "light",
+  "glow": "rgba(198,60,47,0.14)"
+ },
+ {
+  "id": "xiamen",
+  "top": "#F5E0D7",
+  "mid": "#FAF1EC",
+  "bottom": "#F5E6DF",
+  "accent": "#B5533C",
+  "surface": "light",
+  "glow": "rgba(181,83,60,0.14)"
+ },
+ {
+  "id": "tr_frost-to-sun",
+  "top": "#0A0F14",
+  "mid": "#111E22",
+  "bottom": "#080D0F",
+  "accent": "#D8C794",
+  "surface": "dark",
+  "glow": "rgba(164,212,232,0.20)",
+  "break": true,
+  "note": "四季转折页（黑金漆器）"
+ },
+ {
+  "id": "kunming",
+  "top": "#DFE8E4",
+  "mid": "#EFF4F2",
+  "bottom": "#E7EEEB",
+  "accent": "#6F7B76",
+  "surface": "light",
+  "glow": "rgba(111,123,118,0.13)"
+ },
+ {
+  "id": "harbin",
+  "top": "#D5EAF7",
+  "mid": "#EBF5FB",
+  "bottom": "#E1EFF8",
+  "accent": "#4E8FB6",
+  "surface": "light",
+  "glow": "rgba(78,143,182,0.15)"
+ },
+ {
+  "id": "sanya",
+  "top": "#D4EEE6",
+  "mid": "#E8F6F1",
+  "bottom": "#DFF1EB",
+  "accent": "#2A8C72",
+  "surface": "light",
+  "glow": "rgba(42,140,114,0.15)"
+ },
+ {
+  "id": "outro",
+  "top": "#371a16",
+  "mid": "#3c1f1a",
+  "bottom": "#271310",
+  "accent": "#d5865c",
+  "surface": "dark",
+  "glow": "rgba(200,62,43,0.28)",
+  "break": true,
+  "note": "尾页：黑金底 + 年度城市色微醺"
+ }
+]
