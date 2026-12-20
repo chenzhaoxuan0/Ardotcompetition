@@ -213,7 +213,7 @@
       }).join('') + '</div>';
     } else {
       footWallHTML = '<div class="fc-solo-strip" style="--st-col:' + esc(city.color) + '">' +
-        '<div class="fc-solo-left"><span class="fc-solo-k">SOLO ARCHIVE · 2026</span><strong>' + esc(city.stay || '全年深耕 · 唯一目的地') + '</strong></div>' +
+        '<div class="fc-solo-left"><strong>' + esc(city.stay || '全年深耕 · 唯一目的地') + '</strong></div>' +
         '<div class="fc-solo-right">' + esc(city.metric || '06:10') + '</div>' +
       '</div>';
     }
@@ -226,7 +226,6 @@
         '<div class="fc-head-left">' +
           '<div class="fc-tier-pill">' + esc(tier.tierCode) + ' · ' + esc(tier.badge) + '</div>' +
           '<div class="fc-tier-title">' + esc(tier.title) + '</div>' +
-          '<div class="fc-tier-sub">' + esc(tier.enTitle) + ' · ' + esc(modeMeta.personaName || '') + '</div>' +
         '</div>' +
         '<div class="fc-crest">' + crestSVG + '</div>' +
       '</div>' +
@@ -237,25 +236,23 @@
         '<div class="fc-arch-art">' + l1Img + l4Img + l5Img + '</div>' +
         '<div class="fc-arch-scrim"></div>' +
         '<div class="fc-arch-caption">' +
-          '<div class="fc-arch-kicker"><span>★ 2026 年度城市</span><span>' + esc(city.coords || '') + '</span></div>' +
+          '<div class="fc-arch-kicker"><span>★ 2026 年度城市</span></div>' +
           '<div class="fc-arch-title-row">' +
             '<span class="fc-arch-zh">' + esc(city.nameZh) + '</span>' +
             (city.seal ? '<span class="fc-arch-seal">' + esc(city.seal) + '</span>' : '') +
-            '<span class="fc-arch-en">' + esc(city.enName || city.iata) + '</span>' +
           '</div>' +
           '<div class="fc-arch-quote">「' + esc(shortQuote) + '」</div>' +
         '</div>' +
       '</div>' +
 
       '<div class="fc-footwall">' +
-        '<div class="fc-wall-label"><span>MY 2026 FOOTPRINTS · ' + visited.length + ' ' + (visited.length === 1 ? 'CITY' : 'CITIES') + '</span><span class="fc-wall-cta-pill">✦ 点邮票切换年度城市 · ' + esc(city.nameZh) + '</span></div>' +
+        '<div class="fc-wall-label"><span class="fc-wall-cta">点邮票切换年度城市 · ' + esc(city.nameZh) + '</span></div>' +
         footWallHTML +
       '</div>' +
 
       '<div class="fc-bottom">' +
         '<div class="fc-total">' +
           '<div class="fc-total-num">' + esc(modeMeta.totalNum || (visited.length + ' 城')) + '</div>' +
-          '<div class="fc-total-sub">' + esc(modeMeta.totalSub || '折行 2026 年度旅行纸卷') + '</div>' +
         '</div>' +
         '<div class="fc-stamp-mark">' +
           '<span>折行</span><small>\'26</small>' +
@@ -502,14 +499,7 @@
 
     ctx.fillStyle = ink;
     ctx.font = '700 66px "Source Han Serif SC", "Songti SC", Georgia, serif';
-    ctx.fillText(tier.title, 102, 312);
-
-    ctx.fillStyle = muted;
-    ctx.font = '400 26px "Source Han Sans SC", "Microsoft YaHei", sans-serif';
-    var copyLines = wrapChineseText(ctx, tier.copy, 730, 2);
-    copyLines.forEach(function (ln, idx) {
-      ctx.fillText(ln, 102, 366 + idx * 38);
-    });
+    ctx.fillText(tier.title, 102, 316);
 
     drawPosterCrestCanvas(ctx, W - 180, 286, 78, tier, isDark);
 
@@ -545,16 +535,15 @@
         ctx.shadowColor = 'rgba(0,0,0,0.38)';
         ctx.shadowBlur = 40;
         ctx.shadowOffsetY = 18;
-        drawImageContain(ctx, imgs.l4, ax + 68, ay + 120, aw - 136, ah - 230, true);
+        drawImageContain(ctx, imgs.l4, ax + 68, ay + 100, aw - 136, ah - 210, true);
         ctx.restore();
         drewRealImg = true;
       }
       if (imgs.l5) {
         ctx.save();
-        var l5Scale = Math.max((aw + 12) / imgs.l5.naturalWidth, 200 / imgs.l5.naturalHeight);
-        var l5W = imgs.l5.naturalWidth * l5Scale;
-        var l5H = imgs.l5.naturalHeight * l5Scale;
-        ctx.drawImage(imgs.l5, ax + (aw - l5W) / 2, ay + ah - l5H + 4, l5W, l5H);
+        var l5W = aw + 12;
+        var l5H = imgs.l5.naturalHeight * (l5W / imgs.l5.naturalWidth);
+        ctx.drawImage(imgs.l5, ax - 6, ay + ah - l5H + Math.round(l5H * 0.12), l5W, l5H);
         ctx.restore();
       }
     }
@@ -657,15 +646,11 @@
     ctx.textAlign = 'left';
     ctx.fillStyle = ink;
     ctx.font = '700 54px "DINPro", "Inter", sans-serif';
-    ctx.fillText(modeMeta.totalNum || (visited.length + ' 城'), 102, fy + 82);
-
-    ctx.fillStyle = muted;
-    ctx.font = '400 24px "Source Han Sans SC", "Microsoft YaHei", sans-serif';
-    ctx.fillText(modeMeta.totalSub || '折行 2026 年度旅行纸卷', 102, fy + 128);
+    ctx.fillText(modeMeta.totalNum || (visited.length + ' 城'), 102, fy + 104);
 
     ctx.fillStyle = gold;
     ctx.font = '600 24px "Source Han Serif SC", "Microsoft YaHei", sans-serif';
-    ctx.fillText((opts.nextDest || '2027 下一站 · 未完待续'), 102, fy + 178);
+    ctx.fillText((opts.nextDest || '2027 下一站 · 未完待续'), 102, fy + 162);
 
     /* 朱砂/鎏金方印 */
     ctx.save();
