@@ -222,6 +222,12 @@ window.NARRATIVE_MODES = {
   a: {
     id: 'a',
     topMeta: 'MODE A · 四季折痕 · 15城全量',
+    defaultAnnualCity: 'chongqing',
+    landingStats: [
+      { v: '15', k: '点亮城市' },
+      { v: '23,860', k: '年度公里' },
+      { v: '48', k: '在路天数' }
+    ],
     cover: { tag: '15 CITIES', sub: '林川的 15 城立体剪纸档案', badge: '15 城', img: 'assets/cities/beijing/l4_hero.png', bg: '#A8382B' },
     introTitle: '2026，你把 12 个月<br>折进了 15 座城。',
     introLead: '不用地球仪，也不用成绩单。按春夏秋冬四道折痕往下滑，让今年走过的 15 座地标一张张从纸里立起来。',
@@ -232,8 +238,9 @@ window.NARRATIVE_MODES = {
     latTicks: null,
     transitions: [
       {
-        afterCityIdx: 2, id: 't_a1_spring_summer', tag: '转折 · 01 / 春风入夏',
-        theme: 'warm-ember', fromLabel: '16℃ 江南春风', toLabel: '35℃ 盛夏夜色',
+        afterCityIdx: 2, id: 't_a1_spring_summer', chapterNum: '01', tag: '转折 · 01 / 春风入夏',
+        theme: 'warm-ember', fromCityId: 'wuhan', toCityId: 'chongqing',
+        metricShift: '16℃ → 35℃', fromLabel: '16℃ 江南春风', toLabel: '35℃ 盛夏夜色',
         fromColor: '#3F8B7F', toColor: '#D9832E',
         headline: '把微凉的春风收好，<br>一头扎进滚烫的夏夜。',
         sub: '告别春日的清晨薄雾与樱花雨，接下来三座城，把步频交给辣椒、茶汤与江风。',
@@ -241,27 +248,30 @@ window.NARRATIVE_MODES = {
         nextCities: ['重庆', '长沙', '成都']
       },
       {
-        afterCityIdx: 5, id: 't_a2_summer_autumn', tag: '转折 · 02 / 盛夏入秋',
-        theme: 'amber-leaf', fromLabel: '沸腾市井烟火', toLabel: '18℃ 梧桐清秋',
-        fromColor: '#C63A2F', toColor: '#8B6232',
+        afterCityIdx: 5, id: 't_a2_summer_autumn', chapterNum: '02', tag: '转折 · 02 / 盛夏入秋',
+        theme: 'amber-leaf', fromCityId: 'chengdu', toCityId: 'shanghai',
+        metricShift: '32℃ → 18℃', fromLabel: '沸腾市井烟火', toLabel: '18℃ 梧桐清秋',
+        fromColor: '#C63A2F', toColor: '#C9964D',
         headline: '把夏夜的沸腾调小一格，<br>去城墙与梧桐下走慢一点。',
         sub: '从巴蜀的松弛与夜宵热浪抽身，九月开始，风里有了落叶和青砖的味道。',
         nextGroupTitle: '第三组 · 金秋漫步',
         nextCities: ['上海', '南京', '西安']
       },
       {
-        afterCityIdx: 8, id: 't_a3_autumn_coast', tag: '转折 · 03 / 由冷入暖',
-        theme: 'coast-breeze', fromLabel: '11℃ 北方深秋', toLabel: '25℃ 岭南暖海',
-        fromColor: '#465B6B', toColor: '#2378A0',
+        afterCityIdx: 8, id: 't_a3_autumn_coast', chapterNum: '03', tag: '转折 · 03 / 由冷入暖',
+        theme: 'coast-breeze', fromCityId: 'xian', toCityId: 'shenzhen',
+        metricShift: '11℃ → 25℃', fromLabel: '11℃ 北方深秋', toLabel: '25℃ 岭南暖海',
+        fromColor: '#6F8FA6', toColor: '#56A3C7',
         headline: '告别北方转凉的城墙，<br>一路向南钻进 25℃ 的海风。',
         sub: '当长安夜风开始需要添外套，你南下追上还在穿短袖的海岸天际线与骑楼烟火。',
         nextGroupTitle: '第四组 · 暖海微风',
         nextCities: ['深圳', '广州', '厦门']
       },
       {
-        afterCityIdx: 11, id: 't_a4_frost_to_sun', tag: '转折 · 04 / 跨季终章',
-        theme: 'frost-to-sun', fromLabel: '20℃ 滇池暖阳', toLabel: '-19℃ → +24℃',
-        fromColor: '#2A8C72', toColor: '#6BAED3',
+        afterCityIdx: 11, id: 't_a4_frost_to_sun', chapterNum: '04', tag: '转折 · 04 / 跨季终章',
+        theme: 'frost-to-sun', fromCityId: 'harbin', toCityId: 'sanya',
+        metricShift: '-19℃ → +24℃', fromLabel: '极寒雪原', toLabel: '翡翠暖海',
+        fromColor: '#7AC4E6', toColor: '#3DB393',
         headline: '在一年最后的日子里，<br>把真雪与暖海一起走完。',
         sub: '先去高原晒一场暖冬，再偏要看一次零下 19℃ 的真雪，最后把整年风尘交给碧波。',
         nextGroupTitle: '第五组 · 冰与海终章',
@@ -393,6 +403,12 @@ window.NARRATIVE_MODES = {
   b: {
     id: 'b',
     topMeta: 'MODE B · 纬度纵贯 · 6城经线',
+    defaultAnnualCity: 'sanya',
+    landingStats: [
+      { v: '6', k: '经线城市' },
+      { v: '27.5°', k: '纬度跨度' },
+      { v: '43℃', k: '体感温差' }
+    ],
     cover: { tag: '27.5° SPAN', sub: '从 -19℃ 到 24℃ 的南北经纬纸卷', badge: '43℃', img: 'assets/cities/harbin/l4_hero.png', bg: '#234A6E' },
     introTitle: '2026，你用脚步<br>量过 27.5° 纬度。',
     introLead: '打破日历，按真实地理纬度自北向南展开——往下滑，从北纬 45.8° 的冰城暴雪一路滑到 18.3° 的翡翠海浪。',
@@ -403,9 +419,10 @@ window.NARRATIVE_MODES = {
     latTicks: ['45.8°N 哈', '39.9°N 京', '34.3°N 陕', '29.6°N 渝', '25.0°N 昆', '18.3°N 琼'],
     transitions: [
       {
-        afterCityIdx: 2, id: 't_b1_cold_to_warm', tag: '地理转折 · 翻越秦岭',
-        theme: 'frost-to-sun', fromLabel: '-19℃ 北方干冷', toLabel: '+24℃ 南方暖海',
-        fromColor: '#4E8FB6', toColor: '#2A8C72',
+        afterCityIdx: 2, id: 't_b1_cold_to_warm', chapterNum: '01', tag: '地理转折 · 翻越秦岭',
+        theme: 'frost-to-sun', fromCityId: 'xian', toCityId: 'chongqing',
+        metricShift: '-19℃ → +24℃', fromLabel: '-19℃ 北方干冷', toLabel: '+24℃ 南方暖海',
+        fromColor: '#7AC4E6', toColor: '#3DB393',
         headline: '翻过秦岭分界线，<br>冷空气被留在了身后。',
         sub: '离开哈尔滨的暴雪与关中的干燥晚风，海拔与暖意一起升高，一直延伸向热带翡翠浪。',
         nextGroupTitle: '南段 · 立体山河与暖海',
@@ -474,6 +491,12 @@ window.NARRATIVE_MODES = {
   c: {
     id: 'c',
     topMeta: 'MODE C · 出逃动机 · 8城切片',
+    defaultAnnualCity: 'chongqing',
+    landingStats: [
+      { v: '8', k: '出逃城市' },
+      { v: '3', k: '真实念头' },
+      { v: '4', k: '凌晨觅食' }
+    ],
     cover: { tag: '3 MOTIVES', sub: '为 3 种真实念头买过的 8 城车票', badge: '8 城', img: 'assets/cities/chongqing/l4_hero.png', bg: '#B84A24' },
     introTitle: '2026，你为 3 种<br>念头买过车票。',
     introLead: '不按日历，也不按地图。我们把今年 8 座城市的机票和车票，按你下单那一刻最真实的念头重新理了一遍。',
@@ -484,18 +507,20 @@ window.NARRATIVE_MODES = {
     latTicks: null,
     transitions: [
       {
-        afterCityIdx: 2, id: 't_c1_work_to_fire', tag: '心境转折 · 01 / 离开工位',
-        theme: 'warm-ember', fromLabel: '出差顺手偷闲', toLabel: '投身热辣烟火',
-        fromColor: '#234A6E', toColor: '#C63A2F',
+        afterCityIdx: 2, id: 't_c1_work_to_fire', chapterNum: '01', tag: '心境转折 · 01 / 离开工位',
+        theme: 'warm-ember', fromCityId: 'shenzhen', toCityId: 'chongqing',
+        metricShift: '偷闲 → 烟火', fromLabel: '出差顺手偷闲', toLabel: '投身热辣烟火',
+        fromColor: '#6EA8C8', toColor: '#EE8B4E',
         headline: '合上电脑之后，<br>去最热闹的夜里接住自己。',
         sub: '前三程是工位缝隙里的短逃，接下来的四张票，只为彻底被市井热闹拥抱。',
         nextGroupTitle: '切片 ② · 想被烟火吞没',
         nextCities: ['重庆', '长沙', '成都', '广州']
       },
       {
-        afterCityIdx: 6, id: 't_c2_fire_to_quiet', tag: '心境转折 · 02 / 热闹散场',
-        theme: 'coast-breeze', fromLabel: '烟火喧嚣', toLabel: '06:10 独自安静',
-        fromColor: '#D9832E', toColor: '#3F8B7F',
+        afterCityIdx: 6, id: 't_c2_fire_to_quiet', chapterNum: '02', tag: '心境转折 · 02 / 热闹散场',
+        theme: 'coast-breeze', fromCityId: 'guangzhou', toCityId: 'hangzhou',
+        metricShift: '01:20 → 06:10', fromLabel: '烟火喧嚣', toLabel: '06:10 独自安静',
+        fromColor: '#EE9E52', toColor: '#69C2B2',
         headline: '看过所有热闹之后，<br>留一片清晨的湖给自己。',
         sub: '不发朋友圈，也不找机位，把闹钟调到五点半，走一座还没醒来的城。',
         nextGroupTitle: '切片 ③ · 想一个人静静',
@@ -578,6 +603,12 @@ window.NARRATIVE_MODES = {
   d: {
     id: 'd',
     topMeta: 'MODE D · 一城深耕 · 轻出行专版',
+    defaultAnnualCity: 'hangzhou',
+    landingStats: [
+      { v: '2', k: '珍藏城市' },
+      { v: '3', k: '出发次数' },
+      { v: '9', k: '在路天数' }
+    ],
     cover: { tag: '2 CITIES', sub: '去得少，但每一程都很深', badge: '2 城', img: 'assets/cities/hangzhou/l4_hero.png', bg: '#3F8B7F' },
     introTitle: '2026，你只去了<br>2 座城。',
     introLead: '去得少，不代表这一年很轻。有的人走过 20 个地方，也没记住一场 06:10 的晨雾和一碗凌晨小面。',
@@ -588,9 +619,10 @@ window.NARRATIVE_MODES = {
     latTicks: null,
     transitions: [
       {
-        afterCityIdx: 0, id: 't_d1_lake_to_mountain', tag: '节奏转折 · 由慢入烈',
-        theme: 'amber-leaf', fromLabel: '江南慢游 2 次', toLabel: '年度唯一远行',
-        fromColor: '#3F8B7F', toColor: '#D9832E',
+        afterCityIdx: 0, id: 't_d1_lake_to_mountain', chapterNum: '01', tag: '节奏转折 · 由慢入烈',
+        theme: 'amber-leaf', fromCityId: 'hangzhou', toCityId: 'chongqing',
+        metricShift: '2 次 → 远行', fromLabel: '江南慢游 2 次', toLabel: '年度唯一远行',
+        fromColor: '#69C2B2', toColor: '#EE9E52',
         headline: '同一片湖看熟了，<br>年底想去彻底陌生的地形。',
         sub: '从反复重返的温柔水波出发，把全年唯一一次长途冒险留给 8D 立交与凌晨小面。',
         nextGroupTitle: '年度唯一远行',
@@ -623,6 +655,48 @@ window.NARRATIVE_MODES = {
       totalNum: '2 城 · 9 天 · 7 晚',
       totalSub: '2026 折行珍藏双邮票 · 不凑数，只记真瞬间',
       nextLabel: '不着急赶路，明年慢慢去解锁第 3 座城',
+      nextDest: '2027 心愿单 → 敦煌'
+    }
+  },
+
+  /* ====== Mode E：一城深境 · 全年仅去 1 城独行珍藏版 ====== */
+  e: {
+    id: 'e',
+    topMeta: 'MODE E · 一城深境 · 独行珍藏',
+    defaultAnnualCity: 'hangzhou',
+    landingStats: [
+      { v: '1', k: '唯一深耕城' },
+      { v: '2', k: '重返次数' },
+      { v: '06:10', k: '独享断桥' }
+    ],
+    cover: { tag: '1 CITY', sub: '一整年只偏爱一座城', badge: '1 城', img: 'assets/cities/hangzhou/l4_hero.png', bg: '#3F8B7F' },
+    introTitle: '2026，你只去了<br>1 座城。',
+    introLead: '不必用城市数量丈量丰盈。这一年你把两场最完整的晴天与晨雾，全都留给了同一片湖。',
+    introBigNum: '1 座城 <span style="font-size:15px;font-weight:500;">· 重返 2 次</span>',
+    introBigUnit: '共 4 天 3 晚 · 14.8 公里环湖骑行 · 真正认识了一座城的晨与昏',
+    introSubRow: '1 座城 · 2 次重返 · 06:10 无人断桥',
+    scrollCue: '慢慢往下滑 · 收藏你这一年独有的湖光',
+    latTicks: null,
+    transitions: [],
+    citySeq: [
+      {
+        baseId: 'hangzhou', index: '01', total: '01', chapter: '唯一深耕之城 · 一年重返 2 次',
+        stay: '春夏与深秋 · 共 4 天 3 晚', persona: '一整年只偏爱这一片湖，却看得比任何人都仔细',
+        metric: '06:10', metricNote: '比游客早起 2 小时 · 独自走完还没醒来的断桥与白堤',
+        stories: ['春去时赶在人潮之前看完雷峰塔晨雾，买了 2 盒明前龙井', '秋来干脆收起攻略，只环西湖骑行 14.8 公里等一场日落'],
+        whisperBefore: '一整年只把机票和早班高铁，留给了同一座城'
+      }
+    ],
+    outro: {
+      kicker: 'MODE E · 独城珍藏结语',
+      title: '一座城，也装得下一整年',
+      badge: '2026 独城珍藏',
+      personaName: '一城深境的独行者',
+      personaProof: '全年 1 城 · 重返 2 次 · 记住每一寸晨雾与晚风',
+      cardType: 'solo1',
+      totalNum: '1 城 · 4 天 · 3 晚',
+      totalSub: '2026 折行独城诗笺 · 把深情留给同一片湖',
+      nextLabel: '不急着收集地图，明年再去遇见第 2 座城',
       nextDest: '2027 心愿单 → 敦煌'
     }
   }

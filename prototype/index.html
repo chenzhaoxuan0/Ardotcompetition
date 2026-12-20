@@ -37,6 +37,8 @@
 
   /* 桌面评审壳：左/中 390x844 真机视口 + 右侧调试面板 */
   .workspace {
+    --ws-bg-a: #E8E1D4;
+    --ws-bg-b: #DDD4C4;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -45,8 +47,9 @@
     height: 100vh;
     padding: 18px;
     background:
-      radial-gradient(circle at 20% 15%, rgba(255,255,255,0.45), transparent 55%),
-      linear-gradient(180deg, #E8E1D4 0%, #DDD4C4 100%);
+      radial-gradient(circle at 20% 15%, rgba(255,255,255,0.22), transparent 55%),
+      linear-gradient(180deg, var(--ws-bg-a) 0%, var(--ws-bg-b) 100%);
+    transition: background 0.35s ease;
   }
 
   .phone-shell {
@@ -59,19 +62,26 @@
     background: #1B1917;
     padding: 10px;
     box-shadow:
-      0 28px 70px rgba(28, 23, 18, 0.28),
-      0 6px 18px rgba(28, 23, 18, 0.16),
+      0 28px 70px rgba(28, 23, 18, 0.32),
+      0 6px 18px rgba(28, 23, 18, 0.18),
       inset 0 0 0 1px rgba(255,255,255,0.14);
     flex-shrink: 0;
   }
 
   .phone-screen {
+    --bg-top: #F2DFC8;
+    --bg-mid: #F8EFE2;
+    --bg-bottom: #F2E5D3;
+    --bg-glow: rgba(168,56,43,0.13);
+    --theme-accent: #A8382B;
+    --chrome-ink: #1F1C18;
+    --chrome-muted: #7D7466;
     position: relative;
     width: 100%;
     height: 100%;
     border-radius: 31px;
     overflow: hidden;
-    background: var(--paper);
+    background: var(--bg-mid);
     isolation: isolate;
   }
 
@@ -81,7 +91,7 @@
     inset: 0;
     overflow-y: auto;
     overflow-x: hidden;
-    z-index: 80;
+    z-index: 20;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
   }
@@ -100,21 +110,32 @@
     contain: layout paint;
   }
 
-  /* L0 全局暖宣纸底 + 4% 细纤维纸纹 */
+  /* L0 动态矿染宣纸底 + 天际焦点光晕 + 细纤维纸纹 */
   .l0-paper-grain {
     position: absolute;
     inset: 0;
     z-index: 0;
-    background: var(--paper);
+    background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 48%, var(--bg-bottom) 100%);
+    pointer-events: none;
+  }
+  .l0-bg-atmosphere {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: radial-gradient(ellipse 92% 48% at 50% 34%, var(--bg-glow) 0%, transparent 74%);
     pointer-events: none;
   }
   .l0-paper-grain::after {
     content: "";
     position: absolute;
     inset: 0;
-    opacity: 0.05;
+    opacity: 0.052;
     mix-blend-mode: multiply;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  }
+  .phone-screen[data-surface="dark"] .l0-paper-grain::after {
+    opacity: 0.075;
+    mix-blend-mode: soft-light;
   }
 
   /* L0.5 贯穿全卷的 S 形变速红线（对应手绘：移动轨迹1，线性向下的变速曲线.png） */
@@ -126,7 +147,7 @@
     transition: opacity 0.25s ease;
   }
 
-  /* 顶部固定页眉（与 24px 网格严丝合缝） */
+  /* 顶部固定页眉（支持明暗主题自适应） */
   .top-chrome {
     position: absolute;
     top: 0; left: 0; right: 0;
@@ -139,9 +160,10 @@
     font-family: var(--font-num);
     font-variant-numeric: tabular-nums;
     font-size: 10px;
-    color: var(--ink-3);
+    color: var(--chrome-muted);
     letter-spacing: 0.08em;
     pointer-events: none;
+    transition: color 0.25s ease;
   }
   .brand-pill {
     display: inline-flex;
@@ -151,13 +173,15 @@
     font-weight: 600;
     font-size: 11.5px;
     letter-spacing: 0.06em;
-    color: var(--ink);
+    color: var(--chrome-ink);
+    transition: color 0.25s ease;
   }
   .stamp-dot {
     width: 6px; height: 6px;
     border-radius: 50%;
-    background: var(--stamp);
+    background: var(--theme-accent, var(--stamp));
     display: inline-block;
+    transition: background 0.25s ease;
   }
 
   /* 右侧极细边沿进度刻尺（无侵入前景装饰） */
@@ -447,28 +471,76 @@
     will-change: transform, opacity;
   }
 
-  /* 序章场景（严格 24px 网格 + 出版级账本结构） */
+  /* 序章场景（博物馆级三折纸雕展台 + 24px 网格 + 出版级账本结构） */
   .intro-scene {
     z-index: 45;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 68px 24px 34px;
+    padding: 58px 24px 28px;
   }
   .intro-paper-stack {
     position: relative;
-    height: 274px;
-    margin-top: 6px;
+    height: 292px;
+    margin-top: 2px;
+  }
+  .intro-stage-frame {
+    position: absolute;
+    inset: 6px 2px 10px;
+    border-radius: 16px;
+    border: 1px solid rgba(168, 56, 43, 0.14);
+    background: linear-gradient(180deg, rgba(255,252,245,0.52) 0%, rgba(255,252,245,0.12) 100%);
+    pointer-events: none;
+  }
+  .intro-arc-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0.72;
   }
   .intro-card-piece {
     position: absolute;
-    border-radius: 6px;
-    box-shadow: 0 8px 22px rgba(28,25,22,0.14);
-    border: 1px solid rgba(255,255,255,0.45);
+    border-radius: 8px;
+    box-shadow: 0 12px 28px rgba(28, 22, 16, 0.16), 0 2px 6px rgba(28, 22, 16, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+  }
+  .intro-card-main {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(223, 190, 130, 0.45);
+    box-shadow: 0 18px 40px rgba(68, 20, 14, 0.28), 0 4px 10px rgba(28, 18, 14, 0.18);
+  }
+  .intro-card-main::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 1px solid rgba(247, 241, 227, 0.26);
+    border-radius: 4px;
+    pointer-events: none;
+  }
+  .intro-stamp-badge {
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #EBA354 0%, #C86D22 100%);
+    border: 2px solid #F7F1E3;
+    box-shadow: 0 8px 20px rgba(155, 76, 18, 0.34);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #FFF9EE;
+    font-family: var(--font-num);
+    line-height: 1.05;
+  }
+  .intro-stamp-badge small {
+    font-size: 7.5px;
+    letter-spacing: 0.12em;
+    opacity: 0.85;
   }
   .intro-headline {
     font-family: var(--font-serif);
-    font-size: 33px;
+    font-size: 32px;
     font-weight: 700;
     line-height: 1.24;
     letter-spacing: 0.01em;
@@ -476,18 +548,21 @@
     text-wrap: balance;
   }
   .intro-lead {
-    margin-top: 10px;
-    font-size: 13.5px;
-    line-height: 1.66;
+    margin-top: 9px;
+    font-size: 13px;
+    line-height: 1.62;
     color: var(--ink-2);
     max-width: 334px;
     text-wrap: pretty;
     line-break: strict;
   }
   .intro-hero-stat {
-    margin-top: 18px;
-    padding-top: 14px;
-    border-top: 1px solid var(--line);
+    margin-top: 15px;
+    padding: 13px 14px 12px;
+    border-radius: 12px;
+    background: rgba(255, 252, 245, 0.62);
+    border: 1px solid rgba(31, 28, 24, 0.09);
+    box-shadow: 0 4px 16px rgba(28, 22, 16, 0.05);
   }
   .intro-big-num {
     font-family: var(--font-num);
@@ -862,15 +937,9 @@
     to   { opacity: 1; transform: translate3d(0, 0, 0); }
   }
 
-  /* 序章卡片微纸雕预览 */
-  .intro-mini-art {
-    width: 86%;
-    height: 62%;
-    object-fit: contain;
-    margin: 12px auto 0;
-    display: block;
-    filter: drop-shadow(0 4px 8px rgba(28,25,22,0.18));
-  }
+  /* 序章底部主数字与三栏微账本 */
+  .intro-card-piece img.intro-mini-art { width: 88%; height: 112px; object-fit: contain; margin: 2px auto 0; }
+  /* 过渡页标题与拱门安全距已由 top:108px 保证 */
   .speed-bar {
     display: flex;
     gap: 5px;
@@ -895,7 +964,7 @@
     font-weight: 700;
   }
 
-  /* ====== 组间情绪与气候过渡页（Transition Scene） ====== */
+  /* ====== 组间情绪与气候转折页（Transition Scene · 深色矿染画册 × 双城真实纸雕拱门对景） ====== */
   .transition-scene {
     position: absolute;
     inset: 0;
@@ -907,25 +976,159 @@
     inset: 0;
     will-change: transform, opacity;
   }
+  .tr-frame-inner {
+    position: absolute;
+    inset: 14px;
+    border: 1px solid rgba(223, 190, 130, 0.22);
+    border-radius: 20px;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .tr-frame-inner::before, .tr-frame-inner::after {
+    content: "";
+    position: absolute;
+    left: 20px; right: 20px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(223,190,130,0.42), transparent);
+  }
+  .tr-frame-inner::before { top: 44px; }
+  .tr-frame-inner::after { bottom: 32px; }
+  .tr-watermark-num {
+    position: absolute;
+    right: 24px;
+    top: 66px;
+    font-family: var(--font-serif);
+    font-size: 148px;
+    font-weight: 700;
+    line-height: 0.85;
+    color: rgba(247, 241, 227, 0.055);
+    letter-spacing: -0.04em;
+    pointer-events: none;
+    z-index: 1;
+    will-change: transform, opacity;
+  }
   .tr-art-stage {
     position: absolute;
     left: 0; right: 0;
-    top: 78px;
-    height: 326px;
-    overflow: hidden;
-    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%);
+    top: 94px;
+    height: 294px;
+    z-index: 4;
   }
   .tr-art-layer {
     position: absolute;
     inset: 0;
     will-change: transform, opacity;
   }
+  .tr-horizon-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .tr-arch-pair {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    padding: 18px 24px 12px;
+  }
+  .tr-arch-card {
+    position: relative;
+    width: 144px;
+    height: 214px;
+    border-radius: 76px 76px 12px 12px;
+    overflow: hidden;
+    border: 1px solid rgba(247, 241, 227, 0.24);
+    box-shadow: 0 18px 34px rgba(0, 0, 0, 0.36);
+    will-change: transform, opacity;
+  }
+  .tr-arch-card.is-from {
+    transform: translateY(10px) scale(0.95);
+    opacity: 0.88;
+  }
+  .tr-arch-card.is-to {
+    transform: translateY(-6px) scale(1.02);
+    border-color: rgba(223, 190, 130, 0.62);
+    box-shadow: 0 22px 42px rgba(0, 0, 0, 0.46), 0 0 0 1px rgba(223,190,130,0.18);
+  }
+  .tr-arch-card .tr-arch-glow {
+    position: absolute;
+    inset: 0;
+    opacity: 0.88;
+  }
+  .tr-arch-card img.tr-arch-l1 {
+    position: absolute;
+    left: 0; right: 0; bottom: 26px;
+    width: 100%; height: 105px;
+    object-fit: cover;
+    opacity: 0.45;
+  }
+  .tr-arch-card img.tr-arch-l4 {
+    position: absolute;
+    left: 8px; right: 8px; bottom: 28px;
+    width: calc(100% - 16px);
+    height: 152px;
+    object-fit: contain;
+    object-position: center bottom;
+    filter: drop-shadow(0 8px 14px rgba(0,0,0,0.34));
+  }
+  .tr-arch-card img.tr-arch-l5 {
+    position: absolute;
+    left: -2px; right: -2px; bottom: 18px;
+    width: calc(100% + 4px);
+    height: 62px;
+    object-fit: cover;
+    object-position: center bottom;
+  }
+  .tr-arch-label {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    padding: 18px 8px 9px;
+    text-align: center;
+    background: linear-gradient(to top, rgba(10,8,8,0.88) 0%, rgba(10,8,8,0.0) 100%);
+    color: #FAF3E6;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .tr-arch-label b {
+    font-family: var(--font-serif);
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+  .tr-arch-label span {
+    font-family: var(--font-num);
+    font-size: 8.5px;
+    letter-spacing: 0.14em;
+    color: rgba(247,241,227,0.68);
+  }
+  .tr-bridge-chip {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 6;
+    padding: 5px 10px;
+    border-radius: 99px;
+    background: rgba(18, 15, 14, 0.90);
+    border: 1px solid rgba(223, 190, 130, 0.56);
+    color: #F4DCA8;
+    font-family: var(--font-num);
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.42);
+  }
   .tr-copy {
     position: absolute;
-    left: 24px;
-    right: 24px;
-    top: 412px;
+    left: 28px;
+    right: 28px;
+    top: 406px;
     z-index: 56;
   }
   .tr-tag {
@@ -933,21 +1136,21 @@
     align-items: center;
     gap: 8px;
     font-family: var(--font-num);
-    font-size: 10.5px;
+    font-size: 10px;
     font-weight: 600;
-    letter-spacing: 0.12em;
-    color: var(--stamp);
+    letter-spacing: 0.14em;
+    color: var(--tr-accent, #DFBE82);
     will-change: transform, opacity;
   }
   .tr-tag::before {
     content: "";
-    width: 16px;
-    height: 1.5px;
+    width: 18px;
+    height: 1px;
     background: currentColor;
     flex-shrink: 0;
   }
   .tr-shift-bar {
-    margin-top: 16px;
+    margin-top: 15px;
     display: flex;
     align-items: center;
     gap: 10px;
@@ -956,21 +1159,22 @@
   .tr-shift-label {
     font-family: var(--font-num);
     font-variant-numeric: tabular-nums;
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 600;
     letter-spacing: 0.04em;
     white-space: nowrap;
+    color: rgba(247, 241, 227, 0.90);
   }
   .tr-shift-track {
     position: relative;
     flex: 1;
-    height: 10px;
+    height: 12px;
     display: flex;
     align-items: center;
   }
   .tr-shift-line {
     width: 100%;
-    height: 1px;
+    height: 1.5px;
     border-radius: 2px;
     transform-origin: left center;
     will-change: transform, opacity;
@@ -979,48 +1183,48 @@
     position: absolute;
     left: 0;
     top: 50%;
-    width: 7px;
-    height: 7px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
-    margin-top: -3.5px;
-    margin-left: -3.5px;
-    border: 1.5px solid var(--paper);
-    box-shadow: 0 2px 5px rgba(28, 25, 22, 0.20);
+    margin-top: -4px;
+    margin-left: -4px;
+    border: 1.5px solid #1C1614;
+    box-shadow: 0 0 0 3px rgba(255,255,255,0.16), 0 2px 6px rgba(0,0,0,0.4);
     will-change: transform;
   }
   .tr-headline {
-    margin-top: 18px;
+    margin-top: 20px;
     font-family: var(--font-serif);
-    font-size: 24.5px;
+    font-size: 25px;
     font-weight: 700;
-    line-height: 1.36;
-    color: var(--ink);
-    letter-spacing: 0;
+    line-height: 1.38;
+    color: #FAF4E8;
+    letter-spacing: 0.02em;
     text-wrap: balance;
     will-change: transform, opacity;
   }
   .tr-sub {
     margin-top: 12px;
-    font-size: 13px;
-    line-height: 1.68;
-    color: var(--ink-2);
-    max-width: 332px;
+    font-size: 12.75px;
+    line-height: 1.72;
+    color: rgba(247, 241, 227, 0.68);
+    max-width: 326px;
     text-wrap: pretty;
     line-break: strict;
     will-change: transform, opacity;
   }
   .tr-next-wrap {
-    margin-top: 22px;
+    margin-top: 24px;
     padding-top: 14px;
-    border-top: 1px solid var(--line);
+    border-top: 1px solid rgba(247, 241, 227, 0.14);
     will-change: transform, opacity;
   }
   .tr-next-title {
     font-family: var(--font-num);
-    font-size: 10px;
-    letter-spacing: 0.10em;
-    color: var(--ink-3);
-    margin-bottom: 9px;
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+    color: rgba(247, 241, 227, 0.52);
+    margin-bottom: 10px;
   }
   .tr-next-pills {
     display: flex;
@@ -1030,23 +1234,25 @@
   .tr-city-pill {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 5px 11px;
-    border-radius: 4px;
-    background: rgba(253, 251, 245, 0.88);
-    border: 1px solid rgba(31, 28, 24, 0.12);
+    gap: 7px;
+    padding: 6px 12px;
+    border-radius: 99px;
+    background: rgba(247, 241, 227, 0.08);
+    border: 1px solid rgba(247, 241, 227, 0.18);
     font-family: var(--font-serif);
     font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.06em;
-    color: var(--ink);
+    letter-spacing: 0.08em;
+    color: #FAF4E8;
+    backdrop-filter: blur(4px);
     will-change: transform, opacity;
   }
   .tr-city-pill i {
-    width: 5px;
-    height: 5px;
+    width: 6px;
+    height: 6px;
     border-radius: 50%;
     display: inline-block;
+    box-shadow: 0 0 0 2px rgba(255,255,255,0.16);
   }
 
   /* 尾页无吉祥物时的朱红纸印签章 */
@@ -1611,131 +1817,822 @@
     filter: drop-shadow(0 14px 22px rgba(28,25,22,0.34));
   }
 
-  /* 尾页：15 城邮票合影分享卡（对齐 24px 网格） */
+  /* ====== 华丽黑金漆器典藏 Landing 首页 ====== */
+  .landing-screen {
+    position: absolute;
+    inset: 0;
+    z-index: 90;
+    background:
+      radial-gradient(ellipse 88% 48% at 50% 34%, rgba(218, 176, 108, 0.20) 0%, rgba(168, 56, 43, 0.10) 42%, transparent 74%),
+      linear-gradient(180deg, #16110F 0%, #241714 52%, #130E0D 100%);
+    color: #F7F1E3;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 28px 24px 30px;
+    overflow: hidden;
+    transition: transform 0.78s cubic-bezier(0.16, 1, 0.30, 1), opacity 0.56s ease;
+  }
+  .landing-screen.is-dismissed {
+    transform: translate3d(0, -104%, 0) scale(0.985);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .landing-screen.hidden-instant {
+    display: none;
+  }
+  .landing-screen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.07;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  }
+  .landing-frame-outer {
+    position: absolute;
+    inset: 14px;
+    border: 1px solid rgba(223, 190, 130, 0.34);
+    border-radius: 22px;
+    pointer-events: none;
+  }
+  .landing-frame-outer::after {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgba(223, 190, 130, 0.14);
+    border-radius: 17px;
+  }
+  .landing-corner {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-color: rgba(223, 190, 130, 0.72);
+    border-style: solid;
+    pointer-events: none;
+  }
+  .landing-corner.tl { left: 20px; top: 20px; border-width: 1.5px 0 0 1.5px; }
+  .landing-corner.tr { right: 20px; top: 20px; border-width: 1.5px 1.5px 0 0; }
+  .landing-corner.bl { left: 20px; bottom: 20px; border-width: 0 0 1.5px 1.5px; }
+  .landing-corner.br { right: 20px; bottom: 20px; border-width: 0 1.5px 1.5px 0; }
+
+  .landing-top {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 6px 0;
+    font-family: var(--font-num);
+    font-size: 9.5px;
+    letter-spacing: 0.18em;
+    color: rgba(223, 190, 130, 0.80);
+  }
+  .landing-theater {
+    position: relative;
+    z-index: 3;
+    height: 360px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 6px 0 2px;
+  }
+  .landing-arch-halo {
+    position: absolute;
+    width: 288px;
+    height: 344px;
+    border-radius: 150px 150px 24px 24px;
+    border: 1px solid rgba(223, 190, 130, 0.22);
+    box-shadow: 0 0 80px rgba(218, 176, 108, 0.16);
+    pointer-events: none;
+  }
+  .landing-arch-card {
+    position: relative;
+    width: 262px;
+    height: 320px;
+    border-radius: 136px 136px 18px 18px;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse 84% 62% at 50% 34%, rgba(224, 165, 92, 0.34) 0%, rgba(168, 56, 43, 0.42) 48%, rgba(28, 18, 16, 0.96) 100%);
+    border: 1.5px solid rgba(223, 190, 130, 0.58);
+    box-shadow:
+      0 28px 60px rgba(0, 0, 0, 0.52),
+      inset 0 1px 0 rgba(255, 240, 204, 0.36);
+  }
+  .landing-arch-card::after {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border-radius: 128px 128px 12px 12px;
+    border: 1px solid rgba(247, 241, 227, 0.22);
+    pointer-events: none;
+    z-index: 6;
+  }
+  .landing-year-bg {
+    position: absolute;
+    top: 38px;
+    left: 0; right: 0;
+    text-align: center;
+    font-family: var(--font-num);
+    font-size: 62px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: rgba(255, 243, 214, 0.12);
+    z-index: 1;
+  }
+  .landing-moon {
+    position: absolute;
+    left: 50%; top: 54px;
+    width: 118px; height: 118px;
+    margin-left: -59px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 42% 38%, rgba(255, 237, 192, 0.92), rgba(223, 174, 96, 0.62) 60%, rgba(198, 92, 54, 0.08) 100%);
+    filter: blur(0.3px);
+    z-index: 1;
+  }
+  .landing-art {
+    position: absolute;
+    pointer-events: none;
+    object-fit: contain;
+    object-position: center bottom;
+    filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.38));
+    will-change: transform;
+  }
+  .landing-art.la-back-l {
+    left: -20px; bottom: 26px; width: 146px; height: 184px;
+    opacity: 0.80; z-index: 2;
+    animation: landingFloatL 6.4s ease-in-out infinite;
+  }
+  .landing-art.la-back-r {
+    right: -18px; bottom: 28px; width: 144px; height: 180px;
+    opacity: 0.82; z-index: 2;
+    animation: landingFloatR 7.1s ease-in-out infinite;
+  }
+  .landing-art.la-hero {
+    left: 50%; bottom: 18px; width: 210px; height: 224px;
+    margin-left: -105px; z-index: 4;
+    animation: landingFloatHero 5.8s ease-in-out infinite;
+  }
+  .landing-art.la-fg {
+    left: -6px; right: -6px; bottom: -2px; width: calc(100% + 12px); height: 76px;
+    object-fit: cover; z-index: 5; opacity: 0.92;
+  }
+  @keyframes landingFloatHero { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+  @keyframes landingFloatL { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-4px) rotate(-1deg); } }
+  @keyframes landingFloatR { 0%,100% { transform: translateY(0) rotate(2deg); } 50% { transform: translateY(-5px) rotate(1deg); } }
+
+  .landing-spark {
+    position: absolute;
+    width: 3px; height: 3px;
+    border-radius: 50%;
+    background: #F4DCA8;
+    opacity: 0.7;
+    pointer-events: none;
+    animation: landingSpark 4.2s ease-in-out infinite;
+  }
+  @keyframes landingSpark {
+    0%, 100% { opacity: 0.18; transform: scale(0.75) translateY(0); }
+    50% { opacity: 0.95; transform: scale(1.3) translateY(-6px); }
+  }
+
+  .landing-copy {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    padding: 0 6px;
+  }
+  .landing-eyebrow {
+    font-family: var(--font-num);
+    font-size: 9.5px;
+    letter-spacing: 0.24em;
+    color: rgba(223, 190, 130, 0.85);
+    margin-bottom: 8px;
+  }
+  .landing-title {
+    font-family: var(--font-serif);
+    font-size: 38px;
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: 0.18em;
+    padding-left: 0.18em;
+    background: linear-gradient(180deg, #FFF8E9 0%, #E7C98F 72%, #C99D5A 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .landing-sub {
+    margin-top: 8px;
+    font-family: var(--font-serif);
+    font-size: 13px;
+    line-height: 1.6;
+    color: rgba(247, 241, 227, 0.72);
+    letter-spacing: 0.04em;
+  }
+  .landing-stats {
+    margin: 18px auto 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 316px;
+    padding: 10px 4px;
+    border-top: 1px solid rgba(223, 190, 130, 0.24);
+    border-bottom: 1px solid rgba(223, 190, 130, 0.24);
+  }
+  .landing-stat-cell b {
+    display: block;
+    font-family: var(--font-num);
+    font-size: 18px;
+    font-weight: 700;
+    color: #F4DCA8;
+    font-variant-numeric: tabular-nums;
+  }
+  .landing-stat-cell span {
+    display: block;
+    margin-top: 2px;
+    font-size: 9.5px;
+    letter-spacing: 0.08em;
+    color: rgba(247, 241, 227, 0.56);
+  }
+  .landing-stat-cell + .landing-stat-cell {
+    border-left: 1px solid rgba(223, 190, 130, 0.18);
+  }
+  .landing-actions {
+    position: relative;
+    z-index: 3;
+    padding: 4px 6px 2px;
+  }
+  .btn-landing-start {
+    width: 100%;
+    height: 52px;
+    border: 1px solid rgba(255, 232, 184, 0.52);
+    border-radius: 99px;
+    background: linear-gradient(135deg, #C84430 0%, #A22D21 56%, #7F2117 100%);
+    color: #FFF8EC;
+    font-family: var(--font-serif);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    box-shadow:
+      0 14px 32px rgba(176, 48, 32, 0.42),
+      inset 0 1px 0 rgba(255, 236, 198, 0.36);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .btn-landing-start:hover {
+    box-shadow: 0 18px 38px rgba(196, 56, 38, 0.52), inset 0 1px 0 rgba(255, 236, 198, 0.5);
+  }
+  .btn-landing-start:active { transform: scale(0.98); }
+  .landing-footnote {
+    text-align: center;
+    margin-top: 10px;
+    font-family: var(--font-num);
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    color: rgba(247, 241, 227, 0.44);
+  }
+
+  /* ====== 超级纪念尾页（提升至 #phoneScreen 直接子级 z-index:85，确保交互 100% 可点击） ====== */
   .outro-scene {
     position: absolute;
     inset: 0;
-    z-index: 58;
-    padding: 66px 24px 28px;
+    z-index: 85;
+    padding: 48px 18px 18px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     pointer-events: none;
+    color: var(--chrome-ink);
   }
   .outro-scene.interactive { pointer-events: auto; }
-  .share-card {
-    background: #FDFBF5;
-    border: 1px solid rgba(31,28,24,0.12);
-    border-radius: 14px;
-    padding: 18px 16px 16px;
-    box-shadow: 0 14px 36px rgba(28,25,22,0.13);
-    position: relative;
-    overflow: hidden;
-  }
-  .share-card-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    border-bottom: 1px dashed rgba(31,28,24,0.16);
-    padding-bottom: 12px;
-  }
-  .share-title-badge {
-    display: inline-block;
-    font-size: 10px;
-    font-family: var(--font-mono);
-    color: #fff;
-    background: var(--stamp);
-    padding: 2px 7px;
-    border-radius: 3px;
-    margin-bottom: 6px;
-  }
-  .share-persona-name {
-    font-family: var(--font-serif);
-    font-size: 22px;
-    font-weight: 700;
-  }
-  .share-persona-proof {
-    font-size: 11px;
-    color: var(--ink-2);
-    margin-top: 3px;
-  }
-  .share-avatar-box {
-    width: 66px;
-    height: 86px;
-    flex-shrink: 0;
-  }
-  .stamp-grid {
-    margin-top: 12px;
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 6px;
-  }
-  .city-stamp {
-    border-radius: 4px;
-    padding: 6px 2px;
-    text-align: center;
-    color: #fff;
-    font-size: 10px;
-    font-weight: 600;
-    position: relative;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.10);
-  }
-  .city-stamp span {
-    display: block;
-    font-family: var(--font-mono);
-    font-size: 8px;
-    opacity: 0.82;
-    margin-top: 1px;
-  }
-  .share-card-foot {
-    margin-top: 12px;
-    padding-top: 10px;
-    border-top: 1px solid var(--line);
+  .outro-top-row {
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
-    gap: 10px;
+    gap: 8px;
+    padding: 0 4px;
   }
-  .share-total-num {
+  .outro-kicker {
     font-family: var(--font-num);
-    font-variant-numeric: tabular-nums;
-    font-size: 22px;
+    font-size: 9.5px;
+    font-weight: 600;
+    color: var(--theme-accent, #DFBE82);
+    letter-spacing: 0.14em;
+  }
+  .outro-heading {
+    font-family: var(--font-serif);
+    font-size: 19px;
     font-weight: 700;
-    letter-spacing: -0.02em;
-    color: var(--ink);
+    margin-top: 2px;
+    line-height: 1.18;
+    color: var(--chrome-ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
-  .share-total-sub {
-    font-size: 10.5px;
-    line-height: 1.4;
-    color: var(--ink-2);
+  .outro-theme-toggle {
+    display: inline-flex;
+    padding: 2px;
+    border-radius: 99px;
+    background: rgba(128, 118, 108, 0.18);
+    border: 1px solid rgba(223, 190, 130, 0.28);
+    flex-shrink: 0;
   }
-  .outro-next-stop {
-    margin-top: 12px;
-    padding: 11px 14px;
-    border-radius: 10px;
-    background: rgba(255,255,255,0.72);
-    border: 1px solid var(--line);
-    font-size: 11.5px;
-    color: var(--ink-2);
+  .outro-theme-btn {
+    border: none;
+    background: transparent;
+    color: var(--chrome-muted);
+    font-size: 10px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 99px;
+    cursor: pointer;
+    font-family: var(--font-sans);
+  }
+  .outro-theme-btn.active {
+    background: #DFBE82;
+    color: #1A1412;
+  }
+
+  /* FinalePoster 核心卡片样式 */
+  .fc-card {
+    position: relative;
+    border-radius: 18px;
+    padding: 15px 14px 13px;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 11px;
+  }
+  .fc-card.fc-dark {
+    background: linear-gradient(165deg, rgba(34, 26, 24, 0.96) 0%, rgba(20, 15, 14, 0.98) 100%);
+    border: 1px solid rgba(223, 190, 130, 0.42);
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.44);
+    color: #F7F1E3;
+  }
+  .fc-card.fc-light {
+    background: linear-gradient(165deg, #FFFDF8 0%, #F5ECE0 100%);
+    border: 1px solid rgba(31, 28, 24, 0.14);
+    box-shadow: 0 18px 42px rgba(28, 22, 16, 0.14);
+    color: #1F1C18;
+  }
+  .fc-frame-inner {
+    position: absolute;
+    inset: 6px;
+    border-radius: 13px;
+    border: 1px solid rgba(223, 190, 130, 0.16);
+    pointer-events: none;
+  }
+  .fc-light .fc-frame-inner { border-color: rgba(31, 28, 24, 0.08); }
+  .fc-head {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .fc-head-left { min-width: 0; }
+  .fc-tier-pill {
+    display: inline-block;
+    font-family: var(--font-num);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.10em;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: rgba(223, 190, 130, 0.16);
+    border: 1px solid rgba(223, 190, 130, 0.42);
+    color: var(--fc-tier, #DFBE82);
+  }
+  .fc-light .fc-tier-pill {
+    background: rgba(168, 56, 43, 0.08);
+    border-color: rgba(168, 56, 43, 0.28);
+    color: #A8382B;
+  }
+  .fc-tier-title {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-weight: 700;
+    margin-top: 4px;
+    line-height: 1.18;
+    letter-spacing: 0.03em;
+  }
+  .fc-tier-sub {
+    font-family: var(--font-num);
+    font-size: 9.5px;
+    opacity: 0.65;
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .fc-crest { flex-shrink: 0; }
+
+  .fc-arch-stage {
+    position: relative;
+    z-index: 2;
+    height: 222px;
+    border-radius: 96px 96px 12px 12px;
+    overflow: hidden;
+    border: 1px solid rgba(223, 190, 130, 0.44);
+  }
+  .fc-light .fc-arch-stage { border-color: rgba(31, 28, 24, 0.16); }
+  .fc-arch-border {
+    position: absolute;
+    inset: 6px;
+    border-radius: 90px 90px 8px 8px;
+    border: 1px solid rgba(255, 244, 218, 0.18);
+    pointer-events: none;
+    z-index: 5;
+  }
+  .fc-arch-watermark {
+    position: absolute;
+    top: 12px;
+    left: 0; right: 0;
+    text-align: center;
+    font-family: var(--font-num);
+    font-size: 72px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: rgba(255, 246, 226, 0.09);
+    z-index: 1;
+  }
+  .fc-light .fc-arch-watermark { color: rgba(31, 28, 24, 0.06); }
+  .fc-arch-art {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+  }
+  .fc-arch-l1 {
+    position: absolute;
+    left: 0; right: 0; bottom: 26px;
+    width: 100%; height: 112px;
+    object-fit: cover;
+    opacity: 0.56;
+  }
+  .fc-arch-l4 {
+    position: absolute;
+    left: 50%; bottom: 26px;
+    transform: translateX(-50%);
+    height: 186px; width: auto; max-width: 86%;
+    object-fit: contain;
+    object-position: center bottom;
+    filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.36));
+  }
+  .fc-arch-l5 {
+    position: absolute;
+    left: -6px; right: -6px; bottom: 0;
+    width: calc(100% + 12px); height: 78px;
+    object-fit: cover;
+    object-position: center bottom;
+  }
+  .fc-arch-scrim {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 122px;
+    background: linear-gradient(to top, rgba(10, 8, 8, 0.92) 0%, rgba(10, 8, 8, 0.58) 54%, transparent 100%);
+    z-index: 3;
+  }
+  .fc-arch-caption {
+    position: absolute;
+    left: 14px; right: 14px; bottom: 10px;
+    z-index: 4;
+    color: #FAF4E8;
+  }
+  .fc-arch-kicker {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-num);
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    color: #DFBE82;
+  }
+  .fc-arch-title-row {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-top: 2px;
+  }
+  .fc-arch-zh {
+    font-family: var(--font-serif);
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .fc-arch-seal {
+    font-family: var(--font-serif);
+    font-size: 9px;
+    border: 1px solid rgba(223, 190, 130, 0.72);
+    color: #DFBE82;
+    padding: 0 3px;
+    border-radius: 2px;
+    transform: translateY(-2px);
+  }
+  .fc-arch-en {
+    font-family: var(--font-num);
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+    opacity: 0.72;
+  }
+  .fc-arch-quote {
+    font-size: 10.5px;
+    line-height: 1.38;
+    opacity: 0.88;
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .fc-footwall {
+    position: relative;
+    z-index: 2;
+  }
+  .fc-wall-label {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-num);
+    font-size: 8.5px;
+    letter-spacing: 0.10em;
+    opacity: 0.56;
+    margin-bottom: 6px;
+  }
+  .fc-stamps-grid {
+    display: grid;
+    gap: 5px;
+  }
+  .fc-cols-5 { grid-template-columns: repeat(5, 1fr); }
+  .fc-cols-4 { grid-template-columns: repeat(4, 1fr); }
+  .fc-cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .fc-stamp-btn {
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 5px;
+    padding: 5px 2px;
+    background: var(--st-col, #A8382B);
+    color: #FFFFFF;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.14s ease, box-shadow 0.14s ease;
+    font-family: var(--font-sans);
+  }
+  .fc-stamp-btn.fc-stamp-tall { padding: 8px 3px; }
+  .fc-stamp-btn.is-selected {
+    transform: translateY(-1px) scale(1.03);
+    border-color: #DFBE82;
+    box-shadow: 0 0 0 1.5px #DFBE82, 0 5px 12px rgba(0, 0, 0, 0.28);
+    z-index: 2;
+  }
+  .fc-st-zh { display: block; font-size: 10px; font-weight: 700; line-height: 1.15; }
+  .fc-st-iata { display: block; font-family: var(--font-num); font-size: 7.5px; opacity: 0.84; margin-top: 1px; }
+  .fc-st-star {
+    position: absolute;
+    right: 2px; top: 1px;
+    font-style: normal;
+    font-size: 7px;
+    color: #FFE099;
+  }
+  .fc-dual-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .fc-dual-card {
+    position: relative;
+    border-radius: 10px;
+    padding: 8px 6px;
+    border: 1px solid rgba(223, 190, 130, 0.28);
+    background: rgba(255, 255, 255, 0.05);
+    color: inherit;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    text-align: left;
+  }
+  .fc-light .fc-dual-card { background: rgba(31, 28, 24, 0.04); border-color: rgba(31, 28, 24, 0.14); }
+  .fc-dual-card.is-selected { border-color: #DFBE82; box-shadow: 0 0 0 1.5px #DFBE82; }
+  .fc-dual-card img { width: 38px; height: 46px; object-fit: contain; flex-shrink: 0; }
+  .fc-dual-meta { min-width: 0; }
+  .fc-dual-meta strong { display: block; font-family: var(--font-serif); font-size: 11.5px; white-space: nowrap; }
+  .fc-dual-meta span { display: block; font-size: 8.5px; opacity: 0.68; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fc-dual-tag {
+    position: absolute;
+    right: 4px; top: -6px;
+    font-style: normal;
+    font-size: 7px;
+    padding: 1px 5px;
+    border-radius: 99px;
+    background: #DFBE82;
+    color: #1A1412;
+    font-weight: 700;
+  }
+  .fc-solo-strip {
+    border-radius: 10px;
+    padding: 12px 14px;
+    border: 1px solid rgba(223, 190, 130, 0.34);
+    background: rgba(255, 255, 255, 0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .fc-light .fc-solo-strip { background: rgba(63, 139, 127, 0.07); border-color: rgba(63, 139, 127, 0.25); }
+  .fc-solo-k { display: block; font-family: var(--font-num); font-size: 8.5px; letter-spacing: 0.14em; opacity: 0.62; }
+  .fc-solo-left strong { display: block; font-family: var(--font-serif); font-size: 13px; margin-top: 3px; }
+  .fc-solo-right { font-family: var(--font-num); font-size: 20px; font-weight: 700; color: var(--fc-tier, #DFBE82); }
+
+  .fc-bottom {
+    position: relative;
+    z-index: 2;
+    padding-top: 9px;
+    border-top: 1px solid rgba(223, 190, 130, 0.22);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 8px;
+  }
+  .fc-light .fc-bottom { border-top-color: rgba(31, 28, 24, 0.12); }
+  .fc-total-num {
+    font-family: var(--font-num);
+    font-variant-numeric: tabular-nums;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .fc-total-sub {
+    font-size: 9.5px;
+    opacity: 0.66;
+    margin-top: 2px;
+  }
+  .fc-stamp-mark {
+    border: 1.5px solid #D95742;
+    color: #E87460;
+    background: rgba(200, 62, 43, 0.12);
+    border-radius: 5px;
+    padding: 3px 6px;
+    text-align: center;
+    font-family: var(--font-serif);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.08;
+    transform: rotate(-4deg);
+    flex-shrink: 0;
+  }
+  .fc-light .fc-stamp-mark { color: #C83E2B; border-color: #C83E2B; background: rgba(200, 62, 43, 0.06); }
+  .fc-stamp-mark small { display: block; font-family: var(--font-num); font-size: 7.5px; }
+
+  /* 尾页自选年度城市滚动条与主操作栏 */
+  .outro-picker-wrap {
+    padding: 0 2px;
+  }
+  .outro-picker-label {
+    font-family: var(--font-num);
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    color: var(--chrome-muted);
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .outro-city-chips {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  .outro-city-chips::-webkit-scrollbar { display: none; }
+  .annual-chip {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: 99px;
+    border: 1px solid rgba(223, 190, 130, 0.28);
+    background: rgba(128, 118, 108, 0.14);
+    color: var(--chrome-ink);
+    font-size: 11px;
+    font-family: var(--font-sans);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .annual-chip i { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+  .annual-chip.active {
+    background: #DFBE82;
+    border-color: #DFBE82;
+    color: #1A1412;
+    font-weight: 700;
   }
   .outro-actions {
     display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .btn-save-poster {
+    width: 100%;
+    height: 44px;
+    border: 1px solid rgba(255, 232, 184, 0.48);
+    border-radius: 12px;
+    background: linear-gradient(135deg, #C84430 0%, #9E2B1E 100%);
+    color: #FFF8EC;
+    font-family: var(--font-serif);
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(176, 48, 32, 0.34);
+  }
+  .outro-sub-actions {
+    display: flex;
     gap: 8px;
-    margin-top: 10px;
   }
   .btn-ghost {
     flex: 1;
-    height: 40px;
+    height: 36px;
     border-radius: 10px;
-    border: 1px solid rgba(31,28,24,0.18);
-    background: var(--paper);
-    color: var(--ink);
-    font-size: 12px;
+    border: 1px solid rgba(223, 190, 130, 0.30);
+    background: rgba(128, 118, 108, 0.14);
+    color: var(--chrome-ink);
+    font-size: 11.5px;
     font-weight: 600;
     cursor: pointer;
+    font-family: var(--font-sans);
+  }
+
+  /* ====== 高清纪念海报预览与保存弹层 ====== */
+  .poster-modal {
+    position: absolute;
+    inset: 0;
+    z-index: 98;
+    background: rgba(14, 11, 10, 0.90);
+    backdrop-filter: blur(12px);
+    display: flex;
+    flex-direction: column;
+    padding: 20px 18px 22px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+  .poster-modal.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .pm-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #F7F1E3;
+    margin-bottom: 10px;
+  }
+  .pm-head strong { font-family: var(--font-serif); font-size: 15px; letter-spacing: 0.04em; }
+  .pm-close {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    border: 1px solid rgba(247,241,227,0.28);
+    background: rgba(255,255,255,0.08);
+    color: #F7F1E3;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  .pm-preview-area {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 4px 0;
+  }
+  .pm-poster-img {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 12px;
+    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.62);
+    border: 1px solid rgba(223, 190, 130, 0.36);
+  }
+  .pm-loading {
+    color: rgba(247,241,227,0.72);
+    font-size: 12px;
+    font-family: var(--font-num);
+    letter-spacing: 0.08em;
+  }
+  .pm-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .pm-btn-row { display: flex; gap: 8px; }
+  .pm-toast {
+    text-align: center;
+    font-size: 11px;
+    color: #DFBE82;
+    min-height: 16px;
+    margin-top: 4px;
   }
 
   /* ====== 右侧极简预览控制台 ====== */
@@ -1901,6 +2798,7 @@
         </defs>
       </svg>
       <div class="l0-paper-grain"></div>
+      <div class="l0-bg-atmosphere"></div>
 
       <!-- 固定视觉舞台 -->
       <div class="stage" id="stage">
@@ -1925,28 +2823,38 @@
         <div class="rail-progress" id="railProgress"><div class="rail-progress-fill" id="railFill"></div></div>
         <div class="lat-rail" id="latRail"></div>
 
-        <!-- 幕二开篇：序章 + 年度总账 -->
+        <!-- 幕二开篇：序章 + 博物馆级三折纸雕展台 + 年度总账 -->
         <div class="scene-layer intro-scene" id="introScene">
           <div>
             <div class="intro-paper-stack" id="introPaperStack">
-              <div class="intro-card-piece" id="ip1" style="left:12px;top:36px;width:136px;height:178px;background:#EFE4D4;transform:rotate(-6deg);padding:8px;display:flex;flex-direction:column;justify-content:space-between;">
-                <img class="intro-mini-art" src="assets/cities/chongqing/l4_hero.png" alt="重庆洪崖洞"/>
-                <div style="font-family:var(--font-mono);font-size:9px;color:#7A3E12;text-align:center;">CKG · 重庆</div>
+              <div class="intro-stage-frame"></div>
+              <svg class="intro-arc-svg" viewBox="0 0 342 292" aria-hidden="true">
+                <path d="M 16 250 Q 171 -18 326 250" fill="none" stroke="rgba(168,56,43,0.18)" stroke-width="1" stroke-dasharray="4 5"/>
+                <path d="M 42 258 Q 171 26 300 258" fill="none" stroke="rgba(168,56,43,0.11)" stroke-width="0.8"/>
+                <circle cx="171" cy="116" r="108" fill="none" stroke="rgba(217,131,46,0.12)" stroke-width="0.8"/>
+                <circle cx="58" cy="186" r="2.5" fill="#A8382B" opacity="0.45"/>
+                <circle cx="284" cy="186" r="2.5" fill="#3F8B7F" opacity="0.45"/>
+                <circle cx="171" cy="18" r="2.5" fill="#D9832E" opacity="0.5"/>
+              </svg>
+              <div class="intro-card-piece" id="ip1" style="left:4px;top:46px;width:124px;height:178px;background:linear-gradient(165deg,#FBF0E2,#EBD5BA);transform:rotate(-8deg);padding:9px;display:flex;flex-direction:column;justify-content:flex-start;gap:4px;">
+                <div style="font-family:var(--font-num);font-size:8.5px;letter-spacing:0.08em;color:#7A3E12;font-weight:600;text-align:left;">CKG · 重庆</div>
+                <img class="intro-mini-art" src="assets/cities/chongqing/l4_hero.png" alt="重庆洪崖洞" style="margin-top:8px;height:118px;"/>
               </div>
-              <div class="intro-card-piece" id="ip2" style="right:14px;top:24px;width:136px;height:178px;background:#E2ECE9;transform:rotate(5deg);padding:8px;display:flex;flex-direction:column;justify-content:space-between;">
-                <img class="intro-mini-art" src="assets/cities/hangzhou/l4_hero.png" alt="杭州西湖断桥"/>
-                <div style="font-family:var(--font-mono);font-size:9px;color:#1F564E;text-align:center;">HGH · 杭州</div>
+              <div class="intro-card-piece" id="ip2" style="right:4px;top:38px;width:124px;height:178px;background:linear-gradient(165deg,#EEF6F3,#D4E7E1);transform:rotate(7deg);padding:9px;display:flex;flex-direction:column;justify-content:flex-start;gap:4px;">
+                <div style="font-family:var(--font-num);font-size:8.5px;letter-spacing:0.08em;color:#1F564E;font-weight:600;text-align:right;">杭州 · HGH</div>
+                <img class="intro-mini-art" src="assets/cities/hangzhou/l4_hero.png" alt="杭州西湖断桥" style="margin-top:8px;height:118px;"/>
               </div>
-              <div class="intro-card-piece" id="ip3" style="left:78px;top:44px;width:186px;height:208px;background:#A8382B;color:#F7F1E3;padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;">
-                <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:9.5px;opacity:0.85;"><span>NO.2026</span><span id="ip3TopTag">15 CITIES</span></div>
-                <img id="ip3HeroImg" src="assets/cities/beijing/l4_hero.png" alt="封面主地标" style="width:128px;height:108px;object-fit:contain;margin:0 auto;filter:drop-shadow(0 6px 10px rgba(28,15,10,0.28));"/>
+              <div class="intro-card-piece intro-card-main" id="ip3" style="left:83px;top:24px;width:176px;height:234px;background:linear-gradient(160deg,#B43E30 0%,#8E281E 100%);color:#F7F1E3;padding:16px 16px 14px;display:flex;flex-direction:column;justify-content:space-between;z-index:4;">
+                <div style="display:flex;justify-content:space-between;font-family:var(--font-num);font-size:9px;letter-spacing:0.12em;opacity:0.86;"><span>NO.2026</span><span id="ip3TopTag">15 CITIES</span></div>
+                <img id="ip3HeroImg" src="assets/cities/beijing/l4_hero.png" alt="封面主地标" style="width:138px;height:126px;object-fit:contain;margin:0 auto;filter:drop-shadow(0 8px 14px rgba(24,10,8,0.34));"/>
                 <div>
-                  <div style="font-family:var(--font-serif);font-size:21px;font-weight:700;line-height:1.15;">折行纸卷</div>
-                  <div id="ip3Sub" style="font-size:10px;opacity:0.85;margin-top:2px;">林川的 15 城立体剪纸档案</div>
+                  <div style="font-family:var(--font-serif);font-size:21px;font-weight:700;line-height:1.15;letter-spacing:0.06em;">折行纸卷</div>
+                  <div id="ip3Sub" style="font-size:9.5px;opacity:0.82;margin-top:2px;letter-spacing:0.02em;">林川的 15 城立体剪纸档案</div>
                 </div>
               </div>
-              <div class="intro-card-piece" id="ip4" style="right:34px;bottom:8px;width:70px;height:70px;background:#D9832E;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#F7F1E3;font-family:var(--font-mono);font-size:11px;font-weight:700;transform:rotate(-8deg);">
-                15 城
+              <div class="intro-card-piece intro-stamp-badge" id="ip4" style="right:28px;bottom:14px;width:66px;height:66px;transform:rotate(-8deg);z-index:5;">
+                <small>ARCHIVE</small>
+                <span id="ip4BadgeVal" style="font-size:13px;font-weight:700;margin-top:1px;">15 城</span>
               </div>
             </div>
 
@@ -1977,46 +2885,6 @@
           <span class="whisper-pill" id="whisperText"></span>
         </div>
 
-        <!-- 幕五：尾页自适应分享卡 -->
-        <div class="outro-scene" id="outroScene">
-          <div>
-            <div id="outroKicker" style="font-family:var(--font-num);font-size:10px;font-weight:600;color:var(--stamp);letter-spacing:0.12em;">FINALE · 2026 年度旅行结语</div>
-            <div id="outroTitle" style="font-family:var(--font-serif);font-size:28px;font-weight:700;margin-top:5px;line-height:1.22;letter-spacing:0.01em;">有人替你记得这一年</div>
-          </div>
-
-          <div class="share-card">
-            <div class="share-card-top">
-              <div>
-                <div class="share-title-badge" id="outroBadge">2026 年度旅人称号</div>
-                <div class="share-persona-name" id="outroPersona">临门起飞型 P 人</div>
-                <div class="share-persona-proof" id="outroProof">平均提前 2.4 天订票 · 6 次 24h 内说走就走</div>
-              </div>
-              <div class="share-avatar-box" id="outroAvatar"></div>
-            </div>
-
-            <div id="shareCardDynamicBody"></div>
-
-            <div class="share-card-foot">
-              <div>
-                <div class="share-total-num" id="outroTotalNum">15 城 · 23,860 km</div>
-                <div class="share-total-sub" id="outroTotalSub">林川的 2026 折行纸卷 · 48 天 / 36 晚</div>
-              </div>
-              <div style="font-family:var(--font-mono);font-size:10px;color:var(--stamp);border:1.5px solid var(--stamp);padding:2px 6px;border-radius:3px;transform:rotate(-4deg);">ZHEXING '26</div>
-            </div>
-          </div>
-
-          <div>
-            <div class="outro-next-stop">
-              <span id="outroNextLabel">收藏夹躺了 214 天还没去的城</span>
-              <strong id="outroNextDest" style="color:var(--stamp);font-family:var(--font-serif);font-size:15px;">2027 下一站 → 敦煌</strong>
-            </div>
-            <div class="outro-actions">
-              <button class="btn-ghost" id="btnReopenWorkshop">重看一遍长卷</button>
-              <button class="btn-ghost" id="btnBackTop" style="background:var(--ink);color:#fff;border-color:var(--ink);">回到长卷起点</button>
-            </div>
-          </div>
-        </div>
-
         <!-- 黄金分割与安全区辅助线 -->
         <div class="guide-overlay" id="guideOverlay">
           <div class="guide-gold"></div>
@@ -2028,6 +2896,103 @@
       <!-- 原生滚动捕捉驱动层 -->
       <div class="scroll-driver" id="scrollDriver">
         <div class="scroll-spacer" id="scrollSpacer"></div>
+      </div>
+
+      <!-- 幕五：超级纪念尾页（直接挂载于 #phoneScreen z-index:85，按钮 100% 可点击，滚轮透传） -->
+      <div class="outro-scene" id="outroScene">
+        <div class="outro-top-row">
+          <div>
+            <div class="outro-kicker" id="outroKicker">FINALE · 2026 超级纪念志</div>
+            <div class="outro-heading" id="outroTitle">有人替你记得这一年</div>
+          </div>
+          <div class="outro-theme-toggle" role="group" aria-label="纪念海报版式">
+            <button type="button" class="outro-theme-btn active" data-poster-theme="dark">黑金</button>
+            <button type="button" class="outro-theme-btn" data-poster-theme="light">宣纸</button>
+          </div>
+        </div>
+
+        <div id="finaleCardMount"></div>
+
+        <div class="outro-picker-wrap">
+          <div class="outro-picker-label">
+            <span>选择你的 2026 年度城市</span>
+            <span id="outroPickedHint">当前：重庆</span>
+          </div>
+          <div class="outro-city-chips" id="annualCityChips"></div>
+        </div>
+
+        <div class="outro-actions">
+          <button type="button" class="btn-save-poster" id="btnOpenPoster">✦ 生成并保存纪念海报</button>
+          <div class="outro-sub-actions">
+            <button type="button" class="btn-ghost" id="btnReopenWorkshop">重看一遍长卷</button>
+            <button type="button" class="btn-ghost" id="btnBackTop">回到封面首页</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 华丽黑金漆器典藏 Landing 首页 -->
+      <div class="landing-screen" id="landingScreen">
+        <div class="landing-frame-outer"></div>
+        <div class="landing-corner tl"></div>
+        <div class="landing-corner tr"></div>
+        <div class="landing-corner bl"></div>
+        <div class="landing-corner br"></div>
+
+        <div class="landing-top">
+          <span>ZHEXING · ARCHIVE</span>
+          <span id="landingTopMeta">EDITION 2026</span>
+        </div>
+
+        <div class="landing-theater">
+          <div class="landing-arch-halo"></div>
+          <div class="landing-arch-card">
+            <div class="landing-year-bg">2026</div>
+            <div class="landing-moon"></div>
+            <img class="landing-art la-back-l" src="assets/cities/chongqing/l4_hero.png" alt="重庆"/>
+            <img class="landing-art la-back-r" src="assets/cities/hangzhou/l4_hero.png" alt="杭州"/>
+            <img class="landing-art la-hero" id="landingHeroImg" src="assets/cities/beijing/l4_hero.png" alt="北京祈年殿"/>
+            <img class="landing-art la-fg" src="assets/cities/beijing/l5_fg.png" alt=""/>
+          </div>
+          <span class="landing-spark" style="left:42px;top:76px;animation-delay:0.2s;"></span>
+          <span class="landing-spark" style="right:46px;top:118px;animation-delay:1.1s;"></span>
+          <span class="landing-spark" style="left:54px;bottom:84px;animation-delay:2.0s;"></span>
+          <span class="landing-spark" style="right:38px;bottom:112px;animation-delay:2.8s;"></span>
+        </div>
+
+        <div class="landing-copy">
+          <div class="landing-eyebrow">ANNUAL TRAVEL CHRONICLE</div>
+          <h1 class="landing-title">折行 2026</h1>
+          <p class="landing-sub" id="landingSub">把十二个月的光阴与步履<br>折进一卷可触摸的立体山河纸卷</p>
+          <div class="landing-stats" id="landingStats"></div>
+        </div>
+
+        <div class="landing-actions">
+          <button type="button" class="btn-landing-start" id="btnStartReport">
+            <span>✦</span>
+            <span>点击开启我的年度旅行报告</span>
+            <span>→</span>
+          </button>
+          <div class="landing-footnote">LINCHUAN · LIMITED PAPER-CUT EDITION</div>
+        </div>
+      </div>
+
+      <!-- 高清纪念海报预览与保存弹层 -->
+      <div class="poster-modal" id="posterModal" aria-hidden="true">
+        <div class="pm-head">
+          <strong>2026 超级纪念海报 · 9:16 高清版</strong>
+          <button type="button" class="pm-close" id="btnClosePoster" aria-label="关闭">×</button>
+        </div>
+        <div class="pm-preview-area" id="pmPreviewArea">
+          <div class="pm-loading">正在渲染高清海报 (1170×2080)…</div>
+        </div>
+        <div class="pm-actions">
+          <div class="pm-btn-row">
+            <button type="button" class="btn-ghost" id="btnModalToggleTheme" style="background:rgba(255,255,255,0.08);color:#F7F1E3;border-color:rgba(223,190,130,0.34);">切换宣纸版式</button>
+            <button type="button" class="btn-ghost" id="btnCopyCaption" style="background:rgba(255,255,255,0.08);color:#F7F1E3;border-color:rgba(223,190,130,0.34);">复制分享文案</button>
+          </div>
+          <button type="button" class="btn-save-poster" id="btnDownloadPoster">↓ 保存高清图片 (PNG)</button>
+          <div class="pm-toast" id="pmToast"></div>
+        </div>
       </div>
 
       <!-- 幕一：3D 潮玩手办旅伴自定义工坊 v1 -->
@@ -2075,10 +3040,11 @@
     <div class="ins-block">
       <div class="ins-block-label">01 · 叙事版本（全 15 城真纸雕即时切换）</div>
       <div class="mode-grid" id="modeSwitcher">
-        <button class="mode-btn active" data-mode="a">A · 四季五组<small>15城 · 4张组间过渡页</small></button>
-        <button class="mode-btn" data-mode="b">B · 纬度纵贯<small>6城 · 翻越秦岭过渡</small></button>
-        <button class="mode-btn" data-mode="c">C · 出逃动机<small>8城 · 2张心境转折</small></button>
-        <button class="mode-btn" data-mode="d">D · 一城深耕<small>2城 · 由慢入烈转折</small></button>
+        <button class="mode-btn active" data-mode="a">A · 四季五组<small>15城 · 山河折卷大藏家</small></button>
+        <button class="mode-btn" data-mode="b">B · 纬度纵贯<small>6城 · 经纬行者巡游志</small></button>
+        <button class="mode-btn" data-mode="c">C · 出逃动机<small>8城 · 经纬行者巡游志</small></button>
+        <button class="mode-btn" data-mode="d">D · 双城深耕<small>2城 · 双城共振珍藏者</small></button>
+        <button class="mode-btn" data-mode="e" style="grid-column:span 2;">E · 一城深境（独行珍藏）<small>1城 · 一城深境独行诗成就</small></button>
       </div>
     </div>
 
@@ -2098,8 +3064,9 @@
     <div class="ins-block">
       <div class="ins-block-label">03 · 章节与过渡页直达</div>
       <div class="ins-btn-grid">
+        <button class="ins-btn" data-jump="landing" style="grid-column:span 2;text-align:center;background:#1F1816;color:#F4DCA8;border-color:#755F3D;">✦ 封面 · 华丽 Landing 首页</button>
         <button class="ins-btn" data-jump="intro">序章 · 封面总账</button>
-        <button class="ins-btn" data-jump="outro">尾页 · 年度分享卡</button>
+        <button class="ins-btn" data-jump="outro">尾页 · 纪念成就页</button>
         <div id="dynamicCityJumpBtns" class="city-jump-grid"></div>
       </div>
     </div>
@@ -2111,6 +3078,8 @@
 <script src="mascot-choreography.js"></script>
 <script src="city-toys.js"></script>
 <script src="cities-data.js"></script>
+<script src="theme-engine.js"></script>
+<script src="finale-poster.js"></script>
 <script>
 /* ============================================================================
  * 1. 连帽小旅伴 A · 工坊与长卷共享同一套模型和配件配置
@@ -2241,13 +3210,22 @@ function syncAllAvatars(walkPhase = 0) {
     const code = `${avatarState.hood+1}${avatarState.hair+1}${avatarState.face+1}${avatarState.coat+1}${avatarState.boots+1}${avatarState.gear+1}`;
     document.getElementById('wsComboTag').textContent = `${(figurine3D && figurine3D.ready) ? '3D VINYL · ' : '3D · '}${pal} #${code}`;
   }
-  document.getElementById('outroAvatar').innerHTML = getTravelerMarkup(0);
+  const outroAvatarEl = document.getElementById('outroAvatar');
+  if (outroAvatarEl) outroAvatarEl.innerHTML = getTravelerMarkup(0);
 }
 
 let currentModeId = 'a';
 let activeCityList = [];
 let activeSlots = [];
 let slotNodes = [];
+let selectedAnnualCityId = null;
+let posterTheme = 'dark';
+let landingVisible = true;
+let lastPosterDataUrl = '';
+const phoneScreenEl = document.getElementById('phoneScreen');
+const workspaceEl = document.querySelector('.workspace');
+const landingScreenEl = document.getElementById('landingScreen');
+const posterModalEl = document.getElementById('posterModal');
 
 const W = 390, H = 844;
 const S = Math.round(1.55 * H);       // 1308px：匹配真实阅读速度（约 5.5 秒 / 城）
@@ -2298,104 +3276,198 @@ function renderShareCardBody(cardType) {
   }
 }
 
-/* 组间过渡页纯纸雕气候意象 SVG 构建器（严守无碰撞上/下半区视觉比例） */
-function renderTransitionArtSVG(tr) {
-  const f = tr.fromColor || '#3F8B7F';
-  const t = tr.toColor || '#D9832E';
-  if (tr.theme === 'warm-ember') {
-    return {
-      washBg: 'linear-gradient(180deg, rgba(226,236,233,0.88) 0%, rgba(251,232,208,0.82) 34%, var(--paper) 48%)',
-      backSVG: `<svg viewBox="0 0 390 326" width="390" height="326">
-        <defs><linearGradient id="gw_${tr.id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#D6E6E0"/><stop offset="100%" stop-color="#F7D5AE"/></linearGradient></defs>
-        <circle cx="294" cy="112" r="56" fill="#F29E56" opacity="0.28"/>
-        <circle cx="294" cy="112" r="38" fill="#E98038" opacity="0.45"/>
-        <path d="M-10,256 Q72,206 154,238 T320,214 T410,236 L410,330 L-10,330 Z" fill="url(#gw_${tr.id})" opacity="0.86" filter="url(#cottonPaperFilter)"/>
-        <path d="M-10,278 Q110,234 218,266 T410,252 L410,330 L-10,330 Z" fill="#EFD9C0" opacity="0.92"/>
-      </svg>`,
-      frontSVG: `<svg viewBox="0 0 390 326" width="390" height="326" style="overflow:visible">
-        <path d="M-10,302 Q96,262 204,290 T410,274 L410,390 L-10,390 Z" fill="#F7F1E3"/>
-        <g transform="translate(96,128) rotate(-7)">
-          <rect x="-18" y="-24" width="36" height="44" rx="14" fill="${t}" opacity="0.86" filter="url(#cottonPaperFilter)"/>
-          <ellipse cx="0" cy="-2" rx="10" ry="13" fill="#FFF4DA" opacity="0.58"/>
-          <rect x="-9" y="19" width="18" height="4" rx="2" fill="#8D4514"/>
-        </g>
-        <g transform="translate(262,158) rotate(5)">
-          <rect x="-13" y="-17" width="26" height="32" rx="10" fill="#E46B40" opacity="0.84"/>
-          <ellipse cx="0" cy="-2" rx="7" ry="9" fill="#FFF4DA" opacity="0.52"/>
-        </g>
-        <path d="M40,186 Q135,148 228,176 T364,150" fill="none" stroke="${f}" stroke-width="1.6" stroke-dasharray="5 5" opacity="0.45"/>
-        <circle cx="154" cy="96" r="3" fill="#F29E56" opacity="0.72"/>
-        <circle cx="216" cy="118" r="2.2" fill="#E06236" opacity="0.65"/>
-        <circle cx="322" cy="188" r="2.6" fill="#F29E56" opacity="0.65"/>
-      </svg>`
-    };
+/* 组间转折页：深色矿染艺术纸画板 + 超大压印数字 + 双城真实纸雕拱门对景 + 瑞士制图学遥测轨 */
+function renderTransitionSceneHTML(tr) {
+  const fromCity = ALL_15_CITIES[tr.fromCityId] || null;
+  const toCity = ALL_15_CITIES[tr.toCityId] || null;
+  const f = tr.fromColor || (fromCity ? fromCity.color : '#5CA89B');
+  const t = tr.toColor || (toCity ? toCity.color : '#EE9E52');
+  const trTheme = window.ThemeEngine.getTransitionTheme(tr.theme);
+  const washBg = `radial-gradient(ellipse 90% 56% at 50% 34%, ${trTheme.glow} 0%, transparent 74%), linear-gradient(180deg, ${trTheme.top} 0%, ${trTheme.mid} 48%, ${trTheme.bottom} 100%)`;
+
+  function buildArch(city, roleClass) {
+    if (!city) return '';
+    const ra = city.assets || {};
+    const cCol = city.color || '#C83E2B';
+    const glowBg = `linear-gradient(170deg, ${cCol}AA 0%, #1C1614 82%)`;
+    return `<div class="tr-arch-card ${roleClass}">
+      <div class="tr-arch-glow" style="background:${glowBg}"></div>
+      ${ra.l1 ? `<img class="tr-arch-l1" src="${ra.l1}" alt=""/>` : ''}
+      ${ra.l4 ? `<img class="tr-arch-l4" src="${ra.l4}" alt="${escapeHTML(city.nameZh)}"/>` : ''}
+      ${ra.l5 ? `<img class="tr-arch-l5" src="${ra.l5}" alt=""/>` : ''}
+      <div class="tr-arch-label"><b>${escapeHTML(city.nameZh)}</b><span>${escapeHTML(city.iata)}</span></div>
+    </div>`;
   }
-  if (tr.theme === 'amber-leaf') {
-    return {
-      washBg: 'linear-gradient(180deg, rgba(249,233,214,0.88) 0%, rgba(244,225,196,0.78) 34%, var(--paper) 48%)',
-      backSVG: `<svg viewBox="0 0 390 326" width="390" height="326">
-        <circle cx="195" cy="170" r="64" fill="#DDA059" opacity="0.22"/>
-        <path d="M-10,248 Q112,198 224,234 T410,220 L410,330 L-10,330 Z" fill="#E9CBA8" opacity="0.86" filter="url(#cottonPaperFilter)"/>
-        <path d="M-10,274 Q94,242 204,268 T410,256 L410,330 L-10,330 Z" fill="#DFBC94" opacity="0.90"/>
-      </svg>`,
-      frontSVG: `<svg viewBox="0 0 390 326" width="390" height="326" style="overflow:visible">
-        <path d="M-10,302 Q130,270 250,294 T410,280 L410,390 L-10,390 Z" fill="#F7F1E3"/>
-        <g transform="translate(114,136) rotate(-18)">
-          <path d="M0,-22 C16,-14 22,4 12,18 C6,14 3,10 0,18 C-3,10 -6,14 -12,18 C-22,4 -16,-14 0,-22 Z" fill="#D98A36" opacity="0.90" filter="url(#cottonPaperFilter)"/>
-          <line x1="0" y1="14" x2="0" y2="28" stroke="#7A491A" stroke-width="1.5"/>
-        </g>
-        <g transform="translate(268,118) rotate(22) scale(0.84)">
-          <path d="M0,-22 C16,-14 22,4 12,18 C6,14 3,10 0,18 C-3,10 -6,14 -12,18 C-22,4 -16,-14 0,-22 Z" fill="#C45C36" opacity="0.86"/>
-          <line x1="0" y1="14" x2="0" y2="28" stroke="#7A321A" stroke-width="1.5"/>
-        </g>
-        <g transform="translate(198,196) rotate(10) scale(0.68)">
-          <path d="M0,-22 C16,-14 22,4 12,18 C6,14 3,10 0,18 C-3,10 -6,14 -12,18 C-22,4 -16,-14 0,-22 Z" fill="#E6AE52" opacity="0.92"/>
-        </g>
-        <path d="M36,158 C122,126 196,204 294,166" fill="none" stroke="${t}" stroke-width="1.5" stroke-dasharray="4 5" opacity="0.45"/>
-      </svg>`
-    };
-  }
-  if (tr.theme === 'coast-breeze') {
-    return {
-      washBg: 'linear-gradient(180deg, rgba(214,226,236,0.88) 0%, rgba(216,238,244,0.84) 34%, var(--paper) 48%)',
-      backSVG: `<svg viewBox="0 0 390 326" width="390" height="326">
-        <circle cx="290" cy="116" r="42" fill="#E88B68" opacity="0.54"/>
-        <circle cx="290" cy="116" r="58" fill="#E88B68" opacity="0.18"/>
-        <path d="M-10,224 Q84,176 174,212 T348,194 L410,206 L410,330 L-10,330 Z" fill="#BBD0DF" opacity="0.88" filter="url(#cottonPaperFilter)"/>
-        <path d="M-10,254 Q114,218 220,248 T410,236 L410,330 L-10,330 Z" fill="#89B9D4" opacity="0.88"/>
-      </svg>`,
-      frontSVG: `<svg viewBox="0 0 390 326" width="390" height="326" style="overflow:visible">
-        <path d="M-10,276 Q78,248 164,274 T340,260 T410,272 L410,390 L-10,390 Z" fill="#3D85AB" opacity="0.92" filter="url(#cottonPaperFilter)"/>
-        <path d="M-10,296 Q98,274 198,296 T410,286 L410,390 L-10,390 Z" fill="#F7F1E3"/>
-        <path d="M88,136 Q98,124 108,134 Q118,124 128,136" fill="none" stroke="#36556B" stroke-width="2.2" stroke-linecap="round"/>
-        <path d="M142,108 Q150,98 158,106 Q166,98 174,108" fill="none" stroke="#36556B" stroke-width="1.8" stroke-linecap="round" opacity="0.80"/>
-        <path d="M52,216 C140,192 246,222 342,188" fill="none" stroke="#FDFBF5" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
-      </svg>`
-    };
-  }
-  // frost-to-sun（极寒冰雪 → 暖阳海风）
+
+  const nextPillsHTML = (tr.nextCities || []).map(name => {
+    const matched = Object.values(ALL_15_CITIES).find(c => c.nameZh === name);
+    const dotCol = matched ? matched.color : t;
+    return `<span class="tr-city-pill"><i style="background:${dotCol}"></i>${escapeHTML(name)}</span>`;
+  }).join('');
+
+  return `
+    <div class="tr-wash" style="background:${washBg}"></div>
+    <div class="tr-frame-inner"></div>
+    <div class="tr-watermark-num">${escapeHTML(tr.chapterNum || '01')}</div>
+    <div class="tr-art-stage">
+      <svg class="tr-horizon-svg" viewBox="0 0 390 294" aria-hidden="true">
+        <path d="M 38 228 Q 195 28 352 228" fill="none" stroke="rgba(223,190,130,0.20)" stroke-width="1" stroke-dasharray="4 5"/>
+        <path d="M -10 264 Q 108 218 218 250 T 400 236 L 400 294 L -10 294 Z" fill="rgba(255,245,225,0.045)"/>
+        <path d="M -10 280 Q 134 252 268 276 T 400 266 L 400 294 L -10 294 Z" fill="rgba(0,0,0,0.18)"/>
+      </svg>
+      <div class="tr-art-layer tr-art-back"></div>
+      <div class="tr-art-layer tr-art-front">
+        <div class="tr-arch-pair">
+          ${buildArch(fromCity, 'is-from')}
+          ${buildArch(toCity, 'is-to')}
+        </div>
+        <div class="tr-bridge-chip">${escapeHTML(tr.metricShift || (tr.fromLabel + ' → ' + tr.toLabel))}</div>
+      </div>
+    </div>
+    <div class="tr-copy" style="--tr-accent:${trTheme.accent}">
+      <div class="tr-tag">${escapeHTML(tr.tag)}</div>
+      <div class="tr-shift-bar">
+        <span class="tr-shift-label" style="color:${f}">${escapeHTML(tr.fromLabel)}</span>
+        <div class="tr-shift-track">
+          <div class="tr-shift-line" style="background:linear-gradient(90deg, ${f}, ${t})"></div>
+          <div class="tr-shift-dot" style="background:${t}"></div>
+        </div>
+        <span class="tr-shift-label" style="color:${t}">${escapeHTML(tr.toLabel)}</span>
+      </div>
+      <div class="tr-headline">${tr.headline}</div>
+      <div class="tr-sub">${escapeHTML(tr.sub)}</div>
+      <div class="tr-next-wrap">
+        <div class="tr-next-title">即将展开 · ${escapeHTML(tr.nextGroupTitle)}</div>
+        <div class="tr-next-pills">${nextPillsHTML}</div>
+      </div>
+    </div>`;
+}
+
+function getPosterOptions() {
+  const mode = NARRATIVE_MODES[currentModeId] || NARRATIVE_MODES.a;
   return {
-    washBg: 'linear-gradient(180deg, rgba(212,232,247,0.90) 0%, rgba(249,238,214,0.84) 34%, var(--paper) 48%)',
-    backSVG: `<svg viewBox="0 0 390 326" width="390" height="326">
-      <circle cx="298" cy="126" r="46" fill="#F1B35C" opacity="0.46"/>
-      <circle cx="298" cy="126" r="68" fill="#F1B35C" opacity="0.16"/>
-      <polygon points="-10,262 72,156 144,228 214,174 282,242 410,210 410,330 -10,330" fill="#BFE0F2" opacity="0.84" filter="url(#cottonPaperFilter)"/>
-      <path d="M-10,266 Q128,240 232,262 T410,242 L410,330 L-10,330 Z" fill="#6BB8AE" opacity="0.82"/>
-    </svg>`,
-    frontSVG: `<svg viewBox="0 0 390 326" width="390" height="326" style="overflow:visible">
-      <path d="M-10,294 Q102,268 206,292 T410,278 L410,390 L-10,390 Z" fill="#F7F1E3"/>
-      <g stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.92" transform="translate(88,128)">
-        <line x1="-16" y1="0" x2="16" y2="0"/><line x1="0" y1="-16" x2="0" y2="16"/>
-        <line x1="-11" y1="-11" x2="11" y2="11"/><line x1="-11" y1="11" x2="11" y2="-11"/>
-      </g>
-      <g stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.82" transform="translate(148,96) scale(0.72)">
-        <line x1="-16" y1="0" x2="16" y2="0"/><line x1="0" y1="-16" x2="0" y2="16"/>
-        <line x1="-11" y1="-11" x2="11" y2="11"/><line x1="-11" y1="11" x2="11" y2="-11"/>
-      </g>
-      <line x1="178" y1="154" x2="246" y2="154" stroke="#E08B3C" stroke-width="1.8" stroke-dasharray="5 5" opacity="0.58"/>
-      <polygon points="244,149 254,154 244,159" fill="#E08B3C" opacity="0.72"/>
-    </svg>`
+    visitedCities: activeCityList,
+    selectedCityId: selectedAnnualCityId || mode.defaultAnnualCity || (activeCityList[0] && activeCityList[0].id),
+    modeMeta: mode.outro || {},
+    posterTheme,
+    nextLabel: mode.outro ? mode.outro.nextLabel : '',
+    nextDest: mode.outro ? mode.outro.nextDest : ''
   };
+}
+
+function renderLandingInfo(mode) {
+  const statsBox = document.getElementById('landingStats');
+  const topMeta = document.getElementById('landingTopMeta');
+  const heroImg = document.getElementById('landingHeroImg');
+  if (topMeta) topMeta.textContent = mode.cover ? mode.cover.tag + ' · 2026' : 'EDITION 2026';
+  if (heroImg && mode.cover && mode.cover.img) heroImg.src = mode.cover.img;
+  if (statsBox) {
+    const arr = mode.landingStats || [
+      { v: String(mode.citySeq.length), k: '点亮城市' },
+      { v: '2026', k: '年度档案' },
+      { v: 'PAPER', k: '立体纸雕' }
+    ];
+    statsBox.innerHTML = arr.map(it =>
+      `<div class="landing-stat-cell"><b>${escapeHTML(it.v)}</b><span>${escapeHTML(it.k)}</span></div>`
+    ).join('');
+  }
+}
+
+function refreshOutroUI() {
+  const mode = NARRATIVE_MODES[currentModeId] || NARRATIVE_MODES.a;
+  if (!selectedAnnualCityId || !activeCityList.some(c => c.id === selectedAnnualCityId)) {
+    selectedAnnualCityId = mode.defaultAnnualCity && activeCityList.some(c => c.id === mode.defaultAnnualCity)
+      ? mode.defaultAnnualCity
+      : (activeCityList[0] ? activeCityList[0].id : null);
+  }
+  const opts = getPosterOptions();
+  const mount = document.getElementById('finaleCardMount');
+  if (mount && window.FinalePoster) {
+    mount.innerHTML = window.FinalePoster.renderFinaleCardHTML(opts);
+    mount.querySelectorAll('[data-pick-city]').forEach(btn => {
+      btn.onclick = () => selectAnnualCity(btn.dataset.pickCity);
+    });
+  }
+  const chipsEl = document.getElementById('annualCityChips');
+  if (chipsEl) {
+    chipsEl.innerHTML = activeCityList.map(c =>
+      `<button type="button" class="annual-chip${c.id === selectedAnnualCityId ? ' active' : ''}" data-chip-city="${escapeHTML(c.id)}"><i style="background:${escapeHTML(c.color)}"></i>${escapeHTML(c.nameZh)}</button>`
+    ).join('');
+    chipsEl.querySelectorAll('[data-chip-city]').forEach(btn => {
+      btn.onclick = () => selectAnnualCity(btn.dataset.chipCity);
+    });
+  }
+  const picked = activeCityList.find(c => c.id === selectedAnnualCityId);
+  const hint = document.getElementById('outroPickedHint');
+  if (hint) hint.textContent = '当前：' + (picked ? picked.nameZh : '—');
+  document.querySelectorAll('.outro-theme-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.posterTheme === posterTheme);
+  });
+  const toggleBtn = document.getElementById('btnModalToggleTheme');
+  if (toggleBtn) toggleBtn.textContent = posterTheme === 'dark' ? '切换宣纸版式' : '切换黑金版式';
+  updateStage(currentScrollY, 0.016, true);
+}
+
+function selectAnnualCity(cityId) {
+  if (!activeCityList.some(c => c.id === cityId)) return;
+  selectedAnnualCityId = cityId;
+  refreshOutroUI();
+  if (posterModalEl.classList.contains('open')) openPosterModal();
+}
+
+function setPosterTheme(mode) {
+  posterTheme = mode === 'light' ? 'light' : 'dark';
+  refreshOutroUI();
+  if (posterModalEl.classList.contains('open')) openPosterModal();
+}
+
+async function openPosterModal() {
+  posterModalEl.classList.add('open');
+  posterModalEl.setAttribute('aria-hidden', 'false');
+  const area = document.getElementById('pmPreviewArea');
+  const toast = document.getElementById('pmToast');
+  if (toast) toast.textContent = '';
+  area.innerHTML = '<div class="pm-loading">正在渲染高清海报 (1170×2080)…</div>';
+  try {
+    const res = await window.FinalePoster.generatePosterDataURL(getPosterOptions());
+    lastPosterDataUrl = res.dataUrl;
+    area.innerHTML = `<img class="pm-poster-img" src="${res.dataUrl}" alt="2026 超级纪念海报"/>`;
+    if (toast && res.mode === 'vector-safe') {
+      toast.textContent = '已启用本地离线矢量高清导出模式（零跨域限制）';
+    }
+  } catch (err) {
+    area.innerHTML = '<div class="pm-loading">渲染失败，请重试</div>';
+  }
+}
+
+function closePosterModal() {
+  posterModalEl.classList.remove('open');
+  posterModalEl.setAttribute('aria-hidden', 'true');
+}
+
+function showLanding(instant = false) {
+  landingVisible = true;
+  autoPlaying = false;
+  autoStopAtY = null;
+  resetAutoButtons();
+  if (instant) {
+    landingScreenEl.classList.remove('hidden-instant', 'is-dismissed');
+  } else {
+    landingScreenEl.classList.remove('hidden-instant');
+    requestAnimationFrame(() => landingScreenEl.classList.remove('is-dismissed'));
+  }
+  window.ThemeEngine.applyThemeToRoot(phoneScreenEl, window.ThemeEngine.getTheme('landing'), workspaceEl);
+}
+
+function dismissLanding(instant = false) {
+  landingVisible = false;
+  if (instant) {
+    landingScreenEl.classList.add('is-dismissed', 'hidden-instant');
+  } else {
+    landingScreenEl.classList.add('is-dismissed');
+    triggerIntroAnimation();
+  }
+  updateStage(currentScrollY, 0.016, true);
 }
 
 function escapeHTML(str) {
@@ -2460,8 +3532,10 @@ function applyNarrativeMode(modeId, resetScroll = true) {
   document.getElementById('ip3TopTag').textContent = cm.tag;
   document.getElementById('ip3Sub').textContent = cm.sub;
   document.getElementById('ip3HeroImg').src = cm.img;
-  document.getElementById('ip3').style.background = cm.bg;
-  document.getElementById('ip4').textContent = cm.badge;
+  document.getElementById('ip3').style.background = `linear-gradient(160deg, ${cm.bg} 0%, ${window.ThemeEngine.lerpHex(cm.bg, '#1A0C08', 0.28)} 100%)`;
+  const badgeValEl = document.getElementById('ip4BadgeVal');
+  if (badgeValEl) badgeValEl.textContent = cm.badge;
+  renderLandingInfo(mode);
 
   document.getElementById('introHeadline').innerHTML = mode.introTitle;
   document.getElementById('introLead').textContent = mode.introLead;
@@ -2481,14 +3555,7 @@ function applyNarrativeMode(modeId, resetScroll = true) {
 
   document.getElementById('outroKicker').textContent = mode.outro.kicker;
   document.getElementById('outroTitle').textContent = mode.outro.title;
-  document.getElementById('outroBadge').textContent = mode.outro.badge;
-  document.getElementById('outroPersona').textContent = mode.outro.personaName;
-  document.getElementById('outroProof').textContent = mode.outro.personaProof;
-  document.getElementById('outroTotalNum').textContent = mode.outro.totalNum;
-  document.getElementById('outroTotalSub').textContent = mode.outro.totalSub;
-  document.getElementById('outroNextLabel').textContent = mode.outro.nextLabel;
-  document.getElementById('outroNextDest').textContent = mode.outro.nextDest;
-  renderShareCardBody(mode.outro.cardType);
+  selectedAnnualCityId = mode.defaultAnnualCity || (mode.citySeq[0] && mode.citySeq[0].baseId) || null;
 
   // 交错插入城组与「情绪 / 气候过渡页」形成完整时间轴槽位
   citiesMount.innerHTML = '';
@@ -2511,35 +3578,10 @@ function applyNarrativeMode(modeId, resetScroll = true) {
   slotNodes = activeSlots.map((slot, sIdx) => {
     if (slot.type === 'transition') {
       const tr = slot.cfg;
-      const art = renderTransitionArtSVG(tr);
       const sec = document.createElement('div');
       sec.className = 'transition-scene';
       sec.dataset.transition = tr.id;
-      sec.innerHTML = `
-        <div class="tr-wash" style="background:${art.washBg}"></div>
-        <div class="tr-art-stage">
-          <div class="tr-art-layer tr-art-back">${art.backSVG}</div>
-          <div class="tr-art-layer tr-art-front">${art.frontSVG}</div>
-        </div>
-        <div class="tr-copy">
-          <div class="tr-tag">${tr.tag}</div>
-          <div class="tr-shift-bar">
-            <span class="tr-shift-label" style="color:${tr.fromColor}">${tr.fromLabel}</span>
-            <div class="tr-shift-track">
-              <div class="tr-shift-line" style="background:linear-gradient(90deg, ${tr.fromColor}, ${tr.toColor})"></div>
-              <div class="tr-shift-dot" style="background:${tr.toColor}"></div>
-            </div>
-            <span class="tr-shift-label" style="color:${tr.toColor}">${tr.toLabel}</span>
-          </div>
-          <div class="tr-headline">${tr.headline}</div>
-          <div class="tr-sub">${tr.sub}</div>
-          <div class="tr-next-wrap">
-            <div class="tr-next-title">即将展开 · ${tr.nextGroupTitle}</div>
-            <div class="tr-next-pills">
-              ${tr.nextCities.map(name => `<span class="tr-city-pill"><i style="background:${tr.toColor}"></i>${name}</span>`).join('')}
-            </div>
-          </div>
-        </div>`;
+      sec.innerHTML = renderTransitionSceneHTML(tr);
       citiesMount.appendChild(sec);
       return {
         type: 'transition',
@@ -2548,6 +3590,8 @@ function applyNarrativeMode(modeId, resetScroll = true) {
         cfg: tr,
         root: sec,
         wash: sec.querySelector('.tr-wash'),
+        frameInner: sec.querySelector('.tr-frame-inner'),
+        watermark: sec.querySelector('.tr-watermark-num'),
         artBack: sec.querySelector('.tr-art-back'),
         artFront: sec.querySelector('.tr-art-front'),
         tag: sec.querySelector('.tr-tag'),
@@ -2687,6 +3731,7 @@ function applyNarrativeMode(modeId, resetScroll = true) {
     currentScrollY = 0;
     scrollDriver.scrollTop = 0;
   }
+  refreshOutroUI();
   updateStage(currentScrollY, 0.016, true);
 }
 
@@ -2784,16 +3829,23 @@ function updateStage(y, dt = 0.016, snapPose = false) {
       const washOp = clamp(seg(p, 0.00, 0.14)) * (1 - washOut);
       if (sn.wash) {
         sn.wash.style.opacity = washOp.toFixed(3);
-        sn.wash.style.transform = `translate3d(0, ${((1 - washIn) * 44 - washOut * 140).toFixed(1)}px, 0)`;
+        sn.wash.style.transform = `translate3d(0, ${((1 - washIn) * 32 - washOut * 110).toFixed(1)}px, 0)`;
+      }
+      if (sn.frameInner) {
+        sn.frameInner.style.opacity = washOp.toFixed(3);
+      }
+      if (sn.watermark) {
+        sn.watermark.style.opacity = (clamp(seg(p, 0.04, 0.16)) * (1 - washOut)).toFixed(3);
+        sn.watermark.style.transform = `translate3d(0, ${((1 - washIn) * 40 - holdP * 22).toFixed(1)}px, 0)`;
       }
       if (sn.artBack) {
-        const bY = (1 - washIn) * 72 - holdP * 14 - washOut * 220;
-        sn.artBack.style.transform = `translate3d(0, ${bY.toFixed(1)}px, 0) scale(${(1.04 - 0.04 * washIn).toFixed(3)})`;
+        const bY = (1 - washIn) * 44 - holdP * 10 - washOut * 140;
+        sn.artBack.style.transform = `translate3d(0, ${bY.toFixed(1)}px, 0) scale(${(1.03 - 0.03 * washIn).toFixed(3)})`;
         sn.artBack.style.opacity = (clamp(seg(p, 0.02, 0.16)) * (1 - washOut * 0.8)).toFixed(3);
       }
       if (sn.artFront) {
         const fIn = easeExpoOut(seg(p, 0.04, 0.22));
-        const fY = (1 - fIn) * 96 - holdP * 28 - washOut * 280;
+        const fY = (1 - fIn) * 48 - holdP * 4 - washOut * 140;
         sn.artFront.style.transform = `translate3d(0, ${fY.toFixed(1)}px, 0)`;
         sn.artFront.style.opacity = (clamp(seg(p, 0.04, 0.16)) * (1 - washOut)).toFixed(3);
       }
@@ -3076,12 +4128,49 @@ function updateStage(y, dt = 0.016, snapPose = false) {
     whisperEl.style.opacity = '0';
   }
 
-  // 4) 尾页分享卡入场
+  // 4) 尾页超级纪念卡入场
   const outroIn = easeCubicOut(seg(y, OUTRO_START - 80, 320));
   const outroEl = document.getElementById('outroScene');
   outroEl.style.transform = `translate3d(0, ${((1 - outroIn) * 90).toFixed(1)}px, 0)`;
   outroEl.style.opacity = outroIn.toFixed(3);
-  outroEl.classList.toggle('interactive', outroIn > 0.85);
+  outroEl.classList.toggle('interactive', outroIn > 0.72);
+
+  // 4.2) 动态背景主题连续色彩插值（Landing -> 序章 -> 各城 -> 深色转折 -> 尾页）
+  if (window.ThemeEngine) {
+    let activeTheme = window.ThemeEngine.getTheme('intro');
+    if (landingVisible) {
+      activeTheme = window.ThemeEngine.getTheme('landing');
+    } else {
+      const pickedCity = activeCityList.find(c => c.id === selectedAnnualCityId) || activeCityList[0];
+      const outroTheme = window.ThemeEngine.getOutroTheme(pickedCity ? pickedCity.color : '#C83E2B', posterTheme);
+      const getSlotTheme = (sn) => {
+        if (!sn) return window.ThemeEngine.getTheme('intro');
+        return sn.type === 'transition'
+          ? window.ThemeEngine.getTransitionTheme(sn.cfg.theme)
+          : window.ThemeEngine.getTheme(sn.cfg.id);
+      };
+      if (outroIn > 0.02) {
+        const lastTheme = slotNodes.length > 0 ? getSlotTheme(slotNodes[slotNodes.length - 1]) : window.ThemeEngine.getTheme('intro');
+        activeTheme = window.ThemeEngine.blendThemes(lastTheme, outroTheme, outroIn);
+      } else if (slotNodes.length === 0) {
+        activeTheme = window.ThemeEngine.getTheme('intro');
+      } else if (y < CITIES_START) {
+        const tIntro = clamp((y - (CITIES_START - 220)) / 240);
+        activeTheme = window.ThemeEngine.blendThemes(window.ThemeEngine.getTheme('intro'), getSlotTheme(slotNodes[0]), tIntro);
+      } else {
+        const fIdx = clamp(Math.floor((y - CITIES_START) / STEP), 0, slotNodes.length - 1);
+        const curT = getSlotTheme(slotNodes[fIdx]);
+        const localP = (y - (CITIES_START + fIdx * STEP)) / S;
+        if (localP > 0.72 && fIdx < slotNodes.length - 1) {
+          const nextT = getSlotTheme(slotNodes[fIdx + 1]);
+          activeTheme = window.ThemeEngine.blendThemes(curT, nextT, clamp((localP - 0.72) / 0.24));
+        } else {
+          activeTheme = curT;
+        }
+      }
+    }
+    window.ThemeEngine.applyThemeToRoot(phoneScreenEl, activeTheme, workspaceEl);
+  }
 
   // 4.5) 模式 B 动态纬度刻度尺高亮与显隐联动
   const modeTicks = NARRATIVE_MODES[currentModeId]?.latTicks;
@@ -3216,12 +4305,44 @@ function startAutoPlay(fromTop = false) {
   document.getElementById('btnAutoPlay').textContent = '⏸ 暂停自动播放';
 }
 
-document.getElementById('btnEnterScroll').onclick = () => { closeWorkshop(); jumpToScroll(0); };
+document.getElementById('btnEnterScroll').onclick = () => { closeWorkshop(); dismissLanding(false); jumpToScroll(0); };
 document.getElementById('btnReopenWorkshop').onclick = () => {
+  dismissLanding(true);
   if (ENABLE_MASCOT) openWorkshop();
   else startAutoPlay(true);
 };
-document.getElementById('btnBackTop').onclick = () => { triggerIntroAnimation(); jumpToScroll(0); };
+document.getElementById('btnBackTop').onclick = () => { jumpToScroll(0, true); showLanding(false); };
+document.getElementById('btnStartReport').onclick = () => { dismissLanding(false); jumpToScroll(0, true); };
+document.getElementById('btnOpenPoster').onclick = () => openPosterModal();
+document.getElementById('btnClosePoster').onclick = () => closePosterModal();
+document.getElementById('btnModalToggleTheme').onclick = () => setPosterTheme(posterTheme === 'dark' ? 'light' : 'dark');
+document.getElementById('btnDownloadPoster').onclick = async () => {
+  const toast = document.getElementById('pmToast');
+  try {
+    const res = await window.FinalePoster.exportPosterPNG(getPosterOptions());
+    if (toast) toast.textContent = `已触发下载：${res.fileName} (${res.width}×${res.height})`;
+  } catch (e) {
+    if (toast) toast.textContent = '保存失败，请长按海报图片另存';
+  }
+};
+document.getElementById('btnCopyCaption').onclick = async () => {
+  const text = window.FinalePoster.buildShareCaption(getPosterOptions());
+  const toast = document.getElementById('pmToast');
+  try {
+    await navigator.clipboard.writeText(text);
+    if (toast) toast.textContent = '分享文案已复制到剪贴板 ✓';
+  } catch (e) {
+    if (toast) toast.textContent = '请手动选中复制：' + text.slice(0, 18) + '…';
+  }
+};
+document.querySelectorAll('.outro-theme-btn').forEach(btn => {
+  btn.onclick = () => setPosterTheme(btn.dataset.posterTheme);
+});
+/* 尾页滚轮透传：让用户停在尾页时仍可向上滚轮丝滑滑回最后一城 */
+document.getElementById('outroScene').addEventListener('wheel', (e) => {
+  if (e.target && e.target.closest && e.target.closest('.outro-city-chips')) return;
+  scrollDriver.scrollTop += e.deltaY;
+}, { passive: true });
 document.getElementById('wsRandBtn').onclick = () => {
   for (const {key, options} of AVATAR_SLOTS) {
     avatarState[key] = Math.floor(Math.random() * options.length);
@@ -3233,6 +4354,7 @@ document.getElementById('wsRandBtn').onclick = () => {
 document.querySelectorAll('.mode-btn').forEach(btn => {
   btn.onclick = () => {
     closeWorkshop();
+    dismissLanding(true);
     applyNarrativeMode(btn.dataset.mode, true);
   };
 });
@@ -3240,7 +4362,9 @@ document.querySelectorAll('.mode-btn').forEach(btn => {
 document.querySelectorAll('[data-jump]').forEach(btn => {
   btn.onclick = () => {
     const k = btn.dataset.jump;
+    if (k === 'landing') { jumpToScroll(0, true); return showLanding(false); }
     if (k === 'workshop') return openWorkshop();
+    dismissLanding(true);
     if (k === 'intro') { triggerIntroAnimation(); return jumpToScroll(0); }
     if (k === 'outro')  return jumpToScroll(TOTAL_SCROLL);
   };
@@ -3278,8 +4402,15 @@ window.__PREVIEW_DEBUG = {
     updateStage(currentScrollY, 0.016, true);
     return this.getState();
   },
+  dismissLanding(instant = true) { dismissLanding(instant); return this.getState(); },
+  showLanding(instant = true) { showLanding(instant); return this.getState(); },
+  selectAnnualCity(id) { selectAnnualCity(id); return this.getState(); },
+  setPosterTheme(mode) { setPosterTheme(mode); return this.getState(); },
+  openPosterModal() { return openPosterModal(); },
+  closePosterModal() { closePosterModal(); },
   jumpSlot(idOrIdx, p = 0.64, clockSecVal = 1.2) {
     closeWorkshop(true);
+    dismissLanding(true);
     let idx = typeof idOrIdx === 'number'
       ? clamp(idOrIdx, 0, Math.max(0, slotNodes.length - 1))
       : slotNodes.findIndex(s => s.cfg.id === idOrIdx);
@@ -3293,6 +4424,7 @@ window.__PREVIEW_DEBUG = {
   getState() {
     const idx = clamp(Math.floor((currentScrollY - CITIES_START) / STEP), 0, Math.max(0, slotNodes.length - 1));
     const curSlot = currentScrollY >= CITIES_START ? slotNodes[idx] : null;
+    const tier = window.FinalePoster ? window.FinalePoster.getAchievementTier(activeCityList.length) : null;
     return {
       y: currentScrollY,
       S, STEP, CITIES_START, OUTRO_START, TOTAL_SCROLL,
@@ -3302,6 +4434,12 @@ window.__PREVIEW_DEBUG = {
       slotId: curSlot ? curSlot.cfg.id : 'intro',
       localP: curSlot ? Number(((currentScrollY - (CITIES_START + idx * STEP)) / S).toFixed(3)) : 0,
       topRightMeta: document.getElementById('topRightMeta').textContent,
+      bgMid: phoneScreenEl.style.getPropertyValue('--bg-mid'),
+      surface: phoneScreenEl.getAttribute('data-surface'),
+      landingVisible,
+      selectedAnnualCityId,
+      posterTheme,
+      achievementTier: tier ? tier.title : '',
       enableMascot: ENABLE_MASCOT,
       debugMode: DEBUG_MODE,
       stageReady: !!(stageCompanion && stageCompanion.ready),
@@ -3318,25 +4456,37 @@ applyNarrativeMode(qs.get('mode') || 'a', true);
 
 const initP = qs.has('p') ? clamp(parseFloat(qs.get('p')) || 0.64, 0, 1) : 0.64;
 const initView = qs.get('view');
-if (initView === 'intro') {
+const skipLanding = qs.get('skipLanding') === '1';
+if (initView === 'landing') {
+  jumpToScroll(0, true);
+  showLanding(true);
+} else if (initView === 'intro') {
+  dismissLanding(true);
   jumpToScroll(0, true);
 } else if (initView === 'outro') {
+  dismissLanding(true);
   jumpToScroll(TOTAL_SCROLL, true);
 } else if (initView && /^overlap(\d*)$/.test(initView)) {
+  dismissLanding(true);
   const oi = parseInt(initView.replace('overlap', '') || '0', 10);
   jumpToScroll(CITIES_START + clamp(oi, 0, Math.max(0, slotNodes.length - 2)) * STEP + 0.86 * S, true);
 } else if (initView && /^city(\d+)$/.test(initView)) {
+  dismissLanding(true);
   const ci = parseInt(initView.replace('city', ''), 10);
   const foundSlot = slotNodes.findIndex(s => s.type === 'city' && s.citySeqIdx === ci);
   jumpToScroll(CITIES_START + Math.max(0, foundSlot) * STEP + initP * S, true);
 } else if (initView) {
+  dismissLanding(true);
   const foundIdx = slotNodes.findIndex(s => s.cfg.id === initView);
   if (foundIdx >= 0) {
     const targetP = (slotNodes[foundIdx].type === 'transition' && !qs.has('p')) ? 0.62 : initP;
     jumpToScroll(CITIES_START + foundIdx * STEP + targetP * S, true);
   }
-} else if (!ENABLE_MASCOT) {
-  triggerIntroAnimation();
+} else if (skipLanding || ENABLE_MASCOT) {
+  dismissLanding(true);
+  if (!ENABLE_MASCOT) triggerIntroAnimation();
+} else {
+  showLanding(true);
 }
 updateStage(currentScrollY, 0.016, true);
 

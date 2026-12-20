@@ -72,12 +72,163 @@
     }
   }
 
-  /* ===== L0 暖宣纸底 + 4% 纸纹 ===== */
-  .l0-paper-grain { position: absolute; inset: 0; z-index: 0; background: var(--paper); pointer-events: none; }
+  /* ===== 动态主题背景（由 ThemeEngine 驱动连续插值与明暗自适应） ===== */
+  .frame {
+    --bg-top: #F2DFC8; --bg-mid: #F8EFE2; --bg-bottom: #F2E5D3;
+    --bg-glow: rgba(168,56,43,0.13); --theme-accent: #A8382B;
+    --chrome-ink: #1F1C18; --chrome-muted: #7D7466;
+    background: var(--bg-mid);
+  }
+  .l0-paper-grain {
+    position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 48%, var(--bg-bottom) 100%);
+  }
+  .l0-bg-atmosphere {
+    position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: radial-gradient(ellipse 92% 48% at 50% 34%, var(--bg-glow) 0%, transparent 74%);
+  }
   .l0-paper-grain::after {
-    content: ""; position: absolute; inset: 0; opacity: 0.05; mix-blend-mode: multiply;
+    content: ""; position: absolute; inset: 0; opacity: 0.052; mix-blend-mode: multiply;
     background-image: var(--noise);
   }
+  .frame[data-surface="dark"] .l0-paper-grain::after { opacity: 0.075; mix-blend-mode: soft-light; }
+  .frame[data-surface="dark"] .brand-bar { color: rgba(247,241,227,0.58); }
+  .frame[data-surface="dark"] .brand-left { color: rgba(247,241,227,0.92); }
+  .frame[data-surface="dark"] .brand-left i { color: var(--theme-accent); }
+
+  /* ===== 华丽 Landing 首页（黑金漆器典藏） ===== */
+  .landing-screen {
+    position: absolute; inset: 0; z-index: 90;
+    background:
+      radial-gradient(ellipse 88% 48% at 50% 34%, rgba(218,176,108,0.20) 0%, rgba(168,56,43,0.10) 42%, transparent 74%),
+      linear-gradient(180deg, #16110F 0%, #241714 52%, #130E0D 100%);
+    color: #F7F1E3; display: flex; flex-direction: column; justify-content: space-between;
+    padding: 28px 24px 48px; overflow: hidden; pointer-events: auto;
+    transition: transform 0.78s cubic-bezier(0.16, 1, 0.30, 1), opacity 0.56s ease;
+  }
+  .landing-screen.is-dismissed { transform: translate3d(0, -104%, 0) scale(0.985); opacity: 0; pointer-events: none; }
+  .landing-screen.hidden-instant { display: none; }
+  .landing-frame-outer { position: absolute; inset: 14px; border: 1px solid rgba(223,190,130,0.34); border-radius: 22px; pointer-events: none; }
+  .landing-top { position: relative; z-index: 3; display: flex; justify-content: space-between; font-family: var(--font-num); font-size: 9.5px; letter-spacing: 0.18em; color: rgba(223,190,130,0.80); padding: 4px 6px 0; }
+  .landing-theater { position: relative; z-index: 3; height: 360px; display: flex; align-items: center; justify-content: center; }
+  .landing-arch-card {
+    position: relative; width: 262px; height: 320px; border-radius: 136px 136px 18px 18px; overflow: hidden;
+    background: radial-gradient(ellipse 84% 62% at 50% 34%, rgba(224,165,92,0.34) 0%, rgba(168,56,43,0.42) 48%, rgba(28,18,16,0.96) 100%);
+    border: 1.5px solid rgba(223,190,130,0.58); box-shadow: 0 28px 60px rgba(0,0,0,0.52);
+  }
+  .landing-year-bg { position: absolute; top: 38px; left: 0; right: 0; text-align: center; font-family: var(--font-num); font-size: 62px; font-weight: 700; letter-spacing: 0.12em; color: rgba(255,243,214,0.12); z-index: 1; }
+  .landing-moon { position: absolute; left: 50%; top: 54px; width: 118px; height: 118px; margin-left: -59px; border-radius: 50%; background: radial-gradient(circle at 42% 38%, rgba(255,237,192,0.92), rgba(223,174,96,0.62) 60%, rgba(198,92,54,0.08) 100%); z-index: 1; }
+  .landing-art { position: absolute; object-fit: contain; object-position: center bottom; filter: drop-shadow(0 12px 22px rgba(0,0,0,0.38)); }
+  .landing-art.la-back-l { left: -20px; bottom: 26px; width: 146px; height: 184px; opacity: 0.80; z-index: 2; }
+  .landing-art.la-back-r { right: -18px; bottom: 28px; width: 144px; height: 180px; opacity: 0.82; z-index: 2; }
+  .landing-art.la-hero { left: 50%; bottom: 18px; width: 210px; height: 224px; margin-left: -105px; z-index: 4; }
+  .landing-art.la-fg { left: -6px; right: -6px; bottom: -2px; width: calc(100% + 12px); height: 76px; object-fit: cover; z-index: 5; opacity: 0.92; }
+  .landing-copy { position: relative; z-index: 3; text-align: center; padding: 0 6px; }
+  .landing-eyebrow { font-family: var(--font-num); font-size: 9.5px; letter-spacing: 0.24em; color: rgba(223,190,130,0.85); margin-bottom: 8px; }
+  .landing-title { font-family: var(--font-serif); font-size: 38px; font-weight: 700; letter-spacing: 0.18em; padding-left: 0.18em; background: linear-gradient(180deg, #FFF8E9 0%, #E7C98F 72%, #C99D5A 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .landing-sub { margin-top: 8px; font-family: var(--font-serif); font-size: 13px; line-height: 1.6; color: rgba(247,241,227,0.72); }
+  .landing-stats { margin: 18px auto 0; display: grid; grid-template-columns: repeat(3, 1fr); max-width: 316px; padding: 10px 4px; border-top: 1px solid rgba(223,190,130,0.24); border-bottom: 1px solid rgba(223,190,130,0.24); }
+  .landing-stat-cell b { display: block; font-family: var(--font-num); font-size: 18px; color: #F4DCA8; }
+  .landing-stat-cell span { display: block; font-size: 9.5px; color: rgba(247,241,227,0.56); margin-top: 2px; }
+  .landing-stat-cell + .landing-stat-cell { border-left: 1px solid rgba(223,190,130,0.18); }
+  .btn-landing-start {
+    width: 100%; height: 52px; border: 1px solid rgba(255,232,184,0.52); border-radius: 99px;
+    background: linear-gradient(135deg, #C84430 0%, #A22D21 56%, #7F2117 100%); color: #FFF8EC;
+    font-family: var(--font-serif); font-size: 15px; font-weight: 700; letter-spacing: 0.08em; cursor: pointer;
+    box-shadow: 0 14px 32px rgba(176,48,32,0.42); display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .landing-footnote { text-align: center; margin-top: 10px; font-family: var(--font-num); font-size: 9px; letter-spacing: 0.14em; color: rgba(247,241,227,0.44); }
+
+  /* ===== 间奏页深色/沙金高奢主题增强 ===== */
+  .im-thatday .im-title { color: #FAF4E8; }
+  .im-thatday .im-title span { color: #EE9E52; }
+  .im-thatday .im-tag { color: #DFBE82; }
+  .im-thatday .im-stat, .im-thatday .im-row { border-color: rgba(247,241,227,0.16); color: #F4EDE0; }
+  .im-thatday .im-stat b { color: #EE9E52; }
+  .im-thatday .im-stat p, .im-thatday .im-row p, .im-thatday .im-foot { color: rgba(247,241,227,0.72); }
+
+  /* ===== 超级纪念尾页（FinalePoster 共享视觉） ===== */
+  .outro-scene { position: absolute; inset: 0; z-index: 80; padding: 48px 18px 46px; display: flex; flex-direction: column; justify-content: space-between; pointer-events: none; color: var(--chrome-ink); }
+  .outro-scene.interactive { pointer-events: auto; }
+  .outro-top-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; padding: 0 4px; }
+  .outro-kicker { font-family: var(--font-num); font-size: 9.5px; font-weight: 600; color: var(--theme-accent, #DFBE82); letter-spacing: 0.14em; }
+  .outro-heading { font-family: var(--font-serif); font-size: 19px; font-weight: 700; margin-top: 2px; line-height: 1.18; color: var(--chrome-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .outro-theme-toggle { display: inline-flex; padding: 2px; border-radius: 99px; background: rgba(128,118,108,0.18); border: 1px solid rgba(223,190,130,0.28); }
+  .outro-theme-btn { border: none; background: transparent; color: var(--chrome-muted); font-size: 10px; font-weight: 600; padding: 4px 8px; border-radius: 99px; cursor: pointer; }
+  .outro-theme-btn.active { background: #DFBE82; color: #1A1412; }
+  .fc-card { position: relative; border-radius: 18px; padding: 15px 14px 13px; overflow: hidden; display: flex; flex-direction: column; gap: 11px; }
+  .fc-card.fc-dark { background: linear-gradient(165deg, rgba(34,26,24,0.96) 0%, rgba(20,15,14,0.98) 100%); border: 1px solid rgba(223,190,130,0.42); box-shadow: 0 22px 48px rgba(0,0,0,0.44); color: #F7F1E3; }
+  .fc-card.fc-light { background: linear-gradient(165deg, #FFFDF8 0%, #F5ECE0 100%); border: 1px solid rgba(31,28,24,0.14); box-shadow: 0 18px 42px rgba(28,22,16,0.14); color: #1F1C18; }
+  .fc-frame-inner { position: absolute; inset: 6px; border-radius: 13px; border: 1px solid rgba(223,190,130,0.16); pointer-events: none; }
+  .fc-light .fc-frame-inner { border-color: rgba(31,28,24,0.08); }
+  .fc-head { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .fc-tier-pill { display: inline-block; font-family: var(--font-num); font-size: 9px; font-weight: 700; letter-spacing: 0.10em; padding: 2px 7px; border-radius: 4px; background: rgba(223,190,130,0.16); border: 1px solid rgba(223,190,130,0.42); color: var(--fc-tier, #DFBE82); }
+  .fc-light .fc-tier-pill { background: rgba(168,56,43,0.08); border-color: rgba(168,56,43,0.28); color: #A8382B; }
+  .fc-tier-title { font-family: var(--font-serif); font-size: 20px; font-weight: 700; margin-top: 4px; line-height: 1.18; }
+  .fc-tier-sub { font-family: var(--font-num); font-size: 9.5px; opacity: 0.65; margin-top: 2px; }
+  .fc-arch-stage { position: relative; z-index: 2; height: 222px; border-radius: 96px 96px 12px 12px; overflow: hidden; border: 1px solid rgba(223,190,130,0.44); }
+  .fc-arch-border { position: absolute; inset: 6px; border-radius: 90px 90px 8px 8px; border: 1px solid rgba(255,244,218,0.18); pointer-events: none; z-index: 5; }
+  .fc-arch-watermark { position: absolute; top: 12px; left: 0; right: 0; text-align: center; font-family: var(--font-num); font-size: 72px; font-weight: 700; color: rgba(255,246,226,0.09); z-index: 1; }
+  .fc-arch-art { position: absolute; inset: 0; z-index: 2; }
+  .fc-arch-l1 { position: absolute; left: 0; right: 0; bottom: 26px; width: 100%; height: 108px; object-fit: cover; opacity: 0.56; }
+  .fc-arch-l4 { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); height: 186px; width: auto; max-width: 86%; object-fit: contain; object-position: center bottom; filter: drop-shadow(0 12px 22px rgba(0,0,0,0.36)); }
+  .fc-arch-l4 { bottom: 26px; height: 186px; }
+  .fc-arch-l5 { position: absolute; left: -6px; right: -6px; bottom: 0; width: calc(100% + 12px); height: 78px; object-fit: cover; object-position: center bottom; }
+  .fc-arch-scrim { position: absolute; left: 0; right: 0; bottom: 0; height: 122px; background: linear-gradient(to top, rgba(10,8,8,0.92) 0%, rgba(10,8,8,0.58) 54%, transparent 100%); z-index: 3; }
+  .fc-arch-caption { position: absolute; left: 14px; right: 14px; bottom: 10px; z-index: 4; color: #FAF4E8; }
+  .fc-arch-kicker { display: flex; justify-content: space-between; font-family: var(--font-num); font-size: 9px; color: #DFBE82; }
+  .fc-arch-title-row { display: flex; align-items: baseline; gap: 6px; margin-top: 2px; }
+  .fc-arch-zh { font-family: var(--font-serif); font-size: 25px; font-weight: 700; line-height: 1.1; }
+  .fc-arch-seal { font-family: var(--font-serif); font-size: 9px; border: 1px solid rgba(223,190,130,0.72); color: #DFBE82; padding: 0 3px; border-radius: 2px; }
+  .fc-arch-en { font-family: var(--font-num); font-size: 9.5px; letter-spacing: 0.14em; opacity: 0.72; }
+  .fc-arch-quote { font-size: 10.5px; opacity: 0.88; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fc-wall-label { display: flex; justify-content: space-between; font-family: var(--font-num); font-size: 8.5px; letter-spacing: 0.10em; opacity: 0.56; margin-bottom: 6px; }
+  .fc-stamps-grid { display: grid; gap: 5px; }
+  .fc-cols-5 { grid-template-columns: repeat(5, 1fr); }
+  .fc-cols-4 { grid-template-columns: repeat(4, 1fr); }
+  .fc-cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .fc-stamp-btn { position: relative; border: 1px solid rgba(255,255,255,0.16); border-radius: 5px; padding: 5px 2px; background: var(--st-col, #A8382B); color: #FFF; text-align: center; cursor: pointer; }
+  .fc-stamp-btn.fc-stamp-tall { padding: 8px 3px; }
+  .fc-stamp-btn.is-selected { border-color: #DFBE82; box-shadow: 0 0 0 1.5px #DFBE82; }
+  .fc-st-zh { display: block; font-size: 10px; font-weight: 700; }
+  .fc-st-iata { display: block; font-family: var(--font-num); font-size: 7.5px; opacity: 0.84; }
+  .fc-st-star { position: absolute; right: 2px; top: 1px; font-style: normal; font-size: 7px; color: #FFE099; }
+  .fc-dual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .fc-dual-card { position: relative; border-radius: 10px; padding: 7px 6px; border: 1px solid rgba(223,190,130,0.28); background: rgba(255,255,255,0.05); color: inherit; cursor: pointer; display: flex; align-items: center; gap: 6px; text-align: left; }
+  .fc-dual-card.is-selected { border-color: #DFBE82; box-shadow: 0 0 0 1.5px #DFBE82; }
+  .fc-dual-card img { width: 42px; height: 48px; object-fit: contain; }
+  .fc-dual-meta strong { display: block; font-family: var(--font-serif); font-size: 12px; }
+  .fc-dual-meta span { display: block; font-size: 9px; opacity: 0.68; }
+  .fc-dual-tag { position: absolute; right: 5px; top: 4px; font-style: normal; font-size: 7.5px; padding: 1px 4px; border-radius: 3px; background: #DFBE82; color: #1A1412; font-weight: 700; }
+  .fc-solo-strip { border-radius: 10px; padding: 12px 14px; border: 1px solid rgba(223,190,130,0.34); background: rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center; }
+  .fc-solo-k { display: block; font-family: var(--font-num); font-size: 8.5px; opacity: 0.62; }
+  .fc-solo-left strong { display: block; font-family: var(--font-serif); font-size: 13px; margin-top: 3px; }
+  .fc-solo-right { font-family: var(--font-num); font-size: 20px; font-weight: 700; color: var(--fc-tier, #DFBE82); }
+  .fc-bottom { position: relative; z-index: 2; padding-top: 9px; border-top: 1px solid rgba(223,190,130,0.22); display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; }
+  .fc-total-num { font-family: var(--font-num); font-size: 19px; font-weight: 700; }
+  .fc-total-sub { font-size: 9.5px; opacity: 0.66; }
+  .fc-stamp-mark { border: 1.5px solid #D95742; color: #E87460; background: rgba(200,62,43,0.12); border-radius: 5px; padding: 3px 6px; text-align: center; font-family: var(--font-serif); font-size: 11px; font-weight: 700; transform: rotate(-4deg); }
+  .fc-stamp-mark small { display: block; font-family: var(--font-num); font-size: 7.5px; }
+  .outro-picker-label { font-family: var(--font-num); font-size: 9px; letter-spacing: 0.12em; color: var(--chrome-muted); margin-bottom: 5px; display: flex; justify-content: space-between; }
+  .outro-city-chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+  .outro-city-chips::-webkit-scrollbar { display: none; }
+  .annual-chip { flex-shrink: 0; display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 99px; border: 1px solid rgba(223,190,130,0.28); background: rgba(128,118,108,0.14); color: var(--chrome-ink); font-size: 11px; cursor: pointer; }
+  .annual-chip i { width: 6px; height: 6px; border-radius: 50%; }
+  .annual-chip.active { background: #DFBE82; border-color: #DFBE82; color: #1A1412; font-weight: 700; }
+  .outro-actions { display: flex; flex-direction: column; gap: 7px; }
+  .btn-save-poster { width: 100%; height: 44px; border: 1px solid rgba(255,232,184,0.48); border-radius: 12px; background: linear-gradient(135deg, #C84430 0%, #9E2B1E 100%); color: #FFF8EC; font-family: var(--font-serif); font-size: 13.5px; font-weight: 700; cursor: pointer; }
+  .outro-sub-actions { display: flex; gap: 8px; }
+  .btn-ghost { flex: 1; height: 34px; border-radius: 10px; border: 1px solid rgba(223,190,130,0.30); background: rgba(128,118,108,0.14); color: var(--chrome-ink); font-size: 11.5px; font-weight: 600; cursor: pointer; }
+  .poster-modal { position: absolute; inset: 0; z-index: 98; background: rgba(14,11,10,0.90); backdrop-filter: blur(12px); display: flex; flex-direction: column; padding: 20px 18px 22px; opacity: 0; pointer-events: none; transition: opacity 0.25s ease; }
+  .poster-modal.open { opacity: 1; pointer-events: auto; }
+  .pm-head { display: flex; justify-content: space-between; align-items: center; color: #F7F1E3; margin-bottom: 10px; }
+  .pm-close { width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(247,241,227,0.28); background: rgba(255,255,255,0.08); color: #F7F1E3; cursor: pointer; }
+  .pm-preview-area { flex: 1; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .pm-poster-img { max-width: 100%; max-height: 100%; border-radius: 12px; border: 1px solid rgba(223,190,130,0.36); }
+  .pm-loading { color: rgba(247,241,227,0.72); font-size: 12px; }
+  .pm-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  .pm-btn-row { display: flex; gap: 8px; }
+  .pm-toast { text-align: center; font-size: 11px; color: #DFBE82; min-height: 16px; }
 
   /* ===== L0.5 印泥朱 S 形变速轨迹线（沿右侧留白生长） ===== */
   .l05-ribbon { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; overflow: visible; }
@@ -525,8 +676,9 @@
 
   <div class="stage" id="stage">
     <div class="frame" id="frame">
-      <!-- L0 固定暖宣纸底 + 纸纹 -->
+      <!-- L0 动态矿染宣纸底 + 纸纹 -->
       <div class="l0-paper-grain"></div>
+      <div class="l0-bg-atmosphere"></div>
 
       <!-- L0.5 印泥朱 S 形变速轨迹线 -->
       <svg class="l05-ribbon" viewBox="0 0 390 844" aria-hidden="true">
@@ -552,8 +704,46 @@
       <div class="whispers" id="whispers"></div>
       <!-- 序章 -->
       <div class="intro-scene" id="introScene"></div>
-      <!-- 尾页分享卡 -->
+      <!-- 尾页超级纪念卡 -->
       <div class="outro-scene" id="outroScene"></div>
+      <!-- 华丽 Landing 首页 -->
+      <div class="landing-screen" id="landingScreen">
+        <div class="landing-frame-outer"></div>
+        <div class="landing-top"><span>ZHEXING · ARCHIVE</span><span id="landingTopMeta">EDITION 2026</span></div>
+        <div class="landing-theater">
+          <div class="landing-arch-card">
+            <div class="landing-year-bg">2026</div>
+            <div class="landing-moon"></div>
+            <img class="landing-art la-back-l" src="assets/cities/chongqing/l4_hero.png" alt="重庆"/>
+            <img class="landing-art la-back-r" src="assets/cities/hangzhou/l4_hero.png" alt="杭州"/>
+            <img class="landing-art la-hero" id="landingHeroImg" src="assets/cities/beijing/l4_hero.png" alt="北京"/>
+            <img class="landing-art la-fg" src="assets/cities/beijing/l5_fg.png" alt=""/>
+          </div>
+        </div>
+        <div class="landing-copy">
+          <div class="landing-eyebrow">ANNUAL TRAVEL CHRONICLE</div>
+          <h1 class="landing-title">折行 2026</h1>
+          <p class="landing-sub">把十二个月的光阴与步履<br>折进一卷可触摸的立体山河纸卷</p>
+          <div class="landing-stats" id="landingStats"></div>
+        </div>
+        <div>
+          <button type="button" class="btn-landing-start" id="btnStartReport">✦ 点击开启我的年度旅行报告 →</button>
+          <div class="landing-footnote">LINCHUAN · LIMITED PAPER-CUT EDITION</div>
+        </div>
+      </div>
+      <!-- 海报预览与导出弹层 -->
+      <div class="poster-modal" id="posterModal" aria-hidden="true">
+        <div class="pm-head"><strong>2026 超级纪念海报 · 9:16 高清版</strong><button type="button" class="pm-close" id="btnClosePoster">×</button></div>
+        <div class="pm-preview-area" id="pmPreviewArea"><div class="pm-loading">正在渲染高清海报…</div></div>
+        <div class="pm-actions">
+          <div class="pm-btn-row">
+            <button type="button" class="btn-ghost" id="btnModalToggleTheme" style="color:#F7F1E3;">切换宣纸版式</button>
+            <button type="button" class="btn-ghost" id="btnCopyCaption" style="color:#F7F1E3;">复制分享文案</button>
+          </div>
+          <button type="button" class="btn-save-poster" id="btnDownloadPoster">↓ 保存高清图片 (PNG)</button>
+          <div class="pm-toast" id="pmToast"></div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -563,7 +753,8 @@
     <button type="button" data-mode="a" class="active" title="Mode A · 四季折痕 · 远行者（15 城全量）">A</button>
     <button type="button" data-mode="b" title="Mode B · 一卷尺量中国 · 跨度者（6 城纬度）">B</button>
     <button type="button" data-mode="c" title="Mode C · 五种出逃 · 切片者（8 城动机）">C</button>
-    <button type="button" data-mode="d" title="Mode D · 一城深耕 · 慢行者（2 城深耕）">D</button>
+    <button type="button" data-mode="d" title="Mode D · 双城共振 · 慢行者（2 城深耕）">D</button>
+    <button type="button" data-mode="e" title="Mode E · 一城深境 · 独行诗（1 城珍藏）">E</button>
   </div>
 
   <!-- prefers-reduced-motion 静态全展开回退 -->
@@ -574,6 +765,8 @@
   <script src="vendor/ScrollTrigger.min.js"></script>
   <script src="vendor/CustomEase.min.js"></script>
   <script src="vendor/lenis.min.js"></script>
+  <script src="theme-engine.js"></script>
+  <script src="finale-poster.js"></script>
   <script>
 (function () {
   'use strict';
@@ -851,6 +1044,28 @@
         totalNum: '2 城 · 3 次出发', totalSub: '杭州重游 2 次 + 重庆 1 次 · 9 天 7 晚',
         nextLabel: '不数城市数量，只记真实瞬间', nextDest: '2027 → 再去一次杭州'
       }
+    },
+    e: {
+      id: 'e', brandRight: 'MODE E · 一城深境 · 独行诗',
+      intro: {
+        tag: '2026 年度旅行纸卷 · 独城篇', scraps: ['hangzhou', 'hangzhou', 'hangzhou'],
+        hook: '2026，你只去了<br>1 座城。',
+        lead: '不必用城市数量丈量丰盈。这一年你把两场最完整的晴天与晨雾，全都留给了同一片湖。',
+        big: '1', unit: '座城',
+        note: '重返 2 次 · 共 4 天 3 晚 · 14.8 公里环湖骑行',
+        sub: ['1 座城', '2 次重返', '06:10 断桥'],
+        cue: '慢慢滑 · 收藏你独有的湖光'
+      },
+      slots: [
+        { type: 'city', id: 'hangzhou', chapter: '01 / 01 · 全年唯一深耕', whisper: '一整年只把机票和早班高铁，留给了同一座城', copy: { stay: '春夏与深秋 · 共 4 天 3 晚', persona: '一整年只偏爱这一片湖，却看得比任何人都仔细', metric: '06:10', metricNote: '比游客早起 2 小时 · 独自走完还没醒来的断桥与白堤', stories: ['春去时赶在人潮之前看完雷峰塔晨雾，买了 2 盒明前龙井', '秋来干脆收起攻略，只环西湖骑行 14.8 公里等一场日落'] } }
+      ],
+      outro: {
+        kicker: 'MODE E · 独城珍藏结语', title: '一座城，也装得下一整年', badge: '2026 独城珍藏',
+        persona: '一城深境的独行者', proof: '全年 1 城 · 重返 2 次 · 记住每一寸晨雾与晚风',
+        cardType: 'solo1',
+        totalNum: '1 城 · 4 天 · 3 晚', totalSub: '2026 折行独城诗笺 · 把深情留给同一片湖',
+        nextLabel: '不急着收集地图，明年再去遇见第 2 座城', nextDest: '2027 心愿单 → 敦煌'
+      }
     }
   };
   /* ---------------- DOM 引用与运行态 ---------------- */
@@ -872,6 +1087,118 @@
   var totalScroll = 0, outroStart = 0, outroLen = 0, slotGeometry = [];
   var currentModeId = 'a';
   var ribbonLen = 0;
+  var lsAnnualCityId = null;
+  var lsPosterTheme = 'dark';
+  var lsLandingVisible = true;
+  var lsVisitedCities = [];
+  var landingScreenEl = $id('landingScreen');
+  var posterModalEl = $id('posterModal');
+
+  function getLsPosterOptions() {
+    var mode = MODE_DEFS[currentModeId] || MODE_DEFS.a;
+    var o = mode.outro || {};
+    return {
+      visitedCities: lsVisitedCities,
+      selectedCityId: lsAnnualCityId || (lsVisitedCities[0] && lsVisitedCities[0].id),
+      modeMeta: {
+        personaName: o.persona || '',
+        totalNum: o.totalNum || '',
+        totalSub: o.totalSub || ''
+      },
+      posterTheme: lsPosterTheme,
+      nextLabel: o.nextLabel || '',
+      nextDest: o.nextDest || ''
+    };
+  }
+
+  function refreshLsOutro() {
+    var mode = MODE_DEFS[currentModeId] || MODE_DEFS.a;
+    var mount = $id('lsFinaleMount');
+    if (mount && window.FinalePoster) {
+      mount.innerHTML = window.FinalePoster.renderFinaleCardHTML(getLsPosterOptions());
+      Array.prototype.slice.call(mount.querySelectorAll('[data-pick-city]')).forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          lsAnnualCityId = btn.getAttribute('data-pick-city');
+          refreshLsOutro();
+        });
+      });
+    }
+    var chips = $id('lsCityChips');
+    if (chips) {
+      chips.innerHTML = lsVisitedCities.map(function (c) {
+        return '<button type="button" class="annual-chip' + (c.id === lsAnnualCityId ? ' active' : '') + '" data-chip="' + c.id + '"><i style="background:' + c.color + '"></i>' + c.nameZh + '</button>';
+      }).join('');
+      Array.prototype.slice.call(chips.querySelectorAll('[data-chip]')).forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          lsAnnualCityId = btn.getAttribute('data-chip');
+          refreshLsOutro();
+        });
+      });
+    }
+    var hint = $id('lsPickedHint');
+    var picked = lsVisitedCities.filter(function (c) { return c.id === lsAnnualCityId; })[0];
+    if (hint) hint.textContent = '当前：' + (picked ? picked.nameZh : '—');
+    Array.prototype.slice.call(outroScene.querySelectorAll('.outro-theme-btn')).forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-poster-theme') === lsPosterTheme);
+    });
+    var mt = $id('btnModalToggleTheme');
+    if (mt) mt.textContent = lsPosterTheme === 'dark' ? '切换宣纸版式' : '切换黑金版式';
+  }
+
+  function updateLsDynamicTheme(y) {
+    if (!window.ThemeEngine) return;
+    if (lsLandingVisible) {
+      window.ThemeEngine.applyThemeToRoot(frame, window.ThemeEngine.getTheme('landing'));
+      return;
+    }
+    var getT = function (g) {
+      if (!g) return window.ThemeEngine.getTheme('intro');
+      if (g.type === 'intermezzo') return window.ThemeEngine.getTheme('im_' + g.id);
+      return window.ThemeEngine.getTheme(g.id);
+    };
+    var picked = lsVisitedCities.filter(function (c) { return c.id === lsAnnualCityId; })[0] || lsVisitedCities[0];
+    var outroTheme = window.ThemeEngine.getOutroTheme(picked ? picked.color : '#C83E2B', lsPosterTheme);
+    var t = window.ThemeEngine.getTheme('intro');
+    if (y >= outroStart - 80) {
+      var lastT = slotGeometry.length ? getT(slotGeometry[slotGeometry.length - 1]) : window.ThemeEngine.getTheme('intro');
+      t = window.ThemeEngine.blendThemes(lastT, outroTheme, clamp((y - (outroStart - 80)) / 320, 0, 1));
+    } else if (y < SLOTS_START) {
+      t = window.ThemeEngine.blendThemes(window.ThemeEngine.getTheme('intro'), getT(slotGeometry[0]), clamp((y - (SLOTS_START - 240)) / 260, 0, 1));
+    } else if (slotGeometry.length) {
+      var idx = clamp(Math.floor((y - SLOTS_START) / STEP), 0, slotGeometry.length - 1);
+      var curT = getT(slotGeometry[idx]);
+      var p = (y - (SLOTS_START + idx * STEP)) / S;
+      if (p > 0.72 && idx < slotGeometry.length - 1) {
+        t = window.ThemeEngine.blendThemes(curT, getT(slotGeometry[idx + 1]), clamp((p - 0.72) / 0.24, 0, 1));
+      } else {
+        t = curT;
+      }
+    }
+    window.ThemeEngine.applyThemeToRoot(frame, t);
+  }
+
+  function dismissLsLanding(instant) {
+    lsLandingVisible = false;
+    if (instant) landingScreenEl.classList.add('is-dismissed', 'hidden-instant');
+    else landingScreenEl.classList.add('is-dismissed');
+    updateLsDynamicTheme(master ? master.progress() * totalScroll : 0);
+  }
+
+  function showLsLanding(instant) {
+    lsLandingVisible = true;
+    if (instant) landingScreenEl.classList.remove('hidden-instant', 'is-dismissed');
+    else { landingScreenEl.classList.remove('hidden-instant'); requestAnimationFrame(function () { landingScreenEl.classList.remove('is-dismissed'); }); }
+    updateLsDynamicTheme(0);
+  }
+
+  function openLsPoster() {
+    posterModalEl.classList.add('open');
+    var area = $id('pmPreviewArea');
+    area.innerHTML = '<div class="pm-loading">正在渲染高清海报 (1170×2080)…</div>';
+    window.FinalePoster.generatePosterDataURL(getLsPosterOptions()).then(function (res) {
+      area.innerHTML = '<img class="pm-poster-img" src="' + res.dataUrl + '" alt="2026 超级纪念海报"/>';
+    });
+  }
 
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
   function toCn(n) { return ['', '一', '二', '三', '四', '五'][n] || String(n); }
@@ -995,63 +1322,19 @@
 
   function buildOutroInnerHTML(mode) {
     var o = mode.outro;
-    var wall = '';
-    var i, c, idx;
-    if (o.cardType === 'grid15') {
-      idx = 0;
-      wall = '<div class="o-wall grid15">' + o.stamps.map(function (cid) {
-        var cc = CITIES[cid];
-        idx++;
-        return '<div class="stamp" style="border-top-color:' + cc.ink + '">' +
-          '<div class="stamp-img"><img src="' + cc.assets.l4 + '" alt="' + cc.nameZh + '" draggable="false"></div>' +
-          '<div class="stamp-cap"><span>' + pad2(idx) + ' ' + cc.nameZh + '</span><em>' + cc.iata + '</em></div>' +
-        '</div>';
-      }).join('') + '</div>';
-    } else if (o.cardType === 'strip') {
-      wall = '<div class="o-wall strip">' + o.stamps.map(function (s) {
-        var cc = CITIES[s.id];
-        return '<div class="strip-row">' +
-          '<span class="lat">' + s.label + '</span>' +
-          '<div class="strip-thumb"><img src="' + cc.assets.l4 + '" alt="' + cc.nameZh + '" draggable="false"></div>' +
-          '<div class="strip-info"><b>' + cc.nameZh + '</b><small>' + cc.iata + ' · ' + cc.coords + '</small></div>' +
-        '</div>';
-      }).join('') + '</div>';
-    } else if (o.cardType === 'slices') {
-      wall = '<div class="o-wall slices">' + o.slices.map(function (sl, si) {
-        var chips = sl.cities.map(function (cid) {
-          var cc = CITIES[cid];
-          return '<div class="slice-chip" style="border-top-color:' + cc.ink + '"><img src="' + cc.assets.l4 + '" alt="' + cc.nameZh + '" draggable="false"><span>' + cc.nameZh + '</span></div>';
-        }).join('');
-        return '<div class="slice-card">' +
-          '<div class="slice-head"><em>切片 ' + toCn(si + 1) + '</em><b>' + sl.title + '</b></div>' +
-          '<p>' + sl.quote + '</p>' +
-          '<div class="slice-chips">' + chips + '</div>' +
-        '</div>';
-      }).join('') + '</div>';
-    } else {
-      wall = '<div class="o-wall dual">' + o.stamps.map(function (s) {
-        var cc = CITIES[s.id];
-        return '<div class="dual-stamp" style="border-top-color:' + cc.ink + '">' +
-          '<div class="dual-tag">' + s.note + '</div>' +
-          '<div class="dual-img"><img src="' + cc.assets.l4 + '" alt="' + cc.nameZh + '" draggable="false"></div>' +
-          '<div class="dual-name" style="color:' + cc.ink + '">' + cc.nameZh + '</div>' +
-          '<small>' + cc.iata + ' · ' + cc.coords + '</small>' +
-        '</div>';
-      }).join('') + '</div><div class="dual-caption">' + o.caption + '</div>';
-    }
-    return '<div class="outro-bg"></div>' +
-      '<div class="outro-inner">' +
-        '<div class="o-anim o-kicker">' + o.kicker + '</div>' +
-        '<div class="o-anim o-title">' + o.title + '</div>' +
-        '<div class="o-anim o-badge">' +
-          '<div class="o-badge-head"><span>' + o.badge + '</span><em>折行 · ZHEXING</em></div>' +
-          '<div class="o-persona">' + o.persona + '</div>' +
-          '<div class="o-proof">' + o.proof + '</div>' +
-        '</div>' +
-        '<div class="o-anim o-wall-wrap">' + wall + '</div>' +
-        '<div class="o-anim o-foot">' +
-          '<div class="o-total"><b>' + o.totalNum + '</b><span>' + o.totalSub + '</span></div>' +
-          '<div class="o-next"><span>' + o.nextLabel + '</span><b>' + o.nextDest + '</b></div>' +
+    return '<div class="outro-top-row">' +
+      '<div><div class="outro-kicker">' + o.kicker + '</div><div class="outro-heading">' + o.title + '</div></div>' +
+      '<div class="outro-theme-toggle">' +
+        '<button type="button" class="outro-theme-btn active" data-poster-theme="dark">黑金</button>' +
+        '<button type="button" class="outro-theme-btn" data-poster-theme="light">宣纸</button>' +
+      '</div></div>' +
+      '<div id="lsFinaleMount"></div>' +
+      '<div><div class="outro-picker-label"><span>选择你的 2026 年度城市</span><span id="lsPickedHint"></span></div><div class="outro-city-chips" id="lsCityChips"></div></div>' +
+      '<div class="outro-actions">' +
+        '<button type="button" class="btn-save-poster" id="lsBtnOpenPoster">✦ 生成并保存纪念海报</button>' +
+        '<div class="outro-sub-actions">' +
+          '<button type="button" class="btn-ghost" id="lsBtnReplay">重看一遍长卷</button>' +
+          '<button type="button" class="btn-ghost" id="lsBtnHome">回到封面首页</button>' +
         '</div>' +
       '</div>';
   }
@@ -1217,20 +1500,10 @@
   }
 
   function addOutroTimeline(tl, T0) {
-    var bg = outroScene.querySelector('.outro-bg');
-    var inner = outroScene.querySelector('.outro-inner');
-    if (bg) {
-      gsap.set(bg, { opacity: 0 });
-      tl.to(bg, { opacity: 1, duration: 0.42 * H, ease: 'power1.out' }, T0);
-    }
-    gsap.set(inner, { y: 90, opacity: 0 });
-    tl.to(inner, { y: 0, duration: 0.50 * H, ease: E.enterMain }, T0);
-    tl.to(inner, { opacity: 1, duration: 0.32 * H, ease: 'power1.out' }, T0);
-    var items = Array.prototype.slice.call(outroScene.querySelectorAll('.o-anim'));
-    items.forEach(function (el, i) {
-      gsap.set(el, { y: 16, opacity: 0 });
-      tl.to(el, { y: 0, opacity: 1, duration: 0.18 * H, ease: E.textIn }, T0 + 0.08 * H + i * 0.04 * H);
-    });
+    gsap.set(outroScene, { y: 90, opacity: 0, pointerEvents: 'none' });
+    tl.to(outroScene, { y: 0, duration: 0.45 * H, ease: E.enterMain }, T0);
+    tl.to(outroScene, { opacity: 1, duration: 0.30 * H, ease: 'power1.out' }, T0);
+    tl.set(outroScene, { pointerEvents: 'auto' }, T0 + 0.25 * H);
   }
 
   /* ---------------- 构建整套长卷 + 主时间轴 + ScrollTrigger ---------------- */
@@ -1239,7 +1512,32 @@
     if (master) { master.kill(); master = null; }
 
     introScene.innerHTML = buildIntroHTML(mode);
+    lsVisitedCities = mode.slots.filter(function (s) { return s.type === 'city'; }).map(function (s) {
+      var base = CITIES[s.id];
+      return Object.assign({}, base, { persona: (s.copy && s.copy.persona) || base.copy.persona, stay: (s.copy && s.copy.stay) || base.copy.stay, metric: (s.copy && s.copy.metric) || base.copy.metric });
+    });
+    if (!lsAnnualCityId || !lsVisitedCities.some(function (c) { return c.id === lsAnnualCityId; })) {
+      lsAnnualCityId = lsVisitedCities[0] ? lsVisitedCities[0].id : 'hangzhou';
+    }
+    var statsBox = $id('landingStats');
+    if (statsBox) {
+      statsBox.innerHTML = mode.intro.sub.slice(0, 3).map(function (s) {
+        var sp = s.indexOf(' ');
+        return '<div class="landing-stat-cell"><b>' + (sp > 0 ? s.slice(0, sp) : s) + '</b><span>' + (sp > 0 ? s.slice(sp + 1) : '') + '</span></div>';
+      }).join('');
+    }
     outroScene.innerHTML = buildOutroInnerHTML(mode);
+    refreshLsOutro();
+    Array.prototype.slice.call(outroScene.querySelectorAll('.outro-theme-btn')).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        lsPosterTheme = btn.getAttribute('data-poster-theme');
+        refreshLsOutro();
+        updateLsDynamicTheme(master ? master.progress() * totalScroll : totalScroll);
+      });
+    });
+    if ($id('lsBtnOpenPoster')) $id('lsBtnOpenPoster').addEventListener('click', openLsPoster);
+    if ($id('lsBtnReplay')) $id('lsBtnReplay').addEventListener('click', function () { dismissLsLanding(true); jumpToY(0, true); });
+    if ($id('lsBtnHome')) $id('lsBtnHome').addEventListener('click', function () { jumpToY(0, true); showLsLanding(false); });
 
     var totalCities = mode.slots.filter(function (s) { return s.type === 'city'; }).length;
     var cityCounter = 0;
@@ -1388,6 +1686,7 @@
     if (snap && master) {
       master.progress(totalScroll > 0 ? y / totalScroll : 0, true);
       updateRibbon(master.progress());
+      updateLsDynamicTheme(y);
     }
   }
 
@@ -1420,7 +1719,11 @@
       gsap.ticker.lagSmoothing(0);
     }
     gsap.ticker.add(function () {
-      if (master) updateRibbon(master.progress());
+      if (master) {
+        var p = master.progress();
+        updateRibbon(p);
+        updateLsDynamicTheme(p * totalScroll);
+      }
     });
   }
 
@@ -1460,8 +1763,26 @@
       btn.addEventListener('click', function () { applyMode(btn.getAttribute('data-mode'), true); });
     });
     window.addEventListener('keydown', function (ev) {
-      var map = { '1': 'a', '2': 'b', '3': 'c', '4': 'd' };
+      var map = { '1': 'a', '2': 'b', '3': 'c', '4': 'd', '5': 'e' };
       if (map[ev.key]) applyMode(map[ev.key], true);
+    });
+    if ($id('btnStartReport')) $id('btnStartReport').addEventListener('click', function () { dismissLsLanding(false); jumpToY(0, true); });
+    if ($id('btnClosePoster')) $id('btnClosePoster').addEventListener('click', function () { posterModalEl.classList.remove('open'); });
+    if ($id('btnModalToggleTheme')) $id('btnModalToggleTheme').addEventListener('click', function () {
+      lsPosterTheme = lsPosterTheme === 'dark' ? 'light' : 'dark';
+      refreshLsOutro();
+      openLsPoster();
+    });
+    if ($id('btnDownloadPoster')) $id('btnDownloadPoster').addEventListener('click', function () {
+      window.FinalePoster.exportPosterPNG(getLsPosterOptions()).then(function (res) {
+        if ($id('pmToast')) $id('pmToast').textContent = '已触发下载：' + res.fileName;
+      });
+    });
+    if ($id('btnCopyCaption')) $id('btnCopyCaption').addEventListener('click', function () {
+      var txt = window.FinalePoster.buildShareCaption(getLsPosterOptions());
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function () { if ($id('pmToast')) $id('pmToast').textContent = '分享文案已复制 ✓'; });
+      }
     });
     window.addEventListener('resize', function () {
       if (REDUCED) { layoutStatic(); return; }
@@ -1492,9 +1813,11 @@
     applyMode(initMode, false);
 
     if (!REDUCED) {
-      if (q.get('y')) jumpToY(parseFloat(q.get('y')), true);
-      else if (q.get('city')) jumpToCity(q.get('city'), parseFloat(q.get('p') || '0.64'));
-      else if (q.has('outro')) jumpToY(outroStart + parseFloat(q.get('outro') || '0') * outroLen, true);
+      if (q.get('y')) { dismissLsLanding(true); jumpToY(parseFloat(q.get('y')), true); }
+      else if (q.get('city')) { dismissLsLanding(true); jumpToCity(q.get('city'), parseFloat(q.get('p') || '0.64')); }
+      else if (q.has('outro')) { dismissLsLanding(true); jumpToY(outroStart + parseFloat(q.get('outro') || '0') * outroLen, true); }
+      else if (q.get('skipLanding') === '1') { dismissLsLanding(true); }
+      else { showLsLanding(true); }
     }
   }
 
