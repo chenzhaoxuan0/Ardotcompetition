@@ -143,3 +143,30 @@
 ### 已知偏差（如实记录）
 - 尾页「折行 '26」印章的 -4° 倾斜未实现（Ardot rotation 会改写 x/y，已回退为正置）。
 - 封面月亮径向渐变在 Ardot 中偏柔光，缺少原型硬边日轮感（radial gradientTransform 仅支持默认等比映射）。
+
+---
+
+## 九、第四轮修复：15 城背景/前景底部渐变羽化（2026-12-20 20:15–20:25，按 Owner 反馈）
+
+> Owner 反馈：每个城市背景图底部有渐变羽化效果，问 Ardot 是否可以做，能做就补上。
+
+### 结论
+可以做。Ardot 没有 CSS `mask-image`，但 IMAGE fill 支持 PNG 透明通道：把遮罩烘焙进图片 alpha 后上传即可像素级还原。
+
+### 原型实现（`prototype/index.html` CSS）
+- `.pc-far`（L1 远层天际 = 背景图）：`mask-image: linear-gradient(to bottom, #000 0%, #000 80%, transparent 100%)`，即底边 20% 线性渐隐；且 `opacity: 0.94`。
+- `.pc-fg` / `.pc-fg-split`（L5 前景层）：`mask-image: linear-gradient(to bottom, #000 0px, #000 calc(100%-40px), rgba(0,0,0,0.45) calc(100%-12px), transparent 100%)`，底部固定 40px 三段渐隐。
+
+### 根因
+- L1 远景层从未做羽化 → 重庆等城背景山体/天际线底部出现硬边（如重庆右侧山体矩形切边）。
+- L5 首版用「纸色渐变覆盖层」近似（`.work/build_fade.py` 15 个「L5 前景底部渐隐」frame），只能近似纯色底，遮罩形状与原型两段非线性不符。
+
+### 修复（`.work/feather_gen.py` → `.work/feather_apply.py` / `feather_fix6.py` / `feather_clear.py`）
+1. 对 15 城全部 30 张带遮罩图层（各城 L1 `l1_far*.png` + L5 `l5_fg*.png`），按 DOM 实测 `object-fit / object-position / naturalWidth×Height / 元素盒` 计算图在屏幕上的真实映射，用原型同款公式逐源图行计算遮罩 alpha 并乘进 RGBA alpha 通道，生成新图 `.work/feather/{cid}_{stem}_feather_v1.png`（新增文件，未覆盖任何原型素材）。
+2. 上传替换对应节点：直挂节点 24 个；6 个「裁切容器+子图像」结构（武汉 L5、成都 L5、上海 L5、深圳 L1、广州 L5、哈尔滨 L5）把羽化图上传到子层「· 图像」并清空容器 fills（首次误加到容器已修正）。
+3. 删除 15 个近似「L5 前景底部渐隐」覆盖层（`D` 删除，避免与真实 alpha 双重衰减）。
+4. 验证：重庆/上海/深圳/厦门/哈尔滨/北京六城与原型静帧左右对照（200–560px 插画区），底部羽化与层叠一致；另抽检杭州/武汉/长沙/成都/南京/西安/广州/昆明/三亚九城无硬边、无缺层；到访胶囊居中不受影响。
+
+### 备注
+- 羽化已烘焙进 Ardot 图像填充的透明通道，页面内仍保持独立图层（L1 远层天际 / L5 前景层 可用「· 图像」子层或单节点选中），继续满足「图层拆分设计稿」要求。
+- 若后续需调羽化范围，改 `.work/feather_gen.py` 的 40px / 20% 参数重新生成 feathers 并重传即可（脚本幂等，输出新文件）。
