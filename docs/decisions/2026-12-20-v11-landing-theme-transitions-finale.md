@@ -62,3 +62,12 @@
   - 尾页 Mode E（1 城 · 杭州）：`#262b28` dark → `一城深境 · 独行诗`
 - **第二轮视觉精修**：首轮检视发现 ① 转折页顶部双拱门与顶栏微贴；② Mode D 双城卡标签遮字；③ 导出海报杭州前景水波略窄、底部渐暗遮罩偏浅。已全部修复并重跑复验通过。
 - **检视拼图（本地 `.work/v11/`，不入 Git）**：`sheet_01_landing_intro_transitions.png`、`sheet_02_finale_achievements.png`、`sheet_03_dynamic_city_themes.png`、`exported_http_poster.png`、`ls_landing.png`、`ls_outro.png`。
+
+---
+
+## 5. v11.1 精修（2026-12-20 · Landing 去重 × 定制金箔艺术字标 × 尾页邮票选城拉满）
+
+1. **全 5 套模式 Landing 拱门地标去重**：在 [prototype/cities-data.js](file:///c:/Users/chenziyu/project/Ardotcompetition/prototype/cities-data.js) 为 `a/b/c/d/e` 各配置独立 `landingArt: { left, hero, right, fg }`，并同步到 [prototype/index.html](file:///c:/Users/chenziyu/project/Ardotcompetition/prototype/index.html) 与 [prototype/longscroll.html](file:///c:/Users/chenziyu/project/Ardotcompetition/prototype/longscroll.html)——彻底修复 **Mode C（出逃动机）出现 2 个重庆** 的问题（现为 **上海左 / 重庆中 / 杭州右**，三城代表三种出逃动机，零重复）。
+2. **定制「折行 · 2026」金箔折纸艺术字标**：使用内置图像模型生成纯黑底拉丝香槟金立体折纸棱面字标（中缀一枚极克制朱砂折纸菱点），原图与无痕抠图紧致透明 PNG 分别落盘于 `prototype/assets/branding/landing_title_zhexing2026_raw_v1.png` 与 `landing_title_zhexing2026_v1.png`（`1002×235`，`.gitignore` 排除不入库），替换两页 Landing 原纯文本标题。
+3. **尾页移除底部重复选城条，卡内邮票交互拉满**：删除底部 `.outro-picker-wrap`（`#annualCityChips` / `#lsCityChips`），释放纵向空间将 `.fc-arch-stage` 放大至 `256px`（主地标 `214px`）；把卡内 `.fc-wall-cta-pill` 升级为香槟金微胶囊 **`✦ 点邮票切换年度城市 · <城名>`**，邮票矩阵增大呼吸感、加精细内描边与发光 `★` 选中态；Mode D 双城卡与 Mode E 独城诗笺同步加大。
+4. **Playwright v11.1 复检**：全 5 套 Landing（含 Mode C 与 `longscroll`）均 `uniq === 3` 零重图、字标 `1002×235` 零黑边、尾页 `hasChips: false`、`scrollH === clientH === 844`、`ERRORS: []`、`BROKEN_IMGS: []`。

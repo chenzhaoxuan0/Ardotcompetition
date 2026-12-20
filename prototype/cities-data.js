@@ -228,6 +228,12 @@ window.NARRATIVE_MODES = {
       { v: '23,860', k: '年度公里' },
       { v: '48', k: '在路天数' }
     ],
+    landingArt: {
+      left: 'assets/cities/chongqing/l4_hero.png',
+      hero: 'assets/cities/beijing/l4_hero.png',
+      right: 'assets/cities/hangzhou/l4_hero.png',
+      fg: 'assets/cities/beijing/l5_fg.png'
+    },
     cover: { tag: '15 CITIES', sub: '林川的 15 城立体剪纸档案', badge: '15 城', img: 'assets/cities/beijing/l4_hero.png', bg: '#A8382B' },
     introTitle: '2026，你把 12 个月<br>折进了 15 座城。',
     introLead: '不用地球仪，也不用成绩单。按春夏秋冬四道折痕往下滑，让今年走过的 15 座地标一张张从纸里立起来。',
@@ -409,6 +415,12 @@ window.NARRATIVE_MODES = {
       { v: '27.5°', k: '纬度跨度' },
       { v: '43℃', k: '体感温差' }
     ],
+    landingArt: {
+      left: 'assets/cities/beijing/l4_hero.png',
+      hero: 'assets/cities/harbin/l4_hero.png',
+      right: 'assets/cities/sanya/l4_hero.png',
+      fg: 'assets/cities/harbin/l5_fg.png'
+    },
     cover: { tag: '27.5° SPAN', sub: '从 -19℃ 到 24℃ 的南北经纬纸卷', badge: '43℃', img: 'assets/cities/harbin/l4_hero.png', bg: '#234A6E' },
     introTitle: '2026，你用脚步<br>量过 27.5° 纬度。',
     introLead: '打破日历，按真实地理纬度自北向南展开——往下滑，从北纬 45.8° 的冰城暴雪一路滑到 18.3° 的翡翠海浪。',
@@ -497,6 +509,12 @@ window.NARRATIVE_MODES = {
       { v: '3', k: '真实念头' },
       { v: '4', k: '凌晨觅食' }
     ],
+    landingArt: {
+      left: 'assets/cities/shanghai/l4_hero.png',
+      hero: 'assets/cities/chongqing/l4_hero.png',
+      right: 'assets/cities/hangzhou/l4_hero.png',
+      fg: 'assets/cities/chongqing/l5_fg.png'
+    },
     cover: { tag: '3 MOTIVES', sub: '为 3 种真实念头买过的 8 城车票', badge: '8 城', img: 'assets/cities/chongqing/l4_hero.png', bg: '#B84A24' },
     introTitle: '2026，你为 3 种<br>念头买过车票。',
     introLead: '不按日历，也不按地图。我们把今年 8 座城市的机票和车票，按你下单那一刻最真实的念头重新理了一遍。',
@@ -609,6 +627,12 @@ window.NARRATIVE_MODES = {
       { v: '3', k: '出发次数' },
       { v: '9', k: '在路天数' }
     ],
+    landingArt: {
+      left: 'assets/cities/chongqing/l4_hero.png',
+      hero: 'assets/cities/hangzhou/l4_hero.png',
+      right: 'assets/cities/hangzhou/l3_mid_right.png',
+      fg: 'assets/cities/hangzhou/l5_fg.png'
+    },
     cover: { tag: '2 CITIES', sub: '去得少，但每一程都很深', badge: '2 城', img: 'assets/cities/hangzhou/l4_hero.png', bg: '#3F8B7F' },
     introTitle: '2026，你只去了<br>2 座城。',
     introLead: '去得少，不代表这一年很轻。有的人走过 20 个地方，也没记住一场 06:10 的晨雾和一碗凌晨小面。',
@@ -669,6 +693,12 @@ window.NARRATIVE_MODES = {
       { v: '2', k: '重返次数' },
       { v: '06:10', k: '独享断桥' }
     ],
+    landingArt: {
+      left: 'assets/cities/hangzhou/l2_mid_left.png',
+      hero: 'assets/cities/hangzhou/l4_hero.png',
+      right: 'assets/cities/hangzhou/l3_mid_right.png',
+      fg: 'assets/cities/hangzhou/l5_fg.png'
+    },
     cover: { tag: '1 CITY', sub: '一整年只偏爱一座城', badge: '1 城', img: 'assets/cities/hangzhou/l4_hero.png', bg: '#3F8B7F' },
     introTitle: '2026，你只去了<br>1 座城。',
     introLead: '不必用城市数量丈量丰盈。这一年你把两场最完整的晴天与晨雾，全都留给了同一片湖。',

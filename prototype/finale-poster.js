@@ -248,7 +248,7 @@
       '</div>' +
 
       '<div class="fc-footwall">' +
-        '<div class="fc-wall-label"><span>MY 2026 FOOTPRINTS · ' + visited.length + ' ' + (visited.length === 1 ? 'CITY' : 'CITIES') + '</span><span>点邮票切换年度城市</span></div>' +
+        '<div class="fc-wall-label"><span>MY 2026 FOOTPRINTS · ' + visited.length + ' ' + (visited.length === 1 ? 'CITY' : 'CITIES') + '</span><span class="fc-wall-cta-pill">✦ 点邮票切换年度城市 · ' + esc(city.nameZh) + '</span></div>' +
         footWallHTML +
       '</div>' +
 
