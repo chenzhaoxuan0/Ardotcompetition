@@ -2,6 +2,12 @@
 
 > 腾讯设计 Ardot 比赛项目工作区
 
+## 关于本仓库
+
+本仓库是参加腾讯设计 Ardot「救救我的AI味儿」改造大赛期间，为参赛作品 **《折行 2026》· 年度旅行纸卷**（营销设计赛道 · MKT-2 年度旅行报告）生产设计所产出的源码仓库，包含设计规范、原型代码、素材生产脚本、提交物与协作过程文档。
+
+- **Ardot 作品文件《折行 2026》**：https://ardot.tencent.com/file/760081516096276?node_id=0%3A1
+
 ## 比赛概要
 
 为官方提供的 8 个「带AI味儿」样本作品做**审美改造**：在保留原信息架构与功能的前提下，用人类审美判断消除 AI 生成痕迹，产出更高级、更有温度的设计稿。
@@ -55,6 +61,7 @@
 
 ## 相关链接
 
+- 作品文件（Ardot）：[《折行 2026》](https://ardot.tencent.com/file/760081516096276?node_id=0%3A1)
 - 活动页：https://activity.ardot.tencent.com/ai-flavor/
 - 报名表单：https://doc.weixin.qq.com/forms/AJEAIQdfAAoAJsAbgY0AAgCNkcvrjSLSf
 - 活动规则文档：https://doc.weixin.qq.com/doc/w3_AJsAbgY0AAgCNrEFHp7OhSN0CxshD

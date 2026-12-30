@@ -7,6 +7,7 @@
 prototype/assets/
 docs/assets/
 assets/
+ref/
 
 # 2. 二进制视觉 / 音视频 / 3D 资产文件
 *.png
