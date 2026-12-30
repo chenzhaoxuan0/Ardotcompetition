@@ -3,10 +3,12 @@
 # 所有图片、视频、3D 资产、临时工作区与日志均不入库（素材遵循 AGENTS.md 永不覆盖原则）
 # ==============================================================================
 
-# 1. 素材目录（严禁入 Git，防止仓库膨胀）
-prototype/assets/
+# 1. 素材目录（默认不入 Git，防止仓库膨胀）
+#    prototype/assets 例外：仅第 4 节白名单放行 index.html / longscroll.html 运行时实际引用的素材
+prototype/assets/**
+!prototype/assets/**/
 docs/assets/
-assets/
+/assets/
 ref/
 
 # 2. 二进制视觉 / 音视频 / 3D 资产文件
@@ -44,3 +46,91 @@ __pycache__/
 node_modules/
 .DS_Store
 Thumbs.db
+
+# 4. prototype 运行素材白名单（仅 index.html / longscroll.html 实际引用的 83 个文件）
+#    _raw/、qa/、companion/、旧版本层图、prototype/social/ 的社媒图片与视频等均不入库
+# prototype/assets/branding
+!prototype/assets/branding/landing_title_zhexing2026_v1.png
+# prototype/assets/cities
+!prototype/assets/cities/beijing/l1_far.png
+!prototype/assets/cities/beijing/l2_mid_left.png
+!prototype/assets/cities/beijing/l3_mid_right.png
+!prototype/assets/cities/beijing/l4_hero.png
+!prototype/assets/cities/beijing/l5_fg.png
+!prototype/assets/cities/beijing/l6_fly.png
+!prototype/assets/cities/changsha/l1_far.png
+!prototype/assets/cities/changsha/l2_mid_left.png
+!prototype/assets/cities/changsha/l3_mid_right.png
+!prototype/assets/cities/changsha/l4_hero.png
+!prototype/assets/cities/changsha/l5_fg.png
+!prototype/assets/cities/chengdu/l1_far.png
+!prototype/assets/cities/chengdu/l2_mid_left.png
+!prototype/assets/cities/chengdu/l3_mid_right.png
+!prototype/assets/cities/chengdu/l4_hero.png
+!prototype/assets/cities/chengdu/l5_fg.png
+!prototype/assets/cities/chongqing/l1_far.png
+!prototype/assets/cities/chongqing/l2_mid_left.png
+!prototype/assets/cities/chongqing/l3_mid_right.png
+!prototype/assets/cities/chongqing/l4_hero.png
+!prototype/assets/cities/chongqing/l5_fg.png
+!prototype/assets/cities/chongqing/l6_fly.png
+!prototype/assets/cities/guangzhou/l1_far.png
+!prototype/assets/cities/guangzhou/l2_mid_left_v2.png
+!prototype/assets/cities/guangzhou/l3_mid_right.png
+!prototype/assets/cities/guangzhou/l4_hero_v2.png
+!prototype/assets/cities/guangzhou/l5_fg.png
+!prototype/assets/cities/hangzhou/l1_far.png
+!prototype/assets/cities/hangzhou/l2_mid_left.png
+!prototype/assets/cities/hangzhou/l3_mid_right.png
+!prototype/assets/cities/hangzhou/l4_hero.png
+!prototype/assets/cities/hangzhou/l5_fg.png
+!prototype/assets/cities/hangzhou/l5_fg_left.png
+!prototype/assets/cities/hangzhou/l5_fg_right.png
+!prototype/assets/cities/hangzhou/l6_fly.png
+!prototype/assets/cities/harbin/l1_far.png
+!prototype/assets/cities/harbin/l2_mid_left.png
+!prototype/assets/cities/harbin/l3_mid_right.png
+!prototype/assets/cities/harbin/l4_hero.png
+!prototype/assets/cities/harbin/l5_fg.png
+!prototype/assets/cities/kunming/l1_far.png
+!prototype/assets/cities/kunming/l2_mid_left.png
+!prototype/assets/cities/kunming/l3_mid_right.png
+!prototype/assets/cities/kunming/l4_hero.png
+!prototype/assets/cities/kunming/l5_fg.png
+!prototype/assets/cities/kunming/l6_fly.png
+!prototype/assets/cities/nanjing/l1_far.png
+!prototype/assets/cities/nanjing/l2_mid_left.png
+!prototype/assets/cities/nanjing/l3_mid_right.png
+!prototype/assets/cities/nanjing/l4_hero.png
+!prototype/assets/cities/nanjing/l5_fg.png
+!prototype/assets/cities/sanya/l1_far.png
+!prototype/assets/cities/sanya/l4_hero.png
+!prototype/assets/cities/sanya/l5_fg.png
+!prototype/assets/cities/sanya/l5_fg_left.png
+!prototype/assets/cities/sanya/l5_fg_right.png
+!prototype/assets/cities/shanghai/l1_far_v5.png
+!prototype/assets/cities/shanghai/l2_mid_left_v2.png
+!prototype/assets/cities/shanghai/l3_mid_right_v3.png
+!prototype/assets/cities/shanghai/l4_hero.png
+!prototype/assets/cities/shanghai/l5_fg.png
+!prototype/assets/cities/shenzhen/l1_far.png
+!prototype/assets/cities/shenzhen/l2_mid_left_v8.png
+!prototype/assets/cities/shenzhen/l3_mid_right_v6.png
+!prototype/assets/cities/shenzhen/l4_hero_v5.png
+!prototype/assets/cities/shenzhen/l5_fg_v5.png
+!prototype/assets/cities/wuhan/l1_far.png
+!prototype/assets/cities/wuhan/l4_hero.png
+!prototype/assets/cities/wuhan/l5_fg.png
+!prototype/assets/cities/wuhan/l6_fly.png
+!prototype/assets/cities/xiamen/l1_far.png
+!prototype/assets/cities/xiamen/l2_mid_left.png
+!prototype/assets/cities/xiamen/l3_mid_right.png
+!prototype/assets/cities/xiamen/l4_hero.png
+!prototype/assets/cities/xiamen/l5_fg_v2.png
+!prototype/assets/cities/xiamen/l5_fg_v2_left.png
+!prototype/assets/cities/xiamen/l5_fg_v2_right.png
+!prototype/assets/cities/xian/l1_far.png
+!prototype/assets/cities/xian/l2_mid_left.png
+!prototype/assets/cities/xian/l3_mid_right.png
+!prototype/assets/cities/xian/l4_hero.png
+!prototype/assets/cities/xian/l5_fg.png

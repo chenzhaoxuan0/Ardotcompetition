@@ -8,6 +8,10 @@
 
 - **Ardot 作品文件《折行 2026》**：https://ardot.tencent.com/file/760081516096276?node_id=0%3A1
 
+## 本地查看原型
+
+克隆/下载仓库后，直接用浏览器打开 [`prototype/index.html`](prototype/index.html) 即可查看可交互原型（纯本地 `file:///` 运行，无需构建、无需联网）。仓库仅收录原型运行实际引用的 **83 个素材**（`prototype/assets/cities/` 的 82 张城市图层 + `prototype/assets/branding/` 的 1 张标题图，约 31 MB）；原始素材 `_raw/`、旧版本图层、QA 拼图、`companion/` 3D 中间件与社媒成片等均不入库。
+
 ## 比赛概要
 
 为官方提供的 8 个「带AI味儿」样本作品做**审美改造**：在保留原信息架构与功能的前提下，用人类审美判断消除 AI 生成痕迹，产出更高级、更有温度的设计稿。
