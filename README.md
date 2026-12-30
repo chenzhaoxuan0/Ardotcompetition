@@ -85,7 +85,7 @@ Ardotcompetition/
 │   └── cutout_pipeline.py         # ★ 纸雕素材自动色度键抠图 + 去溢色 + 左右拆分 + QA 拼图脚本
 ├── prototype/
 │   ├── index.html                 # ★ 可交互移动端连续长卷原型（纸偶工坊 + 3城真实纸雕 + 动效调试台）
-│   └── assets/cities/             # 各城分层透明纸雕 PNG 素材库（已含杭州5/5、北京3/5、重庆4/6）
+│   └── assets/                    # 原型运行所需素材（cities/ 82 张城市图层 + branding/ 标题图，共 83 个）
 ├── docs/
 │   ├── direction-decision.md      # ★ 权威决策书：赛道/样本/核心设计原则/动效构想/多Agent分工
 │   ├── design-spec-v1.md          # ★ 总体设计定稿（折行 2026 + 15城账本 + Ardot 5页架构）

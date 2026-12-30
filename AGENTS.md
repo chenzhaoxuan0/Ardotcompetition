@@ -17,7 +17,7 @@
 
 ### 2. 代码专用 Git 存档机制
 - 本仓库已启用本地 Git（分支 `main`），**仅追踪代码、脚本、配置、JSON 与 Markdown 文档**。
-- 所有图片/素材目录（`prototype/assets/`、`docs/assets/`、`*.png` 等）与临时文件（`.work/`、`*.log`）已通过 `.gitignore` 严格排除，**严禁强行 `git add -f` 提交二进制素材**。
+- 所有图片/素材目录（`docs/assets/`、`*.png` 等）与临时文件（`.work/`、`*.log`）已通过 `.gitignore` 严格排除，**严禁强行 `git add -f` 提交二进制素材**。唯一例外：`.gitignore` 第 4 节白名单放行的 83 个 prototype 运行必需素材（`prototype/assets/cities/` 82 张 + `prototype/assets/branding/` 1 张），用于保证 clone 后 `prototype/index.html` 可直接打开。
 - 任何较大功能升级或重构前后，必须先 `git status` 检查工作区，完成可验证的里程碑后及时执行语义化本地 `git commit` 存档，确保随时可无损回滚。
 
 ### 3. 决策与进度必须文件化同步
